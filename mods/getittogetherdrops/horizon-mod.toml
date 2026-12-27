@@ -1,6 +1,6 @@
 id = "getittogetherdrops"
-name = "Get It Together, Drops!"
-version = "0.1.5"
+name = "Get It Together, Drops!-H"
+version = "0.6"
 description = "Set how far apart dropped items may be and still merge into one stack."
 authors = ["scaileflorida"]
 license = "MIT"

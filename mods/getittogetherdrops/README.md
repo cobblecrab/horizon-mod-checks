@@ -1,7 +1,9 @@
-# Get It Together, Drops!
+# Get It Together, Drops!-H
 
 Dropped items merge into one stack from further apart. A port of
 [bl4ckscor3's mod](https://modrinth.com/mod/get-it-together-drops) to Horizon, for Minecraft 26.4.1.
+
+The H stands for Horizon. The original is "Get It Together, Drops!" by bl4ckscor3.
 
 It is a native mod made for one Horizon build, `nightly-2026-12-25-0342a42`. It won't build on another one. Only the
 server needs it (or your own game, in single player). Players who join don't.

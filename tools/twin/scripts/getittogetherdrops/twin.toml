@@ -2225,7 +2225,7 @@ do = [
 expect = { item = [2] }
 
 # Not here: sending an item to another dimension with a command. Horizon's console can't do that yet
-# (docs/hosting.md), with or without our mod, so it is in docs/check-gaps.md instead.
+# (docs/hosting.md), with or without our mod, see "What the checks can't do" in docs/checks.md.
 
 [[case]]
 world = "travel"
@@ -3081,6 +3081,8 @@ do = ['summon item ~0 ~0 ~0 {UUID:@@a@@,Item:{id:"minecraft:dirt",count:1},Motio
 [[case]]
 world = "defaults"
 name = "carried by water"
+# Played 32 times in each game with the mod: 26 and 22 times both merged on ticks 26 and 90. In the others an item was nudged
+# at the start or merged a few ticks later, the same kinds in both, and in Java without the mod too. It always ends as one stack.
 cannot_tell = "Water carries it a little differently each time, in Java too"
 ignore = [{ path = "item.*.Pos*", why = "water pushes by chance, in Java too" }, { path = "item.*.Motion*", why = "the same" }]
 ticks = 130

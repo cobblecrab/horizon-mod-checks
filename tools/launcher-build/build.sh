@@ -36,7 +36,8 @@ echo '{}' > "$resources/horizon-resources.json"
 touch "$data"/versions/{base,native-ours}/.installed
 printf '{"base": "base", "horizon": "%s", "target": "server"}\n' "$commit" > "$data/versions/native-ours/native-mods.json"
 
-env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data" \
+# exec, so that stopping this script stops the launcher too
+exec env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data" \
   XDG_CONFIG_HOME="$work/config" HORIZON_LAUNCHER_TRASH="$work/trash" HORIZON_LAUNCHER_NO_SELF_UPDATE=1 \
   HORIZON_NO_AUDIO=1 HORIZON_SDK_BASE="$(realpath "$SDK_BASE")" \
   "$LAUNCHER" native-build "$work/mods" --server-output "$work/engine" --version native-ours \

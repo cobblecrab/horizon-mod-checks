@@ -77,6 +77,17 @@ def join(parts, expected):
                    [p for p in expected if p.partition('/')[0] == key]) for key, (title, *_) in CHECKS.items()]
 
 
+def relied(parts, keys):
+    """The planted mistakes that a part didn't play because of an old proof. Every one has to fit the files here."""
+    found = {}
+    for row in (r for part in parts for r in part['checks'] if r['check'] == 'mistakes'):
+        for name, key in row.get('relied', {}).items():
+            if keys.get(name) != key:
+                raise Mixed(f'the proof of the planted mistake "{name}" is about other files than these')
+            found[name] = key
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('report', nargs='*', type=Path)
@@ -84,7 +95,9 @@ def main():
     args = parser.parse_args()
     try:
         parts = [json.loads(path.read_text()) for path in args.report]
-        results = join(parts, checks.every_piece(checks.Mod(parts[0]['mod'], os.environ | checks.workshop(), Path())))
+        env = os.environ | checks.workshop()
+        mod = checks.Mod(parts[0]['mod'], env, Path())
+        results = join(parts, checks.every_piece(mod, relied(parts, mod.keys)))
     except (OSError, ValueError, KeyError, IndexError) as error:
         print(f'NOT TESTED: the parts can\'t be joined: {error}')
         return 2
@@ -95,6 +108,7 @@ def main():
         if seen(parts) != here:
             print('NOT SAVED for the map: the mod or the checks here are not the ones that were played')
             return 2
+        checks.keep_proofs(one['mod'], env, [r for part in parts for r in part['checks']])
         print(f'Saved for the map: {checks.saved.save(one["mod"], one["version"], one["build"], here, results, CHECKS)}')
     return checks.code(results)
 

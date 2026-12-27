@@ -15,3 +15,6 @@ mod.wasm
 logs/
 # Python
 __pycache__/
+
+# The versions handed over, which the checks play
+!/builds/**/*.hmod

@@ -1,0 +1,16 @@
+# A native mod that does nothing. Horizon does some work of its own as soon as any native mod is there, such as looking
+# at every entity once more each tick. The speed check measures that with this one, so it isn't blamed on the mod it checks.
+id = "idle"
+name = "Idle"
+version = "0.1"
+description = "Does nothing, to measure what Horizon does for any native mod."
+authors = ["scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

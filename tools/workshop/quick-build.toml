@@ -1,0 +1,17 @@
+# How setup.sh builds Horizon's mod tool: quick to build. Only what reads much data keeps its speed.
+[profile.release]
+lto = false
+codegen-units = 16
+opt-level = 0
+[profile.release.package.horizon-mod-api-gen]
+opt-level = 0
+[profile.release.package.syn]
+opt-level = 0
+[profile.release.package.proc-macro2]
+opt-level = 0
+[profile.release.package.wasmparser]
+opt-level = 0
+[profile.release.package.sha2]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3

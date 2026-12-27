@@ -90,6 +90,11 @@ def load_script(path):
             raise ScriptError(f'{case["name"]}: {error}') from error
     if not names:
         raise ScriptError('no cases')
+    # Every case keeps its own ground, also when only some are played: what a command finds can depend on it, such as
+    # whether another region holds the world's middle. The first case of a world stands in the middle.
+    taken = {}
+    for case in sorted(script['case'], key=lambda c: bool(c.get('alone'))):
+        case['slot'] = taken[case['world']] = taken.get(case['world'], -1) + 1
     script['worlds'] = worlds
     return script
 
@@ -156,18 +161,18 @@ class Player:
 
     def ready(self, script, cases):
         """Loads every case's ground and does what the cases want done before the clock stops."""
-        self.script, self.silent, count = script, {}, len(cases)
+        self.script, self.silent = script, {}
         self.players = players.Players(self.server, script.get('channels', []))
         run = self.server.run
         for rule in ('doMobSpawning false', 'spawn_mobs false', 'doWeatherCycle false',
                      'advance_weather false', 'randomTickSpeed 0', 'random_tick_speed 0',
                      'show_advancement_messages false'):
             run('gamerule ' + rule)  # the names changed between versions; the unknown ones do nothing
-        for slot in range(count):
-            x = slot * self.spacing
+        for case in cases:
+            x = case['slot'] * self.spacing
             run(f'forceload add {x - 16} -16 {x + 31} 31')
         deadline = time.time() + 120
-        for slot in range(count):
+        for slot in (case['slot'] for case in cases):
             while True:
                 run(self.at(slot, f'summon marker ~ ~ ~ {{Tags:["{CANARY}"]}}'))
                 found = run(self.at(slot, f'execute if entity @e[tag={CANARY},distance=..2]'))
@@ -177,8 +182,8 @@ class Player:
                 if time.time() > deadline:
                     raise ServerError(f'the ground of case {slot} never loaded')
                 time.sleep(0.1)
-        for slot, case in enumerate(cases):
-            self.do(slot, case.get('before', []), {}, ())
+        for case in cases:
+            self.do(case['slot'], case.get('before', []), {}, ())
         time.sleep(1)
         if self.running:
             return
@@ -360,13 +365,13 @@ class Player:
             out[f'unnamed{i + 1}'] = entity
         return out
 
-    def play(self, script, cases, first_slot):
+    def play(self, script, cases):
         """Plays cases side by side, each on its own ground, and reads all of them every tick."""
         self.script = script
-        batch = [{'case': case, 'slot': first_slot + i, 'labels': {}, 'readings': [],
+        batch = [{'case': case, 'slot': case['slot'], 'labels': {}, 'readings': [],
                   'watch': [tuple(w.split(' ', 1)) for w in case['watch']],
                   'later': {step['at']: step['do'] for step in case.get('step', [])}}
-                 for i, case in enumerate(cases)]
+                 for case in cases]
         for play in batch:
             for label in play['case'].get('players', []):
                 where = self.place(play, label)
@@ -375,7 +380,7 @@ class Player:
             return self.play_running(batch)
         if any(kind == 'entities' for play in batch for kind, _ in play['watch']):
             self.check_ticking([play['slot'] for play in batch])
-            self.align_ids(first_slot)
+            self.align_ids(batch[0]['slot'])
         self.players.everyone_quiet()
         if self.reopens:
             return self.play_reopening(batch)
@@ -534,13 +539,11 @@ def play_world(script, cases, name, make_server, with_mod, folder):
         together = [c for c in chosen if not c.get('alone')]
         alone = [[c] for c in chosen if c.get('alone')]
         player.ready(script, together + [c for group in alone for c in group])
-        slot = 0
         groups = [together]
         if player.running:
             groups = [together[i:i + BATCH] for i in range(0, len(together), BATCH)]
         for group in filter(None, [*groups, *alone]):
-            out |= player.play(script, group, slot)
-            slot += len(group)
+            out |= player.play(script, group)
     (folder / name / 'took').write_text(f'{time.time() - begin:.0f}')  # seconds, see tools/workshop/split.py
     for made in ('world', '.horizon-cache'):  # hundreds of played worlds would fill the disk; what was read is in `out`
         shutil.rmtree(folder / name / made, ignore_errors=True)
@@ -645,6 +648,8 @@ def judge(case, runs, ignore, tolerance, running=False):
                       'why': 'the two games already differ here without the mod'}
     if not result['at_end'] and case.get('order_may_differ'):
         return out | {'verdict': 'same end', 'why': case['order_may_differ']}
+    if not result['at_end'] and case.get('cannot_tell'):  # two plays of Java can be alike by luck
+        return out | {'verdict': 'cannot tell', 'why': 'on the way there it is chance in Java too, and it ends the same'}
     return out | {'verdict': 'different', 'why': 'the port does something else'}
 
 
@@ -820,9 +825,11 @@ def caught(script, case, runs, broken):
 
 
 def again_and_again(cases, plays):
-    """The same cases with a number behind their names, round after round, until there are `plays`."""
-    rounds = -(-plays // len(cases))
-    return [{**case, 'name': f'{case["name"]} #{n + 1}'} for n in range(rounds) for case in cases]
+    """The same cases with a number behind their names, round after round, until there are `plays`. The first ones stand
+    where they always do, the others on new ground after them."""
+    rounds, free = -(-plays // len(cases)), max(case['slot'] for case in cases) + 1
+    return [{**case, 'name': f'{case["name"]} #{n + 1}', 'slot': free + (n - 1) * len(cases) + i if n else case['slot']}
+            for n in range(rounds) for i, case in enumerate(cases)]
 
 
 def run_breaks(script, plan, setup, reference, out, only=(), every_world=False, at_once=5):

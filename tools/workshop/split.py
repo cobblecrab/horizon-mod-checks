@@ -2,6 +2,9 @@
 """Divides a full run into groups for several computers that take about equally long, so that no slow one holds up the rest.
 
     tools/workshop/split.py MOD COMPUTERS FOLDER    # writes FOLDER/<number>.json for each, for checks.py --pieces, and tells the plan
+
+It takes fewer than COMPUTERS when more wouldn't make it quicker. FOLDER/all.json has every group with a name.
+
     tools/workshop/split.py MOD --learn RUN...      # takes the times from the logs of finished runs: the folders with report.json
 
 The pieces come from checks.py: a whole check, one world of a check that plays (each has a server of its own), or one
@@ -10,6 +13,7 @@ The times were measured, and are in tools/workshop/times/. A piece that was neve
 until it has been.
 """
 import argparse
+import collections
 import itertools
 import json
 import os
@@ -40,7 +44,7 @@ def times(mod):
 def split(pieces, count, took, base):
     """The pieces in `count` groups, as [(seconds, [piece])]. `took(piece)` is how long one takes. `base(piece)` is the check
     that has to be played whole beside it, or None: that costs a group its time once, and then holds that check's pieces too."""
-    whole = {need: sum(took(p) for p in pieces if kind(p) == need) for need in {base(p) for p in pieces} - {None}}
+    whole = {need: sum(took(p) for p in pieces if kind(p) == need) for need in sorted({base(p) for p in pieces} - {None})}  # sorted, so that it is the same every time
     order = sorted(pieces, key=took, reverse=True)
     needing = {need: sum(base(p) == need for p in pieces) for need in whole}
 
@@ -76,12 +80,24 @@ def plan(mod, count, without=()):
     slowest = {on: max((t for p, t in known.items() if threads.get(p) == on), default=longest.get('mistakes', UNKNOWN)) for on in (True, False)}
 
     def took(piece):
+        if piece == 'mistakes':  # only looks up the old proofs
+            return 1
         return known.get(piece, slowest[threads[piece]] if piece in threads else longest.get(kind(piece), UNKNOWN))
-    groups = split(pieces, count, took, lambda p: ('regions' if threads[p] else 'twin') if p in threads else None)
+    def divided(among):
+        return split(pieces, among, took, lambda p: ('regions' if threads[p] else 'twin') if p in threads else None)
+    groups = divided(count)
+    # Getting a computer ready takes minutes too, so take no more of them than make it quicker
+    groups = next((fewer for among in range(1, len(groups)) if (fewer := divided(among))[0][0] <= groups[0][0]), groups)
     given = [p for _, group in groups for p in group]
     if sorted(given) != sorted(pieces):
         raise SystemExit('the groups are not the whole run')
     return groups, [p for p in pieces if p not in known]
+
+
+def about(seconds, group):
+    """A name for a group that says what takes its time."""
+    many = collections.Counter(map(kind, group))
+    return f'{seconds / 60:.0f} min, ' + ', '.join(f'{key} {n}' if n > 1 else key for key, n in many.most_common(3)) + (' and more' if len(many) > 3 else '')
 
 
 def learned(mod, run):
@@ -119,6 +135,8 @@ def main():
         parser.error('how many computers, and which folder?')
     groups, guessed = plan(mod, args.computers, args.without)
     args.folder.mkdir(parents=True)
+    named = [{'number': f'{n:02}', 'about': about(seconds, group), 'pieces': group} for n, (seconds, group) in enumerate(groups, 1)]
+    (args.folder / 'all.json').write_text(json.dumps(named))
     for number, (seconds, group) in enumerate(groups, 1):
         (args.folder / f'{number:02}.json').write_text(json.dumps(group, indent=1))
         print(f'{number:02}: about {seconds / 60:.0f} min, {len(group)} pieces: {", ".join(group)}'[:400])

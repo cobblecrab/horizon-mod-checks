@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How long a tick takes in both games, without the mod and with it, for one, many and very many copies of a scene.
 
-    speed.py SCRIPT.toml --setup SETUP.toml --out FOLDER
+    speed.py SCRIPT.toml --setup SETUP.toml --out FOLDER [--only SCENE]
 
 SCRIPT.toml has one `[[scene]]` or more:
 
@@ -12,12 +12,18 @@ SCRIPT.toml has one `[[scene]]` or more:
     plain_do = ["..."]       instead of `do` without the mod, for a scene of the mod's own things: something of the
                              game itself that is as close as it gets
     count = "item"           a kind of entity that must still be there at the end, once for each copy
+    at_most = 5000           with `count`: instead of all of them, no more than this may be left with the mod in, which
+                             shows that the mod really did something
     dimensions, files        as in a world of the twin run
 
 Instead of scenes it can say `nothing = "why"`, for a mod that does nothing by itself.
 
 The game itself says how long its ticks take (`/tick query`). Only one server runs at a time, and a busy computer makes
 the numbers worthless, so then nothing is measured. The report is `speed.md` in the folder, `speed.json` for a program.
+As soon as any native mod is there, Horizon does some work of its own, once for the whole pack. `--idle` is a game with
+a mod in it that does nothing. Then ours is compared with that one, and what Horizon does by itself gets a column.
+Work that is done once, such as drops that merge right after they fell, is over before that. So the slowest
+tick of the first seconds counts too: that is the freeze a player would notice.
 Ends with 0, with 1 when the mod costs clearly more than it does in Java, and with 2 when nothing could be measured.
 """
 import argparse
@@ -35,8 +41,10 @@ from twin import FLOOR, maker
 
 WARM = 20  # seconds the scene runs first: Java compiles what it runs often, Horizon fills its lists
 READINGS, EVERY = 5, 5.2  # and how many seconds apart. One covers the last 100 ticks, which are 5 seconds
+READ_FIRST = 2.5  # and between two while it warms up
 BUSY = 0.35  # part of the processor other programs may use at most
 CLEARLY = 1.5, 1.0  # the mod costs clearly more than in Java: this many times as much, and this many milliseconds more
+AT_FIRST = 1.5, 100  # and the same for the slowest tick of the first seconds
 TICK = 50  # milliseconds there are for one
 
 
@@ -111,7 +119,10 @@ def measure(make, scene, copies, with_mod, folder):
         for part in range(parts):
             if 'nknown' in (said := server.run(f'execute positioned 0 {FLOOR + 1} 0 run function speed:p{part}')):
                 raise NotMeasured(said)
-        time.sleep(WARM)
+        begin, first = time.time(), 0
+        while time.time() < begin + WARM:  # what was done at once falls out of the last 100 ticks after a while
+            time.sleep(READ_FIRST)
+            first = max(first, query(server.run('tick query'))[2])  # of 100 ticks P99 is the slowest
         report = server.engine == 'Horizon' and server.run(f'horizon-report {int(READINGS * EVERY)}')
         readings = []
         for _ in range(READINGS):
@@ -120,12 +131,12 @@ def measure(make, scene, copies, with_mod, folder):
         used = memory(server)
         if kind := scene.get('count'):
             there = len(re.findall('has the following entity data', server.run(f'execute as @e[type={kind}] run data get entity @s Pos')))
-            if there != copies:
+            if there > scene['at_most'] and with_mod if 'at_most' in scene else there != copies:
                 raise NotMeasured(f'{there} of {copies} were left at the end')
         if report:
             time.sleep(1.5)
     parts = sorted(folder.glob('reports/*.hzperf'))
-    return {'mean': statistics.median(r[0] for r in readings), 'p99': statistics.median(r[2] for r in readings),
+    return {'first': first, 'mean': statistics.median(r[0] for r in readings), 'p99': statistics.median(r[2] for r in readings),
             'worst': max(r[2] for r in readings), 'memory': used, 'memory_empty': empty,
             'where': str(parts[-1]) if parts else ''}
 
@@ -151,21 +162,27 @@ def slowest(reader, capture, mod):
 
 
 def judge(row):
-    """`cost` is what the mod adds. Less than nothing is noise."""
-    cost = {game: max(0.0, row[game]['mean'] - row[f'{game}_plain']['mean']) for game in ('java', 'port')}
-    times, more = CLEARLY
-    slower = cost['port'] > cost['java'] * times and cost['port'] - cost['java'] > more
+    """`cost` is what the mod adds, and `any` what Horizon adds for any native mod. Less than nothing is noise."""
+    def more_than(one, other, what='mean'):
+        return max(0.0, row[one][what] - row[other][what])
+
+    def clearly(java, port, limits):
+        return port > java * limits[0] and port - java > limits[1]
+    without = 'port_idle' if 'port_idle' in row else 'port_plain'
+    cost = {'java': more_than('java', 'java_plain'), 'port': more_than('port', without), 'any': more_than(without, 'port_plain'),
+            'java_first': more_than('java', 'java_plain', 'first'), 'port_first': more_than('port', without, 'first')}
+    slower = clearly(cost['java'], cost['port'], CLEARLY) or clearly(cost['java_first'], cost['port_first'], AT_FIRST)
     too_long = row['port']['mean'] > TICK >= row['java']['mean']
     return cost, 'slower' if slower or too_long else 'fine'
 
 
 def table(rows):
-    lines = ['| Scene | Copies | Java | Java with the mod | Horizon | Horizon with our mod | The mod costs, Java / ours | Slowest ticks, Java / ours | Memory, Java / ours |',
-             '|---|---|---|---|---|---|---|---|---|']
+    lines = ['| Scene | Copies | Java | Java with the mod | Horizon | Horizon with our mod | The mod costs, Java / ours | Horizon adds for any mod | It adds to the slowest tick of the first seconds, Java / ours | Slowest ticks, Java / ours | Memory, Java / ours |',
+             '|---|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:
         lines.append(f'| {r["scene"]} | {r["copies"]} | {r["java_plain"]["mean"]:.1f} ms | {r["java"]["mean"]:.1f} ms | '
                      f'{r["port_plain"]["mean"]:.1f} ms | {r["port"]["mean"]:.1f} ms | {r["cost"]["java"]:.1f} / {r["cost"]["port"]:.1f} ms'
-                     f'{" **slower**" if r["verdict"] == "slower" else ""} | {r["java"]["p99"]:.1f} / {r["port"]["p99"]:.1f} ms | '
+                     f'{" **slower**" if r["verdict"] == "slower" else ""} | {r["cost"]["any"]:.1f} ms | {r["cost"]["java_first"]:.0f} / {r["cost"]["port_first"]:.0f} ms | {r["java"]["p99"]:.1f} / {r["port"]["p99"]:.1f} ms | '
                      f'{r["java"]["memory"]} / {r["port"]["memory"]} MB |')
     return '\n'.join(lines)
 
@@ -177,13 +194,21 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--mod', help="its id, to name the mod's own functions")
     parser.add_argument('--reader', type=Path, help="Horizon's own program horizon-perf, which names the slowest parts")
+    parser.add_argument('--only', action='append', help='play this scene')
+    parser.add_argument('--idle', type=Path, help='the game with a mod in it that does nothing')
     args = parser.parse_args()
     setup, out = tomllib.loads(args.setup.read_text()), args.out.resolve()
     out.mkdir(parents=True)
     sides = {'java_plain': ('java', False), 'java': ('java', True), 'port_plain': ('horizon', False), 'port': ('horizon', True)}
+    if args.idle:
+        sides['port_idle'] = 'idle', False
+        setup['idle'] = {**setup['horizon'], 'plain': str(args.idle)}
     rows = []
     try:
-        for number, scene in enumerate(tomllib.loads(args.script.read_text())['scene']):
+        scenes = [scene for scene in tomllib.loads(args.script.read_text())['scene'] if not args.only or scene['name'] in args.only]
+        if len(scenes) < len(args.only or [0]):
+            raise NotMeasured('no scene has that name')
+        for number, scene in enumerate(scenes):
             for copies in scene['copies']:
                 row = {'scene': scene['name'], 'copies': copies}
                 for side, (engine, with_mod) in sides.items():

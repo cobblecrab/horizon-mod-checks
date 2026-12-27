@@ -7,7 +7,9 @@ situations are played in both games, and everything that happens has to be the s
 - `mods/`: the ports. Each has its own `LICENSE`, and a `NOTICE` that names the original and its author. The authors of the
   originals did not make these ports. Please don't send them questions about these.
 - `builds/`: the versions of a port that were handed out before, to check updates. They hold the port's source.
+- `proofs/`: which mistakes, made on purpose to test the checks, an earlier run noticed.
 - `tools/`: the checks.
+- `files.txt`: every file in here. A run doesn't start when one is missing.
 - `.github/workflows/checks.yml`: plays them on GitHub's computers, only when started by hand.
 
 There are no files of Minecraft, of the original mods or of Horizon in here. A run fetches them from their own makers, uses

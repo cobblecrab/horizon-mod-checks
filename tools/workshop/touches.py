@@ -132,7 +132,7 @@ def mentioned(said, folder, blobs):
                 found.append(path)
             elif path.count('/') > 1:  # a folder of a tool, never all of tools/
                 found += [p for p in blobs if p.startswith(path.rstrip('/') + '/')]
-    return [p for p in found if p.startswith('tools/') and p.endswith(('.py', '.sh', '.java', '.toml'))
+    return [p for p in found if p.startswith('tools/') and p.endswith(('.py', '.sh', '.java', '.toml', '.rs'))
             and not p.startswith(('tools/twin/scripts/', 'tools/workshop/', 'tools/map/')) and not PurePosixPath(p).name.startswith('test_')]
 
 
@@ -148,25 +148,42 @@ def tool_files(mod, blobs, text):
     return found
 
 
-def marks(mod, blobs, text):
-    """The fingerprints for a mod: {'mod': its own files, 'checks': {check: that check with everything it uses}}.
-    `blobs` is {path in the repo: git's hash of the contents}, and may hold other files too. `text(path)` reads one."""
-    def total(lines):
-        return hashlib.sha256('\0'.join(sorted(lines)).encode()).hexdigest()
-    folder, scripts = f'mods/{mod}/', f'tools/twin/scripts/{mod}/'
-    own = pieces(text(COMMAND))
-    quiets = {}
+def total(lines):
+    return hashlib.sha256('\0'.join(sorted(lines)).encode()).hexdigest()
+
+
+def made_of(mod, blobs, text):
+    """{check: all it is made of, a line for each: its part of the command, our tools it runs, and its script files}."""
+    scripts, own, quiets = f'tools/twin/scripts/{mod}/', pieces(text(COMMAND)), {}
 
     def line(path):
         if path not in quiets:
             quiets[path] = f'{path}\n{quiet(text(path)) if path.endswith(".py") else blobs[path]}'
         return quiets[path]
-    checks = {}
+    found = {}
     for key, files in tool_files(mod, blobs, text).items():
         script = [p for p in blobs if p.startswith(scripts) and not p.endswith('.md') and key in script_for(p[len(scripts):])]
-        checks[key] = total([own[key][0], *map(line, files), *map(line, script)])
+        found[key] = {'': own[key][0], **{path: line(path) for path in [*files, *script]}}
+    return found
+
+
+def marks(mod, blobs, text):
+    """The fingerprints for a mod: {'mod': its own files, 'checks': {check: that check with everything it uses}}.
+    `blobs` is {path in the repo: git's hash of the contents}, and may hold other files too. `text(path)` reads one."""
+    folder = f'mods/{mod}/'
     return {'mod': total(f'{path}\n{blob}' for path, blob in blobs.items() if path.startswith(folder) and not path.endswith('.md')),
-            'checks': checks}
+            'checks': {key: total(lines.values()) for key, lines in made_of(mod, blobs, text).items()}}
+
+
+def planted(mod, rows, blobs, text, build, script=''):
+    """{mistake made on purpose: the fingerprint of all that its proof depends on}: the mistake itself, the file of ours it
+    is put in, the mod's tests, the original's version (in original.toml), the program that plays them and the Horizon
+    build. `script` is the test script when a program writes it, because that reads files of the mod."""
+    lines = made_of(mod, blobs, text)['mistakes']
+    lines.pop(f'tools/twin/scripts/{mod}/breaks.toml', None)  # another mistake in the same list doesn't matter to this one
+    shared = [build, script, *lines.values()]
+    return {row['name']: total([*shared, repr(sorted(row.items())), *([str(blobs.get(f'mods/{mod}/{row["file"]}'))] if row['side'] != 'java' else [])])
+            for row in rows}
 
 
 def script_for(name):

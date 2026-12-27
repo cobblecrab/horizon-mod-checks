@@ -4,11 +4,15 @@
 #
 #   tools/workshop/setup.sh          # about 8 minutes, 4 GB
 #
+# CHOSEN="speed twin" leaves out what those checks don't need, for a computer that does a part of a run.
+#
 # It all goes in the folder $HZ (~/hz unless set). The saved copy of Horizon is in the project's files, see
 # docs/frozen-build.md; $FROZEN says where when it's somewhere else.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 mkdir -p "$HZ"
+
+needed_for() { [[ -z ${CHOSEN:-} || " $CHOSEN " == *" $1 "* ]]; }
 
 at_commit() { # folder, address, commit
   [ -e "$1/.git" ] || git init -q "$1"
@@ -29,20 +33,24 @@ if [ ! -x "$HZ/launcher/horizon-launcher" ]; then
   [ "$program" = "$HZ/launcher/horizon-launcher" ] || ln -sf "$program" "$HZ/launcher/horizon-launcher"
 fi
 
-at_commit "$HZ/atm" https://github.com/AllTheMods/ATM-11.git 08e362476679449bd91af11cf3882fb834daf2e2 & atm=$!
 at_commit "$HZ/src" https://github.com/horizon-rust/horizon.git "$COMMIT"
-# Horizon's list changes daily, and has to be looked at right before a mod is started: always the newest.
-[ -e "$HZ/mods/.git" ] || git clone -q --depth 1 https://github.com/horizon-rust/horizon-mods.git "$HZ/mods"
-git -C "$HZ/mods" fetch -q --depth 1 origin HEAD && git -C "$HZ/mods" checkout -q --force FETCH_HEAD
-wait $atm
-# The originals of the mods we have, so that a note in a MOD.md can be looked up.
-python3 "$(dirname "$0")/../mod-list/lists.py" --fetch >/dev/null || echo "Not every original could be fetched. Notes about them aren't looked up."
+if needed_for papers; then
+  at_commit "$HZ/atm" https://github.com/AllTheMods/ATM-11.git 08e362476679449bd91af11cf3882fb834daf2e2 & atm=$!
+  # Horizon's list changes daily, and has to be looked at right before a mod is started: always the newest.
+  [ -e "$HZ/mods/.git" ] || git clone -q --depth 1 https://github.com/horizon-rust/horizon-mods.git "$HZ/mods"
+  git -C "$HZ/mods" fetch -q --depth 1 origin HEAD && git -C "$HZ/mods" checkout -q --force FETCH_HEAD
+  wait $atm
+  # The originals of the mods we have, so that a note in a MOD.md can be looked up.
+  python3 "$(dirname "$0")/../mod-list/lists.py" --fetch >/dev/null || echo "Not every original could be fetched. Notes about them aren't looked up."
+fi
 
+# Horizon's own settings make this tool quick to run and slow to build. It only packs and checks files, and packs the very same
+# ones without them (tried on five mods), so it is built in 2 minutes instead of 5.
 [ -x "$HZ/tool/bin/cargo-horizon-mod" ] ||
-  cargo install -q --locked --root "$HZ/tool" --path "$HZ/src/crates/cargo-horizon-mod" --target-dir "$HZ/tool/target"
+  cargo install -q --locked --config "$(dirname "$0")/quick-build.toml" --root "$HZ/tool" --path "$HZ/src/crates/cargo-horizon-mod" --target-dir "$HZ/tool/target"
 rm -rf "$HZ/tool/target"
 # Reads Horizon's speed captures and names the slowest parts
-if [ ! -x "$HZ/perf/horizon-perf" ]; then
+if needed_for speed && [ ! -x "$HZ/perf/horizon-perf" ]; then
   (cd "$HZ/src" && cargo build -q --release -p horizon-perf --target-dir "$HZ/perf/target")
   mv "$HZ/perf/target/release/horizon-perf" "$HZ/perf/"
   rm -rf "$HZ/perf/target"

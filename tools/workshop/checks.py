@@ -25,6 +25,7 @@ wasn't tested or proven. It accepts Minecraft's EULA for private servers that on
 import argparse
 import datetime
 import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -47,6 +48,7 @@ import touches  # noqa: E402
 TWIN = REPO / 'tools/twin'
 BUILDS = Path(os.environ.get('BUILDS', '/mnt/project-files/builds'))
 GUESSES = saved.SAVED / 'wrong-guesses'
+PROOFS = Path(os.environ.get('PROOFS', saved.SAVED / 'proofs'))
 PASS, FAIL, NOT_PROVEN, NOT_TESTED, SKIPPED = 'PASS', 'FAIL', 'NOT PROVEN', 'NOT TESTED', 'SKIPPED'
 HOUR = 3600
 # What Horizon rightly says when a world was saved with another version of a mod
@@ -133,13 +135,34 @@ class Mod:
         self.scripts = TWIN / 'scripts' / name
         self.done = {}  # check: status
         self.log = None
+        self.proved, self.relied = {}, {}  # the proofs of planted mistakes that this run made, and the old ones it counts on
         self.pieces = None  # what of a run this computer does, see every_piece(). None is all of it
 
-    def own_mistakes(self):
-        """The mistakes made on purpose that this computer tries."""
+    def planted(self):
+        """Every mistake made on purpose."""
         plan = self.scripts / 'breaks.toml'
-        rows = tomllib.loads(plan.read_text())['break'] if plan.exists() else []
-        return rows if self.pieces is None else [r for r in rows if f'mistakes/{r["name"]}' in self.pieces]
+        return tomllib.loads(plan.read_text())['break'] if plan.exists() else []
+
+    @functools.cached_property
+    def keys(self):
+        """{mistake: the fingerprint of all that its proof depends on}, see touches.py."""
+        writer = self.writer()
+        return touches.planted(self.id, self.planted(), saved.lying(f'mods/{self.id}', 'tools'), lambda path: (REPO / path).read_text(),
+                               self.env['TAG'], self.written(writer) if writer else '')
+
+    @functools.cached_property
+    def proven(self):
+        """{mistake: its proof} for those that an earlier run tried while everything they depend on was as it is now. They
+        test our checks and not the mod, so once is enough. In doubt there is no proof, and it is played."""
+        try:
+            there = json.loads((PROOFS / f'{self.id}.json').read_text())
+            return {name: there[name] for name, key in self.keys.items() if there.get(name, {}).get('key') == key and there[name]['plays'] >= 0 and there[name]['run']}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, Outcome):
+            return {}
+
+    def own_mistakes(self):
+        """The mistakes made on purpose that this computer plays: those without a proof."""
+        return [r for r in self.planted() if r['name'] not in self.proven and (self.pieces is None or f'mistakes/{r["name"]}' in self.pieces)]
 
     def own_worlds(self, mode, script):
         """The worlds of a script that this computer plays, or None for all. A mistake is compared with the whole play."""
@@ -294,11 +317,41 @@ class Mod:
             raise Outcome(SKIPPED, 'not native, so a friend\'s launcher builds nothing')
         self.engine.unlink(missing_ok=True)
         self.needs('package')
-        self.must(REPO / 'tools/launcher-build/build.sh', self.hz / 'launcher-work', self.package,
-                  LAUNCHER=self.hz / 'launcher/horizon-launcher', SDK_BASE=self.env['FROZEN'], SOURCE=self.hz / 'src')
+        self.build_game(self.package)
+        raise Outcome(PASS)
+
+    def build_game(self, package):
+        try:
+            self.must(REPO / 'tools/launcher-build/build.sh', self.hz / 'launcher-work', package,
+                      LAUNCHER=self.hz / 'launcher/horizon-launcher', SDK_BASE=self.env['FROZEN'], SOURCE=self.hz / 'src')
+        except Outcome:
+            self.engine.unlink(missing_ok=True)  # whatever lies there isn't this build, so nothing may play it
+            raise
         if not self.engine.exists():
             raise Outcome(NOT_TESTED, 'the launcher said it worked, but there is no game')
-        raise Outcome(PASS)
+
+    def idle_game(self):
+        """The game with a native mod in it that does nothing, for `speed`. Made once."""
+        source, made = REPO / 'tools/twin/idle-mod', self.engine.parent
+        kept = self.hz / 'kept/idle' / f'{self.env["TAG"]}-{digest(*(p for p in source.rglob("*") if p.is_file() and p.suffix in (".rs", ".toml") and ".horizon" not in p.parts))[:12]}'
+        if not kept.exists():
+            package, aside = source / 'target/horizon-mod/idle.hmod', made.with_name('engine-aside')
+            package.unlink(missing_ok=True)
+            text = self.call('cargo', 'horizon-mod', 'build', cwd=source)[1]
+            if not package.exists():
+                raise Outcome(NOT_TESTED, 'the mod that does nothing could not be built', tail(text))
+            shutil.rmtree(aside, ignore_errors=True)
+            made.rename(aside)
+            try:
+                self.build_game(package)
+                kept.parent.mkdir(parents=True, exist_ok=True)
+                made.rename(kept)
+            except Outcome as end:
+                raise Outcome(NOT_TESTED, 'the game with the mod that does nothing could not be built', end.details)
+            finally:
+                shutil.rmtree(made, ignore_errors=True)
+                aside.rename(made)
+        return kept / self.engine.name
 
     # -- with the games
 
@@ -332,15 +385,22 @@ class Mod:
             raise Outcome(FAIL, 'see below', few(tail(text, 400))[-25:])
         raise Outcome(PASS, 'twice in the same world, and nothing new in the log')
 
+    def writer(self):
+        """The program that writes this mod's script, or None when a file has it."""
+        original = self.scripts / 'original.toml'
+        return tomllib.loads(original.read_text()).get('written_by') if original.exists() else None
+
+    def written(self, writer):
+        done = subprocess.run(['python3', str(REPO / writer)], capture_output=True, text=True, env=self.env)
+        if done.returncode:
+            raise Outcome(NOT_TESTED, f'{writer} failed', tail(done.stderr))
+        return done.stdout
+
     def play_scripts(self):
         """The mod's scripts, some written by a program. There can be several, such as one with players."""
-        original = tomllib.loads((self.scripts / 'original.toml').read_text()) if (self.scripts / 'original.toml').exists() else {}
-        if 'written_by' in original:
+        if writer := self.writer():
             made = self.out / 'twin.toml'
-            done = subprocess.run(['python3', str(REPO / original['written_by'])], capture_output=True, text=True, env=self.env)
-            if done.returncode:
-                raise Outcome(NOT_TESTED, f'{original["written_by"]} failed', tail(done.stderr))
-            made.write_text(done.stdout)
+            made.write_text(self.written(writer))
             found = [made]
         else:
             found = self.scripts_there()
@@ -363,7 +423,8 @@ class Mod:
         for script in self.play_scripts():
             if only is not None and script.stem not in only:
                 continue
-            own = self.own_worlds(mode, script)
+            # Situations that were named come from what this computer played, so it plays all of them
+            own = self.own_worlds(mode, script) if only is None else None
             if own == []:
                 continue
             out = self.played(script, mode)
@@ -390,6 +451,8 @@ class Mod:
             details += [f'{script.stem}: not tested: {line}' for line in said['unsure']]
             details += few([f'{script.stem}: new in the log: {line[:250]}' for line in said['log']])
             details += [f'{script.stem}: no regions split and joined in {place}, so it proves nothing' for place in said['proves_nothing']]
+        if not notes:
+            raise Outcome(NOT_TESTED, 'nothing was played')
         raise Outcome(worst, '; '.join(notes), details[:60])
 
     def keep(self, out, kept):
@@ -415,23 +478,39 @@ class Mod:
         self.twin('world', *WAYS['world'])
 
     def mistakes(self):
-        """Mistakes put in on purpose have to be noticed. The last proof still counts as long as every file of
-        the mod, its scripts and the twin run is the same."""
-        plan = self.scripts / 'breaks.toml'
-        if not plan.exists():
+        """Mistakes put in on purpose have to be noticed. Each is played once, and again only when something its proof
+        depends on changed. The report says which run an old proof is from."""
+        plan, every = self.scripts / 'breaks.toml', self.planted()
+        if not every:
             raise Outcome(NOT_TESTED, f'no {plan.relative_to(REPO)}: nobody has shown that the script notices mistakes')
-        script, setup = next(s for s in self.play_scripts() if s.stem == 'twin'), self.setup()
-        now = saved.here(self.id)
-        key = ' '.join([now['mod'], now['checks']['mistakes'], self.env['TAG']])
-        proof = self.hz / 'kept' / self.id / 'mistakes.json'
-        old = json.loads(proof.read_text()) if proof.exists() else {}
-        if old.get('key') == key and self.pieces is None:
-            since = f'{old["note"]} on {old["when"]}, and nothing they depend on changed since'
-            raise Outcome(NOT_PROVEN if old['unproven'] else PASS, since, old['unproven'] + old['by_chance'])
         rows = self.own_mistakes()
-        threads = {b.get('threads', False) for b in rows}
+        # On several computers one of them answers for all old proofs, see every_piece()
+        self.relied = self.proven if self.pieces is None or 'mistakes' in self.pieces else {}
+        results = self.play_mistakes(plan, rows) if rows else []
+        when = f'{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC'
+        self.proved = {r['name']: {'key': self.keys[r['name']], 'noticed': len(r['noticed']), 'plays': r['plays'],
+                                   'situations': r.get('situations', 0), 'run': f'{when}, version {self.version}'}
+                       for r in results if not r['error'] and (r['noticed'] or r['plays'])}
+        results += [{'name': name, 'error': None, **proof, 'noticed': [''] * proof['noticed']} for name, proof in self.relied.items()]
+        silent = [r for r in results if not r['noticed'] and not r['error']]
+        missed = [r['name'] for r in silent if not r['plays']]
+        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all' for r in silent if r['plays']]
+        broken = [f'{r["name"]}: {r["error"].splitlines()[0][:200]}' for r in results if r['error']]
+        if len(results) != len(rows) + len(self.relied):
+            broken.append(f'{len(rows) + len(self.relied)} mistakes were asked for and {len(results)} answered')
+        note = f'{len(results) - len(silent) - len(broken)} of {len(results)} noticed'
+        if self.relied:
+            runs = sorted({proof['run'] for proof in self.relied.values()})
+            note += f'. {len(self.relied)} of them not played again, nothing they depend on changed since the run of {" and ".join(runs)}'
+        by_chance = [f'{r["name"]}: showed in {len(r["noticed"])} of {r["plays"]} plays, so "{CHECKS["regions"][0]}" would notice it '
+                     f'{seen_at_all(r):.0%} of the time' for r in results if r['noticed'] and r['plays']]
+        details = [f'nothing noticed: {n}' for n in missed] + [f'could not be tried: {n}' for n in broken] + unproven + by_chance
+        raise Outcome(FAIL if missed else NOT_TESTED if broken or not results else NOT_PROVEN if unproven else PASS, note, details)
+
+    def play_mistakes(self, plan, rows):
+        script, setup = next(s for s in self.play_scripts() if s.stem == 'twin'), self.setup()
         results = []
-        for on in sorted(threads):
+        for on in sorted({b.get('threads', False) for b in rows}):
             mode = 'regions' if on else 'twin'
             reference = self.played(script, mode)
             if not (reference / 'runs.json').exists():
@@ -439,27 +518,12 @@ class Mod:
             out = self.out / f'mistakes-{mode}'
             code, text = self.call('python3', TWIN / 'twin.py', 'breaks', script, plan, '--setup', setup,
                                    '--reference', reference, '--out', out, *(['--threads', 'regions'] if on else []),
-                                   *(part for b in rows for part in ('--only', b['name']) if self.pieces is not None and b.get('threads', False) == on),
+                                   *(part for b in rows for part in ('--only', b['name']) if b.get('threads', False) == on),
                                    timeout=8 * HOUR)
             if not (out / 'breaks.json').exists():
                 raise Outcome(NOT_TESTED, 'the mistakes stopped with an error', tail(text, 12))
             results += json.loads((out / 'breaks.json').read_text())
-        silent = [r for r in results if not r['noticed'] and not r['error']]
-        missed = [r['name'] for r in silent if not r['plays']]
-        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all' for r in silent if r['plays']]
-        broken = [f'{r["name"]}: {r["error"].splitlines()[0][:200]}' for r in results if r['error']]
-        note = f'{len(results) - len(silent) - len(broken)} of {len(results)} noticed'
-        by_chance = [f'{r["name"]}: showed in {len(r["noticed"])} of {r["plays"]} plays, so "{CHECKS["regions"][0]}" would notice it '
-                     f'{seen_at_all(r):.0%} of the time' for r in results if r['noticed'] and r['plays']]
-        if missed or broken or not results:
-            raise Outcome(FAIL if missed else NOT_TESTED, note, [f'nothing noticed: {n}' for n in missed]
-                          + [f'could not be tried: {n}' for n in broken] + unproven + by_chance)
-        if self.pieces is not None:
-            raise Outcome(NOT_PROVEN if unproven else PASS, note, unproven + by_chance)
-        proof.parent.mkdir(parents=True, exist_ok=True)
-        proof.write_text(json.dumps({'key': key, 'note': note, 'unproven': unproven, 'by_chance': by_chance,
-                                     'when': f'{datetime.date.today()}'}))
-        raise Outcome(NOT_PROVEN if unproven else PASS, note, unproven + by_chance)
+        return results
 
     def facts(self):
         """Every number of every block, item and recipe in both games."""
@@ -479,21 +543,22 @@ class Mod:
         gone = [f'written down as different, but it is the same now: {k["fact"]} of {k["ids"]}' for k in said['known_but_gone']]
         raise Outcome({0: PASS, 1: FAIL}.get(code, NOT_TESTED), note, [*said['different'][:20], *gone])
 
-    def speed(self):
+    def speed(self, only=()):
         """The same scenes in both games, without the mod and with it. The table belongs in the mod's papers."""
         script = self.scripts / 'speed.toml'
         if not script.exists():
             raise Outcome(NOT_TESTED, f'nobody wrote {script.relative_to(REPO)}')
         if nothing := tomllib.loads(script.read_text()).get('nothing'):
             raise Outcome(SKIPPED, nothing)
-        out = self.out / 'speed'
-        code, text = self.call('python3', TWIN / 'speed.py', script, '--setup', self.setup(), '--out', out,
-                               '--mod', self.id, '--reader', self.hz / 'perf/horizon-perf')
+        out, setup = self.out / ('speed' if not only else f'speed-{len(list(self.out.glob("speed*")))}'), self.setup()
+        code, text = self.call('python3', TWIN / 'speed.py', script, '--setup', setup, '--out', out, '--mod', self.id,
+                               '--reader', self.hz / 'perf/horizon-perf', *(['--idle', self.idle_game()] if self.native else []),
+                               *(part for scene in only for part in ('--only', scene)))
         if not (out / 'speed.json').exists():
             raise Outcome(NOT_TESTED, 'nothing could be measured', tail(text, 6))
         rows = json.loads((out / 'speed.json').read_text())
         said = [f'{r["scene"]}, {r["copies"]} copies: the mod costs {r["cost"]["java"]:.1f} ms a tick in Java, '
-                f'{r["cost"]["port"]:.1f} ms in ours' for r in rows]
+                f'{r["cost"]["port"]:.1f} ms in ours, and it adds {r["cost"]["java_first"]:.0f} and {r["cost"]["port_first"]:.0f} ms to the slowest tick at the start' for r in rows]
         slow = [line for line, r in zip(said, rows) if r['verdict'] == 'slower']
         raise Outcome(FAIL if slow or code else PASS, f'{said[-1]}. All numbers: {out / "speed.md"}', slow)
 
@@ -623,6 +688,24 @@ def remember(run, runs):
     return said
 
 
+def keep_proofs(name, env, results):
+    """Saves which planted mistakes were shown, for the next runs. A file that changed meanwhile makes the proof worthless."""
+    proved = {n: proof for r in results for n, proof in r.get('proved', {}).items()}
+    keys = Mod(name, env, Path()).keys if proved else {}
+    fresh = {n: proof for n, proof in proved.items() if keys.get(n) == proof['key']}
+    if fresh:
+        PROOFS.mkdir(parents=True, exist_ok=True)
+        file = PROOFS / f'{name}.json'
+        try:
+            there = json.loads(file.read_text())
+        except (OSError, ValueError):
+            there = {}
+        part = file.with_suffix('.part')
+        part.write_text(json.dumps({n: proof for n, proof in sorted({**there, **fresh}.items()) if n in keys}, indent=1))
+        part.replace(file)
+    return len(fresh)
+
+
 def alone(env):
     """Waits until no other run is busy, because two at once would build in the same folder."""
     Path(env['HZ']).mkdir(parents=True, exist_ok=True)
@@ -649,6 +732,8 @@ def check(name, env, chosen, out, pieces=None):
     """Runs the chosen checks on one mod and gives (title, version, [result])."""
     mod, results = Mod(name, env, out), []
     mod.pieces = pieces
+    if 'mistakes' in chosen:
+        mod.proven  # now, so that a file that changes meanwhile fits no proof
     for key, (title, method, _) in CHECKS.items():
         if key not in chosen:
             results.append({'check': key, 'name': title, 'status': SKIPPED, 'note': 'not asked for', 'details': [], 'took': 0})
@@ -671,6 +756,7 @@ def check(name, env, chosen, out, pieces=None):
         tidy(out)  # now, because the worlds of one mod's checks together fill a small disk
         mod.done[key] = end.status
         results.append({'check': key, 'name': title, 'status': end.status, 'note': end.note, 'details': end.details,
+                        **({'proved': mod.proved, 'relied': {name: proof['key'] for name, proof in mod.relied.items()}} if key == 'mistakes' else {}),
                         'took': round(time.time() - begin, 1), **({} if pieces is None else {'pieces': [p for p in pieces if p.partition('/')[0] == key]})})
     return f'{mod.title} {mod.version}', mod.version, results
 
@@ -723,12 +809,14 @@ def worlds(script, mode):
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
 
 
-def every_piece(mod):
-    """Everything a full run of this mod does, in the smallest pieces that several computers can divide."""
-    found = []
+def every_piece(mod, relied=None):
+    """Everything a full run of this mod does, in the smallest pieces that several computers can divide. The piece
+    `mistakes` is all planted mistakes with an old proof together: `relied`, or those that have one now."""
+    found, relied = [], mod.proven if relied is None else relied
     for key in CHECKS:
-        if key == 'mistakes' and (rows := mod.own_mistakes()):
-            found += [f'mistakes/{row["name"]}' for row in rows]
+        if key == 'mistakes' and (rows := mod.planted()):
+            found += [key] if relied else []
+            found += [f'mistakes/{row["name"]}' for row in rows if row['name'] not in relied]
         elif key in WAYS and (scripts := mod.scripts_there()):
             found += [f'{key}/{script.stem}:{world}' for script in scripts for world in worlds(script, key)]
         else:
@@ -795,7 +883,8 @@ def main():
     runs = hz / 'checks' / stamp
     runs.mkdir(parents=True)
     with (runs / 'setup.log').open('w') as log:
-        if subprocess.run([str(REPO / 'tools/workshop/setup.sh')], stdout=log, stderr=subprocess.STDOUT, env=env).returncode:
+        if subprocess.run([str(REPO / 'tools/workshop/setup.sh')], stdout=log, stderr=subprocess.STDOUT,
+                          env=env | ({'CHOSEN': ' '.join(chosen)} if args.pieces else {})).returncode:
             print(f'NOT TESTED: this computer could not be set up, see {log.name}')
             return 2
     codes, short = [], []
@@ -816,6 +905,7 @@ def main():
         print(text, flush=True)
         if not args.trial:
             try:  # the map only believes what is written here
+                keep_proofs(name, env, results)
                 earlier = saved.read(name, [])
                 file = saved.save(name, version, env['TAG'], before, results, CHECKS, left)
                 print(f'Saved for the map: {file}', flush=True)
