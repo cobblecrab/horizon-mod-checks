@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use config_file::{Folder, Shared};
 use mod_api::{
-    Config, ConfigKind, ConfigPath, Hooks, HostSide, Registrar, RegistrationContext, ServerHost,
+    Config, ConfigKind, Hooks, HostSide, Registrar, RegistrationContext, ServerHost,
     ServerTickEvent, ServerTickPhase, SettingSpec,
 };
 

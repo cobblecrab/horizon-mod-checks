@@ -47,6 +47,22 @@ def fetch(url, path, check=None):
     return path
 
 
+def file_name(original):
+    return urllib.parse.unquote(original['url'].rsplit('/', 1)[1])
+
+
+def original_jar(original, folder, kept=None):
+    """The original mod's file, in `folder`. `kept` is our own copy of the originals: it is used first, because a mod can
+    disappear from the internet, and a file that isn't in it yet is put there."""
+    name, check = file_name(original), ('sha512', original['sha512'])
+    ours = kept and Path(kept) / name
+    there = bool(ours and ours.exists())
+    jar = fetch(ours.resolve().as_uri() if there else original['url'], Path(folder) / name, check)
+    if ours and not there:
+        fetch(jar.resolve().as_uri(), ours, check)
+    return jar
+
+
 def call(*argv, env=None, cwd=None):
     print('+', *argv, flush=True)
     subprocess.run([str(a) for a in argv], check=True, env=env, cwd=cwd)
@@ -131,8 +147,8 @@ def main():
         call(java, '-jar', installer, '--installServer', neoforge, env=env)
     java_reports, java_protocol = reports(root / 'mc', '.'.join(original['neoforge'].split('.')[:3]), java)
     horizon_reports, horizon_protocol = reports(root / 'mc', args.minecraft, java)
-    jar = fetch(original['url'], root / 'mods' / urllib.parse.unquote(original['url'].rsplit('/', 1)[1]),
-                ('sha512', original['sha512']))
+    kept = saved.parent / 'originals'
+    jar = original_jar(original, root / 'mods', kept / args.original.resolve().parent.name if kept.is_dir() else None)
     source = root / 'originals' / args.original.resolve().parent.name
     if not source.exists():
         call('git', 'clone', '-q', original['repository'], source)

@@ -141,7 +141,7 @@ def burn_time(data, package, name):
     return sum_['left'] if isinstance(sum_, dict) and sum_.get('type') == 'minecraft:div' else json.dumps(sum_)
 
 
-def ask_horizon(setup, mod, recipes, package, out):
+def ask_horizon(setup, mod, recipes, package, out, java_blocks):
     """The tables Horizon made with the port in it, and which of the named recipes it has."""
     folder = out / 'port'
     with maker(setup, 'horizon')({}, True, folder) as server:
@@ -149,7 +149,28 @@ def ask_horizon(setup, mod, recipes, package, out):
         has = {name for name in recipes if NO_RECIPE not in server.run(f'recipe give @a {name}')}
         if recipes and NO_RECIPE not in server.run(f'recipe give @a {mod}:twin_not_there'):
             raise NothingThere("Horizon doesn't say any more when a recipe is unknown")
-    return *read_tables(folder, mod, package), has
+        found, tags = read_tables(folder, mod, package)
+        late = tags_of_the_world(server.run, java_blocks, found['block'], mod)
+    return found, tags | late, has
+
+
+def tags_of_the_world(run, java, ours, mod):
+    """A mod can hand over a tag when a world opens, and then Horizon's tables don't have it yet. So for each tag that only
+    Java's blocks have, the block is put down and the open world is asked. Adds the tags it finds, and returns them."""
+    missing = {(fact['id'], tag) for name, fact in java.items() if name in ours and fact['id'].startswith(f'{mod}:')
+               for tag in fact.get('tags', ()) if tag not in ours[name]['tags']}
+    if not missing:
+        return set()
+    run('forceload add 0 0')
+    there = set()
+    for block, tag in sorted(missing):
+        run('setblock 0 100 0 air')
+        run(f'setblock 0 100 0 {block}')
+        asked = [run(f'execute if block 0 100 0 {what}') for what in (block, f'#{tag}')]
+        there |= {(block, tag)} if all('passed' in answer for answer in asked) else set()
+    for fact in ours.values():
+        fact['tags'] = sorted({*fact['tags'], *(tag for block, tag in there if block == fact['id'])})
+    return {tag for _, tag in there}
 
 
 def read_tables(folder, mod, package):
@@ -357,7 +378,7 @@ def main():
         java = ask_java(setup, args.mod, out)
         files = package_recipes(args.package, args.mod)
         named = sorted({n for n in java['recipe'] if n.startswith(f'{args.mod}:')} | files.keys())
-        port, port_tags, has = ask_horizon(setup, args.mod, named, args.package, out)
+        port, port_tags, has = ask_horizon(setup, args.mod, named, args.package, out, java['block'])
     except (NothingThere, ServerError) as error:
         print(f'Nothing to compare: {error}')
         return 2
@@ -370,7 +391,7 @@ def main():
     # A tag of Minecraft's or NeoForge's own that only one side has isn't the port's doing. Any other one is
     shared = {tag for tag in java_tags | port_tags if tag in java_tags & port_tags or tag.split(':')[0] not in ('minecraft', 'neoforge')}
     wrong, changed = compare(java, port, args.mod, shared)
-    known = tomllib.loads(args.known.read_text())['different'] if args.known and args.known.exists() else []
+    known = tomllib.loads(args.known.read_text()).get('different', []) if args.known and args.known.exists() else []
     *theirs, ours = texts
     theirs = {language: {k: v for one in theirs for k, v in one.get(language, {}).items()} for one in theirs for language in one}
     things = {f['id'] for side in (java, port) for kind in ('block', 'item') for f in side[kind].values()}

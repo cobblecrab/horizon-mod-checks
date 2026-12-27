@@ -60,11 +60,13 @@ def port(item, setup, folder):
 
 
 def export(own, folder, item=None):
-    """A game with the port built in, as a player's launcher builds it. `item` is a break to make first."""
+    """A game with the port built in, as a player's launcher builds it. `item` is a break to make first, or what else to do with the copied source."""
     mods, out = folder / 'mods', folder / 'server'
     source = mods / Path(own['source']).name
     shutil.copytree(own['source'], source, ignore=shutil.ignore_patterns('target', '.horizon'))
-    if item:
+    if callable(item):
+        item(source)
+    elif item:
         change(source, item)
     command([own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
              '--trust-native-code'], env={**os.environ, **own.get('launcher_env', {})})

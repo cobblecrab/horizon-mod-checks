@@ -43,6 +43,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'tools/map'))
+import keep  # noqa: E402
 import results as saved  # noqa: E402
 import touches  # noqa: E402
 
@@ -55,8 +56,8 @@ HOUR = 3600
 # What Horizon rightly says when a world was saved with another version of a mod
 NEWER = re.compile(r'changed mods may cause|when the world was saved, now|, saved with .*, now ')
 # The twin run's options for each way of playing
-WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'), 'world': ('--reopen',),
-        'update': ('--reopen',)}
+WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'), 'shared': ('--threads', 'regions'),
+        'world': ('--reopen',), 'update': ('--reopen',)}
 
 
 class Outcome(Exception):
@@ -494,6 +495,29 @@ class Mod:
     def regions(self):
         self.twin('regions', *WAYS['regions'])
 
+    def shared(self):
+        """Everything regions share has its reason written down. And with a pause at each of those spots, so that two regions
+        really meet there, everything still ends as in Java. The build with the pauses is only for this and thrown away."""
+        made = self.out / 'pausing'
+        code, text = self.call('python3', TWIN / 'shared.py', self.folder, self.scripts / 'shared.toml', '--setup', self.setup(), '--out', made)
+        try:
+            if code == 1:
+                raise Outcome(FAIL, 'a shared spot has no good reason', few(tail(text, 40)))
+            if code:
+                raise Outcome(NOT_TESTED, 'the test build with the pauses couldn\'t be made', tail(text, 12))
+            note = tail(text, 1)[-1]
+            engine = made / 'server/horizon-engine'
+            if not engine.exists():
+                raise Outcome(PASS, note)
+            setup = self.out / 'setup-shared.toml'
+            setup.write_text(re.sub(r'(?m)^with_mods = .*$', lambda _: f'with_mods = {json.dumps(str(engine))}', self.setup().read_text()))
+            try:
+                self.twin('shared', *WAYS['shared'], setup=setup)
+            except Outcome as end:
+                raise Outcome(end.status, f'{note}. {end.note}', end.details) from None
+        finally:
+            shutil.rmtree(made, ignore_errors=True)
+
     def reopened(self):
         self.twin('world', *WAYS['world'])
 
@@ -675,6 +699,7 @@ CHECKS = {
     'twin': ('same as Java, tick by tick', Mod.same_as_java, False),
     'parallel': ('same as Java, parallel_tick', Mod.parallel, False),
     'regions': ('same as Java, many regions', Mod.regions, False),
+    'shared': ('same as Java, pausing at what regions share', Mod.shared, False),
     'world': ('save and reopen halfway', Mod.reopened, False),
     'mistakes': ('mistakes made on purpose', Mod.mistakes, False),
     'speed': ('speed and memory', Mod.speed, False),
@@ -682,7 +707,7 @@ CHECKS = {
 }
 NEEDED = {'tests': ('source',), 'lint': ('source',), 'package': ('source',),
           'delivered': ('package',), 'launcher': ('package',), 'starts': ('package', 'launcher'), 'twin': ('package', 'launcher'),
-          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'world': ('package', 'launcher'),
+          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'shared': ('package', 'launcher'), 'world': ('package', 'launcher'),
           'speed': ('package', 'launcher'), 'facts': ('package', 'launcher'), 'update': ('package', 'launcher'), 'mistakes': ('package', 'launcher', 'twin', 'regions')}
 
 
@@ -845,7 +870,7 @@ def for_pieces(pieces, rows):
 
 def worlds(script, mode):
     """The worlds a script plays in. Each has a server of its own, so what happens in one can't matter to another."""
-    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
+    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen', 'shared': 'regions'}.get(mode, mode)
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
 
 
@@ -956,6 +981,8 @@ def main():
                 earlier = saved.read(name, [])
                 file = saved.save(name, version, env['TAG'], before, results, CHECKS, left)
                 print(f'Saved for the map: {file}', flush=True)
+                if any(r['check'] == 'package' and r['status'] == PASS for r in results):
+                    print(f'This version is kept: {keep.tested(REPO / "mods" / name / "target/horizon-mod" / f"{name}.hmod", name, version)}', flush=True)
                 run = json.loads(file.read_text())
                 if run['full']:
                     print(*remember(run, earlier), sep='\n', flush=True)
