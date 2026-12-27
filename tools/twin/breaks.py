@@ -1,0 +1,74 @@
+"""Builds copies of the original or the port with one deliberate mistake in them."""
+import os
+import shutil
+import subprocess
+import zipfile
+from pathlib import Path
+
+
+class BuildError(RuntimeError):
+    pass
+
+
+def change(root, item):
+    path = Path(root) / item['file']
+    text = path.read_text()
+    if text.count(item['find']) != 1:
+        raise BuildError(f'{item["name"]}: the text to break is there {text.count(item["find"])} times')
+    path.write_text(text.replace(item['find'], item['put']))
+
+
+def command(argv, **kw):
+    done = subprocess.run([str(a) for a in argv], capture_output=True, text=True, **kw)
+    if done.returncode:
+        raise BuildError(f'{Path(str(argv[0])).name} failed:\n{done.stdout[-3000:]}{done.stderr[-3000:]}')
+    return done.stdout
+
+
+def build(item, setup, folder):
+    """The setup with one broken build in place of the sound one."""
+    folder = Path(folder)
+    folder.mkdir(parents=True)
+    make = java if item['side'] == 'java' else port
+    return make(item, setup, folder)
+
+
+def java(item, setup, folder):
+    """Compiles the changed source file and swaps its classes in a copy of the original's jar."""
+    own = setup['java']
+    source = folder / 'source'
+    shutil.copytree(own['source'], source, ignore=shutil.ignore_patterns('.git'))
+    change(source, item)
+    home, classes = Path(own['home']), folder / 'classes'
+    jars = sorted(str(p) for p in [*home.glob('libraries/**/*.jar'), *home.glob('versions/**/*.jar')])
+    roots = [source / r for r in own['source_roots']]
+    command([Path(own['java']).with_name('javac'), '-proc:none', '-nowarn', '-d', classes,
+             '-cp', ':'.join([*own['mods'], *jars]), '-sourcepath', ':'.join(map(str, roots)),
+             source / item['file']])
+    jar = folder / 'broken.jar'
+    fresh = {str(p.relative_to(classes)): p.read_bytes() for p in classes.rglob('*.class')}
+    with zipfile.ZipFile(own['mods'][0]) as old, zipfile.ZipFile(jar, 'w') as new:
+        for entry in old.infolist():
+            new.writestr(entry, fresh.get(entry.filename, old.read(entry)))
+    return {**setup, 'java': {**own, 'mods': [str(jar), *own['mods'][1:]]}}
+
+
+def port(item, setup, folder):
+    """Builds the changed port into a server of its own with Horizon's launcher."""
+    own = setup['horizon']
+    return {**setup, 'horizon': {**own, 'with_mods': export(own, folder, item)}}
+
+
+def export(own, folder, item=None):
+    """A game with the port built in, as a player's launcher builds it. `item` is a break to make first."""
+    mods, out = folder / 'mods', folder / 'server'
+    source = mods / Path(own['source']).name
+    shutil.copytree(own['source'], source, ignore=shutil.ignore_patterns('target', '.horizon'))
+    if item:
+        change(source, item)
+    command([own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
+             '--trust-native-code'], env={**os.environ, **own.get('launcher_env', {})})
+    # The launcher also keeps the server of every version it ever made, 1.5 GB each.
+    if home := own.get('launcher_env', {}).get('HORIZON_LAUNCHER_HOME'):
+        shutil.rmtree(Path(home) / 'native/server-builds', ignore_errors=True)
+    return str(Path(out) / 'horizon-engine')

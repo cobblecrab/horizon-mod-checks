@@ -1,0 +1,8 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LGPL-3.0-or-later"
+
+[[mods]]
+modId = "twinfacts"
+version = "1"
+displayName = "Twin run: facts"

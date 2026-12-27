@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Puts everything one mod needs on a new Linux computer: Horizon's source and mod tool, its launcher, the lists of
+# ready-made mods, and All the Mods 11. Safe to run again: what is there already is kept.
+#
+#   tools/workshop/setup.sh          # about 8 minutes, 4 GB
+#
+# It all goes in the folder $HZ (~/hz unless set). The saved copy of Horizon is in the project's files, see
+# docs/frozen-build.md; $FROZEN says where when it's somewhere else.
+set -euo pipefail
+source "$(dirname "$0")/env.sh"
+mkdir -p "$HZ"
+
+at_commit() { # folder, address, commit
+  [ -e "$1/.git" ] || git init -q "$1"
+  git -C "$1" cat-file -e "$3^{commit}" 2>/dev/null || git -C "$1" fetch -q --depth 1 "$2" "$3"
+  git -C "$1" checkout -q --force "$3"
+}
+
+if [ "$(id -u)" = 0 ]; then
+  packages=$(for p in libxkbcommon-x11-0 libasound2t64 libasound2-dev pkg-config; do dpkg -s "$p" >/dev/null 2>&1 || echo "$p"; done)
+  [ -z "$packages" ] || { apt-get update -qq || true; apt-get install -qq -y $packages >/dev/null; }
+fi
+rustup target add wasm32-unknown-unknown >/dev/null 2>&1
+
+if [ ! -x "$HZ/launcher/horizon-launcher" ]; then
+  mkdir -p "$HZ/launcher"
+  tar -xzf "$FROZEN"/launcher-*/horizon-launcher-linux-x86_64.tar.gz -C "$HZ/launcher" --strip-components=0
+  program=$(find "$HZ/launcher" -name horizon-launcher -type f | head -1)
+  [ "$program" = "$HZ/launcher/horizon-launcher" ] || ln -sf "$program" "$HZ/launcher/horizon-launcher"
+fi
+
+at_commit "$HZ/atm" https://github.com/AllTheMods/ATM-11.git 08e362476679449bd91af11cf3882fb834daf2e2 & atm=$!
+at_commit "$HZ/src" https://github.com/horizon-rust/horizon.git "$COMMIT"
+# Horizon's list changes daily, and has to be looked at right before a mod is started: always the newest.
+[ -e "$HZ/mods/.git" ] || git clone -q --depth 1 https://github.com/horizon-rust/horizon-mods.git "$HZ/mods"
+git -C "$HZ/mods" fetch -q --depth 1 origin HEAD && git -C "$HZ/mods" checkout -q --force FETCH_HEAD
+wait $atm
+# The originals of the mods we have, so that a note in a MOD.md can be looked up.
+python3 "$(dirname "$0")/../mod-list/lists.py" --fetch >/dev/null || echo "Not every original could be fetched. Notes about them aren't looked up."
+
+[ -x "$HZ/tool/bin/cargo-horizon-mod" ] ||
+  cargo install -q --locked --root "$HZ/tool" --path "$HZ/src/crates/cargo-horizon-mod" --target-dir "$HZ/tool/target"
+rm -rf "$HZ/tool/target"
+# Reads Horizon's speed captures and names the slowest parts
+if [ ! -x "$HZ/perf/horizon-perf" ]; then
+  (cd "$HZ/src" && cargo build -q --release -p horizon-perf --target-dir "$HZ/perf/target")
+  mv "$HZ/perf/target/release/horizon-perf" "$HZ/perf/"
+  rm -rf "$HZ/perf/target"
+fi
+echo "Ready in $HZ. Next: the twin run's own setup, see docs/porting-guide.md."

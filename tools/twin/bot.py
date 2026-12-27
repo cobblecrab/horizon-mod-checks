@@ -1,0 +1,543 @@
+"""A player made of nothing but its network connection, for the Java and the Horizon server.
+
+It answers what every game answers by itself, keeps what it was told, and does what a script says: use
+an item, click a slot, close a menu, walk, die, leave. It draws nothing and predicts nothing. The
+packets are the same in both games' versions, only their numbers differ; those come from the
+report Mojang's own server writes (`packets.json`).
+"""
+import hashlib
+import socket
+import struct
+import threading
+import time
+import uuid
+import zlib
+
+
+class BotError(RuntimeError):
+    pass
+
+
+class UnreadItem(Exception):
+    """An item with data this file doesn't know the length of. Carries what is known of it."""
+
+
+def varint(value):
+    value &= 0xffffffff
+    out = bytearray()
+    while value > 0x7f:
+        out.append(value & 0x7f | 0x80)
+        value >>= 7
+    return bytes(out) + bytes([value])
+
+
+def string(text):
+    data = text.encode()
+    return varint(len(data)) + data
+
+
+class Reader:
+    def __init__(self, data):
+        self.data, self.at = data, 0
+
+    def take(self, count):
+        if self.at + count > len(self.data):
+            raise BotError('a packet ended too early')
+        self.at += count
+        return self.data[self.at - count:self.at]
+
+    def unpack(self, form):
+        found = struct.unpack('>' + form, self.take(struct.calcsize('>' + form)))
+        return found[0] if len(found) == 1 else found
+
+    def varint(self):
+        value = shift = 0
+        while True:
+            byte = self.take(1)[0]
+            value |= (byte & 0x7f) << shift
+            shift += 7
+            if byte < 0x80:
+                return value - (1 << 32) if value >= 1 << 31 else value
+
+    def string(self):
+        return self.take(self.varint()).decode()
+
+    def nbt(self, kind=None):
+        """One value as the network sends it: its kind, then the value without a name."""
+        kind = self.unpack('B') if kind is None else kind
+        if kind == 0:
+            return None
+        if kind in (1, 2, 3, 4, 5, 6):
+            return self.unpack('bhiqfd'[kind - 1])
+        if kind in (7, 11, 12):
+            return [self.unpack({7: 'b', 11: 'i', 12: 'q'}[kind]) for _ in range(self.unpack('i'))]
+        if kind == 8:
+            return self.take(self.unpack('H')).decode('utf-8', 'surrogatepass')
+        if kind == 9:
+            inner, count = self.unpack('Bi')
+            return [self.nbt(inner) for _ in range(count)]
+        if kind == 10:
+            out = {}
+            while inner := self.unpack('B'):
+                name = self.take(self.unpack('H')).decode()
+                out[name] = self.nbt(inner)
+            return out
+        raise BotError(f'unknown NBT kind {kind}')
+
+
+def plain(text):
+    """A text component as one line: what it says, or its translation key and what goes in it."""
+    if isinstance(text, list):
+        return ''.join(plain(part) for part in text)
+    if not isinstance(text, dict):
+        return str(text)
+    if '' in text:  # a plain string inside a mixed list
+        return plain(text[''])
+    said = text.get('text', '')
+    if 'translate' in text:
+        said = text['translate'] + '(' + ', '.join(plain(p) for p in text.get('with', [])) + ')'
+    return str(said) + plain(text.get('extra', []))
+
+
+STYLES = ('color', 'shadow_color', 'bold', 'italic', 'underlined', 'strikethrough', 'obfuscated', 'font',
+          'insertion', 'click_event', 'hover_event')
+
+
+def styled(text, above=None):
+    """A text component as what a player gets: pieces of [text, look], where the look includes what
+    hovering and clicking does. One text can be sent in many ways, and the games choose different ones."""
+    above = above or {}
+    if isinstance(text, list):  # the first piece's look counts for the others
+        first = text[0] if text and isinstance(text[0], dict) else {}
+        return joined([*styled(text[0], above), *(p for one in text[1:] for p in styled(one, look(first, above)))]
+                      if text else [])
+    if not isinstance(text, dict):
+        return joined([[str(text), above]])
+    if '' in text:
+        return styled(text[''], above)
+    own = look(text, above)
+    if 'translate' in text:
+        pieces = [[text['translate'], own, [styled(one, own) for one in text.get('with', [])]]]
+    elif 'text' in text:
+        pieces = [[text['text'], own]]
+    else:
+        pieces = [[{k: v for k, v in text.items() if k not in (*STYLES, 'extra')}, own]]
+    return joined([*pieces, *(piece for one in text.get('extra', []) for piece in styled(one, own))])
+
+
+def look(text, above):
+    own = above | {key: text[key] for key in STYLES if key in text}
+    hover = own.get('hover_event')
+    if isinstance(hover, dict) and hover.get('action') == 'show_text' and 'shown' not in hover:
+        own['hover_event'] = {'action': 'show_text', 'shown': styled(hover.get('value', ''))}
+    elif isinstance(hover, dict) and isinstance(hover.get('uuid'), list):
+        whole = b''.join(struct.pack('>i', part) for part in hover['uuid'])
+        own['hover_event'] = hover | {'uuid': str(uuid.UUID(bytes=whole))}
+    return {key: value for key, value in own.items() if value not in (0, False)}
+
+
+def joined(pieces):
+    out = []
+    for piece in pieces:
+        if piece[0] == '':
+            continue
+        if out and len(piece) == len(out[-1]) == 2 and piece[1] == out[-1][1] and isinstance(piece[0], str) \
+                and isinstance(out[-1][0], str):
+            out[-1] = [out[-1][0] + piece[0], piece[1]]
+        else:
+            out.append(piece)
+    return out
+
+
+# How the game numbers its connection states, for NeoForge's list of channels.
+PLAY, CONFIGURATION = 1, 4
+TO_SERVER, TO_CLIENT = 0, 1
+FROZEN = 'neoforge:frozen_registry'
+# What the bot takes part in, with NeoForge's own version of each: (state, channel, version, direction).
+NEOFORGE = [(CONFIGURATION, FROZEN + '_sync_completed', '1', None),
+            *((CONFIGURATION, name, '1', TO_CLIENT) for name in (
+                FROZEN, FROZEN + '_sync_start', 'neoforge:known_registry_data_maps',
+                'neoforge:extensible_enum_data', 'neoforge:feature_flags')),
+            *((CONFIGURATION, name, '1', TO_SERVER) for name in (
+                'neoforge:known_registry_data_maps_reply', 'neoforge:extensible_enum_ack',
+                'neoforge:feature_flags_ack')),
+            *((PLAY, 'neoforge:' + name, '1', TO_CLIENT) for name in (
+                'advanced_add_entity', 'advanced_open_screen', 'auxiliary_light_data', 'registry_data_map_sync',
+                'advanced_container_set_data', 'recipe_content', 'sync_attachments'))]
+# What it says when asked whether it has the same as the server: always yes.
+NEOFORGE_ANSWERS = {'neoforge:known_registry_data_maps': ('neoforge:known_registry_data_maps_reply', b'\0'),
+                    'neoforge:extensible_enum_data': ('neoforge:extensible_enum_ack', b''),
+                    'neoforge:feature_flags': ('neoforge:feature_flags_ack', b'')}
+
+
+def channel_list(channels):
+    out = varint(len({state for state, *_ in channels}))
+    for state in sorted({state for state, *_ in channels}):
+        own = [c for c in channels if c[0] == state]
+        out += varint(state) + varint(len(own))
+        for _, name, version, way in own:
+            out += string(name) + string(version)
+            out += b'\0' if way is None else b'\1' + varint(way)
+            out += b'\0'  # not optional
+    return out
+
+
+class Bot:
+    """`packets` is packets.json, `protocol` the version number. `brand` 'horizon' claims the server's
+    own mods, as a player with the same pack does; 'neoforge' takes part in NeoForge's exchange, with the
+    mods' own `channels`."""
+
+    def __init__(self, port, name, packets, protocol, brand='vanilla', channels=(), names=None):
+        self.name, self.brand = name, brand
+        self.item_names, self.menu_names, self.component_names = (
+            (names or {}).get(kind, {}) for kind in ('item', 'menu', 'data_component_type'))
+        self.channels = [*NEOFORGE, *map(tuple, channels)]
+        self.numbers = {state: {name.removeprefix('minecraft:'): p['protocol_id']
+                                for name, p in ways.get('serverbound', {}).items()}
+                        for state, ways in packets.items()}
+        self.names = {state: {p['protocol_id']: name.removeprefix('minecraft:')
+                              for name, p in ways.get('clientbound', {}).items()}
+                      for state, ways in packets.items()}
+        self.state, self.threshold, self.error = 'login', -1, None
+        # 26.4 sends where it ended up along with the answer to a teleport, and counts one more
+        # way of digging before the ways of dropping.
+        self.answers_with_place, self.dropping = protocol > 775, 4 if protocol > 775 else 3
+        self.position, self.rotation, self.on_ground = None, (0.0, 0.0), True
+        self.menu = self.menu_state = self.asked = self.answered = 0
+        self.slots, self.carried = {}, None
+        self.menus, self.heard, self.log, self.health = [], [], [], None
+        self.sequence, self.closed = 0, False
+        self.changed, self.sending = threading.Condition(), threading.Lock()
+        self.socket = socket.create_connection(('127.0.0.1', port), 30)
+        self.socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        self.stream = self.socket.makefile('rb')
+        self._frame(varint(0) + varint(protocol) + string('127.0.0.1') + struct.pack('>H', port) + varint(2))
+        own = hashlib.md5(f'OfflinePlayer:{name}'.encode()).digest()
+        self.send('hello', string(name) + uuid.UUID(bytes=own, version=3).bytes)
+        self.thread = threading.Thread(target=self._listen, daemon=True, name=f'bot {name}')
+        self.thread.start()
+
+    # -- the wire
+
+    def _frame(self, body):
+        if self.threshold >= 0:
+            body = varint(len(body)) + zlib.compress(body) if len(body) >= self.threshold else b'\0' + body
+        with self.sending:
+            self.socket.sendall(varint(len(body)) + body)
+
+    def send(self, name, body=b'', state=None):
+        number = self.numbers[state or self.state].get(name)
+        if number is None:
+            raise BotError(f'this version has no packet {name}')
+        self._frame(varint(number) + body)
+
+    def _receive(self):
+        size = shift = 0
+        while True:
+            byte = self.stream.read(1)
+            if not byte:
+                raise EOFError
+            size |= (byte[0] & 0x7f) << shift
+            shift += 7
+            if byte[0] < 0x80:
+                break
+        data = self.stream.read(size)
+        if len(data) < size:
+            raise EOFError
+        if self.threshold >= 0:
+            head = Reader(data)
+            full = head.varint()
+            data = zlib.decompress(data[head.at:]) if full else data[head.at:]
+        return Reader(data)
+
+    def _listen(self):
+        try:
+            while True:
+                packet = self._receive()
+                name = self.names[self.state].get(packet.varint(), '?')
+                with self.changed:
+                    handler = getattr(self, f'_{self.state}_{name}', None) or getattr(self, f'_any_{name}', None)
+                    if handler:
+                        handler(packet)
+                    self.changed.notify_all()
+        except (EOFError, OSError) as error:
+            if not self.closed:
+                self.error = self.error or f'the server closed the connection {error}'.strip()
+        except Exception as error:  # noqa: BLE001 - told to whoever waits for this bot
+            if self.closed:
+                return
+            self.error = self.error or f'{type(error).__name__}: {error}'
+        with self.changed:
+            self.changed.notify_all()
+
+    # -- joining
+
+    def _login_login_compression(self, packet):
+        self.threshold = packet.varint()
+
+    def _login_setup_compression(self, packet):
+        self.waiting_threshold = packet.varint()
+
+    def _login_login_finished(self, packet):
+        self.uuid = packet.take(16)
+        packet.string()
+        for _ in range(packet.varint()):
+            packet.string(), packet.string()
+            if packet.unpack('?'):
+                packet.string()
+        # 26.4 ends with the session's UUID and the connection's options, and only packs its packets
+        # from the next one on.
+        packed = packet.at < len(packet.data) and packet.take(16) and packet.varint() & self.COMPRESSED
+        self.send('login_acknowledged')
+        if packed:
+            self.threshold = self.waiting_threshold
+        self.state = 'configuration'
+        self.send('custom_payload', string('minecraft:brand') + string(self.brand))
+        self.send('client_information', string('en_us') + b'\x04' + varint(0) + b'\1\x7f' + varint(1)
+                  + b'\0\1' + varint(2))
+
+    COMPRESSED = 2
+
+    def _login_login_disconnect(self, packet):
+        raise BotError(f'refused: {packet.string()}')
+
+    def _configuration_custom_payload(self, packet):
+        channel = packet.string()
+        if channel in ('horizon:mod_list', 'horizon:block_registry') and self.brand == 'horizon':
+            self.send('custom_payload', string(channel) + packet.data[packet.at:])
+        elif channel == 'horizon:payloads' and self.brand == 'horizon':
+            # Asked which packets our mods use, ask the same back; told the server's, have the same.
+            self.send('custom_payload', string(channel) + packet.data[packet.at:])
+            if packet.data[packet.at] == 1:
+                self.send('select_known_packs', self.packs)
+        elif channel == 'neoforge:register' and self.brand == 'neoforge':
+            self.send('custom_payload', string(channel) + channel_list(self.channels))
+        elif channel in NEOFORGE_ANSWERS and self.brand == 'neoforge':
+            self.send('custom_payload', string(NEOFORGE_ANSWERS[channel][0]) + NEOFORGE_ANSWERS[channel][1])
+        elif channel == FROZEN + '_sync_completed':
+            self.send('custom_payload', string(channel))
+        elif channel.endswith('failed'):
+            raise BotError(f'NeoForge refused the channels: {packet.data[packet.at:]!r}')
+
+    def _configuration_select_known_packs(self, packet):
+        self.packs = packet.data[packet.at:]
+        if self.brand != 'horizon':  # Horizon's mods have to be settled before this answer
+            self.send('select_known_packs', self.packs)
+
+    def _configuration_code_of_conduct(self, _):
+        self.send('accept_code_of_conduct')
+
+    def _configuration_finish_configuration(self, _):
+        self.send('finish_configuration')
+        self.state = 'play'
+
+    def _any_ping(self, packet):
+        self.send('pong', packet.take(4))
+
+    def _any_keep_alive(self, packet):
+        self.send('keep_alive', packet.take(8))
+
+    def _any_disconnect(self, packet):
+        raise BotError(f'thrown out: {plain(packet.nbt())}')
+
+    # -- playing
+
+    def _play_player_position(self, packet):
+        number = packet.varint()
+        x, y, z, _, _, _, yaw, pitch = packet.unpack('6d2f')
+        relative = packet.unpack('i')
+        old = self.position or (0.0, 0.0, 0.0)
+        self.position = tuple(new + (old[i] if relative >> i & 1 else 0) for i, new in enumerate((x, y, z)))
+        self.rotation = (yaw + (self.rotation[0] if relative & 8 else 0),
+                         pitch + (self.rotation[1] if relative & 16 else 0))
+        if self.answers_with_place:
+            self.send('accept_teleportation', varint(number)
+                      + struct.pack('>3d2f', *self.position, *self.rotation))
+        else:
+            self.send('accept_teleportation', varint(number))
+            self.stand()
+
+    def _play_chunk_batch_finished(self, _):
+        self.send('chunk_batch_received', struct.pack('>f', 64.0))
+
+    def _play_set_health(self, packet):
+        self.health = packet.unpack('f')
+
+    def _play_system_chat(self, packet):
+        said = styled(packet.nbt())
+        (self.log if packet.unpack('?') else self.heard).append(said)
+
+    def _play_award_stats(self, _):
+        self.answered += 1
+
+    def _play_open_screen(self, packet):
+        self.menu, kind = packet.varint(), packet.varint()
+        self.slots = {}
+        self.menus.append({'kind': self.menu_names.get(kind, 'of a mod'), 'title': plain(packet.nbt())})
+
+    def _play_respawn(self, _):
+        self.menu, self.carried = 0, None  # a new life or another dimension, without the old screen
+
+    def _play_container_close(self, _):
+        self.menu, self.carried = 0, None
+
+    def _item(self, packet):
+        """A stack as [item, count], then the names of the data of its own when it has any."""
+        count = packet.varint()
+        return self._stack(packet, packet.varint(), count) if count > 0 else None
+
+    def _template(self, packet):
+        return self._stack(packet, packet.varint(), packet.varint())
+
+    def _stack(self, packet, item, count):
+        added, removed = packet.varint(), packet.varint()
+        own = []
+        for _ in range(added):
+            number = packet.varint()
+            own.append(self.component_names.get(number, 'of a mod').removeprefix('minecraft:'))
+            if own[-1] in ('damage', 'repair_cost'):
+                packet.varint()
+            elif own[-1] in ('custom_name', 'item_name', 'custom_data'):
+                packet.nbt()
+            elif own[-1] in ('enchantments', 'stored_enchantments'):
+                for _ in range(packet.varint() * 2):
+                    packet.varint()
+            elif own[-1] == 'bundle_contents':
+                for _ in range(packet.varint()):
+                    self._template(packet)
+            elif own[-1] == 'container':
+                for _ in range(packet.varint()):
+                    if packet.unpack('?'):
+                        self._template(packet)
+            else:
+                raise UnreadItem([self.item_names.get(item, 'of a mod'), count, sorted([*own, '...'])])
+        own += ['no ' + self.component_names.get(packet.varint(), 'of a mod').removeprefix('minecraft:')
+                for _ in range(removed)]
+        return [self.item_names.get(item, 'of a mod'), count, *([sorted(own)] if own else [])]
+
+    def _play_container_set_content(self, packet):
+        number, state = packet.varint(), packet.varint()
+        if number != self.menu:
+            return
+        self.menu_state = state
+        count = packet.varint()
+        try:
+            for slot in range(count):
+                self.slots[slot] = self._item(packet)
+            self.carried = self._item(packet)
+        except UnreadItem as error:  # how long unknown data is can't be told, so the rest can't be found
+            self.slots |= {slot: error.args[0]} | dict.fromkeys(range(slot + 1, count), 'not read')
+
+    def _play_container_set_slot(self, packet):
+        number, state, slot = packet.varint(), packet.varint(), packet.unpack('h')
+        if number == self.menu:
+            self.menu_state = state
+            try:
+                self.slots[slot] = self._item(packet)
+            except UnreadItem as error:
+                self.slots[slot] = error.args[0]
+
+    def _play_set_cursor_item(self, packet):
+        try:
+            self.carried = self._item(packet)
+        except UnreadItem as error:
+            self.carried = error.args[0]
+
+    def seen_menu(self):
+        """The menu on its screen: what it is and what is in it, or nothing."""
+        if not self.menu or not self.menus:
+            return None
+        return self.menus[-1] | {'slots': {str(k): v for k, v in sorted(self.slots.items()) if v},
+                                 'carried': self.carried}
+
+    # -- what a script tells it to do
+
+    def wait(self, ready, what, seconds=30):
+        with self.changed:
+            if not self.changed.wait_for(lambda: self.error or ready(), seconds):
+                raise BotError(f'{self.name}: no {what} within {seconds} s')
+        if self.error:
+            raise BotError(f'{self.name}: {self.error}')
+
+    @property
+    def open(self):
+        return not (self.closed or self.error)
+
+    def ask(self):
+        """Asks for its statistics. The game answers in turn, so by then it did all that was sent before."""
+        self.asked += 1
+        self.send('client_command', varint(1))
+
+    def wait_answered(self):
+        self.wait(lambda: self.answered >= self.asked, 'answer')
+
+    def join(self):
+        self.wait(lambda: self.state == 'play' and self.position, 'place in the world', 60)
+        self.send('player_loaded')
+        return self
+
+    def stand(self, dx=0.0, dy=0.0, dz=0.0):
+        """Says where it is, after moving a little."""
+        self.position = tuple(a + b for a, b in zip(self.position, (dx, dy, dz)))
+        self.send('move_player_pos_rot', struct.pack('>3d2f?', *self.position, *self.rotation, self.on_ground))
+        self.send('client_tick_end')  # a second move within one of the player's ticks isn't allowed
+
+    def walk(self, dx, dz):
+        """In steps as long as a walking player's."""
+        count = max(1, round(max(abs(dx), abs(dz)) / 0.2))
+        for _ in range(count):
+            self.stand(dx / count, 0.0, dz / count)
+            time.sleep(0.01)
+
+    def hold(self, slot):
+        self.send('set_carried_item', struct.pack('>h', slot))
+
+    def use(self, hand=0):
+        self.sequence += 1
+        self.send('use_item', varint(hand) + varint(self.sequence) + struct.pack('>2f', *self.rotation))
+
+    def use_on(self, x, y, z, side=1, hand=0):
+        self.sequence += 1
+        place = (x & 0x3ffffff) << 38 | (z & 0x3ffffff) << 12 | y & 0xfff
+        self.send('use_item_on', varint(hand) + struct.pack('>Q', place) + varint(side)
+                  + struct.pack('>3f', 0.5, 1.0, 0.5) + b'\0\0' + varint(self.sequence))
+
+    MODES = {'click': 0, 'shift': 1, 'swap': 2, 'clone': 3, 'throw': 4, 'drag': 5, 'gather': 6}
+
+    def click(self, slot, button=0, mode='click'):
+        """It says that nothing changed and its pointer is empty, so the server answers with whatever
+        that is wrong about."""
+        self.carried = None
+        self.send('container_click', varint(self.menu) + varint(self.menu_state)
+                  + struct.pack('>hb', slot, button) + varint(self.MODES[mode]) + varint(0) + b'\0')
+
+    def button(self, number):
+        self.send('container_button_click', varint(self.menu) + varint(number))
+
+    def rename(self, text):
+        self.send('rename_item', string(text))
+
+    def close_menu(self):
+        self.send('container_close', varint(self.menu))
+        self.menu, self.carried = 0, None
+
+    def drop(self, whole=False):
+        self.send('player_action', varint(self.dropping + (not whole)) + bytes(8) + b'\0' + varint(0))
+
+    def command(self, text):
+        self.send('chat_command', string(text.removeprefix('/')))
+
+    def respawn(self):
+        self.position = None
+        self.send('client_command', varint(0))
+        self.wait(lambda: self.position, 'new life')
+        self.send('player_loaded')
+
+    def leave(self):
+        self.closed = True
+        try:
+            self.socket.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+        self.socket.close()
+        self.thread.join(5)

@@ -1,0 +1,17 @@
+# Built by the tools, never committed
+target/
+.horizon/
+*.hmod
+*.hpack
+mod.wasm
+
+# Original Java mods: not ours to share
+*.jar
+
+# Private signing keys
+*.key
+
+# Written by the Minecraft server code that tools/block-facts runs
+logs/
+# Python
+__pycache__/

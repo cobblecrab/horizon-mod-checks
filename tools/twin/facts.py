@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Compares what both games know about every block, item and recipe of a mod: hardness, light, sounds, shape, tags,
+components, ingredients, cooking times and so on.
+
+    facts.py MOD_ID --setup SETUP.toml --package MOD.hmod --out FOLDER [--known KNOWN.toml]
+
+A small mod (facts/Facts.java) writes down what the running original knows. Horizon keeps the same in tables of its own.
+Minecraft 26.4.1 changed things too, so every difference is held against Minecraft's own blocks, items and recipes: when
+nine of ten of those that had the old value have the new one, it's Minecraft's change and not ours. What is then left is a
+mistake, or stands in KNOWN.toml with its reason:
+
+    [[different]]
+    fact = "sound_break"            as in the report
+    ids = "mymod:compressed_*"      which things, `*` for any
+    java = "...", port = "..."      exactly these values; leave one out for any
+    why = "..."
+
+Ends with 0, with 1 when something differs, with 2 when a side didn't answer, and with 3 when the mod has none of these.
+"""
+import argparse
+import collections
+import json
+import subprocess
+import sys
+import time
+import tomllib
+import zipfile
+from fnmatch import fnmatchcase
+from pathlib import Path
+
+from servers import ServerError, end_together
+from twin import maker
+
+HERE = Path(__file__).parent
+NONE = '(nothing)'
+MOSTLY = 0.9
+NO_RECIPE = "Can't find element"
+# Horizon's name for what Facts.java calls it, in its table gameplay-facts.json
+SAME_NAME = ('hardness', 'explosion_resistance', 'emission', 'dampening', 'requires_tool', 'random_ticks', 'friction', 'speed_factor',
+             'jump_factor', 'map_color', 'can_occlude', 'solid_render', 'skylight_down', 'ignited_by_lava', 'push', 'replaceable',
+             'full_collision', 'block_entity')
+SOUNDS = ('break', 'step', 'place', 'hit', 'fall')
+SILENT = {'id': 'minecraft:intentionally_empty'}
+
+
+class NothingThere(RuntimeError):
+    pass
+
+
+def helper(setup, folder):
+    """Compiles facts/Facts.java into a mod for the original's server."""
+    own, classes = setup['java'], folder / 'classes'
+    home = Path(own['home'])
+    # An old library inside another one has the same names, so the real one goes first
+    jars = sorted(home.glob('libraries/**/*.jar'), key=lambda p: (not p.name.startswith('gson-'), str(p)))
+    done = subprocess.run([str(Path(own['java']).with_name('javac')), '-proc:none', '-nowarn', '-d', str(classes), '-cp',
+                           ':'.join(map(str, [*jars, *home.glob('versions/**/*.jar')])), str(HERE / 'facts/Facts.java')],
+                          capture_output=True, text=True)
+    if done.returncode:
+        raise NothingThere(f'Facts.java does not compile:\n{done.stderr[-2000:]}')
+    jar = folder / 'twinfacts.jar'
+    with zipfile.ZipFile(jar, 'w') as out:
+        for file in classes.rglob('*.class'):
+            out.write(file, file.relative_to(classes))
+        out.write(HERE / 'facts/neoforge.mods.toml', 'META-INF/neoforge.mods.toml')
+    return str(jar)
+
+
+def ask_java(setup, mod, out):
+    setup = {**setup, 'java': {**setup['java'], 'mods': [*setup['java']['mods'], helper(setup, out)]}}
+    folder = out / 'java'
+    with maker(setup, 'java')({'files': {'java': {'facts-of.txt': mod}}}, True, folder) as server:
+        file, deadline = folder / 'facts.jsonl', time.time() + 120
+        while not (file.exists() and '"kind":"end"' in file.read_text()):
+            if time.time() > deadline:
+                raise NothingThere(f'the original never wrote its facts:\n{server.log_text()[-1500:]}')
+            time.sleep(0.5)
+    found = {'block': {}, 'item': {}, 'recipe': {}}
+    for line in file.read_text().splitlines():
+        fact = json.loads(line)
+        if fact['kind'] != 'end':
+            found[fact['kind']][name_of(fact['id'], fact.get('state', {}))] = fact
+    return found
+
+
+def name_of(name, state):
+    return name + (f'[{",".join(f"{k}={v}" for k, v in sorted(state.items()))}]' if state else '')
+
+
+def tag_members(tables):
+    """{thing: its tags} from {tag: the text of its file}, with the tags inside tags."""
+    lists = {}
+    for tag, text in tables.items():
+        values = json.loads(text)['values'] if isinstance(text, str) else text.get('values', text) if isinstance(text, dict) else text
+        lists[tag] = [v['id'] if isinstance(v, dict) else v for v in values]
+
+    def inside(tag, seen=()):
+        for value in lists.get(tag, []):
+            if not value.startswith('#'):
+                yield value
+            elif value[1:] not in seen:
+                yield from inside(value[1:], (*seen, tag))
+    out = collections.defaultdict(set)
+    for tag in lists:
+        for thing in inside(tag):
+            out[thing].add(tag)
+    return out, set(lists)
+
+
+def item_tags(data):
+    """Every item tag of a folder of data, as {tag: what its file says}."""
+    return {f'{space.name}:{file.relative_to(space / "tags/item").as_posix()[:-5]}': json.loads(file.read_text())
+            for space in data.iterdir() for file in (space / 'tags/item').rglob('*.json')}
+
+
+def burn_time(data, package, name):
+    """Ticks an item burns. Horizon keeps it as the name of a small sum: so much, divided by how fast the furnace is."""
+    if not isinstance(name, str):
+        return name
+    space, _, path = name.partition(':')
+    file = f'{space}/context_int_provider/{path}.json'
+    if (data / file).exists():
+        text = (data / file).read_text()
+    else:  # a mod's own is only read when a world opens
+        with zipfile.ZipFile(package) as inside:
+            text = inside.read(f'data/{file}')
+    sum_ = json.loads(text)
+    return sum_['left'] if isinstance(sum_, dict) and sum_.get('type') == 'minecraft:div' else json.dumps(sum_)
+
+
+def ask_horizon(setup, mod, recipes, package, out):
+    """The tables Horizon made with the port in it, and which of the named recipes it has."""
+    folder = out / 'port'
+    with maker(setup, 'horizon')({}, True, folder) as server:
+        # The console can only say whether there is a recipe of that name
+        has = {name for name in recipes if NO_RECIPE not in server.run(f'recipe give @a {name}')}
+        if recipes and NO_RECIPE not in server.run(f'recipe give @a {mod}:twin_not_there'):
+            raise NothingThere("Horizon doesn't say any more when a recipe is unknown")
+    return *read_tables(folder, mod, package), has
+
+
+def read_tables(folder, mod, package):
+    """What Horizon made of all blocks and items, and the names of all their tags."""
+    made = [p for p in folder.glob('.horizon-cache/mod-content/*') if (p / 'facts.json').exists()]
+    if len(made) != 1:
+        raise NothingThere(f'{len(made)} folders with tables in .horizon-cache/mod-content')
+    read = lambda name: json.loads((made[0] / name).read_text())  # noqa: E731
+    states, behaviours = read('facts.json'), read('block-behaviours.json')['states']
+    found, defaults = {'block': {}, 'item': {}, 'recipe': {}}, states['defaults']
+    tags, known_tags = tag_members(read('block-tags.json'))
+    for i, (row, told) in enumerate(zip(states['states'], read('gameplay-facts.json')['states'])):
+        name, state = row[0], row[4].get('properties', {}) if isinstance(row[4], dict) else {}
+        if not name.startswith(f'{mod}:') and defaults[name] != i:
+            continue
+        fact = {'id': name, 'default': defaults[name] == i, 'outline': told['outline'], 'instrument': behaviours[i][8],
+                'tags': sorted(tags.get(name, ())), **{k: told.get(k, NONE) for k in SAME_NAME}}
+        sound = told['sound']
+        fact |= {f'sound_{k}': (sound[k] or SILENT)['id'] for k in SOUNDS}
+        fact |= {'sound_volume': sound['volume'], 'sound_pitch': sound['pitch']}
+        found['block'][name_of(name, state)] = fact
+    tags, of_items = tag_members(item_tags(made[0] / 'data'))
+    for name, parts in read('items.json').items():
+        fuel, compost = parts.pop('minecraft:cooking_fuel', None), parts.pop('minecraft:compostable', None)
+        found['item'][name] = {'id': name, 'components': parts, 'tags': sorted(tags.get(name, ())),
+                               'burn_time': burn_time(made[0] / 'data', package, fuel['burn_time']) if fuel else 0,
+                               'compost': compost['layers'] if compost else -1}
+    return found, known_tags | of_items
+
+
+def package_recipes(package, mod):
+    with zipfile.ZipFile(package) as inside:
+        head = f'data/{mod}/recipe/'
+        return {f'{mod}:{n[len(head):-5]}': json.loads(inside.read(n)) for n in inside.namelist()
+                if n.startswith(head) and n.endswith('.json')}
+
+
+def plain_recipes(setup):
+    """Minecraft's own recipes in Horizon's version of it, to tell what 26.4.1 changed."""
+    folder = Path(setup['horizon']['resources']) / 'data/minecraft/recipe'
+    return {f'minecraft:{p.relative_to(folder).as_posix()[:-5]}': json.loads(p.read_text()) for p in folder.rglob('*.json')}
+
+
+def flat(value, path=''):
+    """Nested data as {path: value}, with lists that have no order sorted."""
+    if isinstance(value, dict):
+        out = {}
+        for key, inside in value.items():
+            out |= flat(inside, f'{path}.{key}' if path else key)
+        return out or {path: '{}'}
+    if isinstance(value, list) and value and all(isinstance(v, list) for v in value):
+        return {path: json.dumps(sorted(value))}
+    return {path: value if not isinstance(value, list) else json.dumps(value)}
+
+
+def simple(fact, shared_tags):
+    """One thing's facts as {name: value}, numbers rounded. Each tag is a fact of its own."""
+    out = {k: v for k, v in flat({k: v for k, v in fact.items() if k not in ('id', 'kind', 'state', 'tags', 'collision')}).items()}
+    out |= {f'tag {tag}': True for tag in fact.get('tags', ()) if tag in shared_tags}
+    return {k: round(float(v), 4) if isinstance(v, (int, float)) and not isinstance(v, bool) else v for k, v in out.items()}
+
+
+def differences(java, port):
+    """{(fact, Java's value, the port's)} for one thing."""
+    return {(key, java.get(key, NONE), port.get(key, NONE)) for key in java.keys() | port.keys() if java.get(key, NONE) != port.get(key, NONE)}
+
+
+def minecrafts_changes(java, port):
+    """The changes nine of ten of Minecraft's own things went through: {(fact, old): new}."""
+    seen = collections.defaultdict(collections.Counter)
+    for name in java.keys() & port.keys():
+        a, b = java[name], port[name]
+        for key in a.keys() | b.keys():
+            seen[key, a.get(key, NONE)][b.get(key, NONE)] += 1
+    out = {}
+    for key, counts in seen.items():
+        (new, times), = counts.most_common(1)
+        if new != key[1] and times >= MOSTLY * sum(counts.values()):
+            out[key] = new
+    return out
+
+
+def compare(java, port, mod, shared_tags):
+    """(what differs, what is Minecraft's own change), each {(kind, fact, Java's value, the port's): [names]}.
+    A fact that 26.1.2 doesn't have at all can't differ. When ours has the one most of Minecraft's things have, it
+    counts as Minecraft's change, and else it is shown to be looked at. A port that kept a number Minecraft moved away
+    from differs too: a blast furnace recipe with the old number cooks twice as fast now."""
+    wrong, changed = collections.defaultdict(list), collections.defaultdict(list)
+    for kind in java:
+        sides = [{n: simple(f, shared_tags) for n, f in side[kind].items()} for side in (java, port)]
+        own = [{n: f for n, f in side.items() if n.startswith(f'{mod}:')} for side in sides]
+        base = [{n: f for n, f in side.items() if n.startswith('minecraft:')} for side in sides]
+        moved = minecrafts_changes(*base)
+        old, usual = {key for f in base[0].values() for key in f}, collections.defaultdict(collections.Counter)
+        for facts in base[1].values():
+            for key, value in facts.items():
+                usual[key][value] += 1
+        moved |= {(key, NONE): counts.most_common(1)[0][0] for key, counts in usual.items() if key not in old}
+        for name in sorted(own[0].keys() | own[1].keys()):
+            if name not in own[0] or name not in own[1]:
+                wrong[kind, 'is there', name in own[0], name in own[1]].append(name)
+                continue
+            java_has, port_has = own[0][name], own[1][name]
+            for key, a, b in differences(java_has, port_has):
+                (changed if moved.get((key, a), a) == b else wrong)[kind, key, a, b].append(name)
+            for key, value in java_has.items():
+                if port_has.get(key, NONE) == value and isinstance(moved.get((key, value)), float) and isinstance(value, float):
+                    wrong[kind, f'{key} (Minecraft 26.4.1 has {moved[key, value]!r} now)', value, value].append(name)
+    return wrong, changed
+
+
+def split_known(wrong, known):
+    """Takes out what KNOWN.toml explains. A row that explains nothing any more is an error of its own."""
+    left, explained, used = collections.defaultdict(list), collections.defaultdict(list), set()
+    for (kind, fact, a, b), names in wrong.items():
+        for name in names:
+            row = next((i for i, k in enumerate(known) if fnmatchcase(fact, k['fact']) and fnmatchcase(name, k['ids'].replace('[', '[[]'))
+                        and k.get('java', a) == a and k.get('port', b) == b), None)
+            if row is None:
+                left[kind, fact, a, b].append(name)
+            else:
+                used.add(row)
+                explained[known[row]['why']].append(name)
+    return left, explained, [k for i, k in enumerate(known) if i not in used]
+
+
+def lines(found, limit=6):
+    return [f'{kind} {fact}: Java {a!r}, ours {b!r}: {len(names)} ({", ".join(names[:limit])}{", ..." if len(names) > limit else ""})'[:400]
+            for (kind, fact, a, b), names in sorted(found.items(), key=lambda pair: (-len(pair[1]), str(pair[0])))]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('mod')
+    parser.add_argument('--setup', type=Path, required=True)
+    parser.add_argument('--package', type=Path, required=True, help="the port's .hmod")
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--known', type=Path)
+    args = parser.parse_args()
+    setup, out = tomllib.loads(args.setup.read_text()), args.out.resolve()
+    out.mkdir(parents=True)
+    try:
+        java = ask_java(setup, args.mod, out)
+        files = package_recipes(args.package, args.mod)
+        named = sorted({n for n in java['recipe'] if n.startswith(f'{args.mod}:')} | files.keys())
+        port, port_tags, has = ask_horizon(setup, args.mod, named, args.package, out)
+    except (NothingThere, ServerError) as error:
+        print(f'Nothing to compare: {error}')
+        return 2
+    files = {n: f for n, f in files.items() if n in has}  # some are only there with other mods
+    # Recipes the port makes while it runs can only be seen to be there
+    unread = [n for n in java['recipe'] if n in has and n not in files]
+    java['recipe'] = {n: {'id': n, **f['recipe']} for n, f in java['recipe'].items() if n not in unread}
+    port['recipe'] = {n: {'id': n, **f} for n, f in (plain_recipes(setup) | files).items()}
+    java_tags = {tag for facts in (java['block'], java['item']) for f in facts.values() for tag in f.get('tags', ())}
+    # A tag of Minecraft's or NeoForge's own that only one side has isn't the port's doing. Any other one is
+    shared = {tag for tag in java_tags | port_tags if tag in java_tags & port_tags or tag.split(':')[0] not in ('minecraft', 'neoforge')}
+    wrong, changed = compare(java, port, args.mod, shared)
+    known = tomllib.loads(args.known.read_text())['different'] if args.known and args.known.exists() else []
+    wrong, explained, unused = split_known(wrong, known)
+    own = {kind: sum(n.startswith(f'{args.mod}:') for n in java[kind]) for kind in java}
+    result = {'compared': own, 'different': lines(wrong), 'minecraft_changed': lines(changed), 'known': {w: len(n) for w, n in explained.items()},
+              'only_there': unread, 'known_but_gone': unused}
+    (out / 'facts.json').write_text(json.dumps(result, indent=1))
+    print('Compared: ' + ', '.join(f'{n} {kind}s' for kind, n in own.items()))
+    for title, told in (('Different:', result['different']), ("Minecraft's own changes:", result['minecraft_changed']),
+                        ('Known, with the reason:', [f'{why}: {n}' for why, n in result['known'].items()]),
+                        ('Only seen to be there:', [f'{len(unread)} recipes the port makes while it runs'] if unread else []),
+                        ('Written down as different, but they are the same:', [str(k) for k in unused])):
+        if told:
+            print('\n'.join([title, *(f'    {line}' for line in told)]))
+    if not sum(own.values()):
+        print(f'The original has no blocks, items or recipes called {args.mod}:...')
+        return 3
+    return 1 if wrong or unused else 0
+
+
+if __name__ == '__main__':
+    end_together()
+    sys.exit(main())

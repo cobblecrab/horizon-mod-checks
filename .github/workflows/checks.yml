@@ -1,0 +1,114 @@
+# Plays one mod's checks on many of GitHub's computers and joins the answers. Only started by hand.
+name: Checks
+run-name: Checks of ${{ inputs.mod }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: The mod's folder
+        required: true
+        default: getittogetherdrops
+      owner_accepts_minecraft_eula:
+        description: The owner accepts Minecraft's EULA (https://aka.ms/MinecraftEULA) for these private test servers
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks
+
+jobs:
+  split:
+    if: inputs.owner_accepts_minecraft_eula
+    name: Make groups that take equally long
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      groups: ${{ steps.split.outputs.groups }}
+    env:
+      MOD: ${{ inputs.mod }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: split
+        run: |
+          python3 tools/workshop/split.py "$MOD" 20 groups --without papers | tee plan.txt
+          { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "groups=$(cd groups && ls -- *.json | jq -Rnc '[inputs | rtrimstr(".json")]')" >> "$GITHUB_OUTPUT"
+
+  part:
+    needs: split
+    name: Group ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.split.outputs.groups) }}
+    env:
+      MOD: ${{ inputs.mod }}
+      GROUP: ${{ matrix.group }}
+      FROZEN: /home/runner/horizon-files
+      HZ: /home/runner/hz
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Make room, and add what Horizon needs
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libxkbcommon-x11-0 libasound2t64 libasound2-dev pkg-config > /dev/null
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup target add wasm32-unknown-unknown
+          nproc; free -g; df -h /
+      - name: Fetch Horizon's files
+        run: ./fetch.sh "$FROZEN"
+      - name: Play
+        run: |
+          export BUILDS=$PWD/builds CHECKS_SAVED=$RUNNER_TEMP/saved
+          python3 tools/workshop/split.py "$MOD" 20 groups --without papers  # the same as in the first job, because the times are in here
+          code=0
+          python3 tools/workshop/checks.py "$MOD" --pieces "groups/$GROUP.json" || code=$?
+          df -h /
+          mkdir -p "$RUNNER_TEMP/part"
+          cp "$HZ"/checks/*/"$MOD"/report.json "$RUNNER_TEMP/part/"
+          python3 tools/public/answers.py gather "$HZ"/checks/*/"$MOD" "$RUNNER_TEMP/part/answers.json"
+          python3 tools/workshop/split.py "$MOD" --learn "$HZ"/checks/*/"$MOD" && cp "tools/workshop/times/$MOD.json" "$RUNNER_TEMP/part/times.json"
+          # 1 and 2 are answers of the checks (FAIL, NOT TESTED), which the last job reads
+          [ "$code" -le 2 ]
+      - name: Keep the answers and nothing else
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: part-${{ matrix.group }}
+          path: |
+            ${{ runner.temp }}/part/report.json
+            ${{ runner.temp }}/part/answers.json
+            ${{ runner.temp }}/part/times.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  join:
+    needs: part
+    if: always() && inputs.owner_accepts_minecraft_eula
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: parts
+          pattern: part-*
+      - name: Join the parts
+        run: |
+          python3 tools/workshop/join.py parts/*/report.json | tee report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

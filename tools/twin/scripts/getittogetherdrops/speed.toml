@@ -1,0 +1,8 @@
+# How much the mod costs, see tools/twin/speed.py. Drops only cost something while they look around for others.
+
+[[scene]]
+name = "drops lying about that never fit together"
+copies = [1000, 5000]
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:40},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"
