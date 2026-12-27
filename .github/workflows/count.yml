@@ -1,0 +1,26 @@
+# Counts how many of GitHub's computers this project gets at once. The jobs only wait. Only started by hand.
+name: Count computers
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  split:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - id: list
+        run: echo "jobs=$(seq -s, 60 | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
+  wait:
+    needs: split
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.split.outputs.jobs) }}
+    steps:
+      - run: sleep 60
