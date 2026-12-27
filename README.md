@@ -12,9 +12,11 @@ situations are played in both games, and everything that happens has to be the s
 - `files.txt`: every file in here. A run doesn't start when one is missing.
 - `.github/workflows/checks.yml`: plays them on GitHub's computers, only when started by hand.
 
-There are no files of Minecraft, of the original mods or of Horizon in here. A run fetches them from their own makers, uses
+There are no files of Minecraft or of the original mods in here. A run fetches them, and Horizon, from their own makers, uses
 them on that one computer, and saves only a report. The test servers can't be reached from outside. Whoever starts a run has to
-accept [Minecraft's EULA](https://aka.ms/MinecraftEULA) for them.
+accept [Minecraft's EULA](https://aka.ms/MinecraftEULA) for them. Horizon stops offering old builds, so the game itself comes from an
+unchanged copy, with its licence and source code, in the branch `horizon-0342a42` of
+[horizon-mod-checks-2](https://github.com/scaileflorida/horizon-mod-checks-2/tree/horizon-0342a42).
 
 A result says PASS, FAIL, NOT PROVEN, NOT TESTED or SKIPPED. The check of our own notes isn't done here, so it says NOT TESTED.
 
