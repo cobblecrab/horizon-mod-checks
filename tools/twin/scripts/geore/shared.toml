@@ -38,4 +38,9 @@ why = "Each setting is one number that is written whole. A region that reads jus
 [[shared]]
 file = "src/settings.rs"
 name = "PISTONS_CHANGED"
-why = "One swap takes it, and set() writes the new value first. Our computers keep that order; a processor of another kind may not, so Release and Acquire would be safer"
+why = "One swap takes it. set() writes the new value before it raises this with Release, so whoever takes it sees the new value"
+
+[[shared]]
+file = "src/settings.rs"
+name = "PLACES"
+why = "Never changes"
