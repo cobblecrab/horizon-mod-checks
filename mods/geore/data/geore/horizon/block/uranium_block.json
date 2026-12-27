@@ -1,0 +1,6 @@
+{
+  "template": "minecraft:amethyst_block",
+  "properties": {
+    "map_color": 27
+  }
+}
