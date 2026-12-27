@@ -31,6 +31,15 @@ BLOCK = re.compile(r'has the following block data: ')
 
 # How Horizon shares its work: one thread, `parallel_tick` inside each tick, or a thread for every
 # group of players far from the others.
+RAN = 'the twin run saw the end of function '  # what a function of a script says as its last command
+
+
+def tells(path, text):
+    """A file of a script's data pack. A function says in the log that it ran to its end."""
+    name = re.fullmatch(r'data/([^/]+)/functions?/(.+)\.mcfunction', path)
+    return f'{text.rstrip()}\nsay {RAN}{name[1]}:{name[2]}\n' if name else text
+
+
 THREADS = {'off': '', 'parallel': 'engine.parallel_tick=true', 'regions': '[regions]\nenabled = true'}
 
 
@@ -134,6 +143,8 @@ class Server:
 
     def write_packs(self):
         for name, files in self.setup.get('packs', {}).items():
+            if self.regions and self.engine == 'Horizon':  # there the console isn't told what a function did
+                files = {k: tells(k, v) for k, v in files.items()}
             self.write_files({f'world/datapacks/{name}/{k}': v for k, v in files.items()})
 
     def spawn(self, argv, env=None):

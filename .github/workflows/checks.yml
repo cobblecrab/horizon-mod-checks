@@ -14,6 +14,11 @@ on:
         required: true
         type: number
         default: 60
+      mistakes:
+        description: Also play the mistakes made on purpose that have no proof yet. Without them the report says NOT TESTED
+        required: true
+        type: boolean
+        default: true
       owner_accepts_minecraft_eula:
         description: The owner accepts Minecraft's EULA (https://aka.ms/MinecraftEULA) for these private test servers
         required: true
@@ -37,6 +42,7 @@ jobs:
     env:
       MOD: ${{ inputs.mod }}
       COMPUTERS: ${{ inputs.computers }}
+      LEFT_OUT: ${{ inputs.mistakes && ' ' || '--without mistakes' }}
       PROOFS: ${{ github.workspace }}/proofs
     steps:
       - uses: actions/checkout@v7
@@ -47,7 +53,7 @@ jobs:
       - id: split
         run: |
           set -o pipefail
-          python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers | tee plan.txt
+          python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers $LEFT_OUT | tee plan.txt
           { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "groups=$(cat groups/all.json)" >> "$GITHUB_OUTPUT"
 
@@ -88,6 +94,7 @@ jobs:
           df -h /
           mkdir -p "$RUNNER_TEMP/part"
           cp "$HZ"/checks/*/"$MOD"/report.json "$RUNNER_TEMP/part/"
+          cp "$HZ"/checks/*/"$MOD"/speed/speed.json "$RUNNER_TEMP/part/" 2>/dev/null || true
           python3 tools/public/answers.py gather "$HZ"/checks/*/"$MOD" "$RUNNER_TEMP/part/answers.json"
           python3 tools/workshop/split.py "$MOD" --learn "$HZ"/checks/*/"$MOD" && cp "tools/workshop/times/$MOD.json" "$RUNNER_TEMP/part/times.json"
           # 1 and 2 are answers of the checks (FAIL, NOT TESTED), which the last job reads
@@ -101,6 +108,7 @@ jobs:
             ${{ runner.temp }}/part/report.json
             ${{ runner.temp }}/part/answers.json
             ${{ runner.temp }}/part/times.json
+            ${{ runner.temp }}/part/speed.json
           if-no-files-found: warn
           retention-days: 7
 

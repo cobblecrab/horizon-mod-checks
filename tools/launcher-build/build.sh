@@ -11,8 +11,9 @@
 set -euo pipefail
 : "${LAUNCHER:?}" "${SDK_BASE:?}" "${SOURCE:?}"
 work=$(mkdir -p "$1" && realpath "$1"); shift
-sdk=$(find "$(realpath "$SDK_BASE")" -maxdepth 1 -type d -name 'sdk-*')
-commit=${sdk##*/sdk-}
+# The Horizon the mods are made for: SDK_BASE can hold a newer one too.
+commit=$(unzip -p "$1" horizon-mod.toml | sed -n 's/^horizon = "\(.*\)"/\1/p')
+[ -d "$SDK_BASE/sdk-$commit" ] || { echo "no sdk-$commit in $SDK_BASE" >&2; exit 1; }
 data=$work/launcher
 # The launcher would keep the server of every version of every mod, 1.5 GB each.
 rm -rf "$work"/{mods,engine} "$data"/versions "$data"/native/server-builds

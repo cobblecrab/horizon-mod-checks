@@ -7,6 +7,7 @@ touch. A guess that a check isn't touched can be wrong, so in doubt it is, and o
 import ast
 import functools
 import hashlib
+import json
 import re
 from pathlib import PurePosixPath
 
@@ -29,6 +30,8 @@ KINDS = (
     (r'data/.*\.json|src/.*|Cargo\.(toml|lock)|horizon-mod\.toml', 'code', (*SAME, 'parallel', 'regions', 'speed')),
 )
 UNPLACED = 'a file nobody can place'
+# Where the owner's decisions are: the map's daily copy, or in the public project only which rows they allow
+DECISIONS, ALLOWED = 'map-backup/decisions.json', 'allowed.json'
 
 
 # -- what each check is made of
@@ -148,6 +151,32 @@ def tool_files(mod, blobs, text):
     return found
 
 
+def decided(mod, blobs, text):
+    """{row of the mod's PORT.md: the code of the decision that lets it differ from Java}. Only a decision whose state is yes
+    counts, and only for the rows it names: `allows` with the mod and the row, such as "wits B15". Nothing else may let a
+    difference pass, so a file that can't be read allows nothing."""
+    try:
+        if DECISIONS not in blobs:
+            return dict(json.loads(text(ALLOWED)).get(mod, {})) if ALLOWED in blobs else {}
+        rows = {}
+        for code, said in json.loads(text(DECISIONS)).items():
+            for allowed in said.get('allows') or () if said.get('state') == 'yes' else ():
+                name, _, row = allowed.partition(' ')
+                if name == mod and re.fullmatch(r'B\d+', row):
+                    rows[row] = said.get('code', code)
+        return rows
+    except (ValueError, AttributeError, TypeError):
+        return {}
+
+
+def other_rows(text):
+    """[(row, what, state)] of a PORT.md, for every behaviour that isn't like the original: all but the finished ones, so also
+    what Horizon can't do and what was left out."""
+    table = text.partition('\n## Behaviour')[2].partition('\n## ')[0]
+    rows = [[cell.strip() for cell in line.strip().strip('|').split('|')] for line in table.splitlines() if re.match(r'\| *B\d+ *\|', line)]
+    return [(row[0], row[1], row[-1] or 'no state') for row in rows if row[-1].strip('`').lower() not in ('done', 'coded')]
+
+
 def total(lines):
     return hashlib.sha256('\0'.join(sorted(lines)).encode()).hexdigest()
 
@@ -160,10 +189,18 @@ def made_of(mod, blobs, text):
         if path not in quiets:
             quiets[path] = f'{path}\n{quiet(text(path)) if path.endswith(".py") else blobs[path]}'
         return quiets[path]
-    found = {}
+    found, allowed = {}, decided(mod, blobs, text)
     for key, files in tool_files(mod, blobs, text).items():
         script = [p for p in blobs if p.startswith(scripts) and not p.endswith('.md') and key in script_for(p[len(scripts):])]
         found[key] = {'': own[key][0], **{path: line(path) for path in [*files, *script]}}
+        # A decision about a row that a check asks for changes its answer. The planted mistakes ask for none
+        rows = allowed if key == 'papers' else {} if key == 'mistakes' else {
+            row for path in files | set(script) if not path.startswith('tools/twin/') or path in script
+            for row in re.findall(r'\brow\W{1,4}(B\d+)\b', text(path))}
+        if key == 'papers' and f'mods/{mod}/PORT.md' in blobs:  # its words may change, but not what differs from the original
+            found[key]['PORT.md'] = f'different {[(row, state) for row, _, state in other_rows(text(f"mods/{mod}/PORT.md"))]}'
+        if about := sorted((row, allowed[row]) for row in rows if row in allowed):
+            found[key][DECISIONS] = f'decided {about}'
     return found
 
 
@@ -178,11 +215,11 @@ def marks(mod, blobs, text):
 def planted(mod, rows, blobs, text, build, script=''):
     """{mistake made on purpose: the fingerprint of all that its proof depends on}: the mistake itself, the file of ours it
     is put in, the mod's tests, the original's version (in original.toml), the program that plays them and the Horizon
-    build. `script` is the test script when a program writes it, because that reads files of the mod."""
+    build. `never_seen` only says why nobody ever saw it. `script` is the test script when a program writes it, because that reads files of the mod."""
     lines = made_of(mod, blobs, text)['mistakes']
     lines.pop(f'tools/twin/scripts/{mod}/breaks.toml', None)  # another mistake in the same list doesn't matter to this one
     shared = [build, script, *lines.values()]
-    return {row['name']: total([*shared, repr(sorted(row.items())), *([str(blobs.get(f'mods/{mod}/{row["file"]}'))] if row['side'] != 'java' else [])])
+    return {row['name']: total([*shared, repr(sorted((k, v) for k, v in row.items() if k != 'never_seen')), *([str(blobs.get(f'mods/{mod}/{row["file"]}'))] if row['side'] != 'java' else [])])
             for row in rows}
 
 

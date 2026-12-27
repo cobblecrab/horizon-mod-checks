@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """Compares what both games know about every block, item and recipe of a mod: hardness, light, sounds, shape, tags,
-components, ingredients, cooking times and so on.
+components, ingredients, cooking times, the recipe book's tab and so on. And every text in every language.
 
-    facts.py MOD_ID --setup SETUP.toml --package MOD.hmod --out FOLDER [--known KNOWN.toml]
+    facts.py MOD_ID --setup SETUP.toml --package MOD.hmod --out FOLDER [--known KNOWN.toml] [--decided B1=D1]
 
 A small mod (facts/Facts.java) writes down what the running original knows. Horizon keeps the same in tables of its own.
 Minecraft 26.4.1 changed things too, so every difference is held against Minecraft's own blocks, items and recipes: when
 nine of ten of those that had the old value have the new one, it's Minecraft's change and not ours. What is then left is a
-mistake, or stands in KNOWN.toml with its reason:
+mistake, or stands in KNOWN.toml with its reason. That alone lets nothing pass: `row` names the row of the mod's PORT.md,
+and only a decision of the owner about that row does (`--decided ROW=CODE`, which checks.py takes from the decisions):
 
     [[different]]
     fact = "sound_break"            as in the report
     ids = "mymod:compressed_*"      which things, `*` for any
     java = "...", port = "..."      exactly these values; leave one out for any
+    row = "B1"
     why = "..."
 
 Ends with 0, with 1 when something differs, with 2 when a side didn't answer, and with 3 when the mod has none of these.
+
+A text only counts as missing in ours when it can be seen: the name of a block or item that neither game has, because it
+belongs to another mod, is left out.
 """
 import argparse
 import collections
 import json
+import re
 import subprocess
 import sys
 import time
@@ -40,6 +46,13 @@ SAME_NAME = ('hardness', 'explosion_resistance', 'emission', 'dampening', 'requi
              'jump_factor', 'map_color', 'can_occlude', 'solid_render', 'skylight_down', 'ignited_by_lava', 'push', 'replaceable',
              'full_collision', 'block_entity')
 SOUNDS = ('break', 'step', 'place', 'hit', 'fall')
+# The tab of the recipe book Horizon puts a recipe in: crates/horizon-client/src/recipe_book.rs, `Book::build`
+CRAFTING_TABS = {'building': 'crafting_building_blocks', 'redstone': 'crafting_redstone', 'equipment': 'crafting_equipment'}
+COOKING_TABS = {'smelting': {'food': 'furnace_food', 'blocks': 'furnace_blocks', '': 'furnace_misc'},
+                'blasting': {'blocks': 'blast_furnace_blocks', '': 'blast_furnace_misc'}, 'smoking': {'': 'smoker_food'},
+                'campfire_cooking': {'': 'campfire'}, 'stonecutting': {'': 'stonecutter'},
+                'smithing_transform': {'': 'smithing'}, 'smithing_trim': {'': 'smithing'}}
+WHOLE = 'the whole language'
 SILENT = {'id': 'minecraft:intentionally_empty'}
 
 
@@ -174,6 +187,58 @@ def package_recipes(package, mod):
                 if n.startswith(head) and n.endswith('.json')}
 
 
+def tab(recipe):
+    """The tab of the recipe book this recipe is under in Horizon, or NONE when nobody knows."""
+    kind, category = recipe.get('type', '').removeprefix('minecraft:'), recipe.get('category', '')
+    if kind.startswith('crafting_'):
+        return f'minecraft:{CRAFTING_TABS.get(category, "crafting_misc")}'
+    tabs = COOKING_TABS.get(kind)
+    return f'minecraft:{tabs.get(category, tabs[""])}' if tabs else NONE
+
+
+def languages(archive):
+    """{language: {key: text}} of a mod's file. Minecraft only reads the files directly in `lang`, not in a folder there."""
+    found = {}
+    with zipfile.ZipFile(archive) as inside:
+        for name in inside.namelist():
+            if said := re.fullmatch(r'assets/[^/]+/lang/([^/]+)\.json', name):
+                found.setdefault(said[1], {}).update(json.loads(inside.read(name).decode('utf-8-sig')))
+    return found
+
+
+def jars_of(jars, mod):
+    """The files of the original itself among all that are played with it."""
+    own = []
+    for jar in map(Path, jars):
+        with zipfile.ZipFile(jar) as inside:
+            if 'META-INF/neoforge.mods.toml' in inside.namelist():
+                about = tomllib.loads(inside.read('META-INF/neoforge.mods.toml').decode('utf-8-sig'))
+                own += [jar] if any(one.get('modId') == mod for one in about.get('mods', ())) else []
+    if not own:
+        raise NothingThere(f'none of the original\'s files says that it is {mod}')
+    return own
+
+
+def compare_texts(java, port, mod, things):
+    """(what differs, how many texts nobody can see): {('text', key, Java's, ours): [languages]}, and a language that only
+    one side has as a whole. `things` are the names of all blocks and items that either game has."""
+    wrong, unseen = collections.defaultdict(list), 0
+    for language in sorted(java.keys() | port.keys()):
+        if language not in java or language not in port:
+            wrong['text', WHOLE, language in java, language in port].append(language)
+            continue
+        ours, theirs = port[language], java[language]
+        for key in sorted(theirs.keys() | ours.keys()):
+            if theirs.get(key) == ours.get(key):
+                continue
+            named = re.match(rf'(?:block|item)\.{re.escape(mod)}\.([^.]+)', key)
+            if key not in ours and named and f'{mod}:{named[1]}' not in things:
+                unseen += 1
+            else:
+                wrong['text', key, theirs.get(key, NONE), ours.get(key, NONE)].append(language)
+    return wrong, unseen
+
+
 def plain_recipes(setup):
     """Minecraft's own recipes in Horizon's version of it, to tell what 26.4.1 changed."""
     folder = Path(setup['horizon']['resources']) / 'data/minecraft/recipe'
@@ -248,19 +313,27 @@ def compare(java, port, mod, shared_tags):
     return wrong, changed
 
 
-def split_known(wrong, known):
-    """Takes out what KNOWN.toml explains. A row that explains nothing any more is an error of its own."""
-    left, explained, used = collections.defaultdict(list), collections.defaultdict(list), set()
+def split_known(wrong, known, decided):
+    """Takes out what KNOWN.toml explains and a decision of the owner allows. A row that explains nothing any more is an
+    error of its own. Also gives every difference as it goes on the list: one for each pattern and kind of value."""
+    left, explained, used, listed = collections.defaultdict(list), collections.defaultdict(list), set(), {}
     for (kind, fact, a, b), names in wrong.items():
         for name in names:
             row = next((i for i, k in enumerate(known) if fnmatchcase(fact, k['fact']) and fnmatchcase(name, k['ids'].replace('[', '[[]'))
                         and k.get('java', a) == a and k.get('port', b) == b), None)
-            if row is None:
-                left[kind, fact, a, b].append(name)
+            about = {} if row is None else known[row]
+            code = decided.get(about.get('row'))
+            used |= {row}
+            if code:
+                explained[f'{code}: {about["why"]}'].append(name)
             else:
-                used.add(row)
-                explained[known[row]['why']].append(name)
-    return left, explained, [k for i, k in enumerate(known) if i not in used]
+                left[kind, fact, a, b].append(name)
+            listed.setdefault((about.get('ids') or (kind, fact, a, b), fact, a, b), (about, code, []))[2].append(name)
+    told = [{'where': about.get('ids') or ', '.join(names[:4]) + (f' and {len(names) - 4} more' if len(names) > 4 else ''), 'what': fact,
+             'java': str(a)[:200], 'ours': str(b)[:200], 'decision': code,
+             'why': about.get('why', 'nobody wrote it down') + ('' if code or not about else f'. No decision allows it: {about.get("row", "it names no row of PORT.md")}')}
+            for (_, fact, a, b), (about, code, names) in listed.items()]
+    return left, explained, [k for i, k in enumerate(known) if i not in used], told
 
 
 def lines(found, limit=6):
@@ -275,10 +348,12 @@ def main():
     parser.add_argument('--package', type=Path, required=True, help="the port's .hmod")
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--known', type=Path)
+    parser.add_argument('--decided', action='append', default=[], metavar='ROW=CODE', help='a row of PORT.md that the owner allows, and the decision')
     args = parser.parse_args()
     setup, out = tomllib.loads(args.setup.read_text()), args.out.resolve()
     out.mkdir(parents=True)
     try:
+        texts = [languages(file) for file in (*jars_of(setup['java']['mods'], args.mod), args.package)]
         java = ask_java(setup, args.mod, out)
         files = package_recipes(args.package, args.mod)
         named = sorted({n for n in java['recipe'] if n.startswith(f'{args.mod}:')} | files.keys())
@@ -289,27 +364,33 @@ def main():
     files = {n: f for n, f in files.items() if n in has}  # some are only there with other mods
     # Recipes the port makes while it runs can only be seen to be there
     unread = [n for n in java['recipe'] if n in has and n not in files]
-    java['recipe'] = {n: {'id': n, **f['recipe']} for n, f in java['recipe'].items() if n not in unread}
-    port['recipe'] = {n: {'id': n, **f} for n, f in (plain_recipes(setup) | files).items()}
+    java['recipe'] = {n: {'id': n, 'book': f['book'], **f['recipe']} for n, f in java['recipe'].items() if n not in unread}
+    port['recipe'] = {n: {'id': n, 'book': tab(f), **f} for n, f in (plain_recipes(setup) | files).items()}
     java_tags = {tag for facts in (java['block'], java['item']) for f in facts.values() for tag in f.get('tags', ())}
     # A tag of Minecraft's or NeoForge's own that only one side has isn't the port's doing. Any other one is
     shared = {tag for tag in java_tags | port_tags if tag in java_tags & port_tags or tag.split(':')[0] not in ('minecraft', 'neoforge')}
     wrong, changed = compare(java, port, args.mod, shared)
     known = tomllib.loads(args.known.read_text())['different'] if args.known and args.known.exists() else []
-    wrong, explained, unused = split_known(wrong, known)
+    *theirs, ours = texts
+    theirs = {language: {k: v for one in theirs for k, v in one.get(language, {}).items()} for one in theirs for language in one}
+    things = {f['id'] for side in (java, port) for kind in ('block', 'item') for f in side[kind].values()}
+    other_texts, unseen = compare_texts(theirs, ours, args.mod, things)
+    wrong, explained, unused, told = split_known(wrong | other_texts, known, dict(one.split('=', 1) for one in args.decided))
     own = {kind: sum(n.startswith(f'{args.mod}:') for n in java[kind]) for kind in java}
+    own['text'] = sum(map(len, theirs.values()))
     result = {'compared': own, 'different': lines(wrong), 'minecraft_changed': lines(changed), 'known': {w: len(n) for w, n in explained.items()},
-              'only_there': unread, 'known_but_gone': unused}
+              'listed': told, 'texts_of_other_mods': unseen, 'only_there': unread, 'known_but_gone': unused}
     (out / 'facts.json').write_text(json.dumps(result, indent=1))
     print('Compared: ' + ', '.join(f'{n} {kind}s' for kind, n in own.items()))
     for title, told in (('Different:', result['different']), ("Minecraft's own changes:", result['minecraft_changed']),
                         ('Known, with the reason:', [f'{why}: {n}' for why, n in result['known'].items()]),
+                        ('Not compared:', [f'{unseen} names of blocks and items that only exist with other mods'] if unseen else []),
                         ('Only seen to be there:', [f'{len(unread)} recipes the port makes while it runs'] if unread else []),
                         ('Written down as different, but they are the same:', [str(k) for k in unused])):
         if told:
             print('\n'.join([title, *(f'    {line}' for line in told)]))
-    if not sum(own.values()):
-        print(f'The original has no blocks, items or recipes called {args.mod}:...')
+    if not sum(own.values()) and not wrong:
+        print(f'The original has no blocks, items or recipes called {args.mod}:..., and no texts')
         return 3
     return 1 if wrong or unused else 0
 

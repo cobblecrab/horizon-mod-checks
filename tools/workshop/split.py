@@ -8,7 +8,7 @@ It takes fewer than COMPUTERS when more wouldn't make it quicker. FOLDER/all.jso
     tools/workshop/split.py MOD --learn RUN...      # takes the times from the logs of finished runs: the folders with report.json
 
 The pieces come from checks.py: a whole check, one world of a check that plays (each has a server of its own), or one
-mistake made on purpose. Nothing is left out and nothing is there twice; join.py looks at that again when all are done.
+mistake made on purpose, or one size of a scene of the speed check. Nothing is left out and nothing is there twice; join.py looks at that again when all are done.
 The times were measured, and are in tools/workshop/times/. A piece that was never measured counts as the longest of its kind,
 until it has been.
 """
@@ -74,7 +74,10 @@ def split(pieces, count, took, base):
 def plan(mod, count, without=()):
     """(the groups, the pieces that only have a guess)."""
     known, longest = times(mod.id)
-    pieces = [p for p in checks.every_piece(mod) if p not in without]
+    every = checks.every_piece(mod)
+    if unknown := set(without) - {*every, *map(kind, every)}:
+        raise SystemExit(f'nothing to leave out is called {", ".join(sorted(unknown))}')
+    pieces = [p for p in every if not {p, kind(p)} & set(without)]
     threads = {f'mistakes/{r["name"]}': r.get('threads', False) for r in mod.own_mistakes()}
     # Mistakes with several threads take much longer, so a new one of those isn't judged by the others
     slowest = {on: max((t for p, t in known.items() if threads.get(p) == on), default=longest.get('mistakes', UNKNOWN)) for on in (True, False)}
@@ -110,6 +113,10 @@ def learned(mod, run):
                 seconds = [int(p.read_text()) for p in (run / f'{script.stem}-{key}').glob(f'*/{world}/took')]
                 if seconds:
                     found[f'{key}/{script.stem}:{world}'] = max(max(seconds), sum(seconds) / at_once)
+    if 'speed' in found and (run / 'speed/speed.json').exists():  # with the time for what every size needs, such as the game with the idle mod
+        rows = json.loads((run / 'speed/speed.json').read_text())
+        rest = max(0, found['speed'] - sum(r.get('took', 0) for r in rows))
+        found |= {f'speed/{r["scene"]} x{r["copies"]}': r['took'] + rest for r in rows if 'took' in r}
     for file in run.glob('mistakes-*/breaks.json'):
         found |= {f'mistakes/{b["name"]}': b['took'] for b in json.loads(file.read_text()) if 'took' in b}
     return {p: round(t) for p, t in found.items()}
@@ -121,7 +128,7 @@ def main():
     parser.add_argument('computers', type=int, nargs='?')
     parser.add_argument('folder', type=Path, nargs='?')
     parser.add_argument('--learn', type=Path, nargs='+', metavar='RUN')
-    parser.add_argument('--without', action='append', default=[], metavar='PIECE', help='done somewhere else; join.py misses it until it is there')
+    parser.add_argument('--without', action='append', default=[], metavar='PIECE', help='a piece, or a whole check, that is left out; join.py says NOT TESTED until it is there')
     args = parser.parse_args()
     mod = checks.Mod(args.mod, os.environ | checks.workshop(), Path())
     if args.learn:
@@ -140,7 +147,7 @@ def main():
     for number, (seconds, group) in enumerate(groups, 1):
         (args.folder / f'{number:02}.json').write_text(json.dumps(group, indent=1))
         print(f'{number:02}: about {seconds / 60:.0f} min, {len(group)} pieces: {", ".join(group)}'[:400])
-    print(f'{sum(len(g) for _, g in groups)} pieces, each once.' + (f' Left for elsewhere: {", ".join(args.without)}.' if args.without else '') + (f' No time yet, so a guess: {", ".join(guessed)}'[:600] if guessed else ''))
+    print(f'{sum(len(g) for _, g in groups)} pieces, each once.' + (f' Left out: {", ".join(args.without)}.' if args.without else '') + (f' No time yet, so a guess: {", ".join(guessed)}'[:600] if guessed else ''))
     return 0
 
 

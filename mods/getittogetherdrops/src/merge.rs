@@ -443,6 +443,11 @@ mod tests {
 
     #[test]
     fn radius_is_the_gap_between_the_items() {
+        // "nan" in the settings file: Java finds nothing then.
+        assert_eq!(
+            counts(vec![drop(0.0, 64.0, 1); 2], wide(f64::NAN, true)),
+            [1, 1]
+        );
         // Boxes are 0.25 wide, so centres 5.2 apart leave a gap of 4.95, and 5.3 one of 5.05.
         assert_eq!(
             counts(

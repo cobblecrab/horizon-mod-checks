@@ -1,6 +1,6 @@
 id = "getittogetherdrops"
 name = "Get It Together, Drops!-H"
-version = "0.6"
+version = "0.7"
 description = "Set how far apart dropped items may be and still merge into one stack."
 authors = ["scaileflorida"]
 license = "MIT"
@@ -100,7 +100,7 @@ bindings = [
   { name = "along", ty = "&Along", value = "&*along" },
 ]
 
-# One moved within its level, by an End gateway or a command, does too.
+# One moved within its level, by an End gateway or a command, does too, also when it rides what was moved.
 [[native.mixin]]
 id = "after_teleport"
 target = "horizon_client::game::commands::Game::teleport_to_in_level"
@@ -111,6 +111,15 @@ bindings = [
   { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
   { name = "target", ty = "Target", value = "t" },
 ]
+
+# A world can have its own copy of the settings file. Horizon reads it for a mod, and gives no way to write it: this tells
+# where the world is.
+[[native.mixin]]
+id = "which_world"
+target = "horizon_client::game::native_configs::Game::native_configs_load"
+kind = "HEAD"
+helper = "src/mixins/which_world.rs"
+bindings = [{ name = "world", ty = "Option<&Path>", value = "world" }]
 
 # With [regions] on, one moved to ground another region holds searches there, once that region has it.
 [[native.mixin]]

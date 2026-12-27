@@ -4,5 +4,5 @@
   "getittogetherdrops.configuration.radius": "Radius",
   "getittogetherdrops.configuration.radius.tooltip": "The radius (in blocks) that dropped items should check around them for other dropped items to combine with (\"0.5\" is vanilla behavior).",
   "tag.item.getittogetherdrops.do_not_combine": "Drops do not combine",
-  "tag.item.getittogetherdrops.ignored": "Drops combine normally"
+  "tag.item.getittogetherdrops.ignore": "Drops combine normally"
 }

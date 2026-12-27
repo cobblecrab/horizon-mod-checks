@@ -4,5 +4,5 @@
   "getittogetherdrops.configuration.radius": "Radius",
   "getittogetherdrops.configuration.radius.tooltip": "Der Radius (in Blöcken), in dem gedroppte Items um sich herum nach Items zum Verbinden suchen sollen (\"0.5\" ist der Vanilla-Wert).",
   "tag.item.getittogetherdrops.do_not_combine": "Drops vereinigen sich nicht",
-  "tag.item.getittogetherdrops.ignored": "Drops vereinigen sich normal"
+  "tag.item.getittogetherdrops.ignore": "Drops vereinigen sich normal"
 }

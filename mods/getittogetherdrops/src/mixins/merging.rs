@@ -226,6 +226,30 @@ pub(in crate::game) fn after_a_teleport(game: &mut Game<'_>, id: u32) {
     }
 }
 
+/// Something was moved within its level, and everything riding it along with it. Each item among them searches at once,
+/// riders before what carries them.
+pub(in crate::game) fn after_a_ride(game: &mut Game<'_>, target: super::super::commands::Target) {
+    let Some(root) = super::super::native_entities::target_id(target) else {
+        return;
+    };
+    if game.dropped.is_empty() {
+        return;
+    }
+    let tree = game.passenger_tree(root);
+    let mut left: Vec<(u32, bool)> = vec![(root, false)];
+    while let Some((id, riders_done)) = left.pop() {
+        if riders_done {
+            after_a_teleport(game, id);
+            continue;
+        }
+        left.push((id, true));
+        // The first to board is the last one put here, so its turn is first.
+        let riders = tree.iter().rev().filter(|&&rider| rider != root);
+        let riders = riders.filter(|&&rider| game.passenger_object_vehicle(rider) == Some(id));
+        left.extend(riders.map(|&rider| (rider, false)));
+    }
+}
+
 fn search_for(game: &mut Game<'_>, id: u32) {
     search(game, Cause::Teleport, |_, item| item.id == id, |_| false);
 }

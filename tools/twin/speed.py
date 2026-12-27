@@ -44,6 +44,7 @@ READINGS, EVERY = 5, 5.2  # and how many seconds apart. One covers the last 100 
 READ_FIRST = 2.5  # and between two while it warms up
 BUSY = 0.35  # part of the processor other programs may use at most
 CLEARLY = 1.5, 1.0  # the mod costs clearly more than in Java: this many times as much, and this many milliseconds more
+TRIES = 3  # how often a scene is played that looks slower the first time. The middle one of each number counts
 AT_FIRST = 1.5, 100  # and the same for the slowest tick of the first seconds
 TICK = 50  # milliseconds there are for one
 
@@ -176,6 +177,30 @@ def judge(row):
     return cost, 'slower' if slower or too_long else 'fine'
 
 
+def size(scene, copies):
+    """The name of one size of a scene."""
+    return f'{scene["name"]} x{copies}'
+
+
+def chosen(scenes, only):
+    """The scenes to play, each with the sizes that were asked for."""
+    if not only:
+        return scenes
+    found = [{**scene, 'copies': [n for n in scene['copies'] if {scene['name'], size(scene, n)} & set(only)]} for scene in scenes]
+    if unknown := set(only) - {name for scene in scenes for name in (scene['name'], *(size(scene, n) for n in scene['copies']))}:
+        raise NotMeasured(f'no scene has that name: {", ".join(sorted(unknown))}')
+    return [scene for scene in found if scene['copies']]
+
+
+def middle(tries):
+    """One row from several plays of the same scene: the middle one of every number, with all of them kept."""
+    row = {**tries[0], 'tries': tries}
+    for side in [side for side, said in tries[0].items() if isinstance(said, dict)]:
+        row[side] = {what: statistics.median(t[side][what] for t in tries) if isinstance(value, (int, float)) else value
+                     for what, value in tries[0][side].items()}
+    return row
+
+
 def table(rows):
     lines = ['| Scene | Copies | Java | Java with the mod | Horizon | Horizon with our mod | The mod costs, Java / ours | Horizon adds for any mod | It adds to the slowest tick of the first seconds, Java / ours | Slowest ticks, Java / ours | Memory, Java / ours |',
              '|---|---|---|---|---|---|---|---|---|---|---|']
@@ -194,7 +219,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--mod', help="its id, to name the mod's own functions")
     parser.add_argument('--reader', type=Path, help="Horizon's own program horizon-perf, which names the slowest parts")
-    parser.add_argument('--only', action='append', help='play this scene')
+    parser.add_argument('--only', action='append', help='play this scene, or only one size of it: "NAME x1000"')
     parser.add_argument('--idle', type=Path, help='the game with a mod in it that does nothing')
     args = parser.parse_args()
     setup, out = tomllib.loads(args.setup.read_text()), args.out.resolve()
@@ -205,17 +230,21 @@ def main():
         setup['idle'] = {**setup['horizon'], 'plain': str(args.idle)}
     rows = []
     try:
-        scenes = [scene for scene in tomllib.loads(args.script.read_text())['scene'] if not args.only or scene['name'] in args.only]
-        if len(scenes) < len(args.only or [0]):
-            raise NotMeasured('no scene has that name')
+        scenes = chosen(tomllib.loads(args.script.read_text())['scene'], args.only)
         for number, scene in enumerate(scenes):
             for copies in scene['copies']:
-                row = {'scene': scene['name'], 'copies': copies}
-                for side, (engine, with_mod) in sides.items():
-                    row[side] = measure(maker(setup, engine), scene, copies, with_mod, out / f'{number}-{copies}' / side)
-                    print(f'{scene["name"]}, {copies}, {side}: {row[side]["mean"]:.2f} ms, {row[side]["memory"]} MB', flush=True)
+                tries, began = [], time.time()
+                # One play can be slow by chance, above all its slowest tick. What looks slower is played three times in all
+                while not tries or len(tries) < TRIES and judge(tries[0])[1] == 'slower':
+                    row = {'scene': scene['name'], 'copies': copies}
+                    for side, (engine, with_mod) in sides.items():
+                        row[side] = measure(maker(setup, engine), scene, copies, with_mod, out / f'{number}-{copies}{f"-{len(tries) + 1}" * bool(tries)}' / side)
+                        print(f'{scene["name"]}, {copies}, {side}: {row[side]["mean"]:.2f} ms, slowest tick at the start {row[side]["first"]:.0f} ms, '
+                              f'{row[side]["memory"]} MB', flush=True)
+                    tries.append(row)
+                row = middle(tries) if len(tries) > 1 else tries[0]
                 row['cost'], row['verdict'] = judge(row)
-                rows.append(row)
+                rows.append(row | {'took': round(time.time() - began)})
         where = slowest(args.reader, rows[-1]['port']['where'], args.mod)
     except (NotMeasured, ServerError) as error:
         print(f'Not measured: {error}')

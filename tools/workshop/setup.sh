@@ -28,7 +28,7 @@ rustup target add wasm32-unknown-unknown >/dev/null 2>&1
 
 if [ ! -x "$HZ/launcher/horizon-launcher" ]; then
   mkdir -p "$HZ/launcher"
-  tar -xzf "$FROZEN"/launcher-*/horizon-launcher-linux-x86_64.tar.gz -C "$HZ/launcher" --strip-components=0
+  tar -xzf "$FROZEN/$LAUNCHER_BUILD"/horizon-launcher-linux-x86_64.tar.gz -C "$HZ/launcher" --strip-components=0
   program=$(find "$HZ/launcher" -name horizon-launcher -type f | head -1)
   [ "$program" = "$HZ/launcher/horizon-launcher" ] || ln -sf "$program" "$HZ/launcher/horizon-launcher"
 fi

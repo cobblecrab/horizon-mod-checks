@@ -273,6 +273,8 @@ put = '''    if false {
 
 [[break]]
 name = "the list being worked on is shared by all regions"
+# Without the pause two regions would have to be at it in the same few millionths of a second, and 64 plays never showed it.
+# The same pause without the mistake changes nothing (64 plays, December 27, 2026).
 threads = true
 try = ["crowds"]
 side = "horizon"
@@ -282,6 +284,7 @@ find = '''    merge::merge(&mut drops, &searching, settings, cause, &stacks);
 put = '''    merge::merge(&mut drops, &searching, settings, cause, &stacks);
     static SHARED: Mutex<Vec<Drop>> = Mutex::new(Vec::new());
     *SHARED.lock().unwrap_or_else(PoisonError::into_inner) = drops;
+    std::thread::sleep(std::time::Duration::from_millis(5));
     let drops = std::mem::take(&mut *SHARED.lock().unwrap_or_else(PoisonError::into_inner));
 '''
 

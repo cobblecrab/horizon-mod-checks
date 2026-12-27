@@ -18,12 +18,14 @@ import shutil
 import sys
 import time
 import tomllib
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import breaks
 import compare
 import players
+import servers
 from servers import BLOCK, ENTITY, THREADS, HorizonServer, JavaServer, ServerError, end_together
 
 SPACING = 64  # blocks between two cases, so they never touch
@@ -78,11 +80,13 @@ def load_script(path):
             raise ScriptError(f'{case["name"]}: ticks must be 1 or more')
         if set(case.get('not_with', {})) - {'parallel', 'regions', REOPEN}:
             raise ScriptError(f'{case["name"]}: not_with takes parallel, regions or reopen')
-        if not all(isinstance(case.get(k, 'x'), str) and case.get(k, 'x') for k in ('cannot_tell', 'order_may_differ')):
-            raise ScriptError(f'{case["name"]}: cannot_tell and order_may_differ take a reason')
+        if not isinstance(case.get('cannot_tell', 'x'), str) or not case.get('cannot_tell', 'x'):
+            raise ScriptError(f'{case["name"]}: cannot_tell takes a reason')
+        if 'order_may_differ' in case and set(case['order_may_differ']) != {'row', 'why'}:
+            raise ScriptError(f'{case["name"]}: order_may_differ takes the row of PORT.md it is in, and why')
         for one in case.get('on_purpose', []):
-            if set(one) != {'watch', 'port', 'why'} or one['watch'] not in case['watch']:
-                raise ScriptError(f'{case["name"]}: on_purpose takes one of its own watches, what the port gives, and why')
+            if set(one) != {'watch', 'port', 'row', 'why'} or one['watch'] not in case['watch']:
+                raise ScriptError(f'{case["name"]}: on_purpose takes one of its own watches, what the port gives, the row of PORT.md it is in, and why')
         case.setdefault('plain', script.get('plain', True))
         try:
             players.check(case)
@@ -161,7 +165,7 @@ class Player:
 
     def ready(self, script, cases):
         """Loads every case's ground and does what the cases want done before the clock stops."""
-        self.script, self.silent = script, {}
+        self.script, self.silent, self.said = script, {}, len(self.server.log_text())
         self.players = players.Players(self.server, script.get('channels', []))
         run = self.server.run
         for rule in ('doMobSpawning false', 'spawn_mobs false', 'doWeatherCycle false',
@@ -506,6 +510,7 @@ class Player:
                 break
         for play in batch:
             play['readings'] = play['readings'][-1:]
+        self.silent = still_silent(self.silent, self.server.log_text()[self.said:])
         gone = [f'{bot.name} ({bot.error})' for bot in self.players.bots.values() if bot.error]
         if gone:
             raise ServerError(f'the server threw out {", ".join(gone)}')
@@ -515,6 +520,14 @@ class Player:
         self.players.bots.clear()
         return {play['case']['name']: {'readings': play['readings'], 'silent': self.silent.get(play['slot'], [])}
                 for play in batch}
+
+
+def still_silent(silent, log):
+    """The commands without an answer, by place, less the functions that said in the log that they ran, each as often as
+    it was called. If one is missing, nobody knows at which place, so all calls of that function stay in doubt."""
+    calls = Counter(command for commands in silent.values() for command in commands)
+    ran = Counter(re.findall(re.escape(servers.RAN) + r'(\S+)', log))
+    return {slot: [c for c in commands if ran[c.removeprefix('function ').strip()] < calls[c]] for slot, commands in silent.items()}
 
 
 def summary(reading):
@@ -593,8 +606,9 @@ def play_all(script, cases, make_server, with_mod, folder, at_once=3):
 NOT_PLAYED = {'first': None, 'paths': [], 'at_first': [], 'at_end': []}  # without the mod
 
 
-def judge(case, runs, ignore, tolerance, running=False):
-    """One case's verdict from all its runs. Anything uncertain is never called the same.
+def judge(case, runs, ignore, tolerance, running=False, decided=None):
+    """One case's verdict from all its runs. Anything uncertain is never called the same. A difference that the script calls
+    wanted only passes when its row is in `decided`, {row of PORT.md: the owner's decision}.
 
     With the clock `running`, the stacks things end up in can be chance even in Java. Then only they
     are left out, and what there is in all still has to be the same."""
@@ -603,20 +617,24 @@ def judge(case, runs, ignore, tolerance, running=False):
     if broken:
         return {'name': case['name'], 'verdict': 'not played', 'why': f'its world stopped: {broken}', 'java_end': None, 'port_end': None}
     if isinstance(runs['port'], list):  # many tries: the worst counts
-        tries = [judge(case, runs | {'port': port}, ignore, tolerance, running) for port in runs['port']]
+        tries = [judge(case, runs | {'port': port}, ignore, tolerance, running, decided) for port in runs['port']]
         worst = min(tries, key=lambda t: ('different', 'script wrong', 'cannot tell', 'same end', 'same').index(t['verdict']))
         bad = sum(t['verdict'] == worst['verdict'] for t in tries)
         return worst | {'why': f'{worst["why"]}, in {bad} of {len(tries)} tries'}
     java, port = [r['readings'] for r in runs['java']], runs['port']['readings']
     # A difference made on purpose has to be exactly the one that is written down
-    port = [now | {d['watch']: java[0][i][d['watch']] for d in case.get('on_purpose', []) if now.get(d['watch']) == d['port']}
+    wanted = [{**d, 'java': next((java[0][i][d['watch']] for i, now in enumerate(port[:len(java[0])])
+                                  if now.get(d['watch']) == d['port'] != java[0][i].get(d['watch'])), None)} for d in case.get('on_purpose', [])]
+    wanted, decided = [d for d in wanted if d['java'] is not None], decided or {}
+    undecided = [d['row'] for d in wanted if d['row'] not in decided]
+    port = [now | {d['watch']: java[0][i][d['watch']] for d in wanted if d['row'] in decided and now.get(d['watch']) == d['port']}
             if i < len(java[0]) else now for i, now in enumerate(port)]
     drop = [i['path'] for i in ignore] + [i['path'] for i in case.get('ignore', [])]
 
     def against(a, b):
         return compare.compare(a, b, drop, tolerance)
 
-    out = {'name': case['name'], 'java_end': summary(java[0][-1]), 'port_end': summary(port[-1])}
+    out = {'name': case['name'], 'wanted': [d for d in wanted if d['row'] in decided], 'java_end': summary(java[0][-1]), 'port_end': summary(port[-1])}
     said = json.dumps(java[0])
     # A running clock goes on past the script's last tick, so what is there by then can be more than expected,
     # and what was said before the world was reopened is gone.
@@ -646,11 +664,15 @@ def judge(case, runs, ignore, tolerance, running=False):
     if plain['first'] is not None and {p for p, _ in result['paths']} <= {p for p, _ in plain['paths']}:
         return out | {'verdict': 'cannot tell',
                       'why': 'the two games already differ here without the mod'}
-    if not result['at_end'] and case.get('order_may_differ'):
-        return out | {'verdict': 'same end', 'why': case['order_may_differ']}
+    if not result['at_end'] and 'order_may_differ' in case:
+        order = case['order_may_differ']
+        if order['row'] in decided:
+            return out | {'verdict': 'same end', 'why': order['why']}
+        undecided.append(order['row'])
     if not result['at_end'] and case.get('cannot_tell'):  # two plays of Java can be alike by luck
         return out | {'verdict': 'cannot tell', 'why': 'on the way there it is chance in Java too, and it ends the same'}
-    return out | {'verdict': 'different', 'why': 'the port does something else'}
+    return out | {'verdict': 'different', 'why': 'the port does something else' + (
+        f'. The script calls it wanted, but no decision allows it: PORT.md {", ".join(sorted(set(undecided)))}' if undecided else '')}
 
 
 LOG_LINE = re.compile(r'^\[[\d:.]+\] \[(.*?)/(WARN|ERROR|FATAL)\]: (.*)')
@@ -670,6 +692,11 @@ def complaints(folder):
             if text and not text.startswith((BUSY, 'Rover_', *SLOW)) and 'leave was dropped' not in text:
                 out.setdefault(re.sub(r'\d+', '#', text), f'{path.relative_to(folder)}: {text}')
     return out
+
+
+def crashes(folder):
+    """What Horizon's servers of one set died of. In a real run it stops the check, so a planted mistake that does it is noticed."""
+    return [line for path in sorted(folder.glob('*/twin-server.log')) for line in path.read_text(errors='replace').splitlines() if 'panicked at' in line]
 
 
 def new_complaints(port, plain):
@@ -759,6 +786,37 @@ def tool_version():
     return hashlib.sha256(b''.join((here / name).read_bytes() for name in names)).hexdigest()
 
 
+def listed(script, results, left_out, expected, decided):
+    """Everything in which the port isn't like Java or isn't compared with it, for the list of all differences."""
+    cases, out = {c['name']: c for c in script['case']}, []
+
+    def add(where, what='', java='', ours='', decision=None, why='', **more):
+        out.append({'where': where, 'what': str(what)[:200], 'java': str(java)[:200], 'ours': str(ours)[:200], 'decision': decision, 'why': why, **more})
+    for r in results:
+        case, found = cases[r['name']], r.get('compare') or {'paths': [], 'at_first': []}
+        for d in r.get('wanted', ()):
+            add(r['name'], d['watch'], d['java'], d['port'], decided[d['row']], d['why'])
+        if r['verdict'] == 'different':
+            for path, java, ours in found['at_first'][:5]:
+                add(r['name'], path, java, ours, None, r['why'])
+        elif r['verdict'] == 'same end':
+            for path, java, ours in found['at_first'][:1]:
+                add(r['name'], path, java, ours, decided[case['order_may_differ']['row']], r['why'])
+        elif 'known' in r and r['verdict'] == 'cannot tell':
+            add(r['name'], why=r['known'], compared=False)
+        if script['running'] and 'stacks_by_chance' in case:
+            add(r['name'], 'the stacks things end up in, with the clock running', why=str(case['stacks_by_chance']), compared=False)
+        for one in case.get('ignore', ()):
+            add(r['name'], one['path'], why=one.get('why', ''), compared=False)
+    for name, why in left_out.items():
+        add(name, 'the whole situation in this way of playing', why=why, compared=False)
+    for one in script.get('ignore', ()):
+        add('every situation', one['path'], why=one.get('why', ''), compared=False)
+    for one in expected:
+        add("the server's log", one['says'], why=one['why'], compared=False)
+    return out
+
+
 def conclude(results, left_out, lines, quiet):
     """A whole run in one word. `fail`: something is different. `unsure`: something couldn't be
     compared and nobody wrote down why. Never `pass` while either is true, or when nothing was played."""
@@ -778,7 +836,7 @@ def conclude(results, left_out, lines, quiet):
             'known': {r['name']: r['known'] for r in known}, 'left_out': left_out, 'log': lines, 'proves_nothing': quiet}
 
 
-def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1):
+def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1, decided=None):
     cases = [c for c in script['case'] if not only or c['name'] in only]
     if not cases:
         raise ScriptError('no case has that name')
@@ -813,7 +871,7 @@ def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1):
     (out / 'runs.json').write_text(json.dumps(runs))
     results = [judge(case, {k: [r[case['name']] for r in v] if isinstance(v, list) else v.get(case['name'])
                             for k, v in runs.items() if k != 'played'},
-                     script.get('ignore', []), script.get('tolerance', 0.0), script.get('running', False)) for case in cases]
+                     script.get('ignore', []), script.get('tolerance', 0.0), script.get('running', False), decided) for case in cases]
     return [r | ({'known': c['cannot_tell']} if 'cannot_tell' in c else {}) for r, c in zip(results, cases)]
 
 
@@ -821,7 +879,7 @@ def caught(script, case, runs, broken):
     """Whether one case notices a broken build, compared with a sound run of the same game."""
     drop = [i['path'] for i in script.get('ignore', [])] + [i['path'] for i in case.get('ignore', [])]
     result = compare.compare(runs['readings'], broken['readings'], drop, script.get('tolerance', 0.0))
-    return bool(result['at_end'] if case.get('order_may_differ') else result['paths']), result
+    return bool(result['at_end'] if 'order_may_differ' in case else result['paths']), result
 
 
 def again_and_again(cases, plays):
@@ -867,9 +925,10 @@ def run_breaks(script, plan, setup, reference, out, only=(), every_world=False, 
                 broken = play_all(script, cases, maker(built, engine), True, place)
                 found = [c['name'] for c in cases if notices(c, {**broken, 'side': engine})]
             except ServerError as error:  # such as players thrown out because their region died
-                if not running or 'threw out' not in str(error):
+                died = crashes(place)
+                if not running or not died and 'threw out' not in str(error):
                     raise
-                found = [f'{cases[0]["world"]}: {str(error)[:200]}']
+                found = [f'{cases[0]["world"]}: {line[:200]}' for line in died[:1] or [str(error)]]
             if running:
                 found += [f'log: {line[:200]}' for line in unexpected(new_complaints(place, reference / 'port-plain'), setup)[0]]
             return found
@@ -925,6 +984,8 @@ def main():
     play.add_argument('--reopen', action='store_true',
                       help='save, stop and start both servers halfway through every case, and compare the end')
     play.add_argument('--port-runs', type=int, help='how often the port plays: 1, or 3 with the clock running')
+    play.add_argument('--decided', action='append', default=[], metavar='ROW=CODE',
+                      help='a row of PORT.md that the owner allows to differ, and the decision that says so')
     test = sub.add_parser('breaks')
     test.add_argument('script', type=Path)
     test.add_argument('plan', type=Path)
@@ -965,8 +1026,9 @@ def main():
     script['running'] = REOPEN if args.reopen else args.running or args.threads == 'regions'
     if args.reopen and (args.running or args.threads != 'off'):
         parser.error('--reopen plays with the clock stopped, on one thread')
+    decided = dict(one.split('=', 1) for one in args.decided)
     results = run(script, setup, out, args.only, args.java_runs, args.reuse,
-                  args.port_runs or (PORT_RUNS if script['running'] is True else 1))
+                  args.port_runs or (PORT_RUNS if script['running'] is True else 1), decided)
     (out / 'result.json').write_text(json.dumps(results, indent=1))
     print(report(results))
     for name, why in left_out.items():
@@ -987,7 +1049,8 @@ def main():
             print(f'PROVES NOTHING about threads: no regions split and joined in {", ".join(quiet)}')
     print('\n'.join(['The log complains only with the port:', *(f'    {line}' for line in lines)] if lines
                     else ['Nothing new in the log with the port']))
-    whole = conclude(results, left_out, lines, quiet)
+    expected = tomllib.loads(Path(setup['log']).read_text())['line'] if 'log' in setup else []
+    whole = conclude(results, left_out, lines, quiet) | {'listed': listed(script, results, left_out, expected, decided)}
     (out / 'summary.json').write_text(json.dumps(whole, indent=1))
     return {'pass': 0, 'fail': 1, 'unsure': 2}[whole['conclusion']]
 

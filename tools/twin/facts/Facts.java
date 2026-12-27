@@ -134,6 +134,7 @@ public class Facts {
                 fact.addProperty("kind", "recipe");
                 fact.addProperty("id", id.toString());
                 put(fact, "recipe", () -> Recipe.CODEC.encodeStart(ops, recipe.value()).getOrThrow());
+                put(fact, "book", () -> BuiltInRegistries.RECIPE_BOOK_CATEGORY.getKey(recipe.value().recipeBookCategory()).toString());
                 out.println(fact);
             }
             var end = new JsonObject();

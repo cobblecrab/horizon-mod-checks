@@ -142,7 +142,10 @@ def main():
     folders = {'HORIZON_SDK_BASE': str(saved), 'XDG_DATA_HOME': str(home / 'data'),
                'XDG_CONFIG_HOME': str(home / 'config'), 'HORIZON_LAUNCHER_HOME': str(home / 'hl')}
     launcher_env = {**env, **folders}
-    archive = next(saved.glob('launcher-*/horizon-launcher-linux-x86_64.tar.gz'))
+    found = sorted(saved.glob(f'{os.environ.get("LAUNCHER_BUILD", "launcher-*")}/horizon-launcher-linux-x86_64.tar.gz'))
+    if len(found) != 1:
+        raise SystemExit(f'{len(found)} launchers in {saved}: say which one with LAUNCHER_BUILD, see tools/workshop/env.sh')
+    archive, = found
     launcher = next(p for p in [unpack(archive, root / archive.parent.name)]
                     for p in p.rglob('horizon-launcher') if p.is_file())
     build = home / 'hl/versions' / args.horizon

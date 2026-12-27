@@ -2,13 +2,17 @@
 //!
 //! The rules live here, free of game types, so they can be tested. The helpers in
 //! `src/mixins/` connect them to the game.
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicU32, Ordering};
 
+use config_file::{Folder, Shared};
 use mod_api::{
     Config, ConfigKind, ConfigPath, Hooks, HostSide, Registrar, RegistrationContext, ServerHost,
     ServerTickEvent, ServerTickPhase, SettingSpec,
 };
 
+pub mod config_file;
 pub mod merge;
 pub mod page;
 pub mod settings;
@@ -57,9 +61,42 @@ struct Mod;
 /// Ticks since the page was last looked at.
 static WAITED: AtomicU32 = AtomicU32::new(0);
 
-/// The file every world without its own copy uses.
-fn config_path() -> Option<ConfigPath> {
-    ConfigPath::new(&format!("{MOD_ID}-server.toml")).ok()
+/// The settings file: one in the config folder for all worlds, or a world's own copy.
+const FILE: &str = "getittogetherdrops-server.toml";
+
+/// The folder of the world being played, told by the mixin `which_world` when its configs load.
+static WORLD: Mutex<Option<PathBuf>> = Mutex::new(None);
+
+pub fn world_opens(folder: &Path) {
+    *WORLD.lock().unwrap_or_else(|e| e.into_inner()) = Some(folder.to_owned());
+}
+
+/// The folder with the world's own copy of the settings file, when it has one. Horizon reads it for a mod, but has no way to write it.
+fn own_copy() -> Option<PathBuf> {
+    let world = WORLD.lock().unwrap_or_else(|e| e.into_inner()).clone()?;
+    let folder = world.join("serverconfig");
+    folder.join(FILE).is_file().then_some(folder)
+}
+
+/// The folder of a world's own copies.
+struct OwnFolder<'a>(&'a Path);
+
+impl Folder for OwnFolder<'_> {
+    fn read(&self, name: &str) -> Option<Vec<u8>> {
+        std::fs::read(self.0.join(name)).ok()
+    }
+    /// The file is written whole or not at all.
+    fn write(&self, name: &str, bytes: &[u8]) {
+        let (file, part) = (self.0.join(name), self.0.join(format!("{name}.part")));
+        if let Err(error) = std::fs::write(&part, bytes).and_then(|()| std::fs::rename(&part, &file)) {
+            eprintln!("[{MOD_ID}] couldn't save {}: {error}", file.display());
+        }
+    }
+    fn delete(&self, name: &str) {
+        if let Err(error) = std::fs::remove_file(self.0.join(name)) {
+            eprintln!("[{MOD_ID}] couldn't delete {name}: {error}");
+        }
+    }
 }
 
 /// A config was read or read again. Every mod hears of every mod's, so this looks whose it is.
@@ -84,40 +121,19 @@ fn take_over(
     files: &dyn mod_api::ConfigFiles,
     kept: impl Fn(&str) -> Option<String>,
 ) {
-    let read = || page::read(files, config_path());
+    let shared = Shared { mod_id: MOD_ID, files };
+    let own = own_copy();
+    let own = own.as_deref().map(OwnFolder);
+    let folder = own.as_ref().map_or(&shared as &dyn Folder, |own| own);
     let mut text = config.text.to_string();
-    // A world's own copy can't be written from here, only the file the others share.
-    let shared = read().as_deref() == Some(&*text);
-    if page::save_changes(files, kept) && shared {
-        text = read().unwrap_or(text);
+    // A change made with no world open goes to the file the worlds share.
+    if page::save_changes(&shared, kept, &shared) && own.is_none() {
+        text = page::read(&shared, FILE).unwrap_or(text);
     }
-    let Some(corrected) = load(&config.mod_id, &config.file, &text) else {
-        return;
-    };
-    page::settings_read();
-    // Unusable values are corrected in the file, as in the original.
-    if shared && corrected != text {
-        page::write(files, config_path(), &corrected);
-    }
-}
-
-/// Takes the settings from `text` when they are this mod's, and gives the text back with unusable
-/// values corrected.
-fn load(mod_id: &str, file: &str, text: &str) -> Option<String> {
-    if mod_id != MOD_ID {
-        return None;
-    }
-    let (settings, problems) = settings::parse(text);
-    let corrected = if problems.is_empty() {
-        text.to_owned()
-    } else {
-        settings::write(text, settings)
-    };
-    for problem in problems {
-        eprintln!("[{MOD_ID}] {file}: {problem}");
-    }
+    let (settings, checked) = settings::parse(&text);
     settings::set(settings);
-    Some(corrected)
+    page::settings_read();
+    config_file::put_right(folder, MOD_ID, FILE, &text, &checked);
 }
 
 #[mod_api::horizon_mod]
@@ -161,10 +177,14 @@ impl Hooks for Mod {
             return;
         }
         WAITED.store(0, Ordering::Relaxed);
+        let own = own_copy();
+        let own = own.as_deref().map(OwnFolder);
+        let shared = Shared { mod_id: MOD_ID, files: host.config_files() };
         page::update(
-            host.config_files(),
+            &shared,
             |key| host.setting(MOD_ID, key),
             |key, value| host.set_setting(MOD_ID, key, value),
+            own.as_ref().map_or(&shared, |own| own),
         );
     }
 
@@ -213,17 +233,6 @@ mod tests {
         assert_eq!(needs, None);
     }
 
-    #[test]
-    fn only_this_mods_config_changes_the_settings() {
-        let _alone = settings::tests::alone();
-        load(MOD_ID, "test.toml", "radius = 7.0\ncheckY = true");
-        load("another_mod", "test.toml", "radius = 90.0");
-        let now = settings::get();
-        assert_eq!((now.radius, now.check_y), (7.0, true));
-        load(MOD_ID, "test.toml", settings::DEFAULT_TEXT);
-        assert_eq!(settings::get(), settings::Settings::DEFAULT);
-    }
-
     /// The game's own rule for what a mod may do while configs load, which it otherwise only
     /// applies in a real game: a refused call skips the whole hook, and the settings with it.
     #[test]
@@ -231,19 +240,23 @@ mod tests {
         use mod_api::__private::{ModPhase, PhaseOwner, contain_phase_refusals};
         let _alone = settings::tests::alone();
         settings::set(settings::Settings::DEFAULT);
-        let config = mod_api::ConfigFile::from(mod_api::__private::built::ConfigFile {
-            mod_id: MOD_ID.to_owned(),
-            kind: mod_api::ConfigKind::Server,
-            file: format!("{MOD_ID}-server.toml"),
-            text: "radius = 0.5\ncheckY = false\n".to_owned(),
-        });
+        let load = |mod_id: &str, text: &str| {
+            let config = mod_api::ConfigFile::from(mod_api::__private::built::ConfigFile {
+                mod_id: mod_id.to_owned(),
+                kind: mod_api::ConfigKind::Server,
+                file: FILE.to_owned(),
+                text: text.to_owned(),
+            });
+            let refused =
+                contain_phase_refusals(|| loaded(HostSide::Server(&mut StartingHost), &config));
+            assert!(refused.is_ok(), "{refused:?}");
+            let now = settings::get();
+            (now.radius, now.check_y)
+        };
         let _phase = PhaseOwner::scope(ModPhase::Config);
-        let refused =
-            contain_phase_refusals(|| loaded(HostSide::Server(&mut StartingHost), &config));
-        assert!(refused.is_ok(), "{refused:?}");
-        let now = settings::get();
-        assert_eq!((now.radius, now.check_y), (0.5, false));
-        settings::set(settings::Settings::DEFAULT);
+        assert_eq!(load(MOD_ID, "radius = 0.5\ncheckY = false\n"), (0.5, false));
+        assert_eq!(load("another_mod", "radius = 90.0"), (0.5, false));
+        assert_eq!(load(MOD_ID, settings::DEFAULT_TEXT), (2.0, true));
     }
 
     /// Answers the two reads allowed while configs load. Anything else goes to the game's check.

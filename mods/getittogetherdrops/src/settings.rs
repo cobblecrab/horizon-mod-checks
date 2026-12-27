@@ -2,18 +2,20 @@
 //! `serverconfig/` folder wins over it.
 use std::sync::RwLock;
 
+use toml_edit::Value;
+
+use crate::config_file::{self, Checked, Verdict};
+
 pub const MIN_RADIUS: f64 = 0.5;
 pub const MAX_RADIUS: f64 = 500.0;
 
+/// The file as the original writes it the first time.
 pub const DEFAULT_TEXT: &str = "\
-# The radius (in blocks) that dropped items should check around them for other dropped items to
-# combine with (\"0.5\" is vanilla behavior).
+#The radius (in blocks) that dropped items should check around them for other dropped items to combine with (\"0.5\" is vanilla behavior).
 # Default: 2.0
 # Range: 0.5 ~ 500.0
 radius = 2.0
-# Set to true if you want dropped items to also check above and below them, set to false if not
-# (\"false\" is vanilla behavior).
-# Default: true
+#Set to true if you want dropped items to also check above and below them, set to false if not (\"false\" is vanilla behavior).
 checkY = true
 ";
 
@@ -50,70 +52,51 @@ pub fn set(settings: Settings) {
     *CURRENT.write().unwrap_or_else(|e| e.into_inner()) = settings;
 }
 
-/// Reads the two settings. A missing or unusable one keeps its default, and a radius outside
-/// the range moves to the nearest end; each unusable or moved one is described in the list.
-pub fn parse(text: &str) -> (Settings, Vec<String>) {
-    let mut settings = Settings::DEFAULT;
-    let mut problems = Vec::new();
-    for line in text.lines() {
-        let line = line.split('#').next().unwrap_or_default().trim();
-        let Some((key, value)) = line.split_once('=') else {
-            continue;
-        };
-        let value = value.trim();
-        match key.trim().trim_matches('"') {
-            "radius" => match value.replace('_', "").parse::<f64>() {
-                Ok(radius) if !radius.is_nan() => {
-                    settings.radius = radius.clamp(MIN_RADIUS, MAX_RADIUS);
-                    if settings.radius != radius {
-                        problems.push(format!(
-                            "radius {value} is outside {MIN_RADIUS} to {MAX_RADIUS}, using {}",
-                            settings.radius
-                        ));
-                    }
-                }
-                _ => problems.push(format!(
-                    "radius {value} is not a number, using {}",
-                    settings.radius
-                )),
-            },
-            // The original takes a quoted word too.
-            "checkY" => match value.trim_matches('"').to_ascii_lowercase().parse() {
-                Ok(check_y) => settings.check_y = check_y,
-                Err(_) => problems.push(format!("checkY {value} is not true or false, using true")),
-            },
-            _ => {}
-        }
-    }
-    (settings, problems)
+/// Reads the two settings, as the original does. A missing or unusable one becomes its default,
+/// and a radius outside the range the nearest end. A radius that is no number at all ("nan")
+/// stays one, and then nothing merges.
+pub fn parse(text: &str) -> (Settings, Checked) {
+    let checked = config_file::check(DEFAULT_TEXT, text, judge);
+    let default = Settings::DEFAULT;
+    let settings = Settings {
+        radius: checked.get("radius").and_then(number).unwrap_or(default.radius),
+        check_y: checked.get("checkY").and_then(switch).unwrap_or(default.check_y),
+    };
+    (settings, checked)
 }
 
-/// `text` with its values set to `settings`, or the default text with them when `text` lacks one.
+fn judge(setting: &str, value: &Value) -> Verdict {
+    if setting == "checkY" {
+        return switch(value).map_or(Verdict::Useless, |_| Verdict::Right);
+    }
+    match number(value) {
+        Some(radius) if (MIN_RADIUS..=MAX_RADIUS).contains(&radius) => Verdict::Right,
+        Some(radius) => Verdict::Instead(radius.clamp(MIN_RADIUS, MAX_RADIUS).into()),
+        None => Verdict::Useless,
+    }
+}
+
+fn number(value: &Value) -> Option<f64> {
+    value.as_float().or_else(|| value.as_integer().map(|whole| whole as f64))
+}
+
+/// The original also lets a word in quotes through, but then its game doesn't start.
+fn switch(value: &Value) -> Option<bool> {
+    let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
+    value.as_bool().or_else(word)
+}
+
+/// `text` with its values set to `settings`. A value that is the same already stays as it was
+/// written.
 pub fn write(text: &str, settings: Settings) -> String {
-    let values = [
-        ("radius", format!("{:?}", settings.radius)),
-        ("checkY", settings.check_y.to_string()),
-    ];
-    let mut found = [false; 2];
-    let mut lines = String::with_capacity(text.len());
-    for line in text.lines() {
-        let key = line
-            .split_once('=')
-            .map(|(key, _)| key.trim().trim_matches('"'));
-        match values.iter().position(|(name, _)| key == Some(name)) {
-            Some(i) => {
-                found[i] = true;
-                lines += &format!("{} = {}", values[i].0, values[i].1);
-            }
-            None => lines += line,
-        }
-        lines.push('\n');
+    let (old, mut checked) = parse(text);
+    if old.radius != settings.radius {
+        checked.set("radius", settings.radius);
     }
-    if found == [true; 2] {
-        lines
-    } else {
-        write(DEFAULT_TEXT, settings)
+    if old.check_y != settings.check_y {
+        checked.set("checkY", settings.check_y);
     }
+    checked.text
 }
 
 #[cfg(test)]
@@ -128,53 +111,46 @@ pub mod tests {
 
     #[test]
     fn the_defaults_are_two_blocks_in_every_direction() {
-        assert_eq!(parse(DEFAULT_TEXT), (Settings::DEFAULT, vec![]));
-        assert_eq!(
-            (Settings::DEFAULT.radius, Settings::DEFAULT.check_y),
-            (2.0, true)
-        );
-        assert_eq!(parse(""), (Settings::DEFAULT, vec![]));
+        let (settings, checked) = parse(DEFAULT_TEXT);
+        assert_eq!((settings, checked.right), (Settings::DEFAULT, true));
+        assert_eq!((settings.radius, settings.check_y), (2.0, true));
+        let (settings, checked) = parse("");
+        assert_eq!((settings, checked.text.as_str()), (Settings::DEFAULT, DEFAULT_TEXT));
     }
 
     #[test]
-    fn writing_changes_the_values_and_keeps_the_rest() {
-        let settings = Settings {
-            radius: 7.5,
-            check_y: false,
-        };
-        let text = "# mine\nradius = 3\nother = 1\ncheckY = true\n";
-        assert_eq!(
-            write(text, settings),
-            "# mine\nradius = 7.5\nother = 1\ncheckY = false\n"
-        );
-        assert_eq!(parse(&write("", settings)), (settings, vec![]));
+    fn writing_changes_only_what_changed() {
+        let settings = Settings { radius: 3.0, check_y: false };
+        let text = DEFAULT_TEXT.replace("radius = 2.0", "radius = 3");
+        let wanted = text.replace("checkY = true", "checkY = false");
+        assert_eq!(write(&text, settings), wanted);
+        assert_eq!(write("", settings), wanted.replace("= 3\n", "= 3.0\n"));
         assert_eq!(write(DEFAULT_TEXT, Settings::DEFAULT), DEFAULT_TEXT);
     }
 
     #[test]
     fn values_are_read_beside_comments() {
-        let (settings, problems) = parse("radius=5 # wide\r\n checkY = false\r\nother = 1");
+        let (settings, checked) = parse("radius=5 # wide\r\n checkY = false\r\nother = 1");
         assert_eq!((settings.radius, settings.check_y), (5.0, false));
-        assert!(problems.is_empty());
+        assert!(!checked.right);
     }
 
     #[test]
     fn a_radius_outside_the_range_moves_to_its_end() {
-        for (text, radius) in [
-            ("radius = 0", 0.5),
-            ("radius = 9999", 500.0),
-            ("radius = inf", 500.0),
-        ] {
-            let (settings, problems) = parse(text);
-            assert_eq!((settings.radius, problems.len()), (radius, 1), "{text}");
+        for (found, radius) in [("0", "0.5"), ("9999", "500.0"), ("inf", "500.0"), ("-1", "0.5")] {
+            let (settings, checked) = parse(&DEFAULT_TEXT.replace("= 2.0", &format!("= {found}")));
+            assert_eq!(format!("{:?}", settings.radius), radius);
+            let wanted = DEFAULT_TEXT.replace("= 2.0", &format!("= {radius}"));
+            assert_eq!((checked.right, checked.text), (false, wanted));
         }
     }
 
     #[test]
-    fn unusable_values_keep_the_defaults() {
+    fn unusable_values_become_the_defaults() {
         assert!(!parse("checkY = \"False\"").0.check_y);
-        let (settings, problems) = parse("radius = far\ncheckY = 1");
-        assert_eq!((settings, problems.len()), (Settings::DEFAULT, 2));
-        assert_eq!(parse("radius = nan").0, Settings::DEFAULT);
+        assert_eq!(parse("radius = \"4.5\"\ncheckY = 1").0, Settings::DEFAULT);
+        assert!(parse("radius = nan").0.radius.is_nan());
+        // One word nobody can read and the whole file is lost.
+        assert_eq!(parse("radius = far\ncheckY = false").0, Settings::DEFAULT);
     }
 }

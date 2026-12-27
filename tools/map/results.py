@@ -35,7 +35,7 @@ def lying(*folders):
 
 def here(mod):
     """The fingerprints as the files lie in this folder."""
-    return touches.marks(mod, lying(f"mods/{mod}", "tools"), lambda path: (REPO / path).read_text())
+    return touches.marks(mod, lying(f"mods/{mod}", "tools", touches.DECISIONS, touches.ALLOWED), lambda path: (REPO / path).read_text())
 
 
 def state(mod):
@@ -59,6 +59,16 @@ def changed(mod, run):
     return sorted(p.removeprefix(f"mods/{mod}/") for p in now.keys() | then.keys() if now.get(p) != then.get(p))
 
 
+def differences(rows):
+    """What the checks found different from the original: {check, where, what, java, ours, decision, why}. What several checks
+    found is there once, under the first."""
+    found = {}
+    for row in rows:
+        for one in row.get("different", ()):
+            found.setdefault(json.dumps(one, sort_keys=True), {"check": row["check"], **one})
+    return list(found.values())
+
+
 def save(mod, version, build, before, results, checks, left=None):
     """Writes one run down and lets the map follow. `before` is what here() gave when the run began, `results` the
     list checks.py makes, and `checks` every check there is, {key: (name, ...)}. `left` is what a quick run left out: {check:
@@ -70,7 +80,10 @@ def save(mod, version, build, before, results, checks, left=None):
            "marks": before if here(mod) == before else {"mod": "changed while it was being checked", "checks": {}},
            "state": state(mod), "full": len(ran) == len(checks), "left": left or {},
            "names": {key: about[0] for key, about in checks.items()},
-           "checks": [{key: r[key] for key in ("check", "status", "note", "took")} for r in ran]}
+           # "explained" is why a planted mistake was never seen. Without it a NOT PROVEN holds the mod up
+           # Everything in which ours isn't like the original, see docs/checks.md
+           **({"different": differences(ran)} if any("different" in r for r in ran) else {}),
+           "checks": [{key: r[key] for key in ("check", "status", "note", "took", "explained") if key in r} for r in ran]}
     folder = RUNS / mod
     folder.mkdir(parents=True, exist_ok=True)
     file = folder / f"{now:%Y%m%d-%H%M%S}.json"

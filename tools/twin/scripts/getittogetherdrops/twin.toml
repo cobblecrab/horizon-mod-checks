@@ -3154,6 +3154,21 @@ do = ['tp @e[tag=cart,distance=..5] ~11.5 ~ ~']
 
 
 [[case]]
+world = "defaults"
+name = "item riding an armour stand, moved, merges at once"
+# An item that is teleported searches right away, also when it only rides what is moved.
+ticks = 12
+read = [4, 5, 6, 12]
+watch = ["entities item"]
+ignore = [{ path = "item.*.Pos*", why = "Minecraft 26.4.1 seats a rider at another height, without the mod too" }, { path = "item.*.Motion*", why = "the same" }]
+expect = { item = [6] }
+do = ['summon armor_stand ~ ~ ~ {NoGravity:1b,Tags:["seat"],Passengers:[{id:"minecraft:item",UUID:@@a@@,Item:{id:"minecraft:dirt",count:1}}]}',
+'summon item ~12 ~0 ~0 {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.000d,0.000d,0.000d]}']
+[[case.step]]
+at = 5
+do = ['tp @e[tag=seat,distance=..5] ~11.5 ~ ~']
+
+[[case]]
 world = "apart"
 name = "moved to a place that is not loaded"
 cannot_tell = "The place loads a little earlier or later each time, and that decides the item's age"

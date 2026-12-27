@@ -15,11 +15,12 @@ in the folder the report names. docs/checks.md says what each check is for, and 
 
     PASS          it ran, and found nothing wrong
     FAIL          it ran, and found something
-    NOT PROVEN    a mistake made on purpose never showed, however often it was tried. Never a pass
+    NOT PROVEN    a mistake made on purpose never showed, however often it was tried. Never a pass, but it doesn't hold the mod
+                  up when its `never_seen` in breaks.toml says why
     NOT TESTED    it should have run and couldn't, so nothing is known. Never a pass
     SKIPPED       it doesn't apply to this mod, or was left out on purpose
 
-The program ends with 0 when every check we have passed, 1 when one failed, and 2 when nothing failed but something
+The program ends with 0 when every check we have passed or is NOT PROVEN with a written reason, 1 when one failed, and 2 when nothing failed but something
 wasn't tested or proven. It accepts Minecraft's EULA for private servers that only this computer can reach, so only run it when their owner did.
 """
 import argparse
@@ -136,7 +137,18 @@ class Mod:
         self.done = {}  # check: status
         self.log = None
         self.proved, self.relied = {}, {}  # the proofs of planted mistakes that this run made, and the old ones it counts on
+        self.explained = []  # why nobody ever saw some planted mistakes, only when every one of those has a reason
+        self.different = None  # what the check that runs now found different from Java, or None when it didn't look
         self.pieces = None  # what of a run this computer does, see every_piece(). None is all of it
+
+    @functools.cached_property
+    def decided(self):
+        """{row of PORT.md: the decision that lets it differ from Java}. Nothing else lets a difference pass."""
+        there = saved.lying(touches.DECISIONS, touches.ALLOWED)
+        return touches.decided(self.id, there, lambda path: (REPO / path).read_text())
+
+    def allowing(self):
+        return [part for row, code in sorted(self.decided.items()) for part in ('--decided', f'{row}={code}')]
 
     def planted(self):
         """Every mistake made on purpose."""
@@ -220,8 +232,13 @@ class Mod:
         others = tuple(f'mods/{p.parent.name}:' for p in REPO.glob('mods/*/horizon-mod.toml') if p.parent.name != self.id)
         found = [line.strip() for line in text.splitlines() if line.startswith(' ')]
         mine = [line for line in found if not line.startswith(others)]
-        if code and (mine or not found):
-            raise Outcome(FAIL, '', mine or tail(text))
+        wrong = (mine or tail(text)) if code and (mine or not found) else []
+        rows = touches.other_rows((self.folder / 'PORT.md').read_text())
+        self.different = [{'where': row, 'what': what[:200], 'java': '', 'ours': '', 'decision': self.decided.get(row), 'why': f'PORT.md calls it {state}'}
+                          for row, what, state in rows]
+        wrong += [f'{row} is not like the original ({state}), and no decision allows it: {what[:160]}' for row, what, state in rows if row not in self.decided]
+        if wrong:
+            raise Outcome(FAIL, '', wrong)
         raise Outcome(PASS)
 
     def tests(self):
@@ -428,7 +445,7 @@ class Mod:
             if own == []:
                 continue
             out = self.played(script, mode)
-            command = ['python3', TWIN / 'twin.py', 'run', script, '--setup', setup, '--out', out, *options,
+            command = ['python3', TWIN / 'twin.py', 'run', script, '--setup', setup, '--out', out, *options, *self.allowing(),
                        *(part for name in (only or {}).get(script.stem, ()) for part in ('--only', name)),
                        *(part for world in own or () for part in ('--world', world))]
             clock = {'twin': 'stopped', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}.get(mode, 'running')
@@ -442,12 +459,15 @@ class Mod:
             if not (out / 'summary.json').exists():
                 raise Outcome(NOT_TESTED, f'{script.stem}: the twin run stopped with an error', tail(text, 12))
             said = json.loads((out / 'summary.json').read_text())
+            if mode != 'old-only':  # what the version before did is not about this one
+                self.different = (self.different or []) + said['listed']
             status = {('pass', 0): PASS, ('fail', 1): FAIL, ('unsure', 2): NOT_TESTED}.get((said['conclusion'], code), NOT_TESTED)
             worst = max(worst, status, key=(PASS, NOT_TESTED, FAIL).index)
             left = len(said['known']) + len(said['left_out'])
             notes.append(f'{script.stem}: {said["same"]} of {said["cases"]} the same as Java'
                          + (f', {left} can\'t be compared (known why)' if left else ''))
-            details += [f'{script.stem}: different: {name}' for name in said['different']]
+            whys = {one['where']: one['why'] for one in said['listed'] if one['decision'] is None and 'compared' not in one}
+            details += [f'{script.stem}: different: {name}' + (f'. {whys[name]}' if 'no decision' in whys.get(name, '') else '') for name in said['different']]
             details += [f'{script.stem}: not tested: {line}' for line in said['unsure']]
             details += few([f'{script.stem}: new in the log: {line[:250]}' for line in said['log']])
             details += [f'{script.stem}: no regions split and joined in {place}, so it proves nothing' for place in said['proves_nothing']]
@@ -494,7 +514,9 @@ class Mod:
         results += [{'name': name, 'error': None, **proof, 'noticed': [''] * proof['noticed']} for name, proof in self.relied.items()]
         silent = [r for r in results if not r['noticed'] and not r['error']]
         missed = [r['name'] for r in silent if not r['plays']]
-        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all' for r in silent if r['plays']]
+        reasons = {r['name']: r['never_seen'] for r in every if str(r.get('never_seen', '')).strip()}
+        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all. '
+                    f'{reasons.get(r["name"], "Nobody wrote down why")}' for r in silent if r['plays']]
         broken = [f'{r["name"]}: {r["error"].splitlines()[0][:200]}' for r in results if r['error']]
         if len(results) != len(rows) + len(self.relied):
             broken.append(f'{len(rows) + len(self.relied)} mistakes were asked for and {len(results)} answered')
@@ -505,6 +527,9 @@ class Mod:
         by_chance = [f'{r["name"]}: showed in {len(r["noticed"])} of {r["plays"]} plays, so "{CHECKS["regions"][0]}" would notice it '
                      f'{seen_at_all(r):.0%} of the time' for r in results if r['noticed'] and r['plays']]
         details = [f'nothing noticed: {n}' for n in missed] + [f'could not be tried: {n}' for n in broken] + unproven + by_chance
+        self.explained = [f'{r["name"]}: {reasons[r["name"]]}' for r in silent if r['plays'] and r['name'] in reasons]
+        if len(self.explained) != len(unproven):
+            self.explained = []
         raise Outcome(FAIL if missed else NOT_TESTED if broken or not results else NOT_PROVEN if unproven else PASS, note, details)
 
     def play_mistakes(self, plan, rows):
@@ -526,22 +551,26 @@ class Mod:
         return results
 
     def facts(self):
-        """Every number of every block, item and recipe in both games."""
+        """Every number of every block, item and recipe in both games, and every text."""
         out = self.out / 'facts'
         code, text = self.call('python3', TWIN / 'facts.py', self.id, '--setup', self.setup(), '--package', self.package,
-                               '--out', out, '--known', self.scripts / 'facts.toml')
+                               '--out', out, '--known', self.scripts / 'facts.toml', *self.allowing())
         if code == 3:
-            raise Outcome(SKIPPED, 'the original has no blocks, items or recipes')
+            raise Outcome(SKIPPED, 'the original has no blocks, items, recipes or texts')
         if not (out / 'facts.json').exists():
             raise Outcome(NOT_TESTED, 'nothing to compare', tail(text, 6))
         said = json.loads((out / 'facts.json').read_text())
+        self.different = said['listed']
         note = ', '.join(f'{n} {kind}s' for kind, n in said['compared'].items() if n) + ' compared'
         if said['known']:
-            note += f', {sum(said["known"].values())} differ for a known reason'
+            note += f', {sum(said["known"].values())} differ as decided'
+        if said['texts_of_other_mods']:
+            note += f'. {said["texts_of_other_mods"]} names of things that only exist with other mods are not compared'
         if code == 0 and said['only_there']:
             note += f'. {len(said["only_there"])} recipes are only seen to be there, not what is in them'
         gone = [f'written down as different, but it is the same now: {k["fact"]} of {k["ids"]}' for k in said['known_but_gone']]
-        raise Outcome({0: PASS, 1: FAIL}.get(code, NOT_TESTED), note, [*said['different'][:20], *gone])
+        undecided = [f'{one["what"]} of {one["where"]}: {one["why"]}' for one in said['listed'] if not one['decision'] and 'No decision' in one['why']]
+        raise Outcome({0: PASS, 1: FAIL}.get(code, NOT_TESTED), note, [*undecided, *said['different'][:20], *gone])
 
     def speed(self, only=()):
         """The same scenes in both games, without the mod and with it. The table belongs in the mod's papers."""
@@ -550,10 +579,11 @@ class Mod:
             raise Outcome(NOT_TESTED, f'nobody wrote {script.relative_to(REPO)}')
         if nothing := tomllib.loads(script.read_text()).get('nothing'):
             raise Outcome(SKIPPED, nothing)
+        own = only or [scene for scene in scenes(script) if self.pieces is None or f'speed/{scene}' in self.pieces]
         out, setup = self.out / ('speed' if not only else f'speed-{len(list(self.out.glob("speed*")))}'), self.setup()
         code, text = self.call('python3', TWIN / 'speed.py', script, '--setup', setup, '--out', out, '--mod', self.id,
                                '--reader', self.hz / 'perf/horizon-perf', *(['--idle', self.idle_game()] if self.native else []),
-                               *(part for scene in only for part in ('--only', scene)))
+                               *(part for scene in own for part in ('--only', scene)))
         if not (out / 'speed.json').exists():
             raise Outcome(NOT_TESTED, 'nothing could be measured', tail(text, 6))
         rows = json.loads((out / 'speed.json').read_text())
@@ -617,6 +647,8 @@ class Mod:
                 raise Outcome(NOT_TESTED, note, end.details)
             wrong = {name: s['different'] for name, s in said.items() if s['different']}
             alone = played('old-only', before / name, wrong)[1] if wrong else {}
+            before_too = {case for s in alone.values() for case in s['different']}
+            self.different = [one for one in self.different or [] if one['decision'] or 'compared' in one or one['where'] not in before_too]
             left = [f'{script}: different: {case}' for script, cases in wrong.items() for case in cases
                     if case not in alone.get(script, {'different': ()})['different']]
             theirs = sum(map(len, wrong.values())) - len(left)
@@ -639,7 +671,7 @@ CHECKS = {
     'delivered': ('the file handed over', Mod.delivered, True),
     'launcher': ("the launcher's build", Mod.launcher, True),
     'starts': ('starts, stops, starts again', Mod.starts, False),
-    'facts': ('facts of blocks, items, recipes', Mod.facts, False),
+    'facts': ('facts of blocks, items, recipes, texts', Mod.facts, False),
     'twin': ('same as Java, tick by tick', Mod.same_as_java, False),
     'parallel': ('same as Java, parallel_tick', Mod.parallel, False),
     'regions': ('same as Java, many regions', Mod.regions, False),
@@ -738,7 +770,7 @@ def check(name, env, chosen, out, pieces=None):
         if key not in chosen:
             results.append({'check': key, 'name': title, 'status': SKIPPED, 'note': 'not asked for', 'details': [], 'took': 0})
             continue
-        mod.log, begin = out / f'{key}.log', time.time()
+        mod.log, begin, mod.different = out / f'{key}.log', time.time(), None
         mod.log.touch()
         print(f'{datetime.datetime.now():%H:%M:%S} {mod.id}: {title}', file=sys.stderr, flush=True)
         try:
@@ -756,7 +788,9 @@ def check(name, env, chosen, out, pieces=None):
         tidy(out)  # now, because the worlds of one mod's checks together fill a small disk
         mod.done[key] = end.status
         results.append({'check': key, 'name': title, 'status': end.status, 'note': end.note, 'details': end.details,
-                        **({'proved': mod.proved, 'relied': {name: proof['key'] for name, proof in mod.relied.items()}} if key == 'mistakes' else {}),
+                        **({} if mod.different is None else {'different': mod.different}),
+                        **({'proved': mod.proved, 'relied': {name: proof['key'] for name, proof in mod.relied.items()},
+                            **({'explained': mod.explained} if end.status == NOT_PROVEN and mod.explained else {})} if key == 'mistakes' else {}),
                         'took': round(time.time() - begin, 1), **({} if pieces is None else {'pieces': [p for p in pieces if p.partition('/')[0] == key]})})
     return f'{mod.title} {mod.version}', mod.version, results
 
@@ -777,14 +811,20 @@ def conclusion(results):
     names = {s: [r['name'] for r in results if r['status'] == s and r['note'] != 'not asked for'] for s in (PASS, FAIL, NOT_PROVEN, NOT_TESTED)}
     left = sum(r['note'] == 'not asked for' for r in results)
     parts = [f'{len(names[PASS])} passed']
-    for status, words in ((FAIL, 'FAILED'), (NOT_PROVEN, 'NOT PROVEN'), (NOT_TESTED, 'NOT TESTED')):
+    reason = ' (the reason is written down)' if all(map(explained, (r for r in results if r['status'] == NOT_PROVEN))) else ''
+    for status, words in ((FAIL, 'FAILED'), (NOT_PROVEN, f'NOT PROVEN{reason}'), (NOT_TESTED, 'NOT TESTED')):
         if names[status]:
             parts.append(f'{len(names[status])} {words}: {", ".join(names[status])}')
     return '. '.join([*parts, *([f'{left} left out on purpose'] if left else [])]) + '.'
 
 
+def explained(result):
+    """Whether everything that isn't proven has a written reason. Then it doesn't hold the mod up."""
+    return bool(result.get('explained'))
+
+
 def code(results):
-    found = {r['status'] for r in results}
+    found = {r['status'] for r in results if not (r['status'] == NOT_PROVEN and explained(r))}
     return 1 if FAIL in found else 2 if {NOT_TESTED, NOT_PROVEN} & found or PASS not in found else 0
 
 
@@ -809,6 +849,11 @@ def worlds(script, mode):
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
 
 
+def scenes(script):
+    """Every size of every scene in a mod's speed.toml. Each has servers of its own."""
+    return [f'{scene["name"]} x{copies}' for scene in tomllib.loads(script.read_text()).get('scene', ()) for copies in scene['copies']] if script.exists() else []
+
+
 def every_piece(mod, relied=None):
     """Everything a full run of this mod does, in the smallest pieces that several computers can divide. The piece
     `mistakes` is all planted mistakes with an old proof together: `relied`, or those that have one now."""
@@ -817,6 +862,8 @@ def every_piece(mod, relied=None):
         if key == 'mistakes' and (rows := mod.planted()):
             found += [key] if relied else []
             found += [f'mistakes/{row["name"]}' for row in rows if row['name'] not in relied]
+        elif key == 'speed' and (sizes := scenes(mod.scripts / 'speed.toml')):
+            found += [f'speed/{size}' for size in sizes]
         elif key in WAYS and (scripts := mod.scripts_there()):
             found += [f'{key}/{script.stem}:{world}' for script in scripts for world in worlds(script, key)]
         else:

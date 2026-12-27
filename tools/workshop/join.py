@@ -41,12 +41,19 @@ def joined(key, title, rows, expected):
     main = [r for r in rows if r.get('pieces', expected)]
     said = {**worst, 'took': max(r['took'] for r in rows), 'details': list(dict.fromkeys(d for r in rows for d in r['details'])),
             'note': '; '.join(dict.fromkeys(r['note'] for r in main if r['note']))}
+    if any('different' in r for r in rows):
+        every = [one for r in rows for one in r.get('different', ())]
+        said['different'] = [one for i, one in enumerate(every) if one not in every[:i]]
+    whys = [r.get('explained') for r in rows if r['status'] == NOT_PROVEN]
+    said.pop('explained', None)
     missing, twice = [p for p in expected if not done[p]], [p for p in expected if done[p] > 1]
     told = [f'{len(expected) - len(missing) - len(twice)} of {len(expected)} pieces done exactly once'] if len(expected) > 1 or missing or twice else []
     said['note'] = '. '.join([*told, *([said['note']] if said['note'] else [])])
     said['details'] += [f'no answer: {p}' for p in missing] + [f'done {done[p]} times: {p}' for p in twice]
     if (missing or twice) and said['status'] != FAIL:
         said['status'] = NOT_TESTED
+    if said['status'] == NOT_PROVEN and all(whys):
+        said['explained'] = [why for part in whys for why in part]
     return said
 
 
