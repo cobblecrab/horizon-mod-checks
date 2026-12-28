@@ -31,8 +31,6 @@ The codes match the rows in `PORT.md`.
 - (B16) The recipe viewer doesn't list the sticks as places to craft.
 - (B25) In Controls, the key is listed under the mod's name. In the original it is among the game's own keys, under
   Inventory.
-- (B26) With `storeItems` written in quotes, such as `"false"`, the original loses what is in the grid when the crafting
-  table closes. Here the word is read.
 - (B27) With `[regions]` on, being teleported far away closes an open menu, as it does a chest. In the original it stays
   open.
 

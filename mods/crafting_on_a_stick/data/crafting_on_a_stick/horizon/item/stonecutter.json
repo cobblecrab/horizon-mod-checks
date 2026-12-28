@@ -5,17 +5,7 @@
     "!minecraft:cooking_fuel": {},
     "minecraft:item_model": "crafting_on_a_stick:stonecutter",
     "minecraft:item_name": {
-      "translate": "item.crafting_on_a_stick.stonecutter",
-      "with": [
-        {
-          "translate": "item.crafting_on_a_stick.template",
-          "with": [
-            {
-              "translate": "block.minecraft.stonecutter"
-            }
-          ]
-        }
-      ]
+      "translate": "item.crafting_on_a_stick.stonecutter"
     }
   }
 }

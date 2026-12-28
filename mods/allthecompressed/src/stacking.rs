@@ -31,7 +31,7 @@ fn picture(bytes: &[u8]) -> Result<Picture, String> {
     let rgba = match info.color_type {
         png::ColorType::Rgba => pixels,
         png::ColorType::GrayscaleAlpha => {
-            pixels.chunks_exact(2).flat_map(|p| [p[0], p[0], p[0], p[1]]).collect()
+            pixels.as_chunks::<2>().0.iter().flat_map(|p| [p[0], p[0], p[0], p[1]]).collect()
         }
         other => return Err(format!("unexpected colours {other:?}")),
     };
@@ -70,9 +70,8 @@ fn stack(resources: &dyn ResourceReader, files: [(&str, Vec<u8>); 2]) -> Result<
     if (base.width, base.height) != (overlay.width, overlay.height) {
         return Err("Input textures have mismatched sizes".into());
     }
-    for (below, above) in base.rgba.chunks_exact_mut(4).zip(overlay.rgba.chunks_exact(4)) {
-        let mixed = over([below[0], below[1], below[2], below[3]], [above[0], above[1], above[2], above[3]]);
-        below.copy_from_slice(&mixed);
+    for (below, above) in base.rgba.as_chunks_mut::<4>().0.iter_mut().zip(overlay.rgba.as_chunks::<4>().0) {
+        *below = over(*below, *above);
     }
     Ok(base)
 }

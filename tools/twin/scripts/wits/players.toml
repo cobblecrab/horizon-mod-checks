@@ -17,6 +17,8 @@ properties = { level-type = "minecraft:normal", generate-structures = "true" }
 name = "operators"
 properties = { level-type = "minecraft:normal", generate-structures = "true", broadcast-rcon-to-ops = "true" }
 
+# With regions on, Horizon hands a player who is teleported to another region over a tick later. Asked in that tick, the
+# game's own commands and /wits both answer about the old place, so these two wait a second after each teleport.
 [[case]]
 world = "land"
 name = "in a village, over it and beside it"
@@ -28,10 +30,10 @@ watch = ['heard Anna']
 expect_text = ["minecraft:village_plains", "copy_to_clipboard", "There's no structures at your location."]
 step = [
   { at = 1, do = ['!Anna say wits'] },
-  { at = 2, do = ['tp @@Anna@@ -496.5 300 576.5', '!Anna say wits'] },
-  { at = 3, do = ['tp @@Anna@@ -466.01 70.9 552.99', '!Anna say wits'] },
-  { at = 4, do = ['tp @@Anna@@ -300 70 576', '!Anna say wits'] },
-  { at = 5, do = ['tp @@Anna@@ -492 0 -1712', '!Anna say wits'] },
+  { at = 2, do = ['tp @@Anna@@ -496.5 300 576.5', '!wait 1', '!Anna say wits'] },
+  { at = 3, do = ['tp @@Anna@@ -466.01 70.9 552.99', '!wait 1', '!Anna say wits'] },
+  { at = 4, do = ['tp @@Anna@@ -300 70 576', '!wait 1', '!Anna say wits'] },
+  { at = 5, do = ['tp @@Anna@@ -492 0 -1712', '!wait 1', '!Anna say wits'] },
 ]
 
 [[case]]
@@ -44,13 +46,13 @@ ticks = 9
 watch = ['heard Anna']
 expect_text = ["minecraft:mineshaft", "minecraft:fortress", "minecraft:end_city"]
 step = [
-  { at = 1, do = ['tp @@Anna@@ -32 10 -4', '!Anna say wits'] },
-  { at = 2, do = ['tp @@Anna@@ 16 10 20', '!Anna say wits'] },
-  { at = 3, do = ['tp @@Anna@@ 40 -20 -28', '!Anna say wits'] },
-  { at = 4, do = ['execute in minecraft:the_nether run tp @@Anna@@ 64 65 264', '!Anna say wits'] },
-  { at = 5, do = ['execute in minecraft:the_nether run tp @@Anna@@ 96 65 296', '!Anna say wits'] },
-  { at = 6, do = ['execute in minecraft:the_end run tp @@Anna@@ -1224 80 -304', '!Anna say wits'] },
-  { at = 7, do = ['execute in minecraft:the_end run tp @@Anna@@ -1188 80 -268', '!Anna say wits'] },
+  { at = 1, do = ['tp @@Anna@@ -32 10 -4', '!wait 1', '!Anna say wits'] },
+  { at = 2, do = ['tp @@Anna@@ 16 10 20', '!wait 1', '!Anna say wits'] },
+  { at = 3, do = ['tp @@Anna@@ 40 -20 -28', '!wait 1', '!Anna say wits'] },
+  { at = 4, do = ['execute in minecraft:the_nether run tp @@Anna@@ 64 65 264', '!wait 1', '!Anna say wits'] },
+  { at = 5, do = ['execute in minecraft:the_nether run tp @@Anna@@ 96 65 296', '!wait 1', '!Anna say wits'] },
+  { at = 6, do = ['execute in minecraft:the_end run tp @@Anna@@ -1224 80 -304', '!wait 1', '!Anna say wits'] },
+  { at = 7, do = ['execute in minecraft:the_end run tp @@Anna@@ -1188 80 -268', '!wait 1', '!Anna say wits'] },
 ]
 
 [[case]]

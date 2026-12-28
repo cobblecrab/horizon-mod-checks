@@ -49,6 +49,8 @@ def case(name, do, watch, text, ticks=1, read=None, **more):
         lines.append(f"read = {read}")
     for key, values in [("do", do), ("watch", watch), ("expect_text", text)]:
         lines += [f"{key} = [", *(f"  {json.dumps(v)}," for v in values), "]"]
+    if "not_with" in more:
+        lines.append("not_with = { " + ", ".join(f"{how} = {json.dumps(why)}" for how, why in more["not_with"].items()) + " }")
     if "before" in more:
         lines.append(f"before = {json.dumps(more['before'])}")
     for step in more.get("step", []):
@@ -99,21 +101,23 @@ def alone(things, of):
          [shows(x, 1, z, f"minecraft:note_block[instrument={i}]") for i in instruments for _, (x, z) in things],
          ["Test passed", "Test failed"], ticks=2, read=[2])
 
-    # Something stuck in a block loses health, except in glass.
+    # Something stuck in a block loses health and dies, except in glass. All that will die is dead long before the end, so a
+    # running clock changes nothing.
     case(f"stuck inside{of}", [c for b, (x, z) in things for c in (
              f"setblock {at(x, 0, z)} {ID}:{b}",
              f"summon pig {at(x, 0, z)} {{NoAI:1b,NoGravity:1b,Silent:1b,Tags:[\"p{x + 50}_{z + 50}\"]}}")],
-         [f"command execute as @e[tag=p{x + 50}_{z + 50}] run data get entity @s Health" for _, (x, z) in things],
-         ["entity data: 10.0f", "entity data: 4.0f"], ticks=60, read=[60])
+         [w for _, (x, z) in things for w in (f"command execute as @e[tag=p{x + 50}_{z + 50}] run data get entity @s Health",
+                                              f"command execute if entity @e[tag=p{x + 50}_{z + 50}]")],
+         ["Test failed"] if of else ["entity data: 10.0f", "Test passed", "Test failed"], ticks=140, read=[60, 140])
 
-    # Water on top stays on top, and runs down beside it.
+    # Water on top stays on top, and runs down beside it. At the end it has run everywhere.
     case(f"water runs around{of}", place + [f"setblock {at(x, 1, z)} minecraft:water" for _, (x, z) in things],
          [shows(x + a, y, z, b) for _, (x, z) in things for a, y, b in
           [(0, 1, "minecraft:water[level=0]"), (1, 1, "minecraft:water"), (1, 0, "minecraft:water"), (2, 0, "minecraft:water")]]
          + [shows(x, 0, z, f"{ID}:{b}") for b, (x, z) in things],
-         ["Test passed", "Test failed"], ticks=40, read=[10, 20, 40])
+         ["Test passed"], ticks=120, read=[10, 20, 40, 120])
     case(f"water does not run in{of}", [c for b, (x, z) in things for c in (
-             f"fill {at(x, 0, z)} {at(x + 2, 1, z)} minecraft:barrier",
+             f"fill {at(x - 1, 0, z - 1)} {at(x + 3, 1, z + 1)} minecraft:barrier",  # closed, so water can't go round it
              f"setblock {at(x + 1, 0, z)} {ID}:{b}", f"setblock {at(x + 2, 0, z)} minecraft:air",
              f"setblock {at(x, 0, z)} minecraft:water")],
          [shows(x + 1, 0, z, f"{ID}:{b}") for b, (x, z) in things] + [shows(x + 2, 0, z, "minecraft:water") for _, (x, z) in things],
@@ -132,7 +136,8 @@ def alone(things, of):
 alone(spots(ONCE, 4), "")
 alone(spots(OTHERS, 4), ", other mods' blocks")
 
-# In a furnace: how long each burns, and that everything else doesn't.
+# In a furnace: how long each burns, and that everything else doesn't. A fire is read at another moment in each game when the
+# clock runs, so there only what stays is asked: how long it burns, and what it made.
 for oven in ["furnace", "blast_furnace", "smoker"]:
     meat = "minecraft:raw_iron" if oven == "blast_furnace" else "minecraft:beef"
     fuel = spots([f for f in ONCE if f not in FUELS] + FUELS + OTHERS[:1] if oven == "furnace" else FUELS, 4)
@@ -143,7 +148,13 @@ for oven in ["furnace", "blast_furnace", "smoker"]:
          [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in fuel]
          + [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel
             for what in ("lit_time_remaining", "lit_total_time", "cooking_time_spent", "Items")],
-         ["Test passed", "Test failed"], ticks=250, read=[2, 50, 101, 150, 201, 250])
+         ["Test passed", "Test failed"], ticks=250, read=[2, 50, 101, 150, 201, 250],
+         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")})
+    case(f"how long each burns in a {oven.replace('_', ' ')}", [c for f, (x, z) in fuel for c in (
+             f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat}",
+             f"item replace block {at(x, 0, z)} container.1 with {ID}:{f}")],
+         [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel for what in ("lit_total_time", "Items")],
+         ["minecraft:iron_ingot" if oven == "blast_furnace" else "minecraft:cooked_beef"], ticks=230, read=[3, 230])
 
 # Nine become one, and one becomes nine, in a crafter.
 for tier in (1, 2, 9):
@@ -178,7 +189,8 @@ for thing, more in [("pig", 'Silent:1b,attributes:[{id:"minecraft:movement_speed
     case(f"{thing.replace('_', ' ')} sliding over it", [c for b, z in slides for c in (
              f"fill {at(-10, 0, z)} {at(10, 0, z)} {b}",
              f"summon {thing} {at(-9, 1, z)} {{{more}Tags:[\"s{z + 50}\"],Motion:[1.5d,0.0d,0.0d]}}")],
-         [f"command execute as @e[tag=s{z + 50}] run data get entity @s {what}" for _, z in slides for what in ("Pos", "Motion")],
+         [f"command execute as @e[tag=s{z + 50}] run data get entity @s {what}" for _, z in slides for what in
+          ("Pos", *(f"Motion[{way}] 10000" for way in range(3)))],  # Java's boat keeps a speed of 1e-207, which is standing still
          ["entity data"], ticks=30)
 
 def beside(things, of):

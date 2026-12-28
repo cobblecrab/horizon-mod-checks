@@ -45,10 +45,11 @@ impl Layout {
 }
 
 /// Region threads read this while the config loader may be writing it.
-static STORE: RwLock<bool> = RwLock::new(true);
+static STORE: RwLock<Option<bool>> = RwLock::new(Some(true));
 static LAYOUT: RwLock<Layout> = RwLock::new(Layout::Round);
 
-pub fn store_items() -> bool {
+/// `None` when it is written in quotes: the original lets that through as right, and fails when it wants to know.
+pub fn store_items() -> Option<bool> {
     *STORE.read().unwrap_or_else(|e| e.into_inner())
 }
 
@@ -74,14 +75,16 @@ pub fn load_client(text: &str) -> Checked {
     checked
 }
 
-fn parse_store_items(text: &str) -> (bool, Checked) {
-    // The original also lets a word in quotes through, but then its game can't use it.
-    let switch = |value: &Value| {
-        let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
-        value.as_bool().or_else(word)
+fn parse_store_items(text: &str) -> (Option<bool>, Checked) {
+    let quoted = |value: &Value| {
+        value.as_str().is_some_and(|word| word.to_ascii_lowercase().parse::<bool>().is_ok())
     };
-    let checked = check(COMMON_TEXT, text, |_, value| right_if(switch(value).is_some()));
-    (checked.get(STORE_ITEMS).and_then(switch).unwrap_or(true), checked)
+    let checked = check(COMMON_TEXT, text, |_, value| right_if(value.is_bool() || quoted(value)));
+    let store_items = match checked.get(STORE_ITEMS) {
+        Some(value) if quoted(value) => None,
+        value => Some(value.and_then(Value::as_bool).unwrap_or(true)),
+    };
+    (store_items, checked)
 }
 
 /// Any word is right for the file. In any case of letters, and an unknown one is the round wheel,
@@ -114,18 +117,22 @@ mod tests {
     #[test]
     fn the_default_files_hold_the_originals_defaults() {
         let (store_items, checked) = parse_store_items(COMMON_TEXT);
-        assert!(store_items && checked.right);
+        assert!(store_items == Some(true) && checked.right);
         let (layout, checked) = parse_layout(CLIENT_TEXT);
         assert!(layout == Layout::Round && checked.right);
     }
 
     #[test]
     fn values_are_read_and_unusable_ones_are_the_default() {
-        assert!(!parse_store_items("storeItems = false # off").0);
+        assert_eq!(parse_store_items("storeItems = false # off").0, Some(false));
+        for (quoted, read) in [("False", None), ("true", None), ("no", Some(true))] {
+            let (store_items, checked) = parse_store_items(&format!("storeItems = \"{quoted}\""));
+            assert_eq!((store_items, checked.text == COMMON_TEXT), (read, read.is_some()), "{quoted}");
+        }
         let (store_items, checked) = parse_store_items("storeItems = 3");
-        assert!(store_items && !checked.right);
+        assert!(store_items == Some(true) && !checked.right);
         assert_eq!(checked.text, COMMON_TEXT);
-        assert!(parse_store_items("").0);
+        assert_eq!(parse_store_items("").0, Some(true));
         for (text, layout) in [
             ("wheelType = \"LIST\"", Layout::List),
             ("wheelType = \"square\"", Layout::Round),

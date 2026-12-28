@@ -100,17 +100,24 @@ impl Folder for OwnFolder<'_> {
 }
 
 /// A config was read or read again. Every mod hears of every mod's, so this looks whose it is.
-fn loaded(host: HostSide, config: &mod_api::ConfigFile) {
+fn loaded(host: HostSide, config: &mod_api::ConfigFile, starting: bool) {
     if config.mod_id != MOD_ID {
         return;
     }
-    match host {
+    let unreadable = match host {
         HostSide::Server(host) => {
             take_over(config, host.config_files(), |key| host.setting(MOD_ID, key))
         }
         HostSide::Client(host) => {
             take_over(config, host.config_files(), |key| host.setting(MOD_ID, key))
         }
+    };
+    // The original reads the radius, then fails with a ClassCastException. That stops a game that is starting. In one
+    // that runs it only gets into the log, and what `checkY` said before goes on counting.
+    if unreadable {
+        let told = format!("[{MOD_ID}] checkY in {FILE} is written in quotes, which the mod can't read. Take the quotes away.");
+        assert!(!starting, "{told}");
+        eprintln!("{told}");
     }
 }
 
@@ -120,7 +127,7 @@ fn take_over(
     config: &mod_api::ConfigFile,
     files: &dyn mod_api::ConfigFiles,
     kept: impl Fn(&str) -> Option<String>,
-) {
+) -> bool {
     let shared = Shared { mod_id: MOD_ID, files };
     let own = own_copy();
     let own = own.as_deref().map(OwnFolder);
@@ -130,10 +137,15 @@ fn take_over(
     if page::save_changes(&shared, kept, &shared) && own.is_none() {
         text = page::read(&shared, FILE).unwrap_or(text);
     }
-    let (settings, checked) = settings::parse(&text);
+    let (mut settings, checked) = settings::parse(&text);
+    let unreadable = settings::unreadable(&checked);
+    if unreadable {
+        settings.check_y = settings::get().check_y;
+    }
     settings::set(settings);
     page::settings_read();
     config_file::put_right(folder, MOD_ID, FILE, &text, &checked);
+    unreadable
 }
 
 #[mod_api::horizon_mod]
@@ -189,11 +201,11 @@ impl Hooks for Mod {
     }
 
     fn config_loading(&self, host: HostSide, event: &mut mod_api::ConfigLoadingEvent<'_>) {
-        loaded(host, event.config);
+        loaded(host, event.config, true);
     }
 
     fn config_reloading(&self, host: HostSide, event: &mut mod_api::ConfigReloadingEvent<'_>) {
-        loaded(host, event.config);
+        loaded(host, event.config, false);
     }
 }
 
@@ -240,7 +252,7 @@ mod tests {
         use mod_api::__private::{ModPhase, PhaseOwner, contain_phase_refusals};
         let _alone = settings::tests::alone();
         settings::set(settings::Settings::DEFAULT);
-        let load = |mod_id: &str, text: &str| {
+        let read = |mod_id: &str, text: &str, starting: bool| {
             let config = mod_api::ConfigFile::from(mod_api::__private::built::ConfigFile {
                 mod_id: mod_id.to_owned(),
                 kind: mod_api::ConfigKind::Server,
@@ -248,15 +260,20 @@ mod tests {
                 text: text.to_owned(),
             });
             let refused =
-                contain_phase_refusals(|| loaded(HostSide::Server(&mut StartingHost), &config));
+                contain_phase_refusals(|| loaded(HostSide::Server(&mut StartingHost), &config, starting));
             assert!(refused.is_ok(), "{refused:?}");
             let now = settings::get();
             (now.radius, now.check_y)
         };
+        let load = |mod_id: &str, text: &str| read(mod_id, text, true);
         let _phase = PhaseOwner::scope(ModPhase::Config);
         assert_eq!(load(MOD_ID, "radius = 0.5\ncheckY = false\n"), (0.5, false));
         assert_eq!(load("another_mod", "radius = 90.0"), (0.5, false));
         assert_eq!(load(MOD_ID, settings::DEFAULT_TEXT), (2.0, true));
+        // In quotes: the radius counts, checkY stays as it was, and a game that starts stops.
+        let quoted = "radius = 3.0\ncheckY = \"false\"\n";
+        assert_eq!(read(MOD_ID, quoted, false), (3.0, true));
+        assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load(MOD_ID, quoted))).is_err());
     }
 
     /// Answers the two reads allowed while configs load. Anything else goes to the game's check.

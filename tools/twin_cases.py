@@ -10,6 +10,10 @@ def spots(things, step, low=-20, high=22):
     return list(zip(things, places))
 
 
+def table(values):
+    return "{ " + ", ".join(f"{key} = {json.dumps(value)}" for key, value in values.items()) + " }"
+
+
 def at(x, y, z):
     return " ".join("~" + (str(v) if v else "") for v in (x, y, z))
 
@@ -38,7 +42,7 @@ class Script:
         for key, values in [("do", do), ("watch", watch), ("expect_text", text)]:
             lines += [f"{key} = [", *(f"  {json.dumps(v)}," for v in values), "]"]
         for key, value in more.items():
-            lines.append(f"{key} = {json.dumps(value)}")
+            lines.append(f"{key} = {table(value) if isinstance(value, dict) else json.dumps(value)}")
         for step in steps:
             lines += ["[[case.step]]", f"at = {step['at']}", f"do = {json.dumps(step['do'])}"]
         self.cases.append("\n".join(lines))

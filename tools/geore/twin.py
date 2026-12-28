@@ -37,8 +37,16 @@ ASKED = {**{f"light_{n}": {"light": {"light": n}} for n in (0, 1, 3, 4)},
          **{name: {"block": {"blocks": tag}} for name, tag in CARRY.items()}}
 
 
-def asks(x, y, z, name):
-    return f"command execute positioned {at(x, y, z)} if predicate twin:{name}"
+def asking_block(x, y, z, names, over):
+    """Asks each question about a place again and again, from command blocks `over` it: with regions on, Horizon's console
+    can't ask them about ground that belongs to a region. The commands that make them, and what shows the answers."""
+    blocks = [(dx, name) for dx, name in zip((-1, 0, 1, 2), names, strict=False)]
+    return [f"setblock {at(x + dx, y + over, z)} minecraft:repeating_command_block{{auto:1b,Command:"
+            f"\"execute positioned {at(-dx, -over, 0)} if predicate twin:{name}\"}}" for dx, name in blocks], [
+            f"command data get block {at(x + dx, y + over, z)} SuccessCount" for dx, name in blocks]
+
+
+ANSWERED = {True: "block data: 1\"", False: "block data: 0\""}
 
 
 def asking(game):
@@ -140,19 +148,21 @@ case("their block is taken away", [c for (kind, side), (x, z) in hung for c in (
          f"setblock {at(x, 4, z)} {of(KINDS[0], 'gold')}",
          f"setblock {at(*(p + q for p, q in zip((x, 4, z), SIDES[side])))} {of(kind, 'gold')}[facing={side}]")],
      [shows(*(p + q for p, q in zip((x, 4, z), SIDES[side])), of(kind, "gold")) for (kind, side), (x, z) in hung] + ["items all"],
-     EITHER, ticks=8, read=[1, 8],
+     ["Test failed"], ticks=8, read=[1, 8],
      step=[{"at": 2, "do": [f"setblock {at(x, 4, z)} minecraft:air" for _, (x, z) in hung]}])
 
 # Light: each bud shines in the dark, and the tinted glass lets nothing through.
 dark = spots([(k, o) for k in KINDS for o in ("coal", "ruby", "vibranium")], 6)
+lights = [asking_block(x, 2, z, [f"light_{n}" for n in (0, 1, 3, 4)], 3) for _, (x, z) in dark]
 case("how brightly each shines", [c for (kind, ore), (x, z) in dark for c in (
          f"fill {at(x - 1, 0, z - 1)} {at(x + 1, 3, z + 1)} minecraft:stone", f"setblock {at(x, 2, z)} minecraft:air",
-         f"setblock {at(x, 1, z)} {of(kind, ore)}")],
-     [asks(x, 2, z, f"light_{n}") for _, (x, z) in dark for n in (0, 1, 3, 4)], EITHER, ticks=20, read=[20])
+         f"setblock {at(x, 1, z)} {of(kind, ore)}")] + [c for do, _ in lights for c in do],
+     [w for _, watch in lights for w in watch], [*ANSWERED.values()], ticks=20, read=[20])
+lights = [asking_block(x, 3, z, ["light_0"], 3) for _, (x, z) in spots(ORES, 6)]
 case("tinted glass keeps light out", [c for ore, (x, z) in spots(ORES, 6) for c in (
          f"fill {at(x - 1, 0, z - 1)} {at(x + 1, 4, z + 1)} minecraft:stone", f"setblock {at(x, 3, z)} minecraft:air",
-         f"setblock {at(x, 2, z)} {of(KINDS[6], ore)}", f"setblock {at(x, 1, z)} minecraft:glowstone")],
-     [asks(x, 3, z, "light_0") for _, (x, z) in spots(ORES, 6)], ["Test passed"], ticks=20, read=[20])
+         f"setblock {at(x, 2, z)} {of(KINDS[6], ore)}", f"setblock {at(x, 1, z)} minecraft:glowstone")]
+     + [c for do, _ in lights for c in do], [w for _, watch in lights for w in watch], [ANSWERED[True]], ticks=20, read=[20])
 
 # Pistons break budding blocks, unless the setting makes them stay.
 for kind, name in [("flat", "pushed by a piston"), ("settings", "pushed by a piston, budding blocks set to stay")]:
@@ -162,10 +172,11 @@ for kind, name in [("flat", "pushed by a piston"), ("settings", "pushed by a pis
              f"setblock {at(x, 1, z)} minecraft:redstone_block")],
          [shows(x + a, 0, z, b) for b, (x, z) in pushed for a in (1, 2)] + ["items all"], EITHER, ticks=20, read=[8, 20], kind=kind,
          step=[{"at": 9, "do": [f"setblock {at(x, 1, z)} minecraft:air" for _, (x, z) in pushed]}])
-for kind, name, text in [("flat", "who may carry budding blocks off", ["Test passed"]),
-                         ("settings", "who may carry budding blocks off, set to anyone", EITHER)]:
-    case(name, [f"setblock {at(x, 0, z)} {of(KINDS[1], ore)}" for ore, (x, z) in places],
-         [asks(x, 0, z, tag) for tag in CARRY for _, (x, z) in places], text, kind=kind)
+for kind, name, text in [("flat", "who may carry budding blocks off", [ANSWERED[True]]),
+                         ("settings", "who may carry budding blocks off, set to anyone", [*ANSWERED.values()])]:
+    carried = [asking_block(x, 0, z, CARRY, 2) for _, (x, z) in places]
+    case(name, [f"setblock {at(x, 0, z)} {of(KINDS[1], ore)}" for ore, (x, z) in places] + [c for do, _ in carried for c in do],
+         [w for _, watch in carried for w in watch], text, ticks=4, read=[4], kind=kind)
 
 # Everything a crafting table makes, in a crafter.
 crafts = {name: r for name, r in recipes.items() if "crafting" in r["type"]}
@@ -187,25 +198,28 @@ for part, start in enumerate(range(0, len(names), 60), 1):
          [f"block {at(x, 1, z)}" for _, (x, z) in row] + [f"block {at(x, 0, z)}" for _, (x, z) in row], [f"{ID}:", "minecraft:"], ticks=12, read=[12],
          step=[{"at": 2, "do": [f"setblock {at(x + 1, 0, z)} minecraft:redstone_block" for _, (x, z) in row]}])
 
+MELTS = {"furnace": "smelting", "blast_furnace": "blasting"}
 # Every shard in every oven: with nothing in the tags, with other mods' items in them, and with those added later.
 for kind, name in [("flat", "in a {} without other mods"), ("tags", "in a {} with other mods' metals"),
                    ("late_tags", "in a {} with other mods' metals added while playing")]:
     for oven in ["furnace", "blast_furnace", "smoker"]:
-        # Since 26.4 a blast furnace only knows how long it takes once it burns: until then it says 200, for iron ore too.
-        first = 4 if oven == "blast_furnace" else 2
-        do = [c for ore, (x, z) in spots(ORES, 6) for c in (
-            f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {ID}:{ore}_shard 3",
-            f"item replace block {at(x, 0, z)} container.1 with minecraft:charcoal")]
-        case(name.format(oven.replace("_", " ")), do,
+        # One shard, and planks that burn out right after it: with the clock running nobody can read both games at the same
+        # moment, so by then everything has to stand still. The shard goes in a tick after the oven is there: since 26.4 a
+        # blast furnace says 200 ticks until it burns, for the game's own iron ore too, so there is no reading before that.
+        full = [c for ore, (x, z) in spots(ORES, 6) for c in (
+            f"item replace block {at(x, 0, z)} container.0 with {ID}:{ore}_shard",
+            f"item replace block {at(x, 0, z)} container.1 with minecraft:oak_planks")]
+        case(name.format(oven.replace("_", " ")), [f"setblock {at(x, 0, z)} minecraft:{oven}" for _, (x, z) in spots(ORES, 6)],
              [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in spots(ORES, 6)]
              + [f"block {at(x, 0, z)}" for _, (x, z) in spots(ORES, 6)],
-             ["Test failed"] if oven == "smoker" else EITHER, ticks=210, read=[first, 99, 101, 199, 201, 210], kind=kind,
+             ["Test failed", *([f"{ID}:copper_ingot_from_{MELTS[oven]}_copper_shard"] if oven in MELTS else [])], ticks=320, read=[4, 99, 101, 103, 199, 201, 203, 320], kind=kind,
+             step=[{"at": 1, "do": full}],
              before=['!files metals', 'datapack enable "file/metals"', "reload", "!wait 4"] if kind == "late_tags" else [])
 
     # Whoever picks up a shard learns what it can be made into, when it can be.
     case(name.format("recipe book"), ["advancement revoke @@Anna@@ everything"], [
         f"command execute if entity @a[advancements={{geore:recipes/misc/{n}=true}}]" for n in unlocks],
-         EITHER, ticks=8, read=[1, 8], kind=kind, players=["Anna"], mode="survival",
+         ["Test passed"] if kind != "flat" else EITHER, ticks=8, read=[1, 8], kind=kind, players=["Anna"], mode="survival",
          step=[{"at": 2, "do": [f"give @@Anna@@ {ID}:{ore}_shard" for ore in ORES]}])
 
 # What burns.
@@ -213,13 +227,21 @@ fuel = spots([f"{ID}:{name}" for ore in ("coal", "ruby") for name in (f"{ore}_sh
              + ["minecraft:coal"], 6)
 for oven in ["furnace", "blast_furnace", "smoker"]:
     meat = "minecraft:raw_iron" if oven == "blast_furnace" else "minecraft:beef"
-    case(f"burned in a {oven.replace('_', ' ')}", [c for f, (x, z) in fuel for c in (
+    name = oven.replace("_", " ")
+    # How far each is on a running clock differs with the moment it is read, so there only what it gives is asked, below.
+    case(f"burned in a {name}", [c for f, (x, z) in fuel for c in (
              f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat} 9",
              f"item replace block {at(x, 0, z)} container.1 with {f}")],
          [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in fuel]
          + [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel
             for what in ("lit_time_remaining", "lit_total_time", "cooking_time_spent", "Items")],
-         EITHER, ticks=810, read=[2, 399, 401, 799, 801, 810])
+         EITHER, ticks=810, read=[2, 399, 401, 799, 801, 810],
+         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")})
+    case(f"how long each burns in a {name}", [c for f, (x, z) in fuel for c in (
+             f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat}",
+             f"item replace block {at(x, 0, z)} container.1 with {f}")],
+         [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel for what in ("lit_total_time", "Items")],
+         ["block data: 800\"" if oven == "furnace" else "block data: 400\""], ticks=220, read=[3, 220])
 
 # A player looks through a spyglass, and stops.
 for ore in ["coal", "unobtainium"]:

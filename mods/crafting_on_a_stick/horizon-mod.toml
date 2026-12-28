@@ -1,6 +1,6 @@
 id = "crafting_on_a_stick"
 name = "Crafting on a Stick-H"
-version = "0.4"
+version = "0.5"
 description = "Workbenches on a stick: crafting table, loom, grindstone, cartography table, stonecutter, smithing table and anvil, usable anywhere."
 authors = ["OfekN (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
 license = "GPL-3.0-only"
@@ -37,3 +37,31 @@ target = "horizon_client::game::region_tasks::Tasks::hand_off"
 kind = "HEAD"
 helper = "src/mixins/leaving.rs"
 bindings = [{ name = "trip", ty = "&HandOff", value = "&hand_off" }]
+
+# When a player leaves, or the server stops, the original drops what is in a stick, as Minecraft does with every menu. Horizon
+# does that for a crafting table of somebody who leaves. A loom, an anvil and the like go back into the inventory, and when
+# the server stops everything does.
+[[native.mixin]]
+id = "dropping"
+target = "horizon_client::game::lan_actions::menus::Game::guest_remove_menus"
+kind = "HEAD"
+helper = "src/mixins/dropping.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "removal", ty = "MenuRemoval", value = "removal" },
+]
+
+# The original's items are found in the recipe book by everything they show, such as their name. Horizon looks only at what the
+# item's own file says.
+[[native.mixin]]
+id = "searching"
+target = "horizon_client::game::recipe_book::Game::build_view"
+kind = "RETURN"
+helper = "src/mixins/searching.rs"
+bindings = [
+  { name = "value", ty = "View", value = "$value" },
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "ui", ty = "&RecipeUi", value = "ui" },
+  { name = "book_type", ty = "BookType", value = "book_type" },
+]

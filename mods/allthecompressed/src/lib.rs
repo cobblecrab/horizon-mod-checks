@@ -5,7 +5,7 @@
 //! for resource packs.
 use mod_api::{
     BlockJumpFactorEvent, BlockKey, BlockPart, BlockSpeedFactorEvent, ClientHost, Hooks, Host,
-    HostBlockStates, ItemPart, LoopContext, MapColorEvent, MobSpawnPlacementCheckEvent, RegisterSpriteSourcesEvent, Registrar,
+    HostBlockStates, ItemPart, ItemTooltipEvent, LoopContext, MapColorEvent, MobSpawnPlacementCheckEvent, RegisterSpriteSourcesEvent, Registrar,
     RegistrationContext, SpawnCheck, SpawnReason, SpriteSourceReadEvent, Text, TooltipEvent,
 };
 use std::cell::Cell;
@@ -111,6 +111,10 @@ pub struct AllTheCompressed {
 
 #[mod_api::horizon_mod]
 impl Hooks for AllTheCompressed {
+    /// Nothing changes here. Because the mod listens, Horizon lets the creative search look in what each item shows, so
+    /// `387,420,489` finds the ninth tiers. Else it looks at names alone.
+    fn item_tooltip(&self, _: &dyn ClientHost, _: &mut ItemTooltipEvent<'_>) {}
+
     fn register(&self, registrar: &mut dyn Registrar, _: &RegistrationContext) {
         let style = computer::style(&computer::place());
         for name in names::COMPRESSED.iter().chain(names::WAITING) {

@@ -177,7 +177,7 @@ step = [
 world = "flat"
 name = "what it holds keeps names, enchantments and damage"
 players = ["Anna"]
-ticks = 6
+ticks = 6  # nothing is open halfway: Java loses an open grid by chance when the server stops, see MOD.md
 do = [
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[custom_name="Mine"]',
   'item replace entity @@Anna@@ container.1 with minecraft:diamond_sword[damage=12,enchantments={"minecraft:sharpness":3},custom_name="Sting"]',
@@ -187,8 +187,38 @@ watch = ['player Anna', 'items all']
 expect_text = ["Sting", "minecraft:container"]
 step = [
   { at = 1, do = ['!Anna use', '!Anna click 38', '!Anna click 3', '!Anna click 39', '!Anna click 7', '!Anna close'] },
-  { at = 3, do = ['!Anna use'] },
-  { at = 4, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna use'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "what each is called, and the tag they are in"
+players = ["Anna"]
+ticks = 6
+read = [1, 6]
+# With regions on, Horizon's console finds nothing in a player's pockets, so Anna asks herself.
+do = ['op @@Anna@@', 'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:loom']
+watch = [
+  'command /give @@Anna@@ crafting_on_a_stick:crafting_table',
+  'command /give @@Anna@@ crafting_on_a_stick:loom',
+  'command /give @@Anna@@ crafting_on_a_stick:grindstone',
+  'command /give @@Anna@@ crafting_on_a_stick:cartography_table',
+  'command /give @@Anna@@ crafting_on_a_stick:stonecutter',
+  'command /give @@Anna@@ crafting_on_a_stick:smithing_table',
+  'command /give @@Anna@@ crafting_on_a_stick:anvil',
+  'command /give @@Anna@@ crafting_on_a_stick:chipped_anvil',
+  'command /give @@Anna@@ crafting_on_a_stick:damaged_anvil',
+  'command /give @@Anna@@ crafting_on_a_stick:loom[item_name="Never shown"]',
+  'command /give @@Anna@@ crafting_on_a_stick:loom[custom_name="Mine"]',
+  'items all',
+]
+expect_text = ["Loom on a Stick", "Mine", "minecraft:diamond", "minecraft:emerald"]
+step = [
+  { at = 3, do = [
+    '!Anna say execute if items entity @s container.* crafting_on_a_stick:loom[item_name={translate:"item.crafting_on_a_stick.loom"}] run give @s minecraft:diamond',
+    '!Anna say execute if items entity @s container.* #curios:crafting_on_a_stick run give @s minecraft:emerald',
+  ] },
 ]
 
 [[case]]
@@ -320,19 +350,23 @@ name = "dying with a grid open"
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
-read = [1, 5, 10, 30, 60]
+read = [2, 20, 30, 60]
+# With the clock running only the end is read, and what was lost is gone by then. So Anna gets an emerald if it had left the
+# inventory for the menu before the end came.
 do = [
-  'spawnpoint @@Anna@@ ~ ~ ~',
+  'op @@Anna@@', '!Anna say spawnpoint',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
   'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
   'item replace entity @@Anna@@ container.3 with minecraft:dirt 64',
 ]
 watch = ['items all']
-expect_text = ["minecraft:diamond"]
+expect_text = ["minecraft:emerald"]
 step = [
-  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
-  { at = 2, do = ['kill @@Anna@@'] },
-  { at = 4, do = ['!Anna respawn'] },
+  { at = 1, do = ['!Anna use'] },
+  { at = 2, do = ['!Anna click 39', '!Anna click 5'] },
+  { at = 4, do = ['!Anna say execute unless items entity @s container.* minecraft:diamond run give @s minecraft:emerald'] },
+  { at = 6, do = ['kill @@Anna@@'] },
+  { at = 16, do = ['!Anna respawn'] },
 ]
 
 [[case]]
@@ -341,20 +375,22 @@ name = "dying with a shulker box in the grid and diamonds on the pointer"
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
-read = [1, 5, 10, 30, 60]
+read = [2, 20, 30, 60]
 do = [
-  'spawnpoint @@Anna@@ ~ ~ ~',
+  'op @@Anna@@', '!Anna say spawnpoint',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
   'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
   'item replace entity @@Anna@@ container.3 with minecraft:shulker_box',
   'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
 ]
 watch = ['items all']
-expect_text = ["minecraft:shulker_box"]
+expect_text = ["minecraft:emerald"]
 step = [
-  { at = 1, do = ['!Anna use', '!Anna click 40', '!Anna click 5', '!Anna click 39'] },
-  { at = 2, do = ['kill @@Anna@@'] },
-  { at = 4, do = ['!Anna respawn'] },
+  { at = 1, do = ['!Anna use'] },
+  { at = 2, do = ['!Anna click 40', '!Anna click 5', '!Anna click 39'] },
+  { at = 4, do = ['!Anna say execute unless items entity @s container.* minecraft:shulker_box run give @s minecraft:emerald'] },
+  { at = 6, do = ['kill @@Anna@@'] },
+  { at = 16, do = ['!Anna respawn'] },
 ]
 
 [[case]]
@@ -363,19 +399,21 @@ name = "dying with an anvil open"
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
-read = [1, 5, 10, 30, 60]
+read = [2, 20, 30, 60]
 do = [
-  'spawnpoint @@Anna@@ ~ ~ ~',
+  'op @@Anna@@', '!Anna say spawnpoint',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
   'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword',
   'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
 ]
 watch = ['items all']
-expect_text = ["minecraft:diamond_sword"]
+expect_text = ["minecraft:emerald"]
 step = [
-  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift'] },
-  { at = 2, do = ['kill @@Anna@@'] },
-  { at = 4, do = ['!Anna respawn'] },
+  { at = 1, do = ['!Anna use'] },
+  { at = 2, do = ['!Anna click 33 0 shift'] },
+  { at = 4, do = ['!Anna say execute unless items entity @s container.* minecraft:diamond_sword run give @s minecraft:emerald'] },
+  { at = 6, do = ['kill @@Anna@@'] },
+  { at = 16, do = ['!Anna respawn'] },
 ]
 
 [[case]]
@@ -384,19 +422,21 @@ name = "storeItems off and dying with a grid open"
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
-read = [1, 5, 10, 30, 60]
+read = [2, 20, 30, 60]
 do = [
-  'spawnpoint @@Anna@@ ~ ~ ~',
+  'op @@Anna@@', '!Anna say spawnpoint',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
   'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
   'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
 ]
 watch = ['items all']
-expect_text = ["minecraft:diamond"]
+expect_text = ["minecraft:emerald"]
 step = [
-  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
-  { at = 2, do = ['kill @@Anna@@'] },
-  { at = 4, do = ['!Anna respawn'] },
+  { at = 1, do = ['!Anna use'] },
+  { at = 2, do = ['!Anna click 39', '!Anna click 5'] },
+  { at = 4, do = ['!Anna say execute unless items entity @s container.* minecraft:diamond run give @s minecraft:emerald'] },
+  { at = 6, do = ['kill @@Anna@@'] },
+  { at = 16, do = ['!Anna respawn'] },
 ]
 
 [[case]]
@@ -407,7 +447,7 @@ ticks = 8
 read = [1, 3, 5, 7, 8]  # a player's own clock doesn't stop, so not right after a step
 before = ['gamerule keep_inventory true']
 do = [
-  'spawnpoint @@Anna@@ ~ ~ ~',
+  'op @@Anna@@', '!Anna say spawnpoint',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
   'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
   'item replace entity @@Anna@@ container.3 with minecraft:dirt 64',
@@ -434,6 +474,41 @@ watch = ['menu Anna', 'items all', 'player Anna']
 expect_text = ["minecraft:diamond"]
 step = [
   { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "flat too"
+name = "leaving with a loom open and coming back"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.2 with minecraft:white_banner 5',
+]
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:white_banner"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "flat too"
+name = "leaving with an anvil open and something on the pointer"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 7',
+]
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:diamond", "minecraft:dirt"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 32 0 shift', '!Anna click 33'] },
   { at = 2, do = ['!Anna leave', '!wait 1'] },
   { at = 5, do = ['!Anna join'] },
 ]
@@ -687,10 +762,11 @@ step = [
 world = "game's own"
 plain = true
 name = "a normal table: dying with a grid open"
+cannot_tell = "Horizon itself closes a dead player's menu a tick earlier, also without the mod"
 players = ["Anna"]
 ticks = 60
 read = [1, 3, 5, 10, 30, 60]
-do = ['spawnpoint @@Anna@@ ~ ~ ~', 'setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+do = ['op @@Anna@@', '!Anna say spawnpoint', 'setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
 watch = ['menu Anna', 'items all']
 expect_text = ["minecraft:diamond"]
 step = [
@@ -733,6 +809,7 @@ step = [
 world = "game's own"
 plain = true
 name = "a normal table: a command changes the inventory meanwhile"
+cannot_tell = "Horizon itself shows an open menu what a command gave a tick later, also without the mod"
 players = ["Anna"]
 ticks = 6
 do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']

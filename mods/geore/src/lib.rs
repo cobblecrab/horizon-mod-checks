@@ -11,8 +11,9 @@ use mod_api::{
     BlockState, BlockUpdateFlags, CanPerformActionEvent, ClientHost, ClientTickPostEvent,
     Config, ConfigFile, ConfigKind, DataPackFilesEvent, DatapackField, DatapackFieldKind, DatapackValue,
     Direction, FeatureError, Flow, Hooks, Host,
-    HostSide, Identifier, InstanceDirectory, InteractionResult, ItemKey, ItemPart, LevelWriteHost,
-    LivingEntityUseItemFinishEvent, PackRegistration, PackType, PistonPushReactionEvent,
+    HostSide, Identifier, InstanceDirectory, InteractionResult, ItemKey, ItemPart, LevelTickPostEvent,
+    LevelSide, LevelTickPreEvent, LevelWriteHost,
+    LivingEntityUseItemFinishEvent, PackRegistration, PackType, PistonCarriesBlockEntityEvent, PistonPushReactionEvent,
     PlacementModifierContext, PlacementModifierType, PlayerRef, PushReaction, RandomSource,
     RandomTickEvent, RegisterConfigsEvent, Registrar, RegistrationContext,
     ReleaseUsingEvent, ServerAboutToStartEvent, ServerHost, ServerStoppedEvent, SettingChangedEvent, SettingSpec, SoundSource, StatType, Text,
@@ -36,6 +37,10 @@ const NON_MOVABLE: (&str, &str) = (
 );
 /// Ticks one can look through a spyglass.
 const LOOKS_FOR: i32 = 1200;
+thread_local! {
+    /// Whether this thread is in the middle of a level's tick.
+    static TICKING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
 /// Whether the settings were read since the page in Options > Mods last showed them.
 static STALE: AtomicBool = AtomicBool::new(false);
 
@@ -112,7 +117,24 @@ impl BlockPart for Budding {
     }
 
     fn piston_push_reaction(&self, _: &mut PistonPushReactionEvent) -> Option<PushReaction> {
+        // Horizon asks this once and keeps the answer. For a setting in quotes it has to be one that makes the game ask
+        // about the block itself each time a piston wants to push it, which is where the original fails.
+        if !settings::is_readable(settings::STOPS_PISTONS) {
+            return Some(PushReaction::PushPull);
+        }
         settings::is_on(settings::STOPS_PISTONS).then_some(PushReaction::Immoveable)
+    }
+
+    /// With the setting in quotes the original fails when a piston wants to push the block. In the middle of a tick that
+    /// stops the game. When a player or a command set the piston off, only that action fails: the piston stays as it is.
+    fn piston_carries_block_entity(&self, _: LevelSide, _: &mut PistonCarriesBlockEntityEvent) -> Option<bool> {
+        if settings::is_readable(settings::STOPS_PISTONS) {
+            return None;
+        }
+        let told = settings::told(settings::STOPS_PISTONS);
+        assert!(!TICKING.get(), "{told}");
+        eprintln!("{told}");
+        Some(false)
     }
 }
 
@@ -353,6 +375,9 @@ impl Hooks for GeOre {
         }
         for (setting, row) in ROWS.iter().enumerate() {
             let value = settings::number(setting);
+            if !settings::is_readable(setting) {
+                continue;
+            }
             let shown = host.setting(ID, &row.page).and_then(|value| row.read_page(&value));
             if shown != Some(value) {
                 host.set_setting(ID, &row.page, &row.write_page(value));
@@ -373,8 +398,16 @@ impl Hooks for GeOre {
         event.files.push((path.to_owned(), text.into()));
     }
 
+    fn level_tick_pre(&self, _: HostSide, _: &mut LevelTickPreEvent) {
+        TICKING.set(true);
+    }
+
+    fn level_tick_post(&self, _: HostSide, _: &mut LevelTickPostEvent) {
+        TICKING.set(false);
+    }
+
     fn add_pack_finders(&self, _: HostSide, event: &mut AddPackFindersEvent<'_>) {
-        if event.packs.pack_type() != PackType::ServerData || !settings::is_on(settings::MOVABLE) {
+        if event.packs.pack_type() != PackType::ServerData || !growing::movable() {
             return;
         }
         let Some(place) = Identifier::parse_namespaced("geore:assets/geore/datapacks/movable_geore") else {

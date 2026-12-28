@@ -1,6 +1,6 @@
 id = "geore"
 name = "GeOre-H"
-version = "0.3"
+version = "0.4"
 description = "Geodes that grow ores, as amethyst geodes grow amethyst."
 authors = ["Mrbysco and ShyNieke (original mod)", "scaileflorida"]
 license = "MIT"

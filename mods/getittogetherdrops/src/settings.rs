@@ -80,7 +80,11 @@ fn number(value: &Value) -> Option<f64> {
     value.as_float().or_else(|| value.as_integer().map(|whole| whole as f64))
 }
 
-/// The original also lets a word in quotes through, but then its game doesn't start.
+/// Whether `checkY` is `"true"` or `"false"` in quotes. The original lets that through as right, and then can't use it.
+pub fn unreadable(checked: &Checked) -> bool {
+    checked.get("checkY").is_some_and(Value::is_str)
+}
+
 fn switch(value: &Value) -> Option<bool> {
     let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
     value.as_bool().or_else(word)
@@ -147,7 +151,10 @@ pub mod tests {
 
     #[test]
     fn unusable_values_become_the_defaults() {
-        assert!(!parse("checkY = \"False\"").0.check_y);
+        for (quoted, lost) in [("False", true), ("true", true), ("no", false)] {
+            let (_, checked) = parse(&format!("checkY = \"{quoted}\""));
+            assert_eq!(unreadable(&checked), lost, "{quoted}");
+        }
         assert_eq!(parse("radius = \"4.5\"\ncheckY = 1").0, Settings::DEFAULT);
         assert!(parse("radius = nan").0.radius.is_nan());
         // One word nobody can read and the whole file is lost.

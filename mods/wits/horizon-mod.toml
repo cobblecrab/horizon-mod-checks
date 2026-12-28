@@ -1,6 +1,6 @@
 id = "wits"
 name = "Wits-H"
-version = "0.5"
+version = "0.6"
 description = "Use /wits to get the registry names of all structures where you are standing. Operators use /witsop <dimension> <coordinates> for any position in any dimension."
 authors = ["TelepathicGrunt (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
 license = "MIT"

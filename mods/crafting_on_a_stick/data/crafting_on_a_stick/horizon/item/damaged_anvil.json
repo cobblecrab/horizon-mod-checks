@@ -5,17 +5,7 @@
     "!minecraft:cooking_fuel": {},
     "minecraft:item_model": "crafting_on_a_stick:damaged_anvil",
     "minecraft:item_name": {
-      "translate": "item.crafting_on_a_stick.damaged_anvil",
-      "with": [
-        {
-          "translate": "item.crafting_on_a_stick.template",
-          "with": [
-            {
-              "translate": "block.minecraft.damaged_anvil"
-            }
-          ]
-        }
-      ]
+      "translate": "item.crafting_on_a_stick.damaged_anvil"
     }
   }
 }

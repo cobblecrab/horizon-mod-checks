@@ -54,7 +54,7 @@ fn counts_as_java_writes_them_there() {
     assert_eq!(all("fr_FR"), german.replace('.', "\u{202f}"));
     assert_eq!(all("ru_RU"), german.replace('.', "\u{a0}"));
     assert_eq!(all("de_CH"), german.replace('.', "\u{2019}"));
-    assert_eq!(all("ar_EG").split('|').last(), Some("٣٨٧٬٤٢٠٬٤٨٩"));
+    assert_eq!(all("ar_EG").split('|').next_back(), Some("٣٨٧٬٤٢٠٬٤٨٩"));
     assert!(all("uz_Arab_AF").ends_with("۳۸۷٬۴۲۰٬۴۸۹") && all("uz_UZ").ends_with("387\u{a0}420\u{a0}489"));
     assert!(numbers::STYLES.is_sorted_by_key(|(place, _)| place));
 }

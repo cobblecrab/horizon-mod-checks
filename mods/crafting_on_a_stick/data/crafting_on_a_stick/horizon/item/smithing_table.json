@@ -5,17 +5,7 @@
     "!minecraft:cooking_fuel": {},
     "minecraft:item_model": "crafting_on_a_stick:smithing_table",
     "minecraft:item_name": {
-      "translate": "item.crafting_on_a_stick.smithing_table",
-      "with": [
-        {
-          "translate": "item.crafting_on_a_stick.template",
-          "with": [
-            {
-              "translate": "block.minecraft.smithing_table"
-            }
-          ]
-        }
-      ]
+      "translate": "item.crafting_on_a_stick.smithing_table"
     }
   }
 }

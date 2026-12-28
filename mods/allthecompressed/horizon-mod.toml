@@ -1,6 +1,6 @@
 id = "allthecompressed"
 name = "AllTheCompressed-H"
-version = "0.4"
+version = "0.5"
 description = "Compress blocks nine to one, up to nine times over, and back again without losing any."
 authors = ["Pdiddy973 (original mod)", "scaileflorida"]
 license = "MIT"
@@ -57,3 +57,17 @@ target = "horizon_client::game::mods::register_iterated_registries"
 kind = "HEAD"
 helper = "src/mixins/said.rs"
 bindings = []
+
+# The original's items are found in the recipe book by everything they show, such as `Total blocks: 9`. Horizon looks only at what the
+# item's own file says.
+[[native.mixin]]
+id = "searching"
+target = "horizon_client::game::recipe_book::Game::build_view"
+kind = "RETURN"
+helper = "src/mixins/searching.rs"
+bindings = [
+  { name = "value", ty = "View", value = "$value" },
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "ui", ty = "&RecipeUi", value = "ui" },
+  { name = "book_type", ty = "BookType", value = "book_type" },
+]

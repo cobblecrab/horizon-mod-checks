@@ -10,6 +10,16 @@ use crate::settings;
 /// The biome modifiers of the open world. Nothing while none is open.
 static OPEN: Mutex<Option<Vec<[String; 3]>>> = Mutex::new(None);
 
+/// Whether budding blocks can be picked up in the open world. Nothing while none is open.
+static MOVABLE: Mutex<Option<bool>> = Mutex::new(None);
+
+/// Whether budding blocks can be picked up in the world being opened, or in the one that is open. The original looks at the
+/// switch once for each world, so a change while playing counts from the next time, also after `/reload`.
+pub fn movable() -> bool {
+    let open = *MOVABLE.lock().unwrap_or_else(PoisonError::into_inner);
+    open.unwrap_or_else(|| settings::is_on(settings::MOVABLE))
+}
+
 /// The biome modifiers whose switch is on now: the mod, the file's name and what it says.
 fn switched_on() -> Vec<[String; 3]> {
     let is_on = |ore: &str| {
@@ -38,13 +48,15 @@ pub fn modifiers() -> Vec<[String; 3]> {
     open.clone().unwrap_or_else(switched_on)
 }
 
-/// A world opened: its geodes stay as they are now.
+/// A world opened: its geodes and what can be picked up stay as they are now.
 pub fn keep() {
     *OPEN.lock().unwrap_or_else(PoisonError::into_inner) = Some(switched_on());
+    *MOVABLE.lock().unwrap_or_else(PoisonError::into_inner) = Some(settings::is_on(settings::MOVABLE));
 }
 /// The world closed.
 pub fn let_go() {
     *OPEN.lock().unwrap_or_else(PoisonError::into_inner) = None;
+    *MOVABLE.lock().unwrap_or_else(PoisonError::into_inner) = None;
 }
 
 #[cfg(test)]
@@ -69,5 +81,20 @@ mod tests {
         assert!(!grows());
         let_go();
         settings::set(coal, before);
+    }
+
+    #[test]
+    fn a_world_goes_by_the_switch_for_moving_as_it_was_when_it_opened() {
+        let _alone = settings::tests::alone();
+        let before = settings::number(settings::MOVABLE);
+        let_go();
+        settings::set(settings::MOVABLE, 0.0);
+        keep();
+        settings::set(settings::MOVABLE, 1.0);
+        assert!(!movable());
+        let_go();
+        assert!(movable());
+        let_go();
+        settings::set(settings::MOVABLE, before);
     }
 }

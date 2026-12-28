@@ -114,8 +114,10 @@ pub fn left(folder: &Path, chunk: (i32, i32), now: i64) -> bool {
     })
 }
 
-/// The chunks in memory of each dimension, and whether each was made since the server started.
-static LOADED: Mutex<Option<HashMap<String, HashMap<(i32, i32), bool>>>> = Mutex::new(None);
+/// The chunks in memory of one dimension, and whether each was made since the server started.
+type Chunks = HashMap<(i32, i32), bool>;
+/// The chunks of each dimension.
+static LOADED: Mutex<Option<HashMap<String, Chunks>>> = Mutex::new(None);
 
 pub fn came(dimension: &str, [x, z]: [i32; 2], new: bool) {
     let mut loaded = LOADED.lock().unwrap_or_else(PoisonError::into_inner);

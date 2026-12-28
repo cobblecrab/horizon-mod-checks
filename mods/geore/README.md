@@ -24,7 +24,6 @@ The codes match the rows in `PORT.md`.
   tools that show recipes say 200 ticks where the original said 100.
 - (B17) A 26.1.2 world and a 26.4.1 world of the same seed have their geodes in different places. Minecraft did that: it now makes
   large icicles before the mods' geodes. There are as many of them as in Java.
-- (B25) `true` or `false` written in quotes in a settings file stops Java's game while it starts. Ours reads the word.
 - A data pack made for the original can still use its recipe types `geore:furnace` and `geore:blasting`.
 - This is GeOre 8.1.1, as in All the Mods 11. The author's own 26.4.1 version is newer and differs in places, such as what a
   piston does to a budding block.
