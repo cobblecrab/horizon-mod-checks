@@ -1,0 +1,159 @@
+[
+ {
+  "name": "T1-01-regions-1",
+  "break": "T1-01",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "regions/twin:crowds",
+   "regions/twin:far",
+   "regions/twin:no_height",
+   "regions/twin:tags",
+   "regions/twin:vanilla",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-01-regions-2",
+  "break": "T1-01",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "regions/twin:defaults",
+   "regions/twin:fraction",
+   "regions/twin:reload",
+   "regions/twin:travel",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-01-shared-1",
+  "break": "T1-01",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "shared/twin:crowds",
+   "shared/twin:far",
+   "shared/twin:no_height",
+   "shared/twin:tags",
+   "shared/twin:vanilla",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-01-shared-2",
+  "break": "T1-01",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "shared/twin:defaults",
+   "shared/twin:fraction",
+   "shared/twin:reload",
+   "shared/twin:travel",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-02-regions-1",
+  "break": "T1-02",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "regions/twin:crowds",
+   "regions/twin:far",
+   "regions/twin:no_height",
+   "regions/twin:tags",
+   "regions/twin:vanilla",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-02-regions-2",
+  "break": "T1-02",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "regions/twin:defaults",
+   "regions/twin:fraction",
+   "regions/twin:reload",
+   "regions/twin:travel",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-10-twin-1",
+  "break": "T1-10",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "source",
+   "twin/twin:apart",
+   "twin/twin:defaults",
+   "twin/twin:fraction",
+   "twin/twin:reload",
+   "twin/twin:travel"
+  ]
+ },
+ {
+  "name": "T1-10-twin-2",
+  "break": "T1-10",
+  "mod": "getittogetherdrops",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "source",
+   "twin/twin:crowds",
+   "twin/twin:far",
+   "twin/twin:no_height",
+   "twin/twin:tags",
+   "twin/twin:vanilla"
+  ]
+ },
+ {
+  "name": "T1-18-parallel-1",
+  "break": "T1-18",
+  "mod": "crafting_on_a_stick",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "parallel/twin:flat",
+   "parallel/twin:flat too",
+   "parallel/twin:game's own",
+   "parallel/twin:keep",
+   "parallel/twin:not stored",
+   "source"
+  ]
+ },
+ {
+  "name": "T1-18-twin-1",
+  "break": "T1-18",
+  "mod": "crafting_on_a_stick",
+  "about": "20 min",
+  "pieces": [
+   "launcher",
+   "package",
+   "source",
+   "twin/twin:flat",
+   "twin/twin:flat too",
+   "twin/twin:game's own",
+   "twin/twin:keep",
+   "twin/twin:not stored"
+  ]
+ }
+]
