@@ -105,6 +105,8 @@ def reached(first, blobs, text):
         if path in found:
             continue
         found.add(path)
+        if path.endswith('.sh'):  # the programs and scripts it names
+            left += mentioned(set(re.findall(r'[\w./-]+\.(?:py|sh)\b', text(path))) | {word.lstrip('/') for word in re.findall(r'/[\w.-]+\.(?:py|sh)\b', text(path))}, str(PurePosixPath(path).parent), blobs)
         if not path.endswith('.py'):
             continue
         folder, (names, said) = PurePosixPath(path).parent, uses(text(path))
@@ -130,7 +132,7 @@ def mentioned(said, folder, blobs):
     for word in said:
         if not re.fullmatch(r'[\w./-]+', word) or word.strip('./') == '':
             continue
-        for path in {word, f'{folder}/{word}'}:
+        for path in {word, f'{folder}/{word}', f'tools/{word}'}:
             if path in blobs:
                 found.append(path)
             elif path.count('/') > 1:  # a folder of a tool, never all of tools/
