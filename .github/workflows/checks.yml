@@ -129,7 +129,6 @@ jobs:
           code=0
           python3 tools/workshop/checks.py "$MOD" --pieces "$RUNNER_TEMP/pieces.json" || code=$?
           df -h /
-          sha256sum "$HZ"/launcher-work/engine/libmod_*.so || true  # the same on every computer, with or without the kept parts
           mkdir -p "$RUNNER_TEMP/part"
           cp "$HZ"/checks/*/"$MOD"/report.json "$RUNNER_TEMP/part/"
           cp "$HZ"/checks/*/"$MOD"/speed/speed.json "$RUNNER_TEMP/part/" 2>/dev/null || true
