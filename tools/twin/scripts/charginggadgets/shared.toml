@@ -1,0 +1,37 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here. What is
+# in `thread_local!` belongs to one thread, and a station has its whole tick on one.
+
+[[shared]]
+file = "src/lib.rs"
+name = "WORLD"
+why = "Written when a world opens, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/lib.rs"
+name = "TELL"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/lib.rs"
+name = "ITEM"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/station.rs"
+name = "BUCKET"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/settings.rs"
+name = "CURRENT"
+why = "One whole number, read and written whole. Each station keeps the one it read when it was placed or loaded"
+
+[[shared]]
+file = "src/settings.rs"
+name = "UNTOLD"
+why = "One yes or no. `swap` gives it to one asker only, and the settings are told once each time they change"
+
+[[shared]]
+file = "src/words.rs"
+name = "STYLE"
+why = "Written once, by whoever needs it first, with the same answer from everybody. Only a player's own screen uses it"

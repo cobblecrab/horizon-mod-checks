@@ -1,0 +1,72 @@
+{
+ "a name can be longer than 16 letters": {
+  "key": "0bb2a8348a12f970310564b08360f7d0e95bc37d3283fc9432caec29ee1cdf43",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "a name of 15 letters is the longest": {
+  "key": "c617c584dd078ae30a1c39d5558696cadb758bf0f1761ab53a61f81eee912c3d",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "a page without the name of its mod goes on as it came": {
+  "key": "f57157027ef45ded06f73b533c981e58b5bbaec9d58eefefb6958770fe644cd6",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "a role that doesn't exist is taken": {
+  "key": "66f6c18e9444d6fb3560b20bae9230786fdbbb6ca94d187d542797b19d5e4214",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "a try too soon starts the wait again": {
+  "key": "884589469fa4d5310ed0400f4c88be990941cd67bbc35cec5358c533e265e98a",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "everybody waits for everybody": {
+  "key": "20d45d8abb7bd89e1f885d065522f05086afadc70a4f298df12bef04db72e1d5",
+  "noticed": 8,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "fewer slots than none are none": {
+  "key": "9726259dddb0df891ba95abf71a4d861d7b9b90186d90bc408b0f1fb5f81b28b",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "the wait is 1 second": {
+  "key": "acd8258a295a696e2f6f153789e085a3423e2ce43d81c9e9893be302e13f6b3d",
+  "noticed": 3,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "the wait is 4 seconds": {
+  "key": "0a88b589a441dc156e9ad734e4d928f3a9ae0d9f4c1ea9e6b661b564ff273691",
+  "noticed": 4,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ },
+ "what comes after a message is left alone": {
+  "key": "039978937d7ee1559752811115be1ad9e3c1dea1a88f229e405da4bb5d3cab66",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-29 17:58 UTC, version 0.1"
+ }
+}

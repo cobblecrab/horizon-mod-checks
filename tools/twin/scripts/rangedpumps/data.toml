@@ -1,0 +1,378 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/minecraft/tags/block/mineable/pickaxe.json", "data/rangedpumps/loot_table/blocks/pump.json", "data/rangedpumps/recipe/pump.json", "minecraft:mineable/pickaxe", "minecraft:twin_not_there", "rangedpumps:blocks/pump", "rangedpumps:pump"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/mineable/pickaxe.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/mineable/pickaxe.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/mineable/pickaxe.json" = "{\"values\": [\"rangedpumps:pump\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/mineable/pickaxe.json" = "{\"values\": [\"rangedpumps:pump\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/mineable/pickaxe\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/mineable/pickaxe\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/rangedpumps/loot_table/blocks/pump.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/rangedpumps/loot_table/blocks/pump.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/rangedpumps/loot_table/blocks/pump.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/rangedpumps/loot_table/blocks/pump.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^rangedpumps$\", \"path\": \"^loot_table/blocks/pump\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^rangedpumps$\", \"path\": \"^loot_table/blocks/pump\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/rangedpumps/recipe/pump.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/rangedpumps/recipe/pump.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/rangedpumps/recipe/pump.json" = "{\"type\": \"minecraft:crafting_shaped\", \"pattern\": [\"OPO\", \"LDW\", \"OPO\"], \"key\": {\"O\": \"minecraft:obsidian\", \"P\": \"minecraft:iron_pickaxe\", \"L\": \"minecraft:lava_bucket\", \"D\": \"minecraft:diamond_block\", \"W\": \"minecraft:water_bucket\"}, \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/rangedpumps/recipe/pump.json" = "{\"type\": \"minecraft:crafting_shaped\", \"pattern\": [\"OPO\", \"LDW\", \"OPO\"], \"key\": {\"O\": \"minecraft:obsidian\", \"P\": \"minecraft:iron_pickaxe\", \"L\": \"minecraft:lava_bucket\", \"D\": \"minecraft:diamond_block\", \"W\": \"minecraft:water_bucket\"}, \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^rangedpumps$\", \"path\": \"^recipe/pump\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^rangedpumps$\", \"path\": \"^recipe/pump\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot rangedpumps:blocks/pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot rangedpumps:blocks/pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot rangedpumps:blocks/pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command recipe take @@Anna@@ rangedpumps:pump",
+  "command recipe give @@Anna@@ rangedpumps:pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command recipe take @@Anna@@ rangedpumps:pump",
+  "command recipe give @@Anna@@ rangedpumps:pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ rangedpumps:pump",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with rangedpumps:pump 5",
+  "item replace entity @@Anna@@ weapon.mainhand with rangedpumps:pump 3",
+]
+watch = [
+  "command recipe take @@Anna@@ rangedpumps:pump",
+  "command recipe give @@Anna@@ rangedpumps:pump",
+  "command execute if block ~2 ~ ~ rangedpumps:pump",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]

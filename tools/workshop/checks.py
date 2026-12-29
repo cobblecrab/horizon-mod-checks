@@ -549,6 +549,8 @@ class Mod:
         if commit != self.env['COMMIT'] and not (files / f'sdk-{commit}').exists() and lists.exists() and commit in lists.read_text():
             with self.one_build:
                 self.must(REPO / 'fetch.sh', files, LIST=lists)
+                if not (self.hz / 'src/.git').exists():  # a computer that got Horizon's built parts has no source, and build.sh fetches it there
+                    self.must('git', 'init', '-q', self.hz / 'src')
 
     def hurry(self, key):
         """The words before a program that builds a game: others wait for one that they get from here."""

@@ -1387,6 +1387,12 @@ def caught(script, case, runs, broken):
     return bool(result['at_end'] if 'order_may_differ' in case else result['paths']), result
 
 
+def noticed_with_threads(script, case, runs):
+    """Whether a case notices a mistake with several threads. A difference that the script writes down is there without the mistake too, so it's no sign."""
+    known = {d['row']: 'known' for d in case.get('on_purpose', [])}
+    return judge(case, runs, script.get('ignore', []), script.get('tolerance', 0.0), True, known, script.get('mod'))['verdict'] == 'different'
+
+
 def again_and_again(cases, plays):
     """The same cases with a number behind their names, round after round, until there are `plays`. The first ones stand
     where they always do, the others on new ground after them."""
@@ -1417,7 +1423,7 @@ def run_breaks(script, plan, setup, reference, out, only=(), every_world=False, 
                           broken[case['name']])[0]
         runs = {'java': [r[name] for r in sound['java'] if name in r], 'port': broken[case['name']],
                 'java_plain': sound['java_plain'].get(name), 'port_plain': sound['port_plain'].get(name)}
-        return judge(case, runs, script.get('ignore', []), script.get('tolerance', 0.0), True)['verdict'] == 'different'
+        return noticed_with_threads(script, case, runs)
 
     def attempt(number, item):
         begin = time.time()

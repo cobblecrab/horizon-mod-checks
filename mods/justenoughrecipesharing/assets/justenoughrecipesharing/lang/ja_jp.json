@@ -1,0 +1,8 @@
+{
+  "tooltip.justenoughrecipesharing.share" : "レシピを共有",
+  "misc.justenoughrecipesharing.shared_recipe": "%sがレシピを共有しました：%s",
+  "misc.justenoughrecipesharing.unknown": "不明",
+  "misc.justenoughrecipesharing.share_cooldown": "別のレシピを共有するには、あと%s秒お待ちください",
+  "text.autoconfig.justenoughrecipesharing.option.showSharedRecipesInChat": "共有されたレシピをチャットに表示",
+  "text.autoconfig.justenoughrecipesharing.option.showSharedRecipesInChat.@Tooltip": "レシピが共有されたときにチャットメッセージを表示します"
+}

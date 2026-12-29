@@ -1,0 +1,158 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. Those with `threads = true` are about a
+# player's speed and need a running clock: neither game checks that while it stands still.
+#
+# Not here: a mistake in what we do for the owner of a single-player world (`src/owner.rs` and the four `owner_` mixins). A server
+# has no such player, so no situation can notice it.
+
+[[break]]
+name = "the original leaves the speed limit on foot"
+by = ["a step of 25 blocks, survival"]
+threads = true
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_PlayerMaxSpeed(float speed) {
+        return Float.MAX_VALUE;'''
+put = '''imfast_PlayerMaxSpeed(float speed) {
+        return speed;'''
+
+[[break]]
+name = "the original leaves the speed limit while gliding"
+by = ["gliding 25 blocks"]
+threads = true
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_ElytraMaxSpeed(float speed) {
+        return Float.MAX_VALUE;'''
+put = '''imfast_ElytraMaxSpeed(float speed) {
+        return speed;'''
+
+[[break]]
+name = "the original leaves the speed limit of rides"
+by = ["oak_boat 25 blocks at once"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_VehicleMaxSpeed(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_VehicleMaxSpeed(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the original still puts a player back behind a wall"
+by = ["through a wall, survival"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_MovedWrong(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_MovedWrong(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the original still puts a ride back behind a wall"
+by = ["oak_boat through a wall"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_VehicleMovedWrong(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_VehicleMovedWrong(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the speed limit on foot stays"
+by = ["a step of 25 blocks, survival"]
+threads = true
+side = "horizon"
+file = "src/mixins/no_speed_limit.rs"
+find = '''(false, false)'''
+put = '''(hub.movement_checks.0, false)'''
+
+[[break]]
+name = "the speed limit while gliding stays"
+by = ["gliding 25 blocks"]
+threads = true
+side = "horizon"
+file = "src/mixins/no_speed_limit.rs"
+find = '''(false, false)'''
+put = '''(false, hub.movement_checks.1)'''
+
+[[break]]
+name = "a player is still put back behind a wall"
+by = ["through a wall, survival"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    matches!(reason, MoveFail::Wrongly)
+'''
+put = '''    matches!(reason, MoveFail::TooQuickly)
+'''
+
+[[break]]
+name = "a player may end inside a wall"
+by = ["into a wall"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    matches!(reason, MoveFail::Wrongly)
+'''
+put = '''    matches!(reason, MoveFail::Wrongly | MoveFail::ClippedIntoBlock)
+'''
+
+[[break]]
+name = "the speed limit of rides stays"
+by = ["oak_boat 25 blocks at once"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        // imfast: "moved too quickly" is gone here.
+'''
+put = '''        if target.distance_squared(good) > 100.0 {
+            back(self.lan.as_mut().unwrap(), old, yaw);
+            return;
+        }
+'''
+
+[[break]]
+name = "a ride is still put back behind a wall"
+by = ["oak_boat through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        // imfast: "moved wrongly" is gone here.
+'''
+put = '''        let overridden = overridden || reached.distance_squared(target) > 0.0625;
+'''
+
+[[break]]
+name = "a ride may end inside a wall"
+by = ["oak_boat into a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if overridden || (free_before && !free_after) {'''
+put = '''        if overridden || (free_before && !free_after && false) {'''
+
+[[break]]
+name = "a boat stops at the wall"
+by = ["oak_boat through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''            b.position = target;'''
+put = '''            b.position = reached;'''
+
+[[break]]
+name = "a mount stops at the wall"
+by = ["horse through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''                m.position = target;'''
+put = '''                m.position = reached;'''
+
+[[break]]
+name = "the second seat steers too"
+by = ["oak_boat, from the second seat"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if !controls_vehicle {'''
+put = '''        if !controls_vehicle && false {'''
+
+[[break]]
+name = "a long step is left out of the statistics"
+by = ["Distance Walked counts a long step"]
+side = "horizon"
+file = "src/mixins/long_moves_count.rs"
+find = '''i32::MAX'''
+put = '''most'''

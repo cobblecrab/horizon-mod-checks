@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "packingtape:tape",
+    "minecraft:item_name": {
+      "translate": "item.packingtape.tape"
+    }
+  },
+  "max_stack_size": 16
+}

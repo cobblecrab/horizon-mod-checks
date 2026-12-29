@@ -1,0 +1,7 @@
+# Packing Tape for NeoForge 26.1.2, the version All the Mods 11 uses.
+neoforge = "26.1.2.130"
+url = "https://edge.forgecdn.net/files/8258/694/PackingTape-26.1.2-0.22.2.jar"
+sha512 = "7936f78d8c04223c017607a3c25d7f799ddadd8d72ac581afccd549369f0e7955e55bbef3df12a6ed047d0f7f091595dc40129f78841deb599101240773a2b0c"
+repository = "https://github.com/gigaherz/PackingTape"
+commit = "fc89d14e1fc71314342f6aeea898666eb1cbeda6"
+source_roots = ["src/main/java"]

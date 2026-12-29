@@ -1,5 +1,6 @@
 """Builds copies of the original or the port with one deliberate mistake in them."""
 import os
+import re
 import shutil
 import subprocess
 import threading
@@ -40,6 +41,17 @@ def build(item, setup, folder):
     return make(item, setup, folder)
 
 
+def notes_only(source, folder):
+    """Notes such as @Nullable come from libraries that a game doesn't have. They do nothing, so empty ones let the source compile."""
+    folder.mkdir(parents=True)
+    wanted = r'\b(javax\.annotation|org\.jetbrains\.annotations)\.(Nullable|Nonnull|NotNull|ParametersAreNonnullByDefault)\b'
+    for package, name in {found for file in source.rglob('*.java') for found in re.findall(wanted, file.read_text(errors='replace'))}:
+        file = folder / package.replace('.', '/') / f'{name}.java'
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(f'package {package};\npublic @interface {name} {{}}\n')
+    return folder
+
+
 def java(item, setup, folder):
     """Compiles the changed source file and swaps its classes in a copy of the original's jar."""
     own = setup['java']
@@ -48,7 +60,7 @@ def java(item, setup, folder):
     change(source, item)
     home, classes = Path(own['home']), folder / 'classes'
     jars = sorted(str(p) for p in [*home.glob('libraries/**/*.jar'), *home.glob('versions/**/*.jar')])
-    roots = [source / r for r in own['source_roots']]
+    roots = [*(source / r for r in own['source_roots']), notes_only(source, folder / 'notes only')]
     command([Path(own['java']).with_name('javac'), '-proc:none', '-nowarn', '-d', classes,
              '-cp', ':'.join([*own['mods'], *jars]), '-sourcepath', ':'.join(map(str, roots)),
              source / item['file']])

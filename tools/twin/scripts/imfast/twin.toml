@@ -1,0 +1,426 @@
+# Twin run of imfast 1.0.3 and our port. Anna is a player who really is on the server and says where she is now, a long
+# way off in one move. The numbers that `expect_text` looks for are the end of that move, counted along z from 8.5.
+# The game only checks a player's speed while its clock runs (`runsNormally` in Java), so without the mod the long steps
+# on foot are stopped with `--running` or `--threads regions`, and not with a frozen clock. Walls and rides always are.
+# Anna gives the command to ride herself: with regions on, Horizon's console can't find a player who is in another one.
+# Not here, but in tools/imfast/play.py: moves of thousands of blocks, more animals, and what lies on the way.
+tolerance = 0.0
+
+[[world]]
+name = "flat"
+
+[[world]]
+name = "rules off"
+
+[[world]]
+name = "portal"
+dimensions = ["minecraft:overworld", "minecraft:the_end"]
+
+# B1. Without the mod the player is put back.
+[[case]]
+world = "flat"
+name = "a step of 25 blocks, survival"
+players = ["Anna"]
+mode = "survival"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+[[case]]
+world = "flat"
+name = "a step of 25 blocks, creative"
+not_survival = "The mode is the question, survival is the test before it"
+players = ["Anna"]
+mode = "creative"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+[[case]]
+world = "flat"
+name = "a step of 25 blocks, adventure"
+not_survival = "The mode is the question, survival is the first test"
+players = ["Anna"]
+mode = "adventure"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+# Under the limit of the game itself, so this one is the same without the mod.
+[[case]]
+world = "flat"
+name = "a step of 9 blocks"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["17.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 9']
+
+[[case]]
+world = "flat"
+name = "four steps of 11 blocks"
+players = ["Anna"]
+ticks = 8
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["52.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 11']
+[[case.step]]
+at = 3
+do = ['!Anna step 0 0 11']
+[[case.step]]
+at = 4
+do = ['!Anna step 0 0 11']
+[[case.step]]
+at = 5
+do = ['!Anna step 0 0 11']
+
+[[case]]
+world = "flat"
+name = "up 30 blocks"
+not_survival = "In survival nobody can fly up"
+players = ["Anna"]
+mode = "creative"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["-30.0"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 30 0 air']
+
+# B2. In creative, because the game's own check for flying throws out a survival player who hangs still in the air.
+[[case]]
+world = "flat"
+name = "gliding 25 blocks"
+not_survival = "So nobody gets hurt landing"
+players = ["Anna"]
+mode = "creative"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'item replace entity @@Anna@@ armor.chest with elytra[unbreakable={}]',
+]
+watch = ['player Anna']
+expect_text = ["33.5", "elytra"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 20 0 air']
+[[case.step]]
+at = 3
+do = ['!Anna step 0 -0.1 0 air', '!Anna glide']
+[[case.step]]
+at = 4
+do = ['!Anna step 0 0 25 air']
+
+# B3
+[[case]]
+world = "flat"
+name = "through a wall, survival"
+players = ["Anna"]
+mode = "survival"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~2 ~6 ~9 ~2 stone',
+]
+watch = ['player Anna']
+expect_text = ["12.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 4']
+
+[[case]]
+world = "flat"
+name = "through a wall, creative"
+not_survival = "The mode is the question, survival is the test before it"
+players = ["Anna"]
+mode = "creative"
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~2 ~6 ~9 ~2 stone',
+]
+watch = ['player Anna']
+expect_text = ["12.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 4']
+
+[[case]]
+world = "flat"
+name = "through a wall, 14 blocks at once"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~2 ~6 ~9 ~2 stone',
+]
+watch = ['player Anna']
+expect_text = ["22.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 14']
+
+# B6. The original leaves this check alone, so the player is put back.
+[[case]]
+world = "flat"
+name = "into a wall"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~2 ~6 ~9 ~2 stone',
+]
+watch = ['player Anna']
+expect_text = ["-60.0, 8.5]"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 2']
+
+# B4
+[[case]]
+world = "flat"
+name = "oak_boat 25 blocks at once"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'summon oak_boat ~ ~ ~',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=oak_boat,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 25']
+
+# B5
+[[case]]
+world = "flat"
+name = "oak_boat through a wall"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~5 ~6 ~9 ~5 stone',
+  'summon oak_boat ~ ~ ~',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=oak_boat,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["15.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 7']
+
+# B4
+[[case]]
+world = "flat"
+name = "horse 25 blocks at once"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'summon horse ~ ~ ~ {Tame:1b,NoAI:1b,Variant:0,equipment:{saddle:{id:"minecraft:saddle",count:1}},attributes:[{id:"minecraft:max_health",base:30.0}],Health:30f}',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=horse,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=horse,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 25']
+
+# B5
+[[case]]
+world = "flat"
+name = "horse through a wall"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~5 ~6 ~9 ~5 stone',
+  'summon horse ~ ~ ~ {Tame:1b,NoAI:1b,Variant:0,equipment:{saddle:{id:"minecraft:saddle",count:1}},attributes:[{id:"minecraft:max_health",base:30.0}],Health:30f}',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=horse,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=horse,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["15.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 7']
+
+# B4
+[[case]]
+world = "flat"
+name = "happy_ghast 25 blocks at once"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'summon happy_ghast ~ ~ ~ {NoAI:1b,equipment:{body:{id:"minecraft:white_harness",count:1}}}',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=happy_ghast,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=happy_ghast,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 25']
+
+# B5
+[[case]]
+world = "flat"
+name = "happy_ghast through a wall"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~5 ~6 ~9 ~5 stone',
+  'summon happy_ghast ~ ~ ~ {NoAI:1b,equipment:{body:{id:"minecraft:white_harness",count:1}}}',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=happy_ghast,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=happy_ghast,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["22.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 14']
+
+# B6
+[[case]]
+world = "flat"
+name = "oak_boat into a wall"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-6 ~ ~3 ~6 ~9 ~3 stone',
+  'summon oak_boat ~ ~ ~',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=oak_boat,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["-60.0d, 8.5d]"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 3']
+
+# B7
+[[case]]
+world = "rules off"
+name = "the rules are off, a step of 25 blocks"
+players = ["Anna"]
+ticks = 6
+do = [
+  'gamerule player_movement_check false',
+  'gamerule elytra_movement_check false',
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+[[case]]
+world = "rules off"
+name = "oak_boat with the rules off, 25 blocks"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'summon oak_boat ~ ~ ~',
+  'op @@Anna@@',
+  '!Anna say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=oak_boat,distance=..31,limit=1] Pos', 'player Anna']
+expect_text = ["33.5"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 25']
+
+# B10
+[[case]]
+world = "flat"
+name = "Distance Walked counts a long step"
+players = ["Anna"]
+ticks = 6
+do = [
+  'scoreboard objectives add walked minecraft.custom:minecraft.walk_one_cm',
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+]
+watch = ['command scoreboard players get @@Anna@@ walked', 'player Anna']
+expect_text = ["2500"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+# B12, allowed by the pack owner. Horizon only looks where the player lands.
+[[case]]
+world = "portal"
+name = "a portal to the End on the way"
+players = ["Anna"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'fill ~-1 ~ ~3 ~1 ~1 ~3 end_portal strict',
+]
+on_purpose = [{ watch = "command execute in minecraft:the_end if entity @a[distance=0..]", port = 'Test failed', row = "B12", why = "Horizon only looks where the player lands, also without the mod" }]
+watch = ['command execute in minecraft:the_end if entity @a[distance=0..]']
+expect_text = ["Test passed"]
+[[case.step]]
+at = 2
+do = ['!Anna step 0 0 25']
+
+# B6. Bert sits in front, so it's Bert's boat and Anna's word doesn't count. A villager won't do: a player gets the front seat.
+[[case]]
+world = "flat"
+name = "oak_boat, from the second seat"
+not_with = { reopen = "Horizon itself brings a boat's second rider back 0.6 block further after a restart, also without a mod" }
+players = ["Anna", "Bert"]
+ticks = 6
+do = [
+  'fill ~-6 ~-1 ~-6 ~6 ~-1 ~50 stone',
+  'summon oak_boat ~ ~ ~',
+  'op @@Anna@@',
+  'op @@Bert@@',
+  '!Bert say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+  '!Anna say ride @s mount @e[type=oak_boat,distance=..3,limit=1]',
+]
+watch = ['command data get entity @e[type=oak_boat,distance=..31,limit=1] Pos', 'player Anna', 'player Bert']
+expect_text = ["-60.0d, 8.5d]"]
+[[case.step]]
+at = 3
+do = ['!Anna drive 0 0 25']
