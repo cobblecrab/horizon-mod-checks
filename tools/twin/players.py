@@ -126,18 +126,30 @@ class Players:
             self.settle([bot])
         return None
 
-    def everything(self, slot, label):
-        """What the player has on them. What lies in an open menu isn't part of it."""
-        found = self.server.data(self.server.run(f'data get entity {self.name(slot, label)}'), ENTITY)
+    def held(self, answer):
+        """What a player has on them, from what the console says of them."""
+        found = self.server.data(answer, ENTITY)
         return [found[0].get(key) for key in ('Inventory', 'equipment', 'EnderItems')] if found else []
 
+    def in_menus(self, slot):
+        """What lies in the menus these players have open and on their pointers. The last 36 slots are their own pockets."""
+        out = []
+        for (own, _), bot in self.bots.items():
+            if own == slot and bot.menu:
+                rest = [bot.slots.get(n) for n in range(max(0, len(bot.slots) - 36))]
+                out += [{'id': one[0], 'count': one[1]} for one in [*rest, bot.carried] if isinstance(one, list)]
+        return out
+
+    def kept(self, slot, label, answer):
+        """What is compared of what the console says of a player."""
+        found = self.server.data(answer, ENTITY)
+        if not found:
+            return {'gone': self.bots[slot, label].error or 'left'}
+        return {key: found[0].get(key, compare.MISSING) for key in KEPT}
+
     def read(self, slot, kind, label):
+        """What this player sees or heard."""
         bot = self.bots[slot, label]
-        if kind == 'player':
-            found = self.server.data(self.server.run(f'data get entity {bot.name}'), ENTITY)
-            if not found:
-                return {'gone': bot.error or 'left'}
-            return {key: found[0].get(key, compare.MISSING) for key in KEPT}
         if kind == 'menu':
             return bot.seen_menu()
         others = [other.name for (s, _), other in self.bots.items() if s != slot]

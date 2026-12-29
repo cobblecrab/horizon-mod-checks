@@ -85,14 +85,14 @@ def alone(things, of):
          [shows(x, 0, z, f"#minecraft:{t}") for t in tags if t not in new for _, (x, z) in things],
          ["Test passed", "Test failed"])
 
-    # Redstone goes through a conductor: a torch below, a lamp on top.
+    # Redstone goes through a conductor: a torch below, a lamp on top. The torch comes last, because nothing tells a lamp that
+    # is put down later to look. "Test passed" can only come from a lamp that is lit, and "Test failed" from one that isn't.
     case(f"redstone goes through{of}", [c for b, (x, z) in things for c in (
-             f"setblock {at(x, 0, z)} minecraft:redstone_torch",
              f"setblock {at(x, 1, z)} {ID}:{b}",
-             f"setblock {at(x, 2, z)} minecraft:redstone_lamp")],
-         [shows(x, 2, z, "minecraft:redstone_lamp[lit=true]") for _, (x, z) in things]
-         + [shows(x, 1, z, f"{ID}:{b}") for b, (x, z) in things],
-         ["Test passed", "Test failed"], ticks=6, read=[6])
+             f"setblock {at(x, 2, z)} minecraft:redstone_lamp",
+             f"setblock {at(x, 0, z)} minecraft:redstone_torch")],
+         [shows(x, 2, z, "minecraft:redstone_lamp[lit=true]") for _, (x, z) in things],
+         ["Test passed", "Test failed"] if not of else ["Test passed"], ticks=6, read=[6])
 
     # A note block's instrument is the block's below it.
     instruments = ["harp", "basedrum", "snare", "hat", "bass", "flute", "bell", "guitar", "chime", "xylophone",

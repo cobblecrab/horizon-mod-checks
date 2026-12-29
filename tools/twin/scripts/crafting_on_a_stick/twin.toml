@@ -328,6 +328,7 @@ step = [
 [[case]]
 world = "flat too"
 name = "used again while it is open"
+stop_loses = { items = { "crafting_on_a_stick:crafting_table" = 1, "crafting_on_a_stick:loom" = 1, "minecraft:diamond" = 5 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
 players = ["Anna"]
 ticks = 6
 do = [
@@ -551,6 +552,7 @@ step = [
 [[case]]
 world = "flat too"
 name = "sent far away with a grid open"
+stop_loses = { items = { "crafting_on_a_stick:crafting_table" = 1, "minecraft:diamond" = 5 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
 players = ["Anna"]
 ticks = 8
 do = [
@@ -732,7 +734,7 @@ step = [
 [[case]]
 world = "game's own"
 plain = true
-name = "a normal table: closed, and the player leaves in the same moment"
+name = "a normal table: closed"
 players = ["Anna"]
 ticks = 5
 do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
@@ -870,4 +872,103 @@ expect_text = ["minecraft:diamond", "the_nether"]
 step = [
   { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
   { at = 2, do = ['execute in minecraft:the_nether run tp @@Anna@@ ~ 200 ~'] },
+]
+
+# In the check `world` the server stops halfway, so here with somebody at an open stick. Everywhere else
+# these only show that the menu is open with the items in it.
+[[case]]
+world = "flat too"
+name = "the server stops with a grid open"
+stop_loses = { items = { "crafting_on_a_stick:crafting_table" = 1, "minecraft:diamond" = 5, "minecraft:diamond_sword" = 1, 'minecraft:diamond_sword with {"minecraft:custom_name": "Bob", "minecraft:damage": 7, "minecraft:enchantments": {"minecraft:sharpness": 3}}' = 1 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword[custom_name="Bob",damage=7,enchantments={"minecraft:sharpness":3}]',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "container.crafting()"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5', '!Anna click 40', '!Anna click 1'] },
+]
+
+[[case]]
+world = "flat too"
+name = "the server stops with a loom open"
+stop_loses = { items = { "crafting_on_a_stick:loom" = 1, "minecraft:white_banner" = 5 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.2 with minecraft:white_banner 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:white_banner", "container.loom()"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift'] },
+]
+
+[[case]]
+world = "flat too"
+name = "the server stops with an anvil open and something on the pointer"
+stop_loses = { items = { "crafting_on_a_stick:anvil" = 1, "minecraft:diamond" = 5, "minecraft:dirt" = 7 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 7',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "minecraft:dirt"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 32 0 shift', '!Anna click 33'] },
+]
+
+[[case]]
+world = "not stored"
+name = "storeItems off and the server stops with a grid open"
+stop_loses = { items = { "crafting_on_a_stick:crafting_table" = 1, "minecraft:diamond" = 5 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "container.crafting()"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+]
+
+[[case]]
+world = "flat too"
+name = "closed, and the player leaves in the same moment"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna close', '!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: the server stops with a grid open"
+stop_loses = { items = { "minecraft:diamond" = 5 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 4
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "container.crafting()"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 5'] },
 ]

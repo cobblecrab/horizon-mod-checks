@@ -228,33 +228,40 @@ def main():
     if args.idle:
         sides['port_idle'] = 'idle', False
         setup['idle'] = {**setup['horizon'], 'plain': str(args.idle)}
-    rows = []
+    rows, silent, where = [], [], ''
     try:
         scenes = chosen(tomllib.loads(args.script.read_text())['scene'], args.only)
         for number, scene in enumerate(scenes):
             for copies in scene['copies']:
                 tries, began = [], time.time()
+                place = out / f'{number}-{copies}'
                 # One play can be slow by chance, above all its slowest tick. What looks slower is played three times in all
-                while not tries or len(tries) < TRIES and judge(tries[0])[1] == 'slower':
-                    row = {'scene': scene['name'], 'copies': copies}
-                    for side, (engine, with_mod) in sides.items():
-                        row[side] = measure(maker(setup, engine), scene, copies, with_mod, out / f'{number}-{copies}{f"-{len(tries) + 1}" * bool(tries)}' / side)
-                        print(f'{scene["name"]}, {copies}, {side}: {row[side]["mean"]:.2f} ms, slowest tick at the start {row[side]["first"]:.0f} ms, '
-                              f'{row[side]["memory"]} MB', flush=True)
-                    tries.append(row)
+                try:
+                    while not tries or len(tries) < TRIES and judge(tries[0])[1] == 'slower':
+                        row = {'scene': scene['name'], 'copies': copies}
+                        for side, (engine, with_mod) in sides.items():
+                            row[side] = measure(maker(setup, engine), scene, copies, with_mod, place.with_name(place.name + f'-{len(tries) + 1}' * bool(tries)) / side)
+                            print(f'{scene["name"]}, {copies}, {side}: {row[side]["mean"]:.2f} ms, slowest tick at the start {row[side]["first"]:.0f} ms, '
+                                  f'{row[side]["memory"]} MB', flush=True)
+                        tries.append(row)
+                except (NotMeasured, ServerError) as error:  # the other scenes can still show that something is slow
+                    print(f'Not measured: {size(scene, copies)}: {error}', flush=True)
+                    silent.append(f'{size(scene, copies)}: {str(error)[-400:]}')
+                    continue
                 row = middle(tries) if len(tries) > 1 else tries[0]
                 row['cost'], row['verdict'] = judge(row)
                 rows.append(row | {'took': round(time.time() - began)})
-        where = slowest(args.reader, rows[-1]['port']['where'], args.mod)
+        if rows:
+            where = slowest(args.reader, rows[-1]['port']['where'], args.mod)
     except (NotMeasured, ServerError) as error:
         print(f'Not measured: {error}')
         return 2
-    last = rows[-1]
     (out / 'speed.md').write_text(f'{table(rows)}\n\nWhere Horizon spends its time in the last scene with our mod:\n\n```text\n'
                                   f'{where}\n```\n')
     (out / 'speed.json').write_text(json.dumps(rows, indent=1))
+    (out / 'not-measured.json').write_text(json.dumps(silent))
     print((out / 'speed.md').read_text())
-    return 1 if any(r['verdict'] == 'slower' for r in rows) else 0
+    return 1 if any(r['verdict'] == 'slower' for r in rows) else 2 if silent else 0
 
 
 if __name__ == '__main__':

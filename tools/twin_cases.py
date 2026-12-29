@@ -41,6 +41,9 @@ class Script:
             lines.append(f"read = {read}")
         for key, values in [("do", do), ("watch", watch), ("expect_text", text)]:
             lines += [f"{key} = [", *(f"  {json.dumps(v)}," for v in values), "]"]
+        never = more.pop("never", {})  # a part of the question: why its answer is never yes
+        if never:
+            lines.append("never = [" + ", ".join(table({"says": says, "why": why}) for says, why in never.items()) + "]")
         for key, value in more.items():
             lines.append(f"{key} = {table(value) if isinstance(value, dict) else json.dumps(value)}")
         for step in steps:

@@ -204,7 +204,7 @@ class Bot:
         self.answers_with_place, self.dropping = protocol > 775, 4 if protocol > 775 else 3
         self.position, self.rotation, self.on_ground = None, (0.0, 0.0), True
         self.menu = self.menu_state = self.asked = self.answered = 0
-        self.slots, self.carried = {}, None
+        self.slots, self.carried, self.enchantments = {}, None, []
         self.menus, self.heard, self.log, self.health = [], [], [], None
         self.sequence, self.closed = 0, False
         self.changed, self.sending = threading.Condition(), threading.Lock()
@@ -324,6 +324,15 @@ class Bot:
         if self.brand != 'horizon':  # Horizon's mods have to be settled before this answer
             self.send('select_known_packs', self.packs)
 
+    def _configuration_registry_data(self, packet):
+        """The names of what a server numbers itself. Each game version has other numbers."""
+        if packet.string() == 'minecraft:enchantment':
+            self.enchantments = []
+            for _ in range(packet.varint()):
+                self.enchantments.append(packet.string())
+                if packet.unpack('?'):
+                    packet.nbt()
+
     def _configuration_code_of_conduct(self, _):
         self.send('accept_code_of_conduct')
 
@@ -382,38 +391,58 @@ class Bot:
         self.menu, self.carried = 0, None
 
     def _item(self, packet):
-        """A stack as [item, count], then the names of the data of its own when it has any."""
+        """A stack as [item, count], then the data of its own when it has any."""
         count = packet.varint()
         return self._stack(packet, packet.varint(), count) if count > 0 else None
 
     def _template(self, packet):
         return self._stack(packet, packet.varint(), packet.varint())
 
+    NUMBERS = 'damage', 'repair_cost', 'max_damage', 'max_stack_size', 'enchantable', 'rarity', 'map_id', 'base_color', 'ominous_bottle_amplifier'
+    NOTHING_MORE = 'unbreakable', 'glider', 'creative_slot_lock', 'intangible_projectile'
+
+    def _data(self, packet, kind):
+        """The value of one component, or an error when its form isn't known here."""
+        if kind in self.NUMBERS:
+            return packet.varint()
+        if kind in self.NOTHING_MORE:
+            return True
+        if kind in ('custom_name', 'item_name'):
+            return styled(packet.nbt())
+        if kind == 'lore':
+            return [styled(packet.nbt()) for _ in range(packet.varint())]
+        if kind == 'custom_data':
+            return packet.nbt()
+        if kind in ('item_model', 'tooltip_style'):
+            return packet.string()
+        if kind == 'enchantment_glint_override':
+            return packet.unpack('?')
+        if kind == 'dyed_color':
+            return packet.unpack('i')
+        if kind in ('enchantments', 'stored_enchantments'):
+            found = {}
+            for _ in range(packet.varint()):
+                number, level = packet.varint(), packet.varint()
+                found[self.enchantments[number] if number < len(self.enchantments) else f'number {number}'] = level
+            return found
+        if kind == 'bundle_contents':
+            return [self._template(packet) for _ in range(packet.varint())]
+        if kind == 'container':
+            return [self._template(packet) if packet.unpack('?') else None for _ in range(packet.varint())]
+        raise KeyError(kind)
+
     def _stack(self, packet, item, count):
         added, removed = packet.varint(), packet.varint()
-        own = []
+        own = {}
         for _ in range(added):
             number = packet.varint()
-            own.append(self.component_names.get(number, 'of a mod').removeprefix('minecraft:'))
-            if own[-1] in ('damage', 'repair_cost'):
-                packet.varint()
-            elif own[-1] in ('custom_name', 'item_name', 'custom_data'):
-                packet.nbt()
-            elif own[-1] in ('enchantments', 'stored_enchantments'):
-                for _ in range(packet.varint() * 2):
-                    packet.varint()
-            elif own[-1] == 'bundle_contents':
-                for _ in range(packet.varint()):
-                    self._template(packet)
-            elif own[-1] == 'container':
-                for _ in range(packet.varint()):
-                    if packet.unpack('?'):
-                        self._template(packet)
-            else:
-                raise UnreadItem([self.item_names.get(item, 'of a mod'), count, sorted([*own, '...'])])
-        own += ['no ' + self.component_names.get(packet.varint(), 'of a mod').removeprefix('minecraft:')
-                for _ in range(removed)]
-        return [self.item_names.get(item, 'of a mod'), count, *([sorted(own)] if own else [])]
+            kind = self.component_names.get(number, 'of a mod').removeprefix('minecraft:')
+            try:
+                own[kind] = self._data(packet, kind)
+            except KeyError:
+                raise UnreadItem([self.item_names.get(item, 'of a mod'), count, {**own, kind: 'not read'}]) from None
+        own |= {'no ' + self.component_names.get(packet.varint(), 'of a mod').removeprefix('minecraft:'): True for _ in range(removed)}
+        return [self.item_names.get(item, 'of a mod'), count, *([own] if own else [])]
 
     def _play_container_set_content(self, packet):
         number, state = packet.varint(), packet.varint()

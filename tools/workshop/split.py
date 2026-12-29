@@ -32,6 +32,17 @@ def kind(piece):
     return piece.partition('/')[0]
 
 
+def together(pieces):
+    """The pieces in bundles that one computer has to get whole. The original plays the same for some of the checks, so beside
+    each other they need it once, and apart each of them would play it again."""
+    out = {}
+    for piece in pieces:
+        key, _, world = piece.partition('/')
+        clock = checks.CLOCKS.get(key)
+        out.setdefault((clock, world) if clock and world else piece, []).append(piece)
+    return list(out.values())
+
+
 def times(mod):
     """{piece: seconds}, and the longest of each kind of every mod."""
     all_of_them = {p.stem: json.loads(p.read_text()) for p in TIMES.glob('*.json')}
@@ -45,7 +56,7 @@ def split(pieces, count, took, base):
     """The pieces in `count` groups, as [(seconds, [piece])]. `took(piece)` is how long one takes. `base(piece)` is the check
     that has to be played whole beside it, or None: that costs a group its time once, and then holds that check's pieces too."""
     whole = {need: sum(took(p) for p in pieces if kind(p) == need) for need in sorted({base(p) for p in pieces} - {None})}  # sorted, so that it is the same every time
-    order = sorted(pieces, key=took, reverse=True)
+    order = sorted(together(pieces), key=lambda some: sum(map(took, some)), reverse=True)
     needing = {need: sum(base(p) == need for p in pieces) for need in whole}
 
     def cost(group):
@@ -61,10 +72,10 @@ def split(pieces, count, took, base):
         for need, many in allowed.items():  # each kind gets computers of its own as long as there are enough
             first[need] = [(start + n) % count for n in range(many)]
             start += many
-        for piece in sorted(order, key=lambda p: base(p) is None):
-            places = first[base(piece)] if base(piece) else range(count)
-            to = min(places, key=lambda n: (cost([*groups[n], piece]), len(groups[n])))
-            groups[to].append(piece)
+        for some in sorted(order, key=lambda some: base(some[0]) is None):
+            places = first[base(some[0])] if base(some[0]) else range(count)
+            to = min(places, key=lambda n: (cost([*groups[n], *some]), len(groups[n])))
+            groups[to] += some
         slowest = max(map(cost, groups))
         if best is None or slowest < best[0]:
             best = slowest, groups

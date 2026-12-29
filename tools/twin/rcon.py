@@ -1,4 +1,6 @@
-"""A small client for Minecraft's remote console, which the Java and Horizon servers both speak."""
+"""A small client for Minecraft's remote console, which the Java and Horizon servers both speak, and for Horizon's own control
+line, which takes hundreds of questions at once."""
+import json
 import socket
 import struct
 import threading
@@ -61,3 +63,62 @@ class Rcon:
 
     def close(self):
         self.socket.close()
+
+
+class Lines:
+    """Many lines to the game behind a Horizon server, the same way in that its own remote console uses. Each line gets one answer a
+    tick, 50 ms, however fast the game is. So one question after another takes minutes, and one on each line a moment."""
+    MOST = 200  # it hardly gets faster after that
+    TRIES = 40
+
+    def __init__(self, port, token):
+        self.where, self.token, self.open = port, token, []
+
+    def _line(self):
+        line = socket.create_connection(('127.0.0.1', self.where), 60)
+        line.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        stream = line.makefile('rwb')
+        line.close()  # the stream keeps it open
+        stream.write(f'auth {self.token}\n'.encode())
+        stream.flush()
+        if not self._answer(stream).get('ok'):
+            raise RconError('Horizon refused a control line')
+        return stream
+
+    @staticmethod
+    def _answer(stream):
+        said = stream.readline()
+        if not said:
+            raise RconError('Horizon closed a control line')
+        return json.loads(said)
+
+    def ask(self, commands):
+        """{command: its whole answer}. Which one the game does first isn't sure, so they may only ask, and change nothing."""
+        while len(self.open) < min(self.MOST, len(commands)):  # one after another: only a few may be logging in at once
+            self.open.append(self._line())
+        out, left, tries = {}, list(dict.fromkeys(commands)), 0
+        while left:
+            now, left = left[:len(self.open)], left[len(self.open):]
+            for stream, command in zip(self.open, now):
+                if '\n' in command:
+                    raise RconError(f'a line break in {command!r}')
+                stream.write(f'rcon {command.removeprefix("/")}\n'.encode())
+                stream.flush()
+            for stream, command in zip(self.open, now):
+                said = self._answer(stream)
+                if 'output' in said:
+                    out[command] = ''.join(said['output'])
+                    continue
+                tries += 1
+                if tries > self.TRIES:
+                    raise RconError(f'Horizon gave no answer to {command!r}: {said}')
+                left.append(command)
+        return out
+
+    def close(self):
+        for stream in self.open:
+            try:
+                stream.close()
+            except OSError:
+                pass
+        self.open = []

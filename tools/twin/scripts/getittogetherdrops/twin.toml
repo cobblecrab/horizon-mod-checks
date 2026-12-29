@@ -2235,7 +2235,6 @@ watch = ["entities item"]
 before = [
   'execute in minecraft:the_nether run forceload add ~-16 ~-16 ~16 ~16',
   '!wait 6',
-  'execute in minecraft:the_nether run fill ~-6 200 ~-6 ~6 206 ~6 minecraft:air',
   'execute in minecraft:the_nether run fill ~-6 199 ~-6 ~6 199 ~6 minecraft:stone',
   'fill ~-1 ~-1 ~6 ~2 ~3 ~6 minecraft:obsidian',
   'fill ~ ~ ~6 ~1 ~2 ~6 minecraft:nether_portal[axis=x]',
@@ -2251,6 +2250,7 @@ expect = { item = [2] }
 [[case]]
 world = "travel"
 name = "through an End portal"
+may_fail = "the End has this platform already, once a portal was used there"
 ticks = 60
 watch = ["entities item"]
 before = [

@@ -52,6 +52,10 @@ def joined(key, title, rows, expected):
     said['details'] += [f'no answer: {p}' for p in missing] + [f'done {done[p]} times: {p}' for p in twice]
     if (missing or twice) and said['status'] != FAIL:
         said['status'] = NOT_TESTED
+    skipped = [r for r in main if r['status'] == SKIPPED]
+    if skipped and len(skipped) != len(main) and said['status'] not in (FAIL, NOT_TESTED):
+        said['status'] = NOT_TESTED  # what passed elsewhere says nothing about these
+        said['details'] += [f'skipped on one computer and not on another: {", ".join(r.get("pieces", expected))}. {r["note"]}' for r in skipped]
     if said['status'] == NOT_PROVEN and all(whys):
         said['explained'] = [why for part in whys for why in part]
     return said

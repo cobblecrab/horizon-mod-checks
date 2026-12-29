@@ -121,7 +121,8 @@ case("beside running water", [FAST] + [c for ore, (x, z) in still for c in (
          f"setblock {at(x + 1, 5, z)} minecraft:water", f"setblock {at(x, 2, z)} {budding(ore)}")],
      [shows(x + 1, 2, z, b) for ore, (x, z) in still for b in
       (bud(KINDS[2], ore, "facing=east,waterlogged=false"), bud(KINDS[2], ore, "facing=east,waterlogged=true"), "minecraft:water")],
-     EITHER, ticks=200, read=[200], kind="grow")
+     EITHER, ticks=200, read=[200], kind="grow",
+     never={"waterlogged=true": "falling water isn't held by what grows into it, and 'grown under water' shows the ones that are"})
 
 # What stands beside it: stone, lava, another ore's bud, its own bud facing elsewhere, its own of each size, a cluster.
 beside = {"stone": lambda o: "minecraft:stone", "lava": lambda o: "minecraft:lava", "torch": lambda o: "minecraft:torch",
@@ -213,7 +214,7 @@ for kind, name in [("flat", "in a {} without other mods"), ("tags", "in a {} wit
              [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in spots(ORES, 6)]
              + [f"block {at(x, 0, z)}" for _, (x, z) in spots(ORES, 6)],
              ["Test failed", *([f"{ID}:copper_ingot_from_{MELTS[oven]}_copper_shard"] if oven in MELTS else [])], ticks=320, read=[4, 99, 101, 103, 199, 201, 203, 320], kind=kind,
-             step=[{"at": 1, "do": full}],
+             step=[{"at": 1, "do": full}], never={"smoker[lit=true]": "a smoker only cooks food"} if oven == "smoker" else {},
              before=['!files metals', 'datapack enable "file/metals"', "reload", "!wait 4"] if kind == "late_tags" else [])
 
     # Whoever picks up a shard learns what it can be made into, when it can be.

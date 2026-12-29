@@ -3710,6 +3710,7 @@ expect_text = [
   "Test passed",
   "Test failed",
 ]
+never = [{ says = "waterlogged=true", why = "falling water isn't held by what grows into it, and 'grown under water' shows the ones that are" }]
 
 [[case]]
 world = "grow_3"
@@ -6957,6 +6958,7 @@ watch = [
 expect_text = [
   "Test failed",
 ]
+never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
 before = []
 [[case.step]]
 at = 1
@@ -7350,6 +7352,7 @@ watch = [
 expect_text = [
   "Test failed",
 ]
+never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
 before = []
 [[case.step]]
 at = 1
@@ -7742,6 +7745,7 @@ watch = [
 expect_text = [
   "Test failed",
 ]
+never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
 before = ["!files metals", "datapack enable \"file/metals\"", "reload", "!wait 4"]
 [[case.step]]
 at = 1

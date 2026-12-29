@@ -29,7 +29,7 @@ find = '''"instrument": "BASS"'''
 put = '''"instrument": "HARP"'''
 
 [[break]]
-name = "redstone goes through a block it shouldn't"
+name = "redstone doesn't go through a block it should"
 side = "horizon"
 file = "data/allthecompressed/horizon/block/oak_log_1x.json"
 find = '''"redstone_conductor": true'''
@@ -48,3 +48,10 @@ side = "horizon"
 file = "src/lib.rs"
 find = '''event.factor = self.speed;'''
 put = '''event.factor = self.speed.max(1.0);'''
+
+[[break]]
+name = "redstone goes through a block it shouldn't"
+side = "horizon"
+file = "data/allthecompressed/horizon/block/glass_1x.json"
+find = '''"redstone_conductor": false'''
+put = '''"redstone_conductor": true'''

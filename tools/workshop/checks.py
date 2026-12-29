@@ -18,7 +18,8 @@ in the folder the report names. docs/checks.md says what each check is for, and 
     NOT PROVEN    a mistake made on purpose never showed, however often it was tried. Never a pass, but it doesn't hold the mod
                   up when its `never_seen` in breaks.toml says why
     NOT TESTED    it should have run and couldn't, so nothing is known. Never a pass
-    SKIPPED       it doesn't apply to this mod, or was left out on purpose
+    SKIPPED       it doesn't apply to this mod, which the mod's files show or say with a reason, or was left out on purpose. A check that
+                  only couldn't look, such as for a version that nobody handed over, is NOT TESTED
 
 The program ends with 0 when every check we have passed or is NOT PROVEN with a written reason, 1 when one failed, and 2 when nothing failed but something
 wasn't tested or proven. It accepts Minecraft's EULA for private servers that only this computer can reach, so only run it when their owner did.
@@ -58,6 +59,8 @@ NEWER = re.compile(r'changed mods may cause|when the world was saved, now|, save
 # The twin run's options for each way of playing
 WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'), 'shared': ('--threads', 'regions'),
         'world': ('--reopen',), 'update': ('--reopen',)}
+# How the clock goes in each way of playing. The original doesn't know regions, so with the same clock it plays the same
+CLOCKS = {'twin': 'stopped', 'parallel': 'running', 'regions': 'running', 'shared': 'running', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}
 
 
 class Outcome(Exception):
@@ -251,6 +254,8 @@ class Mod:
         ignored = sum(int(n) for n in re.findall(r'(\d+) ignored', text))
         if not ran:
             raise Outcome(NOT_TESTED, 'the mod has no tests')
+        if unsaid := re.findall(r'^test (\S+) \.\.\. ignored$', text, re.M):
+            raise Outcome(NOT_TESTED, f'{len(unsaid)} tests are switched off and nobody says why', [f'{name}: write #[ignore = "the reason"]' for name in unsaid])
         raise Outcome(PASS, f'{ran} tests' + (f', {ignored} switched off' if ignored else ''))
 
     def lint(self):
@@ -301,7 +306,9 @@ class Mod:
         self.check_package()
 
     def check_package(self):
-        self.must('cargo', 'horizon-mod', 'check', self.package)
+        text = self.must('cargo', 'horizon-mod', 'check', self.package)
+        if warned := [line.strip() for line in text.splitlines() if line.strip().lower().startswith('warning')]:
+            raise Outcome(FAIL, 'Horizon warns about the package', warned[:15])  # such as files it won't read
         if self.code:
             # Without it no launcher can tell which builds the mod fits, and `build` doesn't complain.
             with zipfile.ZipFile(self.package) as inside:
@@ -319,7 +326,7 @@ class Mod:
         self.needs('package')
         sent = handed_over(self.id, self.version)
         if not sent:
-            raise Outcome(SKIPPED, f'{self.version} has not been handed over yet')
+            raise Outcome(NOT_TESTED, f'{self.version} has not been handed over yet, so nobody knows whether the right file will be' if BUILDS.is_dir() else f'{BUILDS} is not there')
 
         def contents(path):
             with zipfile.ZipFile(path) as inside:
@@ -449,13 +456,14 @@ class Mod:
             command = ['python3', TWIN / 'twin.py', 'run', script, '--setup', setup, '--out', out, *options, *self.allowing(),
                        *(part for name in (only or {}).get(script.stem, ()) for part in ('--only', name)),
                        *(part for world in own or () for part in ('--world', world))]
-            clock = {'twin': 'stopped', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}.get(mode, 'running')
-            kept = self.hz / 'kept' / self.id / f'{script.stem}-{clock}'
-            code, text = self.call(*command, '--reuse', kept) if (kept / 'runs.json').exists() and own is None else (None, 'run without --reuse')
+            name = f'{script.stem}-{CLOCKS[mode]}'
+            # What only holds some worlds is for the other checks of this run, never for later ones
+            kept = self.hz / 'kept' / self.id / name if own is None else self.out / 'kept' / f'{name}-{hashlib.sha256(json.dumps(own).encode()).hexdigest()[:12]}'
+            code, text = self.call(*command, '--reuse', kept) if (kept / 'runs.json').exists() else (None, 'run without --reuse')
             if 'run without --reuse' in text:
                 shutil.rmtree(out, ignore_errors=True)
                 code, text = self.call(*command)
-                if (out / 'runs.json').exists() and only is None and own is None:
+                if (out / 'runs.json').exists() and only is None:
                     self.keep(out, kept)
             if not (out / 'summary.json').exists():
                 raise Outcome(NOT_TESTED, f'{script.stem}: the twin run stopped with an error', tail(text, 12))
@@ -481,7 +489,7 @@ class Mod:
         shutil.rmtree(kept, ignore_errors=True)
         kept.mkdir(parents=True)
         shutil.copy2(out / 'runs.json', kept)
-        for log in [*out.glob('port-plain/*/twin-server.log'), *out.glob('port-plain/*/logs/latest.log')]:
+        for log in (log for side in ('port-plain', 'java-1') for what in ('twin-server.log', 'ended.txt', 'logs/*') for log in out.glob(f'{side}/*/{what}') if log.is_file()):
             place = kept / log.relative_to(out)
             place.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(log, place)
@@ -580,7 +588,9 @@ class Mod:
         code, text = self.call('python3', TWIN / 'facts.py', self.id, '--setup', self.setup(), '--package', self.package,
                                '--out', out, '--known', self.scripts / 'facts.toml', *self.allowing())
         if code == 3:
-            raise Outcome(SKIPPED, 'the original has no blocks, items, recipes or texts')
+            known = self.scripts / 'facts.toml'
+            why = tomllib.loads(known.read_text()).get('nothing') if known.exists() else None
+            raise Outcome(SKIPPED if why else NOT_TESTED, f'the original has no blocks, items, recipes or texts. {why or "If that is right, say why in facts.toml: nothing = ..."}')
         if not (out / 'facts.json').exists():
             raise Outcome(NOT_TESTED, 'nothing to compare', tail(text, 6))
         said = json.loads((out / 'facts.json').read_text())
@@ -596,12 +606,19 @@ class Mod:
         undecided = [f'{one["what"]} of {one["where"]}: {one["why"]}' for one in said['listed'] if not one['decision'] and 'No decision' in one['why']]
         raise Outcome({0: PASS, 1: FAIL}.get(code, NOT_TESTED), note, [*undecided, *said['different'][:20], *gone])
 
+    def works_every_tick(self):
+        """The hooks in the mod's code that a server calls every tick."""
+        code = '\n'.join(p.read_text() for p in sorted((self.folder / 'src').rglob('*.rs')))
+        return sorted(set(re.findall(r'\bfn ((?:server|level|entity|player|world)_tick\w*)\(&self', code)))
+
     def speed(self, only=()):
         """The same scenes in both games, without the mod and with it. The table belongs in the mod's papers."""
         script = self.scripts / 'speed.toml'
         if not script.exists():
             raise Outcome(NOT_TESTED, f'nobody wrote {script.relative_to(REPO)}')
         if nothing := tomllib.loads(script.read_text()).get('nothing'):
+            if works := self.works_every_tick():
+                raise Outcome(NOT_TESTED, f'speed.toml says "{nothing}", but the code does something every tick ({", ".join(works)}), and nobody measured what that costs')
             raise Outcome(SKIPPED, nothing)
         own = only or [scene for scene in scenes(script) if self.pieces is None or f'speed/{scene}' in self.pieces]
         out, setup = self.out / ('speed' if not only else f'speed-{len(list(self.out.glob("speed*")))}'), self.setup()
@@ -614,13 +631,17 @@ class Mod:
         said = [f'{r["scene"]}, {r["copies"]} copies: the mod costs {r["cost"]["java"]:.1f} ms a tick in Java, '
                 f'{r["cost"]["port"]:.1f} ms in ours, and it adds {r["cost"]["java_first"]:.0f} and {r["cost"]["port_first"]:.0f} ms to the slowest tick at the start' for r in rows]
         slow = [line for line, r in zip(said, rows) if r['verdict'] == 'slower']
-        raise Outcome(FAIL if slow or code else PASS, f'{said[-1]}. All numbers: {out / "speed.md"}', slow)
+        silent = json.loads((out / 'not-measured.json').read_text())
+        raise Outcome(FAIL if slow else NOT_TESTED if silent or code else PASS, f'{said[-1] if said else "nothing could be measured"}. All numbers: {out / "speed.md"}',
+                      slow + [f'not measured: {line}' for line in silent])
 
     def older(self):
         """The newest version handed over before this one."""
         there = [p.name for p in (BUILDS / self.id).glob('*') if handed_over(self.id, p.name) and p.name != self.version]
+        if not there and order(self.version) == order('0.1'):
+            raise Outcome(SKIPPED, 'this is the first version')
         if not there:
-            raise Outcome(SKIPPED, 'no older version was ever handed over')
+            raise Outcome(NOT_TESTED, f'this is not the first version, but no older one is in {BUILDS / self.id}')
         older = [version for version in there if order(version) < order(self.version)]
         if not older:
             raise Outcome(NOT_TESTED, f'{", ".join(there)} was handed over, but none of it counts as older than {self.version}')

@@ -1,5 +1,6 @@
 """Starts a throwaway Java or Horizon server and gives both the same controls."""
 import itertools
+import json
 import os
 import random
 import re
@@ -15,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 import snbt
-from rcon import Rcon, RconError
+from rcon import Lines, Rcon, RconError
 
 PROPERTIES = {
     'online-mode': 'false', 'level-seed': '424242', 'level-type': 'minecraft:flat',
@@ -27,19 +28,21 @@ PROPERTIES = {
 }
 ENTITY = re.compile(r'has the following entity data: ')
 BLOCK = re.compile(r'has the following block data: ')
+STORAGE = re.compile(r'has the following contents: ')
+
+
+DONE = 'twin:done'  # the storage where the game itself writes which commands worked
+STOPPING = 60  # seconds a server gets to stop. Both games need two at most
+ENDED = 'ended.txt'  # in a server's folder: how it ended, when that wasn't well
+
+
+def tells(path, text):
+    """A file of a script's data pack. A function answers 1 at its end, or nobody could tell whether it ran that far."""
+    return f'{text.rstrip()}\nreturn 1\n' if re.fullmatch(r'data/[^/]+/functions?/.+\.mcfunction', path) else text
 
 
 # How Horizon shares its work: one thread, `parallel_tick` inside each tick, or a thread for every
 # group of players far from the others.
-RAN = 'the twin run saw the end of function '  # what a function of a script says as its last command
-
-
-def tells(path, text):
-    """A file of a script's data pack. A function says in the log that it ran to its end."""
-    name = re.fullmatch(r'data/([^/]+)/functions?/(.+)\.mcfunction', path)
-    return f'{text.rstrip()}\nsay {RAN}{name[1]}:{name[2]}\n' if name else text
-
-
 THREADS = {'off': '', 'parallel': 'engine.parallel_tick=true', 'regions': '[regions]\nenabled = true'}
 
 
@@ -108,7 +111,7 @@ class Server:
         self.folder, self.setup, self.start_timeout = Path(folder), setup, start_timeout
         self.password = secrets.token_hex(16)
         self.regions = setup.get('threads') == 'regions'
-        self.process = self.rcon = self.now = None
+        self.process = self.rcon = self.now = self.lines = None
 
     # -- starting and stopping
 
@@ -143,9 +146,7 @@ class Server:
 
     def write_packs(self):
         for name, files in self.setup.get('packs', {}).items():
-            if self.regions and self.engine == 'Horizon':  # there the console isn't told what a function did
-                files = {k: tells(k, v) for k, v in files.items()}
-            self.write_files({f'world/datapacks/{name}/{k}': v for k, v in files.items()})
+            self.write_files({f'world/datapacks/{name}/{k}': tells(k, v) for k, v in files.items()})
 
     def spawn(self, argv, env=None):
         self.log = (self.folder / 'twin-server.log').open('ab')
@@ -179,9 +180,15 @@ class Server:
                           + self.log_text()[-3000:])
 
     def stop(self):
+        """Ends the server as its owner would, and writes down when it doesn't end well."""
+        asked, before = False, self.process and self.process.poll()
+        if self.lines:
+            self.lines.close()
+            self.lines = None
         if self.rcon:
             try:
                 self.rcon.run('stop')
+                asked = True
             except (OSError, RconError):
                 pass
             self.rcon.close()
@@ -189,13 +196,21 @@ class Server:
         if self.process and self.process.poll() is None:
             self.ask_to_stop()
             try:
-                self.process.wait(60)
+                self.process.wait(STOPPING)
             except subprocess.TimeoutExpired:
+                self.ended_badly(f'the server was told to stop and still ran {STOPPING} seconds later, so it had to be killed')
+                asked = False
                 kill(self.process.pid)
                 self.process.wait()
+        if self.process in RUNNING and (code := before or asked and self.process.returncode):
+            self.ended_badly(f'the server {"broke down" if before else "ended with an error when it was told to stop"}, exit code {code}')
         RUNNING.discard(self.process)
         if getattr(self, 'log', None):
             self.log.close()
+
+    def ended_badly(self, how):
+        with (self.folder / ENDED).open('a') as file:
+            file.write(f'{how}\n')
 
     def ask_to_stop(self):
         """Anything a server needs besides the `stop` command."""
@@ -204,6 +219,10 @@ class Server:
 
     def run(self, command):
         return self.rcon.run(command)
+
+    def ask(self, commands):
+        """{command: its answer}, for questions that change nothing."""
+        return {command: self.run(command) for command in dict.fromkeys(commands)}
 
     def game_time(self):
         answer = self.run('time query gametime')
@@ -298,6 +317,16 @@ class HorizonServer(Server):
         self.add_mods(setup.get('mods', []))
         self.write_files(setup.get('files', {}))
         self.write_packs()
+
+    def ask(self, commands):
+        """Many at once, see Lines. A few are as quick through the console."""
+        commands = list(dict.fromkeys(commands))
+        if len(commands) < 2:
+            return super().ask(commands)
+        if not self.lines:
+            said = json.loads((self.folder / '.horizon/engine.json').read_text())
+            self.lines = Lines(said['port'], said['token'])
+        return self.lines.ask(commands)
 
     def share_work(self, threads):
         if threads == 'parallel':
