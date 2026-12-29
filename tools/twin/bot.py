@@ -206,6 +206,7 @@ class Bot:
         self.menu = self.menu_state = self.asked = self.answered = 0
         self.slots, self.carried, self.enchantments = {}, None, []
         self.menus, self.heard, self.log, self.health = [], [], [], None
+        self.seen = set()  # the names of the items it was shown and of the dimensions it was sent to, for a run that is only read at the end
         self.sequence, self.closed = 0, False
         self.changed, self.sending = threading.Condition(), threading.Lock()
         self.socket = socket.create_connection(('127.0.0.1', port), 30)
@@ -384,8 +385,10 @@ class Bot:
         self.slots = {}
         self.menus.append({'kind': self.menu_names.get(kind, 'of a mod'), 'title': plain(packet.nbt())})
 
-    def _play_respawn(self, _):
+    def _play_respawn(self, packet):
         self.menu, self.carried = 0, None  # a new life or another dimension, without the old screen
+        packet.varint()
+        self.seen.add(packet.string())
 
     def _play_container_close(self, _):
         self.menu, self.carried = 0, None
@@ -432,6 +435,7 @@ class Bot:
         raise KeyError(kind)
 
     def _stack(self, packet, item, count):
+        self.seen.add(self.item_names.get(item, 'of a mod'))
         added, removed = packet.varint(), packet.varint()
         own = {}
         for _ in range(added):

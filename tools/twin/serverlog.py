@@ -4,6 +4,7 @@ import re
 
 from servers import ENDED
 
+GLUED = re.compile(r'(?<=[^\n])(?=\[\d\d:\d\d:\d\d\] \[)')  # two threads that write at the same moment leave out the end of a line
 LINE = re.compile(r'^\[[\d:.]+\] \[(.*?)/(INFO|WARN|ERROR|FATAL)\](?: \[[^\]]*\])?: (.*)')
 # What isn't a complaint: how busy this computer is, and what the script itself does
 SLOW = 'regions: a merge took', 'regions: a spare game took', '[Anticheat] Calibration warning'
@@ -27,7 +28,7 @@ def said(folder):
     each other, so they come apart: ([lines of the console], [lines of the log])."""
     console = folder / 'twin-server.log'
     ended = folder / ENDED
-    lines = [*(console.read_text(errors='replace').splitlines() if console.exists() else ()), *(ended.read_text().splitlines() if ended.exists() else ())]
+    lines = [*(GLUED.sub(r'\n', console.read_text(errors='replace')).splitlines() if console.exists() else ()), *(ended.read_text().splitlines() if ended.exists() else ())]
     kept = []
     for path in sorted(folder.glob('logs/*.log.gz')):
         try:

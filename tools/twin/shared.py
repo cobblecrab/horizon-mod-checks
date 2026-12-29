@@ -97,11 +97,15 @@ def pausing(sources):
     # A static by its path, and a part of a mod's state by what it is part of, such as self.state.kept.lock()
     kinds = [r'(?<![\w.])(?:\w+\s*::\s*)*(%s)\b' % '|'.join(names)] * bool(names) + [
         r'(?<![\w.])(?:\w+\s*\.\s*)+(%s)\b(?=\s*\.\s*%s\s*\()' % ('|'.join(fields), SYNC)] * bool(fields)
+    # A constant in another file may have the name of a shared thing: MOVABLE there, and settings::MOVABLE anywhere else
+    constant = {(file, name) for file in sources for name in names if re.search(rf'\bconst\s+{name}\b', blank(sources[file])) and (file, name) not in there}
     out, count, not_done, touched = {}, 0, [], set()
     for file, text in sources.items():
         code, skip, puts = blank(text), left_out(blank(text)), []
         for m in (m for kind in kinds for m in re.finditer(kind, code)):
-            before = code[:m.start()].rstrip()
+            before, path = code[:m.start()].rstrip(), re.findall(r'\w+', m[0])
+            if (file, m[1]) in constant if len(path) == 1 else any(name == m[1] and Path(home).stem == path[-2] for home, name in constant):
+                continue
             if any(a <= m.start() <= b for a, b in skip) or re.search(r'\bstatic(\s+mut)?$', before) or re.search(
                     r'(?:^|[;}])\s*(?:pub(?:\([^)]*\))?\s+)?use\b[^;]*$', before):
                 continue

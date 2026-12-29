@@ -420,7 +420,7 @@ step = [
 [[case]]
 world = "not stored"
 name = "storeItems off and dying with a grid open"
-cannot_tell = "In Java chance decides whether what was in the grid is lost or falls on the ground (B28, D106)"
+not_with = { parallel = "in Java chance decides whether what was in the grid is lost or falls on the ground, and here it is always lost (B28, allowed by D106). The stopped clock plays it", regions = "in Java chance decides whether what was in the grid is lost or falls on the ground, and here it is always lost (B28, allowed by D106). The stopped clock plays it" }
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
@@ -607,7 +607,7 @@ do = ['item replace entity @@Anna@@ container.0 with crafting_on_a_stick:craftin
   'item replace entity @@Anna@@ container.18 with minecraft:damaged_anvil',
 ]
 watch = ['menu Anna', 'player Anna', 'items all']
-expect_text = ["crafting_on_a_stick:damaged_anvil", "crafting_on_a_stick:loom"]
+expect_text = ["crafting_on_a_stick:damaged_anvil", "crafting_on_a_stick:anvil"]
 step = [
   { at = 1, do = ['!Anna use', '!Anna click 10', '!Anna click 4'] },
   { at = 2, do = ['!Anna click 11', '!Anna click 2', '!Anna click 0 0 shift'] },
@@ -787,6 +787,7 @@ ticks = 6
 do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
 watch = ['menu Anna', 'player Anna', 'items all']
 expect_text = ["minecraft:diamond"]
+stop_loses = { items = { "minecraft:diamond" = 5 }, why = "The game itself only closes the menu if it gets to it before it stops, and loses what is in it otherwise" }
 step = [
   { at = 1, do = ['!Anna use_on 2 0 0 4'] },
   { at = 2, do = ['!Anna click 39', '!Anna click 5'] },

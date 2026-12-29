@@ -29,6 +29,7 @@ import snbt
 from serverlog import crashes, new_complaints, ways_of_ending
 from servers import BLOCK, DONE, ENTITY, THREADS, HorizonServer, JavaServer, ServerError, end_together
 
+FIRE = {'lit_time_remaining': 400, 'cooking_time_spent': 60}  # what goes on in an oven while nobody counts the ticks, and by how many it may be off
 SPACING = 64  # blocks between two cases, so they never touch
 FAR = 2048  # and with the clock running, so that Horizon gives each case's ground a thread of its own
 JOIN, SPLIT = 320, 520  # how far apart two players' regions are sure to join, and to split
@@ -552,8 +553,8 @@ class Player:
                     rest_filled = fill(rest, slot, play['labels'], play['case'].get('players', ()), self.spacing)
                     out[f'command {rest_filled}'] = heard[kind, rest].rstrip('\n')  # Java ends some answers with one
                     # Fuel goes on burning while a server stops and starts, and as long as a running clock isn't read
-                    if (self.running or self.reopens) and rest.endswith(' lit_time_remaining') and (left := re.search(r': (\d+)$', out[f'command {rest_filled}'])):
-                        out[f'command {rest_filled}'] = {'about': int(left[1]), 'within': 400}
+                    if (self.running or self.reopens) and (timer := rest.rpartition(' ')[2]) in FIRE and (left := re.search(r': (\d+)$', out[f'command {rest_filled}'])):
+                        out[f'command {rest_filled}'] = {'about': int(left[1]), 'within': FIRE[timer]}
             if play in last and (not_well := self.ended(play['case']) if self.server.regions else self.worked(play['case'], heard['worked', ''])):
                 out['commands that did nothing'] = not_well
             play['readings'].append(masked(out, [m['pattern'] for m in self.script.get('mask', [])]))
@@ -718,7 +719,7 @@ class Player:
         # met twice, so only what two readings in a row agree on is taken.
         def calm(play):
             return not compare.differences(*map(without_age, play['readings'][-2:]))
-        on_the_way = {play['slot']: [bot.menus + bot.heard for (slot, _), bot in self.players.bots.items() if slot == play['slot']] for play in batch}
+        on_the_way = {play['slot']: [bot.menus + bot.heard + sorted(bot.seen) for (slot, _), bot in self.players.bots.items() if slot == play['slot']] for play in batch}
         self.read_all(batch, batch)
         for _ in range(10):
             time.sleep(0.5)
