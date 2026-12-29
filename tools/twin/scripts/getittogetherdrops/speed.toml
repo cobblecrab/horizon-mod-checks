@@ -5,6 +5,8 @@
 [[scene]]
 name = "drops lying about that never fit together"
 copies = [1000, 5000]
+hour = 4  # and new ones all the time, which lie there for five seconds
+each_tick = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:40},Age:5900s}']
 apart = 2
 do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:40},Motion:[0.0d,0.0d,0.0d],PickupDelay:32766s,Age:-32767s}']
 count = "item"
@@ -12,6 +14,7 @@ count = "item"
 [[scene]]
 name = "20,000 drops that fall at once and merge"
 copies = [20000]
+hour = "they merge once, and then nothing is left to do"
 apart = 1
 do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32766s,Age:-32767s}']
 count = "item"
@@ -20,6 +23,7 @@ at_most = 5000
 [[scene]]
 name = "drops that merge at a radius of 500"
 copies = [5000]
+hour = "they merge once, and then nothing is left to do"
 apart = 2
 do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32766s,Age:-32767s}']
 count = "item"

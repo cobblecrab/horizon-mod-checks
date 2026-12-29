@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from twin_cases import Script, at, shows, spots  # noqa: E402
+from twin_cases import Script, at, digging, placing, shows, spots, turning  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[2] / "mods/geore"
 ID = "geore"
@@ -25,7 +25,7 @@ tags = sorted({r["geore:result_tag"] for r in recipes.values() if "geore:result_
 
 unlocks = sorted(p.stem for p in (MOD / f"data/{ID}/advancement/recipes/misc").glob("*_from_*.json"))
 
-script = Script({"flat": 4, "grow": 3, "tags": 1, "late_tags": 1, "settings": 1})
+script = Script({"flat": 4, "grow": 3, "tags": 1, "late_tags": 1, "settings": 1, "changed": 1})
 case = script.case
 
 
@@ -173,6 +173,14 @@ for kind, name in [("flat", "pushed by a piston"), ("settings", "pushed by a pis
              f"setblock {at(x, 1, z)} minecraft:redstone_block")],
          [shows(x + a, 0, z, b) for b, (x, z) in pushed for a in (1, 2)] + ["items all"], EITHER, ticks=20, read=[8, 20], kind=kind,
          step=[{"at": 9, "do": [f"setblock {at(x, 1, z)} minecraft:air" for _, (x, z) in pushed]}])
+# The settings file changed while the server runs. In the middle of a tick list, so the clock of the game says nothing about how long it takes.
+lines = [(ore, 6 * n) for n, ore in enumerate(["coal", "unobtainium"])]
+def pushing(z):
+    return [c for ore, x in lines for c in (f"setblock {at(x, 0, z)} minecraft:sticky_piston[facing=east]", f"setblock {at(x + 1, 0, z)} {of(KINDS[1], ore)}",
+                                            f"setblock {at(x, 1, z)} minecraft:redstone_block")]
+case("the settings file changed while playing", pushing(0),
+     [shows(x + a, 0, z, of(KINDS[1], ore)) for z in (0, 6, 12) for ore, x in lines for a in (1, 2)], EITHER, ticks=30, read=[8, 18, 30], kind="changed",
+     step=[{"at": 9, "do": ["!files stays", "!wait 4", *pushing(6)]}, {"at": 19, "do": ["!files breaks", "!wait 4", *pushing(12)]}])
 for kind, name, text in [("flat", "who may carry budding blocks off", [ANSWERED[True]]),
                          ("settings", "who may carry budding blocks off, set to anyone", [*ANSWERED.values()])]:
     carried = [asking_block(x, 0, z, CARRY, 2) for _, (x, z) in places]
@@ -199,6 +207,7 @@ for part, start in enumerate(range(0, len(names), 60), 1):
          [f"block {at(x, 1, z)}" for _, (x, z) in row] + [f"block {at(x, 0, z)}" for _, (x, z) in row], [f"{ID}:", "minecraft:"], ticks=12, read=[12],
          step=[{"at": 2, "do": [f"setblock {at(x + 1, 0, z)} minecraft:redstone_block" for _, (x, z) in row]}])
 
+LATE = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 MELTS = {"furnace": "smelting", "blast_furnace": "blasting"}
 # Every shard in every oven: with nothing in the tags, with other mods' items in them, and with those added later.
 for kind, name in [("flat", "in a {} without other mods"), ("tags", "in a {} with other mods' metals"),
@@ -213,7 +222,7 @@ for kind, name in [("flat", "in a {} without other mods"), ("tags", "in a {} wit
         case(name.format(oven.replace("_", " ")), [f"setblock {at(x, 0, z)} minecraft:{oven}" for _, (x, z) in spots(ORES, 6)],
              [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in spots(ORES, 6)]
              + [f"block {at(x, 0, z)}" for _, (x, z) in spots(ORES, 6)],
-             ["Test failed", *([f"{ID}:copper_ingot_from_{MELTS[oven]}_copper_shard"] if oven in MELTS else [])], ticks=320, read=[4, 99, 101, 103, 199, 201, 203, 320], kind=kind,
+             ["Test failed", *([f"{ID}:copper_ingot_from_{MELTS[oven]}_copper_shard"] if oven in MELTS else [])], ticks=320, read=[4, 99, 101, 103, 199, 201, 203, 320], kind=kind, saves_late=LATE,
              step=[{"at": 1, "do": full}], never={"smoker[lit=true]": "a smoker only cooks food"} if oven == "smoker" else {},
              before=['!files metals', 'datapack enable "file/metals"', "reload", "!wait 4"] if kind == "late_tags" else [],
              **({"may_fail": "the first of these situations turned the pack on already"} if kind == "late_tags" else {}))
@@ -238,12 +247,12 @@ for oven in ["furnace", "blast_furnace", "smoker"]:
          + [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel
             for what in ("lit_time_remaining", "lit_total_time", "cooking_time_spent", "Items")],
          EITHER, ticks=810, read=[2, 399, 401, 799, 801, 810],
-         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")})
+         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")}, saves_late=LATE)
     case(f"how long each burns in a {name}", [c for f, (x, z) in fuel for c in (
              f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat}",
              f"item replace block {at(x, 0, z)} container.1 with {f}")],
          [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel for what in ("lit_total_time", "Items")],
-         ["block data: 800\"" if oven == "furnace" else "block data: 400\""], ticks=220, read=[3, 220])
+         ["block data: 800\"" if oven == "furnace" else "block data: 400\""], ticks=220, read=[3, 220], saves_late=LATE)
 
 # A player looks through a spyglass, and stops.
 for ore in ["coal", "unobtainium"]:
@@ -254,11 +263,27 @@ for ore in ["coal", "unobtainium"]:
          before=[f"scoreboard objectives add used_{ore} minecraft.used:{ID}.{ore}_spyglass"],
          step=[{"at": 6, "do": ["!Anna hold 1"]}])
 
+# In survival, one block after another: how fast it goes, what drops and what it does to the tool. Every ore has the same numbers.
+for how, tool, ticks in [("with a wooden pickaxe", "minecraft:wooden_pickaxe", 23), ("with an empty hand", "", 45),
+                         ("with silk touch", "minecraft:iron_pickaxe[enchantments={\"minecraft:silk_touch\":1}]", 8)]:
+    dug = [(of(kind, "iron"), 9 if "glass" in kind else 150 if not tool and kind in KINDS[:2] else ticks) for kind in KINDS]
+    case(f"a player digs {how}", text=["the cracks take about"] if ticks > 20 else ['"dug"'], **digging(tool, dug))
+
+# Put down by hand on three sides, dry and into water, and turned with a structure. Buds and clusters point away from what they sit on.
+STANDING = [of(kind, "iron") for kind in KINDS if "bud" in kind.replace("budding", "") or "cluster" in kind]
+assert len(STANDING) == 4, STANDING
+for where, water in [("", False), (" into water", True)]:
+    case(f"put down by a player on three sides{where}", text=["Test passed"], **placing(
+        [*STANDING, of("{}_cluster", "ancient_debris")], lambda block, side, wet=str(water).lower(): f"{block}[facing={side},waterlogged={wet}]", water))
+case("turned and mirrored with a structure", text=["Test passed"],
+     **turning(ID, [(block, face) for block in STANDING for face in ("up", "down", "north", "south", "west", "east")], lambda block, face: f"{block}[facing={face}]"))
+
 pack = {"pack.mcmeta": '{"pack":{"description":"twin","min_format":1,"max_format":9999}}',
         **{f"data/c/tags/item/{t.split(':')[1]}.json": json.dumps({"values": [named(t), "minecraft:stick"]}) for t in tags}}
 def table(files, folder=""):
     return "\n".join(f"{json.dumps(folder + name)} = '{text}'" for name, text in files.items())
 common = (MOD / "src/common.toml").read_text()
+breaks, stays = common, common.replace("disablePistonPushForBuddingGeOre = false", "disablePistonPushForBuddingGeOre = true")
 for key in ("disablePistonPushForBuddingGeOre", "disableImmovability"):
     common = common.replace(f"{key} = false", f"{key} = true")
 script.write("tools/geore/twin.py", f'''mod = "{ID}"
@@ -272,7 +297,16 @@ why = "New in Minecraft 26.4: a furnace remembers how fast its fuel cooks"
 
 [files.metals]
 java = {{ {", ".join(f"{json.dumps('world/datapacks/metals/' + n)} = '{t}'" for n, t in pack.items())} }}
-horizon = {{ {", ".join(f"{json.dumps('world/datapacks/metals/' + n)} = '{t}'" for n, t in pack.items())} }}''', {
+horizon = {{ {", ".join(f"{json.dumps('world/datapacks/metals/' + n)} = '{t}'" for n, t in pack.items())} }}
+
+{"".join(f'''[files.{name}]
+{chr(10).join(f"{game} = {{ {json.dumps('config/geore-common.toml')} = {json.dumps(text)} }}" for game in GAMES)}
+
+''' for name, text in (("stays", stays), ("breaks", breaks)))}''', {
+    # Dirt instead of grass: what makes the buds grow fast also ticks every grass block there is, which took Java minutes
+    "grow": "[world.properties]\ngenerator-settings = " + json.dumps(json.dumps({"biome": "minecraft:plains", "layers": [
+        {"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:dirt", "height": 3}]})),
+    "changed": "",
     "tags": "[world.packs.metals]\n" + table(pack),
     "flat": "\n".join(f"[world.files.{game}]\n{table(asking(game), 'world/datapacks/asks/')}" for game in GAMES),
     "settings": "\n".join(f"[world.files.{game}]\n{table(asking(game), 'world/datapacks/asks/')}\n"

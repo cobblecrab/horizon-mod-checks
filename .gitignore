@@ -13,6 +13,9 @@ mod.wasm
 
 # Written by the Minecraft server code that tools/block-facts runs
 logs/
+# What an installer or a program leaves behind
+*.log
+
 # Python
 __pycache__/
 

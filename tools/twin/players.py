@@ -3,20 +3,22 @@
 `players = ["Anna"]` in a case makes a player for it. A step that starts with `!Anna` is something
 Anna does with her own mouse and keys, and `player`, `menu` and `heard` watch her.
 """
+import functools
 import json
 import re
 import time
 from pathlib import Path
 
 import compare
-from bot import Bot, BotError
+import messages
+from bot import Bot, BotError, string
 from servers import ENTITY
 
 # What is kept of a player's data. The rest differs between Minecraft versions, or by the clock.
 KEPT = ('Inventory', 'equipment', 'EnderItems', 'Health', 'XpLevel', 'XpTotal', 'Dimension', 'Pos', 'playerGameType')
 MODES = ('survival', 'creative', 'adventure', 'spectator')
-ACTIONS = {'use', 'use_on', 'hold', 'click', 'button', 'rename', 'close', 'drop', 'say', 'walk', 'respawn',
-           'join', 'leave'}
+ACTIONS = {'use', 'use_on', 'dig', 'hold', 'click', 'button', 'rename', 'close', 'drop', 'say', 'walk', 'step', 'drive', 'glide', 'respawn',
+           'message', 'join', 'leave'}
 REGION_ECHO = re.compile(r'\[\["chat\.type\.admin", \{[^}]*\}, \[\[\["Player", ')
 
 
@@ -26,14 +28,15 @@ def parse(step, labels):
     action, _, rest = rest.partition(' ')
     if name not in labels or action not in ACTIONS:
         raise ValueError(f'no player or no action: {step!r}')
-    return name, action, [rest] if action in ('say', 'rename') else rest.split()
+    return name, action, [rest] if action in ('say', 'rename', 'message') else rest.split()
 
 
 class Players:
     """Everybody one script has on one server."""
 
-    def __init__(self, server, channels=()):
-        self.server, self.channels, self.bots, self.reports = server, channels, {}, None
+    def __init__(self, server, channels=(), hotbar_first=None, messages=None):
+        self.server, self.channels, self.hotbar_first, self.bots, self.reports = server, channels, hotbar_first, {}, None
+        self.messages = messages or {}
 
     @staticmethod
     def name(slot, label):
@@ -55,7 +58,8 @@ class Players:
         setup, name = self.server.setup, self.name(slot, label)
         brand = 'horizon' if self.server.engine == 'Horizon' else 'neoforge' if setup['mods'] else 'vanilla'
         bot = Bot(self.server.port, name, self.packets, setup['protocol'], brand,
-                  self.channels if brand == 'neoforge' else (), self.reports)
+                  self.channels if brand == 'neoforge' else (), self.reports, self.hotbar_first if brand == 'neoforge' else None)
+        bot.messages = {channel: functools.partial(messages.read, layout) for channel, layout in self.messages.items()}
         self.bots[slot, label] = bot
         bot.join()
         if middle:
@@ -106,14 +110,26 @@ class Players:
             if action == 'use_on':
                 at = [int(m + float(a)) if m >= 0 else int(m + float(a) - 0.999) for m, a in zip(middle, args)]
                 bot.use_on(*at, *map(int, args[3:]))
+            elif action == 'dig':
+                self.dig(bot, [int(m + float(a)) if m >= 0 else int(m + float(a) - 0.999) for m, a in zip(middle, args)], *map(int, args[3:]),
+                         [other for (own, _), other in self.bots.items() if own == slot and other is not bot])
             elif action == 'click':
                 bot.click(int(args[0]), *map(int, args[1:2]), *args[2:])
             elif action == 'drop':
                 bot.drop(args == ['all'])
             elif action == 'say':
                 bot.command(args[0])
+            elif action == 'message':
+                channel, _, words = args[0].partition(' ')
+                for name in labels:
+                    words = words.replace(f'@@{name}@@', self.name(slot, name))
+                bot.send('custom_payload', string(channel) + messages.write(self.messages[channel], words))
             elif action == 'walk':
                 bot.walk(*map(float, args))
+            elif action == 'step':
+                bot.stand(*map(float, args[:3]), ground=args[3:] != ['air'])
+            elif action == 'drive':
+                bot.drive(*(m + float(a) for m, a in zip(middle, args)))
             elif action == 'use' and args:
                 bot.use(1)
             elif action == 'close':
@@ -125,6 +141,38 @@ class Players:
         if action != 'leave':
             self.settle([bot])
         return None
+
+    def dig(self, bot, place, side, ticks, watchers):
+        """Digs a block for as many ticks as it should take, and tells the player whether it's gone. A player's own computer
+        counts the time too, and 26.4.1 believes it. So how fast the server thinks the block breaks is only in the cracks that
+        it shows to somebody else who is near: they go from 0 to 9, as evenly as the time."""
+        gone = f'execute if block {place[0]} {place[1]} {place[2]} minecraft:air'
+        rate = getattr(self.server, 'rate', None)
+        if rate:  # a stopped game runs its players much faster
+            self.server.run('tick rate 20')
+        try:
+            bot.stand()  # else Horizon counts a player who never moved as in the air, who is five times as slow
+            time.sleep(0.15)
+            begin = time.time()
+            number = bot.dig(*place, side)
+            if ticks:
+                time.sleep(ticks / 20)
+                bot.dig(*place, side, True)
+            while 'Test passed' not in self.server.run(gone):
+                if time.time() > begin + ticks / 20 + 2:
+                    bot.heard.append('dug, but the block is still there')
+                    return
+                time.sleep(0.05)
+            bot.heard.append('dug')
+            for other in watchers:
+                seen = [(when, far) for when, where, far in list(other.cracks) if where == number and when >= begin and 0 <= far <= 9]
+                if ticks < 20 or len(seen) < 2:
+                    continue
+                whole = (seen[-1][0] - seen[0][0]) / (seen[-1][1] - seen[0][1]) * 10 * 20
+                other.heard.append(f'the cracks take about {ticks} ticks' if abs(whole / ticks - 1) < 0.25 else f'the cracks take {whole:.0f} ticks and not {ticks}')
+        finally:
+            if rate:
+                self.server.run(f'tick rate {rate}')
 
     def held(self, answer):
         """What a player has on them, from what the console says of them."""
@@ -152,6 +200,8 @@ class Players:
         bot = self.bots[slot, label]
         if kind == 'menu':
             return bot.seen_menu()
+        if kind == 'numbers':
+            return bot.seen_numbers()
         others = [other.name for (s, _), other in self.bots.items() if s != slot]
         own = re.compile(rf'\b({"|".join(map(re.escape, others))})\b') if others else None
         # With regions on, Horizon tells operators what the console did in a region, as if a "Player"
@@ -165,16 +215,21 @@ class Players:
                 bot.leave()
 
 
-def check(case):
+def check(case, known=None):
     """Finds a mistyped player before any server starts."""
     labels = case.get('players', [])
     for label in labels:
         if not re.fullmatch(r'[A-Za-z]{1,12}', label):
             raise ValueError(f'{label!r} cannot be a player')
     for step in [*case.get('do', []), *(s for step in case.get('step', []) for s in step['do'])]:
-        if step.startswith('!') and not re.match(r'!(wait|files) ', step):
-            parse(step, labels)
+        if step.startswith('!') and not re.match(r'!((wait|files|gone) |reload$)', step):
+            _, action, args = parse(step, labels)
+            if action == 'message':
+                channel, _, words = args[0].partition(' ')
+                if channel not in (known or {}):
+                    raise ValueError(f'`messages` has no {channel!r}')
+                messages.write(known[channel], words)
     for watch in case['watch']:
         kind, _, label = watch.partition(' ')
-        if kind in ('player', 'menu', 'heard') and label not in labels:
+        if kind in ('player', 'menu', 'numbers', 'heard') and label not in labels:
             raise ValueError(f'nobody called {label!r}')

@@ -7,9 +7,12 @@ from servers import ENDED
 GLUED = re.compile(r'(?<=[^\n])(?=\[\d\d:\d\d:\d\d\] \[)')  # two threads that write at the same moment leave out the end of a line
 LINE = re.compile(r'^\[[\d:.]+\] \[(.*?)/(INFO|WARN|ERROR|FATAL)\](?: \[[^\]]*\])?: (.*)')
 # What isn't a complaint: how busy this computer is, and what the script itself does
-SLOW = 'regions: a merge took', 'regions: a spare game took', '[Anticheat] Calibration warning'
+SLOW = 'regions: a merge took', 'regions: a split took', 'regions: a spare game took', '[Anticheat] Calibration warning'
 BUSY = "Can't keep up! Is the server overloaded?"
-NO_COMPLAINT = BUSY, 'Rover_', *SLOW, '[lan] before play last minute: '  # the last one is a table that is mostly zeros
+MOJANG = 'Failed to request Minecraft Services public key'  # Mojang's site didn't answer this computer. The game asks it by itself, once at its start
+NO_COMPLAINT = BUSY, 'Rover_', *SLOW, MOJANG, '[lan] before play last minute: '  # the last one is a table that is mostly zeros
+# Regions come and go because our own players fly around, more often the longer a play takes
+OUR_FLIGHTS = re.compile(r'regions: region \d+ (split off|merged into) region \d+')
 # Horizon repeats every answer and every word of a player as information. The twin run compares the answers themselves
 TALK = 'System chat:', '[Not Secure]', '<', '[CHAT]'
 DIED = re.compile(r'panicked at|memory allocation of|stack overflow|overflowed its stack|SIG(SEGV|ABRT|BUS|ILL)|the game stopped unexpectedly')
@@ -86,7 +89,7 @@ class Heard:
 
 def ordinary(line):
     found = LINE.match(line)
-    return found[3] if found and found[2] == 'INFO' and not found[3].startswith((*TALK, *NO_COMPLAINT)) else None
+    return found[3] if found and found[2] == 'INFO' and not found[3].startswith((*TALK, *NO_COMPLAINT)) and not OUR_FLIGHTS.match(found[3]) else None
 
 
 def crashes(folder):

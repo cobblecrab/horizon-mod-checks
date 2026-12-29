@@ -3250,6 +3250,7 @@ do = ['!wait 3']
 [[case]]
 world = "travel"
 name = "moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }
@@ -3267,6 +3268,7 @@ do = ['tp @e[type=item,distance=..3] ~ ~ ~1001']
 [[case]]
 world = "travel"
 name = "never despawns, moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }
@@ -3284,6 +3286,7 @@ do = ['tp @e[type=item,distance=..3] ~ ~ ~1001']
 [[case]]
 world = "travel"
 name = "a sword with a name and enchantments, moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }

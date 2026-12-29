@@ -210,13 +210,12 @@ world = "land"
 name = "what a question about another dimension gives back"
 ticks = 12
 read = [12]
+# In another region a scoreboard made just now isn't always known yet: 5 of 160 times, also with only Horizon's own commands. And a score
+# that two regions set in the same moment can become the sum of both. So all of it is there before
+before = ['scoreboard objectives add far dummy', 'scoreboard players set nether far 7', 'scoreboard players set end far 7', 'scoreboard players set there far 7', '!wait 1']
 do = [
   'fill ~ ~ ~ ~4 ~3 ~4 minecraft:air',
   'fill ~ ~-1 ~ ~4 ~-1 ~4 minecraft:stone',
-  'scoreboard objectives add far dummy',
-  'scoreboard players set nether far 7',
-  'scoreboard players set end far 7',
-  'scoreboard players set there far 7',
   'setblock ~1 ~ ~ minecraft:chain_command_block[facing=east,conditional=true]{auto:1b,Command:"setblock ~ ~2 ~ minecraft:gold_block"}',
   'setblock ~ ~ ~1 minecraft:comparator[facing=north]',
   'setblock ~ ~ ~2 minecraft:redstone_wire',

@@ -242,6 +242,7 @@ class Server:
         if 'frozen' not in answer.lower():
             raise ServerError(f'the game did not freeze: {answer!r}')
         self.run(f'tick rate {rate}')  # only makes the frozen server answer faster
+        self.rate = rate
 
     def step(self):
         """Exactly one game tick."""
@@ -317,6 +318,8 @@ class HorizonServer(Server):
                   'engine.path': str(setup['engine_path']),
                   'engine.resources': str(setup['resources']),
                   'engine.restart_on_crash': 'false', 'panel.bind': ''}
+        if 'generator-settings' in properties:
+            config['world.generator_settings'] = properties['generator-settings']
         self.horizon('config', 'set', *(f'{k}={v}' for k, v in config.items()))
         self.extra_properties(properties)
         self.share_work(setup.get('threads', 'off'))
@@ -373,8 +376,8 @@ class HorizonServer(Server):
     def extra_properties(self, properties):
         known = ('server-port', 'server-ip', 'level-seed', 'level-type', 'online-mode',
                  'view-distance', 'simulation-distance', 'gamemode', 'difficulty',
-                 'generate-structures', 'max-players')
-        lines = [f'"{k}" = "{v}"' for k, v in properties.items() if k not in known]
+                 'generate-structures', 'max-players', 'generator-settings')
+        lines = [f'{json.dumps(k)} = {json.dumps(v)}' for k, v in properties.items() if k not in known]
         path = self.folder / 'server.toml'
         text = path.read_text()
         head = '\n'.join(lines) + '\n'

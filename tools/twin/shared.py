@@ -27,6 +27,7 @@ import breaks
 PAUSE = 5  # ms, a tenth of a tick
 REST = 40  # ms: a spot that is touched all the time pauses at most this often in one thread, or the game would stand still
 STRUCT = re.compile(r'\bstruct\s+\w+[^;{(]*\{')
+UNNAMED = re.compile(r'\bstruct\s+(\w+)[^;{(]*\(')  # its parts have no names, such as `struct Wait(Mutex<...>)`: it goes by its own
 FIELD = re.compile(r'(\w+)\s*:(?!:)\s*([^:].*?)(?=,\s*(?:#|pub\b|\w+\s*:(?!:))|,?\s*$)', re.S)
 SYNC = r'(?:lock|try_lock|read|write|try_read|try_write|load|store|swap|fetch_\w+|compare_\w+|get|get_or_init|set|take)'
 LOCAL = re.compile(r'\b(?:Cell|RefCell|OnceCell)\b')  # Rust never lets two threads have one of these, except in a static
@@ -70,6 +71,9 @@ def spots(sources):
             end = closing(code, m.end() - 1)
             if not any(a <= m.start() <= b for a, b in skip):
                 found |= {(file, f[1]): True for f in FIELD.finditer(code[m.end():end]) if CHANGES.search(LOCAL.sub('', f[2]))}
+        for m in UNNAMED.finditer(code):
+            if CHANGES.search(LOCAL.sub('', code[m.end():closing(code, m.end() - 1)])) and not any(a <= m.start() <= b for a, b in skip):
+                found[file, m[1]] = True
     return found
 
 
@@ -102,7 +106,10 @@ def pausing(sources):
     out, count, not_done, touched = {}, 0, [], set()
     for file, text in sources.items():
         code, skip, puts = blank(text), left_out(blank(text)), []
-        for m in (m for kind in kinds for m in re.finditer(kind, code)):
+        # Such as self.0.lock(), in the file of a struct whose parts have no names
+        unnamed = {m[1] for m in UNNAMED.finditer(code) if (file, m[1]) in there}
+        own = [r'(?<![\w.])(?:\w+\s*\.\s*)+(\d+)\b(?=\s*\.\s*%s\s*\()' % SYNC] * bool(unnamed)
+        for m in (m for kind in kinds + own for m in re.finditer(kind, code)):
             before, path = code[:m.start()].rstrip(), re.findall(r'\w+', m[0])
             if (file, m[1]) in constant if len(path) == 1 else any(name == m[1] and Path(home).stem == path[-2] for home, name in constant):
                 continue
@@ -117,7 +124,7 @@ def pausing(sources):
             end = closing(code, after + call.end() - 1) + 1
             puts += [(m.start(), '({ %s let touched = ' % pause(count)), (end, '; %s touched })' % pause(count + 1))]
             count += 2
-            touched.add(m[1])
+            touched |= unnamed if m[1].isdigit() else {m[1]}
         for at, put in sorted(puts, reverse=True):
             text = text[:at] + put + text[at:]
         out[file] = text
@@ -125,7 +132,18 @@ def pausing(sources):
 
 
 def read(folder):
-    return {str(p.relative_to(folder)): p.read_text() for p in sorted(Path(folder).glob('src/**/*.rs'))}
+    """{file: its code}, without the files that are only in the mod's own tests."""
+    files = {str(p.relative_to(folder)): p.read_text() for p in sorted(Path(folder).glob('src/**/*.rs'))}
+    tests = {name for text in files.values() for name in re.findall(r'#\[cfg\(test\)\]\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;', text)}
+    return {file: text for file, text in files.items() if not (Path(file).stem in tests and 'test' in file)}
+
+
+def put_in(folder):
+    """Puts the pauses in this copy of a mod. Says how many touches have them, and the touches it couldn't do."""
+    made, count, not_done = pausing(read(folder))
+    for file, text in made.items():
+        (Path(folder) / file).write_text(text)
+    return count, not_done
 
 
 def main():
@@ -143,14 +161,11 @@ def main():
     if not any(there.values()):
         print(f'{len(there)} shared things, and none of them can change' if there else 'regions share nothing in this mod')
         return 0
-    made, count, not_done = pausing(sources)
+    _, count, not_done = pausing(sources)
     if not_done or not count:
         print('no pause can be put at: ' + ', '.join(not_done or ['any of them']))
         return 2
 
-    def put_in(source):
-        for file, text in made.items():
-            (source / file).write_text(text)
     try:
         breaks.export(tomllib.loads(args.setup.read_text())['horizon'], args.out, put_in)
     except breaks.BuildError as error:

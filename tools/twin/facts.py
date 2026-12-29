@@ -226,7 +226,11 @@ def languages(archive):
     with zipfile.ZipFile(archive) as inside:
         for name in inside.namelist():
             if said := re.fullmatch(r'assets/[^/]+/lang/([^/]+)\.json', name):
-                found.setdefault(said[1], {}).update(json.loads(inside.read(name).decode('utf-8-sig')))
+                try:
+                    texts = json.loads(inside.read(name).decode('utf-8-sig'))
+                except ValueError:  # a broken file: the game writes a warning and goes on without it, in both games
+                    continue
+                found.setdefault(said[1], {}).update(texts)
     return found
 
 

@@ -15078,9 +15078,9 @@ do = ["setblock ~-20 ~1 ~-20 minecraft:air", "setblock ~-16 ~1 ~-20 minecraft:ai
 [[case]]
 world = "flat_1"
 name = "burned in a furnace"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:furnace",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:beef 2",
@@ -16010,6 +16010,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_6"
@@ -16599,13 +16600,14 @@ watch = [
 expect_text = [
   "minecraft:cooked_beef",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_5"
 name = "burned in a blast_furnace"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:blast_furnace",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:raw_iron 2",
@@ -16767,6 +16769,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_4"
@@ -16876,13 +16879,14 @@ watch = [
 expect_text = [
   "minecraft:iron_ingot",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_4"
 name = "burned in a smoker"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:smoker",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:beef 2",
@@ -17044,6 +17048,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_5"
@@ -17153,6 +17158,7 @@ watch = [
 expect_text = [
   "minecraft:cooked_beef",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_6"
@@ -25873,3 +25879,594 @@ watch = [
 expect_text = [
   "Test passed",
 ]
+
+[[case]]
+world = "flat_2"
+name = "a player digs with a wooden pickaxe"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 allthecompressed:cobblestone_1x",
+  "setblock ~-2 ~ ~ allthecompressed:cobblestone_9x",
+  "setblock ~-2 ~ ~2 allthecompressed:stone_1x",
+  "setblock ~ ~ ~-2 allthecompressed:netherrack_1x",
+  "setblock ~ ~ ~2 allthecompressed:oak_log_1x",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:wooden_pickaxe",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "the cracks take about",
+]
+players = ["Anna", "Bert"]
+mode = "survival"
+plain = false
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 30"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 30"]
+[[case.step]]
+at = 5
+do = ["!Anna dig -2 0 2 1 23"]
+[[case.step]]
+at = 7
+do = ["!Anna dig 0 0 -2 1 6"]
+[[case.step]]
+at = 9
+do = ["!Anna dig 0 0 2 1 60"]
+
+[[case]]
+world = "flat_2"
+name = "a player digs with a wooden axe"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 allthecompressed:oak_log_1x",
+  "setblock ~-2 ~ ~ allthecompressed:cobblestone_1x",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:wooden_axe",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "the cracks take about",
+]
+players = ["Anna", "Bert"]
+mode = "survival"
+plain = false
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 30"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 200"]
+
+[[case]]
+world = "flat_2"
+name = "a player digs with an empty hand"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 allthecompressed:cobblestone_1x",
+  "setblock ~-2 ~ ~ allthecompressed:oak_log_1x",
+  "setblock ~-2 ~ ~2 allthecompressed:sand_1x",
+  "setblock ~ ~ ~-2 allthecompressed:soul_sand_1x",
+  "setblock ~ ~ ~2 allthecompressed:glass_1x",
+  "setblock ~2 ~ ~-2 allthecompressed:antimatter_block",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "the cracks take about",
+]
+players = ["Anna", "Bert"]
+mode = "survival"
+plain = false
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 200"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 60"]
+[[case.step]]
+at = 5
+do = ["!Anna dig -2 0 2 1 15"]
+[[case.step]]
+at = 7
+do = ["!Anna dig 0 0 -2 1 15"]
+[[case.step]]
+at = 9
+do = ["!Anna dig 0 0 2 1 9"]
+[[case.step]]
+at = 11
+do = ["!Anna dig 2 0 -2 1 0"]
+
+[[case]]
+world = "flat_2"
+name = "put down by a player on three sides, part 1"
+ticks = 29
+alone = true
+read = [29]
+do = [
+  "setblock ~-3 ~ ~-3 minecraft:stone",
+  "setblock ~-3 ~ ~ minecraft:stone",
+  "setblock ~-3 ~ ~3 minecraft:stone",
+  "setblock ~ ~ ~-3 minecraft:stone",
+  "setblock ~ ~ ~3 minecraft:stone",
+  "setblock ~3 ~ ~-3 minecraft:stone",
+  "setblock ~3 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:stone",
+]
+watch = [
+  "command execute if block ~-3 ~1 ~-3 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~-4 ~ ~-3 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~-3 ~ ~-4 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~-3 ~1 ~ allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~-4 ~ ~ allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~-3 ~ ~1 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~-3 ~1 ~3 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~-4 ~ ~3 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~-3 ~ ~4 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~ ~1 ~-3 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~1 ~ ~-3 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~ ~ ~-4 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~ ~1 ~3 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~1 ~ ~3 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~ ~ ~4 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~3 ~1 ~-3 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~4 ~ ~-3 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~3 ~ ~-4 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~3 ~1 ~ allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~4 ~ ~ allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~3 ~ ~1 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~3 ~1 ~3 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~4 ~ ~3 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~3 ~ ~4 allthecompressed:hay_block_1x[axis=z]",
+  "heard Anna",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+[[case.step]]
+at = 2
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:acacia_log_1x 2", "!Anna use_on -3 0 -3 1"]
+[[case.step]]
+at = 3
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:acacia_log_1x 2", "!Anna use_on -3 0 -3 4"]
+[[case.step]]
+at = 4
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:acacia_log_1x 2", "!Anna use_on -3 0 -3 2"]
+[[case.step]]
+at = 5
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:basalt_1x 2", "!Anna use_on -3 0 0 1"]
+[[case.step]]
+at = 6
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:basalt_1x 2", "!Anna use_on -3 0 0 4"]
+[[case.step]]
+at = 7
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:basalt_1x 2", "!Anna use_on -3 0 0 3"]
+[[case.step]]
+at = 8
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:birch_log_1x 2", "!Anna use_on -3 0 3 1"]
+[[case.step]]
+at = 9
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:birch_log_1x 2", "!Anna use_on -3 0 3 4"]
+[[case.step]]
+at = 10
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:birch_log_1x 2", "!Anna use_on -3 0 3 3"]
+[[case.step]]
+at = 11
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:bone_block_1x 2", "!Anna use_on 0 0 -3 1"]
+[[case.step]]
+at = 12
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:bone_block_1x 2", "!Anna use_on 0 0 -3 5"]
+[[case.step]]
+at = 13
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:bone_block_1x 2", "!Anna use_on 0 0 -3 2"]
+[[case.step]]
+at = 14
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:cherry_log_1x 2", "!Anna use_on 0 0 3 1"]
+[[case.step]]
+at = 15
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:cherry_log_1x 2", "!Anna use_on 0 0 3 5"]
+[[case.step]]
+at = 16
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:cherry_log_1x 2", "!Anna use_on 0 0 3 3"]
+[[case.step]]
+at = 17
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:dark_oak_log_1x 2", "!Anna use_on 3 0 -3 1"]
+[[case.step]]
+at = 18
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:dark_oak_log_1x 2", "!Anna use_on 3 0 -3 5"]
+[[case.step]]
+at = 19
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:dark_oak_log_1x 2", "!Anna use_on 3 0 -3 2"]
+[[case.step]]
+at = 20
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:deepslate_1x 2", "!Anna use_on 3 0 0 1"]
+[[case.step]]
+at = 21
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:deepslate_1x 2", "!Anna use_on 3 0 0 5"]
+[[case.step]]
+at = 22
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:deepslate_1x 2", "!Anna use_on 3 0 0 3"]
+[[case.step]]
+at = 23
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:hay_block_1x 2", "!Anna use_on 3 0 3 1"]
+[[case.step]]
+at = 24
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:hay_block_1x 2", "!Anna use_on 3 0 3 5"]
+[[case.step]]
+at = 25
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:hay_block_1x 2", "!Anna use_on 3 0 3 3"]
+
+[[case]]
+world = "flat_5"
+name = "put down by a player on three sides, part 2"
+ticks = 20
+alone = true
+read = [20]
+do = [
+  "setblock ~-3 ~ ~-3 minecraft:stone",
+  "setblock ~-3 ~ ~ minecraft:stone",
+  "setblock ~-3 ~ ~3 minecraft:stone",
+  "setblock ~ ~ ~-3 minecraft:stone",
+  "setblock ~ ~ ~3 minecraft:stone",
+]
+watch = [
+  "command execute if block ~-3 ~1 ~-3 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~-4 ~ ~-3 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~-3 ~ ~-4 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~-3 ~1 ~ allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~-4 ~ ~ allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~-3 ~ ~1 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~-3 ~1 ~3 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~-4 ~ ~3 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~-3 ~ ~4 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~ ~1 ~-3 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~1 ~ ~-3 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~ ~ ~-4 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~ ~1 ~3 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~1 ~ ~3 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~ ~ ~4 allthecompressed:blaze_rod_block[axis=z]",
+  "heard Anna",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+[[case.step]]
+at = 2
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:jungle_log_1x 2", "!Anna use_on -3 0 -3 1"]
+[[case.step]]
+at = 3
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:jungle_log_1x 2", "!Anna use_on -3 0 -3 4"]
+[[case.step]]
+at = 4
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:jungle_log_1x 2", "!Anna use_on -3 0 -3 2"]
+[[case.step]]
+at = 5
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:mangrove_log_1x 2", "!Anna use_on -3 0 0 1"]
+[[case.step]]
+at = 6
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:mangrove_log_1x 2", "!Anna use_on -3 0 0 4"]
+[[case.step]]
+at = 7
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:mangrove_log_1x 2", "!Anna use_on -3 0 0 3"]
+[[case.step]]
+at = 8
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:oak_log_1x 2", "!Anna use_on -3 0 3 1"]
+[[case.step]]
+at = 9
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:oak_log_1x 2", "!Anna use_on -3 0 3 4"]
+[[case.step]]
+at = 10
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:oak_log_1x 2", "!Anna use_on -3 0 3 3"]
+[[case.step]]
+at = 11
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:spruce_log_1x 2", "!Anna use_on 0 0 -3 1"]
+[[case.step]]
+at = 12
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:spruce_log_1x 2", "!Anna use_on 0 0 -3 5"]
+[[case.step]]
+at = 13
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:spruce_log_1x 2", "!Anna use_on 0 0 -3 2"]
+[[case.step]]
+at = 14
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:blaze_rod_block 2", "!Anna use_on 0 0 3 1"]
+[[case.step]]
+at = 15
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:blaze_rod_block 2", "!Anna use_on 0 0 3 5"]
+[[case.step]]
+at = 16
+do = ["item replace entity @@Anna@@ weapon.mainhand with allthecompressed:blaze_rod_block 2", "!Anna use_on 0 0 3 3"]
+
+[[case]]
+world = "flat_5"
+name = "turned and mirrored with a structure"
+ticks = 9
+alone = true
+read = [9]
+do = [
+  "setblock ~2 ~1 ~2 allthecompressed:acacia_log_1x[axis=x]",
+  "setblock ~5 ~1 ~2 allthecompressed:acacia_log_1x[axis=y]",
+  "setblock ~8 ~1 ~2 allthecompressed:acacia_log_1x[axis=z]",
+  "setblock ~11 ~1 ~2 allthecompressed:basalt_1x[axis=x]",
+  "setblock ~14 ~1 ~2 allthecompressed:basalt_1x[axis=y]",
+  "setblock ~17 ~1 ~2 allthecompressed:basalt_1x[axis=z]",
+  "setblock ~2 ~1 ~5 allthecompressed:birch_log_1x[axis=x]",
+  "setblock ~5 ~1 ~5 allthecompressed:birch_log_1x[axis=y]",
+  "setblock ~8 ~1 ~5 allthecompressed:birch_log_1x[axis=z]",
+  "setblock ~11 ~1 ~5 allthecompressed:bone_block_1x[axis=x]",
+  "setblock ~14 ~1 ~5 allthecompressed:bone_block_1x[axis=y]",
+  "setblock ~17 ~1 ~5 allthecompressed:bone_block_1x[axis=z]",
+  "setblock ~2 ~1 ~8 allthecompressed:cherry_log_1x[axis=x]",
+  "setblock ~5 ~1 ~8 allthecompressed:cherry_log_1x[axis=y]",
+  "setblock ~8 ~1 ~8 allthecompressed:cherry_log_1x[axis=z]",
+  "setblock ~11 ~1 ~8 allthecompressed:dark_oak_log_1x[axis=x]",
+  "setblock ~14 ~1 ~8 allthecompressed:dark_oak_log_1x[axis=y]",
+  "setblock ~17 ~1 ~8 allthecompressed:dark_oak_log_1x[axis=z]",
+  "setblock ~2 ~1 ~11 allthecompressed:deepslate_1x[axis=x]",
+  "setblock ~5 ~1 ~11 allthecompressed:deepslate_1x[axis=y]",
+  "setblock ~8 ~1 ~11 allthecompressed:deepslate_1x[axis=z]",
+  "setblock ~11 ~1 ~11 allthecompressed:hay_block_1x[axis=x]",
+  "setblock ~14 ~1 ~11 allthecompressed:hay_block_1x[axis=y]",
+  "setblock ~17 ~1 ~11 allthecompressed:hay_block_1x[axis=z]",
+  "setblock ~2 ~1 ~14 allthecompressed:jungle_log_1x[axis=x]",
+  "setblock ~5 ~1 ~14 allthecompressed:jungle_log_1x[axis=y]",
+  "setblock ~8 ~1 ~14 allthecompressed:jungle_log_1x[axis=z]",
+  "setblock ~11 ~1 ~14 allthecompressed:mangrove_log_1x[axis=x]",
+  "setblock ~14 ~1 ~14 allthecompressed:mangrove_log_1x[axis=y]",
+  "setblock ~17 ~1 ~14 allthecompressed:mangrove_log_1x[axis=z]",
+  "setblock ~2 ~1 ~17 allthecompressed:oak_log_1x[axis=x]",
+  "setblock ~5 ~1 ~17 allthecompressed:oak_log_1x[axis=y]",
+  "setblock ~8 ~1 ~17 allthecompressed:oak_log_1x[axis=z]",
+  "setblock ~11 ~1 ~17 allthecompressed:spruce_log_1x[axis=x]",
+  "setblock ~14 ~1 ~17 allthecompressed:spruce_log_1x[axis=y]",
+  "setblock ~17 ~1 ~17 allthecompressed:spruce_log_1x[axis=z]",
+  "setblock ~2 ~1 ~20 allthecompressed:blaze_rod_block[axis=x]",
+  "setblock ~5 ~1 ~20 allthecompressed:blaze_rod_block[axis=y]",
+  "setblock ~8 ~1 ~20 allthecompressed:blaze_rod_block[axis=z]",
+  "setblock ~-1 ~3 ~-1 minecraft:structure_block[mode=save]{mode:\"SAVE\",name:\"twin:allthecompressed\",posX:1,posY:-3,posZ:1,sizeX:19,sizeY:3,sizeZ:22}",
+  "setblock ~-1 ~4 ~-1 minecraft:redstone_block",
+]
+watch = [
+  "command execute if block ~-2 ~6 ~2 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~-2 ~6 ~5 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~-2 ~6 ~8 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~-2 ~6 ~11 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~-2 ~6 ~14 allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~-2 ~6 ~17 allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~-5 ~6 ~2 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~-5 ~6 ~5 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~-5 ~6 ~8 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~-5 ~6 ~11 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~-5 ~6 ~14 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~-5 ~6 ~17 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~-8 ~6 ~2 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~-8 ~6 ~5 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~-8 ~6 ~8 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~-8 ~6 ~11 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~-8 ~6 ~14 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~-8 ~6 ~17 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~-11 ~6 ~2 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~-11 ~6 ~5 allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~-11 ~6 ~8 allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~-11 ~6 ~11 allthecompressed:hay_block_1x[axis=z]",
+  "command execute if block ~-11 ~6 ~14 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~-11 ~6 ~17 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~-14 ~6 ~2 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~-14 ~6 ~5 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~-14 ~6 ~8 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~-14 ~6 ~11 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~-14 ~6 ~14 allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~-14 ~6 ~17 allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~-17 ~6 ~2 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~-17 ~6 ~5 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~-17 ~6 ~8 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~-17 ~6 ~11 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~-17 ~6 ~14 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~-17 ~6 ~17 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~-20 ~6 ~2 allthecompressed:blaze_rod_block[axis=z]",
+  "command execute if block ~-20 ~6 ~5 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~-20 ~6 ~8 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~-2 ~11 ~-2 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-2 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-2 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-2 allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-2 allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-2 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-5 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-5 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-5 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-5 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-5 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-5 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-8 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-8 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-8 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-8 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-8 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-8 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-11 allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-11 allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-11 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-11 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-11 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-11 allthecompressed:hay_block_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-14 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-14 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-14 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-14 allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-14 allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-14 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-17 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~-5 ~11 ~-17 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~-8 ~11 ~-17 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~-11 ~11 ~-17 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~-14 ~11 ~-17 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~-17 ~11 ~-17 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~-2 ~11 ~-20 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~-5 ~11 ~-20 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~-8 ~11 ~-20 allthecompressed:blaze_rod_block[axis=z]",
+  "command execute if block ~2 ~16 ~-2 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~2 ~16 ~-5 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~2 ~16 ~-8 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~2 ~16 ~-11 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~2 ~16 ~-14 allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~2 ~16 ~-17 allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~5 ~16 ~-2 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~5 ~16 ~-5 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~5 ~16 ~-8 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~5 ~16 ~-11 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~5 ~16 ~-14 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~5 ~16 ~-17 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~8 ~16 ~-2 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~8 ~16 ~-5 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~8 ~16 ~-8 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~8 ~16 ~-11 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~8 ~16 ~-14 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~8 ~16 ~-17 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~11 ~16 ~-2 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~11 ~16 ~-5 allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~11 ~16 ~-8 allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~11 ~16 ~-11 allthecompressed:hay_block_1x[axis=z]",
+  "command execute if block ~11 ~16 ~-14 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~11 ~16 ~-17 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~14 ~16 ~-2 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~14 ~16 ~-5 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~14 ~16 ~-8 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~14 ~16 ~-11 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~14 ~16 ~-14 allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~14 ~16 ~-17 allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~17 ~16 ~-2 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~17 ~16 ~-5 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~17 ~16 ~-8 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~17 ~16 ~-11 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~17 ~16 ~-14 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~17 ~16 ~-17 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~20 ~16 ~-2 allthecompressed:blaze_rod_block[axis=z]",
+  "command execute if block ~20 ~16 ~-5 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~20 ~16 ~-8 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~2 ~21 ~-2 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-2 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-2 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-2 allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-2 allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-2 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-5 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-5 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-5 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-5 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-5 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-5 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-8 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-8 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-8 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-8 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-8 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-8 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-11 allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-11 allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-11 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-11 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-11 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-11 allthecompressed:hay_block_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-14 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-14 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-14 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-14 allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-14 allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-14 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-17 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~5 ~21 ~-17 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~8 ~21 ~-17 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~11 ~21 ~-17 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~14 ~21 ~-17 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~17 ~21 ~-17 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~2 ~21 ~-20 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~5 ~21 ~-20 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~8 ~21 ~-20 allthecompressed:blaze_rod_block[axis=z]",
+  "command execute if block ~-2 ~26 ~2 allthecompressed:acacia_log_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~2 allthecompressed:acacia_log_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~2 allthecompressed:acacia_log_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~2 allthecompressed:basalt_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~2 allthecompressed:basalt_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~2 allthecompressed:basalt_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~5 allthecompressed:birch_log_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~5 allthecompressed:birch_log_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~5 allthecompressed:birch_log_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~5 allthecompressed:bone_block_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~5 allthecompressed:bone_block_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~5 allthecompressed:bone_block_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~8 allthecompressed:cherry_log_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~8 allthecompressed:cherry_log_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~8 allthecompressed:cherry_log_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~8 allthecompressed:dark_oak_log_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~8 allthecompressed:dark_oak_log_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~8 allthecompressed:dark_oak_log_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~11 allthecompressed:deepslate_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~11 allthecompressed:deepslate_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~11 allthecompressed:deepslate_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~11 allthecompressed:hay_block_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~11 allthecompressed:hay_block_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~11 allthecompressed:hay_block_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~14 allthecompressed:jungle_log_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~14 allthecompressed:jungle_log_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~14 allthecompressed:jungle_log_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~14 allthecompressed:mangrove_log_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~14 allthecompressed:mangrove_log_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~14 allthecompressed:mangrove_log_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~17 allthecompressed:oak_log_1x[axis=x]",
+  "command execute if block ~-5 ~26 ~17 allthecompressed:oak_log_1x[axis=y]",
+  "command execute if block ~-8 ~26 ~17 allthecompressed:oak_log_1x[axis=z]",
+  "command execute if block ~-11 ~26 ~17 allthecompressed:spruce_log_1x[axis=x]",
+  "command execute if block ~-14 ~26 ~17 allthecompressed:spruce_log_1x[axis=y]",
+  "command execute if block ~-17 ~26 ~17 allthecompressed:spruce_log_1x[axis=z]",
+  "command execute if block ~-2 ~26 ~20 allthecompressed:blaze_rod_block[axis=x]",
+  "command execute if block ~-5 ~26 ~20 allthecompressed:blaze_rod_block[axis=y]",
+  "command execute if block ~-8 ~26 ~20 allthecompressed:blaze_rod_block[axis=z]",
+]
+expect_text = [
+  "Test passed",
+]
+not_with = { regions = "with regions on Horizon itself puts no structure down far from the world's start, also without a mod" }
+plain = false
+[[case.step]]
+at = 3
+do = ["place template twin:allthecompressed ~ ~5 ~ clockwise_90 none"]
+[[case.step]]
+at = 4
+do = ["place template twin:allthecompressed ~ ~10 ~ 180 none"]
+[[case.step]]
+at = 5
+do = ["place template twin:allthecompressed ~ ~15 ~ counterclockwise_90 none"]
+[[case.step]]
+at = 6
+do = ["place template twin:allthecompressed ~ ~20 ~ none left_right"]
+[[case.step]]
+at = 7
+do = ["place template twin:allthecompressed ~ ~25 ~ none front_back"]

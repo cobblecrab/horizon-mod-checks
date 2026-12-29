@@ -185,13 +185,14 @@ def channel_list(channels):
 class Bot:
     """`packets` is packets.json, `protocol` the version number. `brand` 'horizon' claims the server's
     own mods, as a player with the same pack does; 'neoforge' takes part in NeoForge's exchange, with the
-    mods' own `channels`."""
+    mods' own `channels`. `hotbar_first` is for an original whose own menu has the hotbar before the rest of the inventory: how many
+    slots come before it. A script then counts as in every other menu, with the hotbar last."""
 
-    def __init__(self, port, name, packets, protocol, brand='vanilla', channels=(), names=None):
-        self.name, self.brand = name, brand
+    def __init__(self, port, name, packets, protocol, brand='vanilla', channels=(), names=None, hotbar_first=None):
+        self.name, self.brand, self.hotbar_first = name, brand, hotbar_first
         self.item_names, self.menu_names, self.component_names = (
             (names or {}).get(kind, {}) for kind in ('item', 'menu', 'data_component_type'))
-        self.channels = [*NEOFORGE, *map(tuple, channels)]
+        self.channels = [*NEOFORGE, *((*one, None)[:4] for one in channels)]
         self.numbers = {state: {name.removeprefix('minecraft:'): p['protocol_id']
                                 for name, p in ways.get('serverbound', {}).items()}
                         for state, ways in packets.items()}
@@ -204,10 +205,12 @@ class Bot:
         self.answers_with_place, self.dropping = protocol > 775, 4 if protocol > 775 else 3
         self.position, self.rotation, self.on_ground = None, (0.0, 0.0), True
         self.menu = self.menu_state = self.asked = self.answered = 0
-        self.slots, self.carried, self.enchantments = {}, None, []
+        self.slots, self.numbers_shown, self.carried, self.enchantments = {}, {}, None, []
         self.menus, self.heard, self.log, self.health = [], [], [], None
         self.seen = set()  # the names of the items it was shown and of the dimensions it was sent to, for a run that is only read at the end
         self.sequence, self.closed = 0, False
+        self.messages = {}  # {channel of a mod: how to read what comes in on it}, see messages.py
+        self.cracks = []  # (when, which block, how far 0 to 9) of what somebody else digs
         self.changed, self.sending = threading.Condition(), threading.Lock()
         self.socket = socket.create_connection(('127.0.0.1', port), 30)
         self.socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -377,18 +380,41 @@ class Bot:
         said = styled(packet.nbt())
         (self.log if packet.unpack('?') else self.heard).append(said)
 
+    def _play_block_destruction(self, packet):
+        packet.varint()
+        place = packet.unpack('Q')
+        self.cracks.append((time.time(), place, packet.unpack('b')))
+
     def _play_award_stats(self, _):
         self.answered += 1
 
     def _play_open_screen(self, packet):
         self.menu, kind = packet.varint(), packet.varint()
-        self.slots = {}
+        self.slots, self.numbers_shown = {}, {}
         self.menus.append({'kind': self.menu_names.get(kind, 'of a mod'), 'title': plain(packet.nbt())})
 
     def _play_respawn(self, packet):
         self.menu, self.carried = 0, None  # a new life or another dimension, without the old screen
         packet.varint()
         self.seen.add(packet.string())
+
+    def _play_custom_payload(self, packet):
+        """What NeoForge sends in a packet of its own, because Minecraft's has no room for it."""
+        channel = packet.string()
+        if channel == 'neoforge:advanced_open_screen':  # with data for the screen behind the name
+            self._play_open_screen(packet)
+        elif channel == 'neoforge:advanced_container_set_data':  # a number that is too big
+            window, which = packet.unpack('bh')
+            self._shown(window, which, packet.varint())
+        elif channel in self.messages:
+            self.heard.append(['message', channel, self.messages[channel](packet.data[packet.at:])])
+
+    def _play_container_set_data(self, packet):
+        self._shown(packet.varint(), *packet.unpack('hh'))
+
+    def _shown(self, window, which, number):
+        if window == self.menu:
+            self.numbers_shown[which] = number
 
     def _play_container_close(self, _):
         self.menu, self.carried = 0, None
@@ -480,8 +506,19 @@ class Bot:
         """The menu on its screen: what it is and what is in it, or nothing."""
         if not self.menu or not self.menus:
             return None
-        return self.menus[-1] | {'slots': {str(k): v for k, v in sorted(self.slots.items()) if v},
+        return self.menus[-1] | {'slots': {str(k): v for k, v in sorted((self._counted(k), v) for k, v in self.slots.items()) if v},
                                  'carried': self.carried}
+
+    def seen_numbers(self):
+        """The numbers behind its screen, such as how far a fire has burnt, or nothing without one."""
+        return {str(k): v for k, v in sorted(self.numbers_shown.items())} if self.menu else None
+
+    def _counted(self, slot, back=False):
+        """The slot as a script counts it. `back` is the other way: as the game counts it."""
+        first = self.hotbar_first
+        if first is None or not self.menus or self.menus[-1]['kind'] != 'of a mod' or not first <= slot < first + 36:
+            return slot
+        return first + (slot - first + (9 if back else 27)) % 36
 
     # -- what a script tells it to do
 
@@ -505,12 +542,13 @@ class Bot:
         self.wait(lambda: self.answered >= self.asked, 'answer')
 
     def join(self):
-        self.wait(lambda: self.state == 'play' and self.position, 'place in the world', 60)
+        self.wait(lambda: self.state == 'play' and self.position, 'place in the world', 180)
         self.send('player_loaded')
         return self
 
-    def stand(self, dx=0.0, dy=0.0, dz=0.0):
-        """Says where it is, after moving a little."""
+    def stand(self, dx=0.0, dy=0.0, dz=0.0, ground=True):
+        """Says where it is, after moving a little, or a lot in one move."""
+        self.on_ground = ground
         self.position = tuple(a + b for a, b in zip(self.position, (dx, dy, dz)))
         self.send('move_player_pos_rot', struct.pack('>3d2f?', *self.position, *self.rotation, self.on_ground))
         self.send('client_tick_end')  # a second move within one of the player's ticks isn't allowed
@@ -522,12 +560,28 @@ class Bot:
             self.stand(dx / count, 0.0, dz / count)
             time.sleep(0.01)
 
+    def drive(self, x, y, z):
+        """Says that what it rides is there now, in one move."""
+        self.send('move_vehicle', struct.pack('>3d2f?', x, y, z, *self.rotation, True))
+        self.send('client_tick_end')
+
+    def glide(self):
+        """Opens its elytra, which only works in the air."""
+        self.send('player_command', varint(0) + varint(6) + varint(0))
+
     def hold(self, slot):
         self.send('set_carried_item', struct.pack('>h', slot))
 
     def use(self, hand=0):
         self.sequence += 1
         self.send('use_item', varint(hand) + varint(self.sequence) + struct.pack('>2f', *self.rotation))
+
+    def dig(self, x, y, z, side=1, stop=False):
+        """Starts to dig a block, or says that it's through."""
+        self.sequence += 1
+        place = (x & 0x3ffffff) << 38 | (z & 0x3ffffff) << 12 | y & 0xfff
+        self.send('player_action', varint(self.dropping - 1 if stop else 0) + struct.pack('>Q', place) + bytes([side]) + varint(self.sequence))
+        return place
 
     def use_on(self, x, y, z, side=1, hand=0):
         self.sequence += 1
@@ -540,7 +594,7 @@ class Bot:
     def click(self, slot, button=0, mode='click'):
         """It says that nothing changed and its pointer is empty, so the server answers with whatever
         that is wrong about."""
-        self.carried = None
+        self.carried, slot = None, self._counted(slot, back=True)
         self.send('container_click', varint(self.menu) + varint(self.menu_state)
                   + struct.pack('>hb', slot, button) + varint(self.MODES[mode]) + varint(0) + b'\0')
 
