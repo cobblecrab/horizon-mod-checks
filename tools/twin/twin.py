@@ -79,6 +79,9 @@ def load_script(path):
             why = world['stops_because']
             if set(why) not in ({'java', 'ours', 'why'}, {'java', 'row', 'why'}) or not all(str(text).strip() for text in why.values()):
                 raise ScriptError(f'{name}: stops_because takes what the log of java says, why, and either what the log of ours says or the row of PORT.md that lets ours go on')
+    own = script.get('own_data', ['x', 'x'])
+    if not (isinstance(own, list) and len(own) == 2 and all(isinstance(one, str) and one for one in own)):
+        raise ScriptError('own_data takes the name of the data that the mod adds to items, and what the item in it is called there')
     names = set()
     for case in script.get('case', []):
         if case['name'] in names:
@@ -302,7 +305,7 @@ class Player:
     def ready(self, script, cases):
         """Loads every case's ground and does what the cases want done before the clock stops."""
         self.script, self.strays, self.now, self.over = script, set(), set(), set()  # and which situations play now, and which are over
-        self.players = players.Players(self.server, script.get('channels', []), script.get('hotbar_first'), script.get('messages'))
+        self.players = players.Players(self.server, script.get('channels', []), script.get('hotbar_first'), script.get('messages'), script.get('own_data'))
         run = self.server.run
         if self.server.regions:
             run(f'scoreboard objectives add {SCORES} dummy')

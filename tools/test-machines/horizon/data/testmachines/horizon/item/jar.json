@@ -1,0 +1,14 @@
+{
+  "template": "minecraft:stick",
+  "crafting_remainder": "minecraft:glass_bottle",
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 200,
+      "speed_multiplier": 1.0
+    },
+    "minecraft:item_name": {
+      "translate": "item.testmachines.jar"
+    }
+  },
+  "max_stack_size": 16
+}

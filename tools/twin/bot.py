@@ -315,6 +315,9 @@ class Bot:
             self.send('custom_payload', string(channel) + packet.data[packet.at:])
             if packet.data[packet.at] == 1:
                 self.send('select_known_packs', self.packs)
+        elif channel == 'horizon:menu_extra' and self.brand == 'horizon':
+            # Asked which form of a mod's window it reads: the newest that the server knows. Without an answer no mod can open one by itself.
+            self.send('custom_payload', string(channel) + b'\1' + packet.data[packet.at + 1:packet.at + 2])
         elif channel == 'neoforge:register' and self.brand == 'neoforge':
             self.send('custom_payload', string(channel) + channel_list(self.channels))
         elif channel in NEOFORGE_ANSWERS and self.brand == 'neoforge':
@@ -436,6 +439,8 @@ class Bot:
     NUMBERS = 'damage', 'repair_cost', 'max_damage', 'max_stack_size', 'enchantable', 'rarity', 'map_id', 'base_color', 'ominous_bottle_amplifier'
     NOTHING_MORE = 'unbreakable', 'glider', 'creative_slot_lock', 'intangible_projectile'
 
+    own_data = None  # [its name, what the item in it is called when saved]: the one kind of data that the mod adds to items, when it is an item
+
     def _data(self, packet, kind):
         """The value of one component, or an error when its form isn't known here."""
         if kind in self.NUMBERS:
@@ -460,11 +465,23 @@ class Bot:
                 number, level = packet.varint(), packet.varint()
                 found[self.enchantments[number] if number < len(self.enchantments) else f'number {number}'] = level
             return found
+        if kind == 'tooltip_display':
+            hidden = packet.unpack('?')
+            return [hidden, sorted(self.component_names.get(packet.varint(), 'of a mod') for _ in range(packet.varint()))]
+        if kind == 'of a mod' and self.own_data:
+            return self._own(packet)
         if kind == 'bundle_contents':
             return [self._template(packet) for _ in range(packet.varint())]
         if kind == 'container':
             return [self._template(packet) if packet.unpack('?') else None for _ in range(packet.varint())]
         raise KeyError(kind)
+
+    def _own(self, packet):
+        """Which item, and how many, the mod's own data of an item holds. Java sends an item, and Horizon the saved form of it."""
+        if self.brand != 'horizon':
+            return (self._item(packet) or [None, 0])[:2]
+        inside = packet.nbt()[self.own_data[1]]
+        return [inside['id'] if inside['id'] in self.item_names.values() else 'of a mod', inside.get('count', 1)]
 
     def _stack(self, packet, item, count):
         self.seen.add(self.item_names.get(item, 'of a mod'))

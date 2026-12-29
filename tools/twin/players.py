@@ -34,8 +34,9 @@ def parse(step, labels):
 class Players:
     """Everybody one script has on one server."""
 
-    def __init__(self, server, channels=(), hotbar_first=None, messages=None):
+    def __init__(self, server, channels=(), hotbar_first=None, messages=None, own_data=None):
         self.server, self.channels, self.hotbar_first, self.bots, self.reports = server, channels, hotbar_first, {}, None
+        self.own_data = own_data
         self.messages = messages or {}
 
     @staticmethod
@@ -60,6 +61,7 @@ class Players:
         bot = Bot(self.server.port, name, self.packets, setup['protocol'], brand,
                   self.channels if brand == 'neoforge' else (), self.reports, self.hotbar_first if brand == 'neoforge' else None)
         bot.messages = messages.readers(self.messages, brand == 'horizon')
+        bot.own_data = self.own_data
         self.bots[slot, label] = bot
         bot.join()
         if middle:
