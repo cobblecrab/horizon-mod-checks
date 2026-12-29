@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: checks
+  group: checks-${{ inputs.mod }}
 
 jobs:
   split:
