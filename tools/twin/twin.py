@@ -172,11 +172,20 @@ def lists(case):
     return {'before': case.get('before', []), 'do': case.get('do', []), **{f'tick{step["at"]}': step['do'] for step in case.get('step', [])}}
 
 
+def sends(command):
+    """Sends things to another dimension. Horizon only does that when the console itself asks for exactly this."""
+    return re.match(r'execute in \S+ run tp @e', command) is not None
+
+
+def alone(command):
+    return command.startswith(ALONE) or sends(command)
+
+
 def parts(commands):
     """A list in pieces: [(number of the first command, [commands])]. Neighbours that the game can do at once stay together."""
     out = []
     for n, command in enumerate(commands):
-        if out and not command.startswith(ALONE) and not out[-1][1][-1].startswith(ALONE):
+        if out and not alone(command) and not alone(out[-1][1][-1]):
             out[-1][1].append(command)
         else:
             out.append((n, [command]))
@@ -195,7 +204,7 @@ def command_lists(cases, spacing, regions=False):
         slot, labels = case['slot'], label_all(case)
         for name, commands in lists(case).items():
             for first, some in parts(commands):
-                if regions and not some[0].startswith(ALONE):  # what a region stores is lost, but not a score that it sets
+                if regions and not alone(some[0]):  # what a region stores is lost, but not a score that it sets
                     lines = [fill(c, slot, labels, case.get('players', ()), spacing) for c in some]
                     files[f'data/twinlist/function/s{slot}/{name}_{first}_regions.mcfunction'] = '\n'.join(
                         [*lines, f'scoreboard players set s{slot}_{name}_{first} {SCORES} 1', ''])
@@ -360,7 +369,7 @@ class Player:
         """One of a situation's lists. The game does all of it in one tick, but for what players do."""
         slot, people, labels = case['slot'], case.get('players', ()), label_all(case)
         for first, commands in parts(lists(case).get(name, ())):
-            if self.server.regions and not commands[0].startswith(ALONE):
+            if self.server.regions and not alone(commands[0]):
                 if 'nknown function' not in self.server.run(self.at(slot, f'function twinlist:s{slot}/{name}_{first}_regions')):
                     if not self.reaches_end(f's{slot}_{name}_{first}'):
                         self.never_ended |= {(slot, name, first + i) for i in range(len(commands))}
@@ -391,7 +400,15 @@ class Player:
         elif command.startswith('!'):
             self.players.act(slot, command, people, self.middle(slot))
         else:
-            answer = self.server.run(self.at(slot, noting(slot, name, number, fill(command, slot, labels, people, self.spacing))))
+            told = fill(command, slot, labels, people, self.spacing)
+            if sends(command):
+                answer = self.server.run(self.at(slot, told))
+                if 'Teleported ' in answer:
+                    self.server.run(f'data modify storage {DONE} s{slot}.{name}_{number} set value 1b')
+                else:
+                    self.never_ended.add((slot, name, number))
+            else:
+                answer = self.server.run(self.at(slot, noting(slot, name, number, told)))
             if any(bad in answer for bad in REFUSED):
                 raise ScriptError(f'{self.server.engine} refused {command!r}: {answer}')
 

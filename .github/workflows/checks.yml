@@ -102,9 +102,8 @@ jobs:
           openssl x509 -req -in r.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 2 -extfile e -out c.pem
           cat /etc/ssl/certs/ca-certificates.crt ca.pem > all.pem
           sudo sh -c "nohup python3 '$RUNNER_TEMP/horizon-copy/mirror.py' '$RUNNER_TEMP/horizon-copy/horizon-site' '$c/c.pem' '$c/k.pem' '$real' 443 > '$c/log' 2>&1 &"
-          echo "127.0.0.1 dl.playhorizon.dev" | sudo tee -a /etc/hosts
-          echo "SSL_CERT_FILE=$c/all.pem" >> "$GITHUB_ENV"
-          sleep 2; curl -fsS --cacert all.pem https://dl.playhorizon.dev/dist/releases.json | cmp - "$RUNNER_TEMP/horizon-copy/horizon-site/dist/releases.json"
+          echo "SSL_CERT_FILE=$c/all.pem" >> "$GITHUB_ENV"; echo "SITE_COPY=1" >> "$GITHUB_ENV"  # for tools/launcher-build/build.sh
+          sleep 2; curl -fsS --cacert all.pem --resolve dl.playhorizon.dev:443:127.0.0.1 https://dl.playhorizon.dev/dist/releases.json | cmp - "$RUNNER_TEMP/horizon-copy/horizon-site/dist/releases.json"
       - name: Play
         run: |
           export BUILDS=$PWD/builds CHECKS_SAVED=$RUNNER_TEMP/saved
