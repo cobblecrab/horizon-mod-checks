@@ -21,7 +21,7 @@ mkdir -p "$work"/{home,data,config,trash,mods} "$data"/versions/{base,native-our
 for mod in "$@"; do unzip -q "$mod" -d "$work/mods/$(basename "$mod" .hmod)"; done
 
 source=$data/native/source/$commit
-if [ ! -f "$source/.horizon-revision" ]; then
+if [ ! -f "$source/.pin" ] && [ ! -f "$source/.horizon-revision" ]; then  # .pin: the launcher fetched it itself
   mkdir -p "$source"
   git -C "$SOURCE" archive "$commit" | tar -x -C "$source"
   find "$source" -type l -delete

@@ -24,7 +24,7 @@ PARTS = ['tool', 'perf', 'launcher-work/launcher/rust', 'launcher-work/launcher/
 
 def missing(hz, commit):
     """What a computer that gets these parts would have to make again."""
-    return [name for name in ('tool/bin/cargo-horizon-mod', 'perf/horizon-perf', f'{NATIVE}/source/{commit}/.horizon-revision',
+    return [name for name in ('tool/bin/cargo-horizon-mod', 'perf/horizon-perf', f'{NATIVE}/source/{commit}/.pin',
                               f'{NATIVE}/source/{commit}/LICENSE') if not (hz / name).is_file()] + \
            [name for name in PARTS if not (hz / name).is_dir()]
 

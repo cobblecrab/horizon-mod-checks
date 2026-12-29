@@ -34,7 +34,7 @@ if [ ! -x "$HZ/launcher/horizon-launcher" ]; then
 fi
 
 # A computer that got the built parts ready-made needs the source for only a few things
-if needed_for rules || needed_for speed || [ ! -x "$HZ/tool/bin/cargo-horizon-mod" ] || [ ! -f "$HZ/launcher-work/launcher/native/source/$COMMIT/.horizon-revision" ]; then
+if needed_for rules || needed_for speed || [ ! -x "$HZ/tool/bin/cargo-horizon-mod" ] || [ ! -f "$HZ/launcher-work/launcher/native/source/$COMMIT/.pin" ]; then
   at_commit "$HZ/src" https://github.com/horizon-rust/horizon.git "$COMMIT"
 fi
 if needed_for papers; then
