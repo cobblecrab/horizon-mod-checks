@@ -43,7 +43,8 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / 'tools/map'))
+sys.path[:0] = [str(REPO / 'tools/map'), str(REPO / 'tools/twin')]
+import cut  # noqa: E402
 import keep  # noqa: E402
 import results as saved  # noqa: E402
 import touches  # noqa: E402
@@ -145,6 +146,7 @@ class Mod:
         self.log = None
         self.proved, self.relied = {}, {}  # the proofs of planted mistakes that this run made, and the old ones it counts on
         self.explained = []  # why nobody ever saw some planted mistakes, only when every one of those has a reason
+        self.situations = None  # those that the check that runs now has an answer about, or None when it plays none
         self.different = None  # what the check that runs now found different from Java, or None when it didn't look
         self.fetching = None  # the program that gets the games ready meanwhile
         self.pieces = None  # what of a run this computer does, see every_piece(). None is all of it
@@ -185,10 +187,24 @@ class Mod:
         return [r for r in self.planted() if r['name'] not in self.proven and (self.pieces is None or f'mistakes/{r["name"]}' in self.pieces)]
 
     def own_worlds(self, mode, script):
-        """The worlds of a script that this computer plays, or None for all. A mistake is compared with the whole play."""
-        if self.pieces is None or any(mode == ('regions' if r.get('threads') else 'twin') for r in self.own_mistakes()):
+        """The worlds of a script that this computer plays, or None for all. A planted mistake needs the sound play of the worlds
+        where it should show, to compare with. When it doesn't say which those are, that is all of them."""
+        if self.pieces is None:
             return None
-        return [w for w in worlds(script, mode) if f'{mode}/{script.stem}:{w}' in self.pieces]
+        start, there = f'{mode}/{script.stem}:', worlds(script, mode)
+        own = [p.removeprefix(start) for p in self.pieces if p.startswith(start) and cut.read(p.removeprefix(start))[0] in there]
+        bases = [self.base_worlds(r, script) for r in self.own_mistakes() if mode == ('regions' if r.get('threads') else 'twin')] if script.stem == 'twin' else []
+        if None in bases:
+            return None
+        needed = {world for some in bases for world in some}
+        return [w for w in there if w in needed] + [w for w in own if cut.read(w)[0] not in needed]
+
+    def base_worlds(self, mistake, script):
+        """The worlds in which a planted mistake should show, or None when nobody wrote that down."""
+        if 'by' in mistake:
+            said = read_script(script.read_text())
+            return sorted({c['world'] for c in said['case'] if c['name'] in mistake['by']} | set(mistake.get('try', ())))
+        return sorted(mistake['try']) if mistake.get('try') else None
 
     # -- tools
 
@@ -468,7 +484,7 @@ class Mod:
 
     def scripts_there(self):
         """The same scripts as they are saved, without playing anything."""
-        return [p for p in sorted(self.scripts.glob('*.toml')) if 'case' in tomllib.loads(p.read_text())]
+        return [p for p in sorted(self.scripts.glob('*.toml')) if 'case' in read_script(p.read_text())]
 
     def played(self, script, mode):
         return self.out / f'{script.stem}-{mode}'
@@ -502,6 +518,7 @@ class Mod:
                 raise Outcome(NOT_TESTED, f'{script.stem}: the twin run stopped with an error', tail(text, 12))
             said = json.loads((out / 'summary.json').read_text())
             if mode != 'old-only':  # what the version before did is not about this one
+                self.situations = (self.situations or []) + [f'{script.stem}: {one}' for one in said['names']]
                 self.different = (self.different or []) + said['listed']
             status = {('pass', 0): PASS, ('fail', 1): FAIL, ('unsure', 2): NOT_TESTED}.get((said['conclusion'], code), NOT_TESTED)
             worst = max(worst, status, key=(PASS, NOT_TESTED, FAIL).index)
@@ -603,6 +620,7 @@ class Mod:
             code, text = self.call('python3', TWIN / 'twin.py', 'breaks', script, plan, '--setup', setup,
                                    '--reference', reference, '--out', out, *(['--threads', 'regions'] if on else []),
                                    *(part for b in rows for part in ('--only', b['name']) if b.get('threads', False) == on),
+                                   *(part for world in self.own_worlds(mode, script) or () for part in ('--world', world) if cut.read(world)[0] == world),
                                    timeout=8 * HOUR)
             if not (out / 'breaks.json').exists():
                 raise Outcome(NOT_TESTED, 'the mistakes stopped with an error', tail(text, 12))
@@ -842,6 +860,7 @@ def check(mod, chosen):
             results.append({'check': key, 'name': title, 'status': SKIPPED, 'note': 'not asked for', 'details': [], 'took': 0})
             continue
         mod.log, begin, mod.different = out / f'{key}.log', time.time(), None
+        mod.situations = None
         mod.log.touch()
         print(f'{datetime.datetime.now():%H:%M:%S} {mod.id}: {title}', file=sys.stderr, flush=True)
         try:
@@ -860,6 +879,7 @@ def check(mod, chosen):
         mod.done[key] = end.status
         results.append({'check': key, 'name': title, 'status': end.status, 'note': end.note, 'details': end.details,
                         **({} if mod.different is None else {'different': mod.different}),
+                        **({} if mod.situations is None or pieces is None else {'situations': mod.situations}),
                         **({'proved': mod.proved, 'relied': {name: proof['key'] for name, proof in mod.relied.items()},
                             **({'explained': mod.explained} if end.status == NOT_PROVEN and mod.explained else {})} if key == 'mistakes' else {}),
                         'took': round(time.time() - begin, 1), **({} if pieces is None else {'pieces': [p for p in pieces if p.partition('/')[0] == key]})})
@@ -917,10 +937,46 @@ def for_pieces(pieces, rows, wasm=False):
     return with_needed({p.partition('/')[0] for p in pieces}, needed)
 
 
+@functools.lru_cache(64)
+def read_script(text):
+    return tomllib.loads(text)
+
+
 def worlds(script, mode):
     """The worlds a script plays in. Each has a server of its own, so what happens in one can't matter to another."""
-    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
+    said, how = read_script(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
+
+
+def situations(script, mode):
+    """{world: its situations in the order they are played}, each with whether this way of playing leaves it out."""
+    said, how = read_script(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
+    found = {w['name']: [] for w in said['world']}
+    for case in said['case']:
+        found[case['world']].append(case | {'left out': how in case.get('not_with', {})})
+    return found
+
+
+def most_parts(mod, piece):
+    """In how many parts a world can be cut at most, so that each part has something to play in every way that shares what the
+    original did there, see cut.py. 1 for what can't be cut."""
+    key, _, place = piece.partition('/')
+    stem, _, world = place.partition(':')
+    script = next((s for s in mod.scripts_there() if s.stem == stem), None) if key in CLOCKS else None
+    if not script:
+        return 1
+    ways = [cases for way in WAYS if CLOCKS[way] == CLOCKS[key] and (cases := situations(script, way)[world]) and not all(c['left out'] for c in cases)]
+    running, parts = CLOCKS[key] == 'running', 1
+    while all(len(cut.batches(cases) if running else cases) > parts and
+              all(any(not c['left out'] for c in cut.cut(cases, n, parts + 1, running)) for n in range(1, parts + 2)) for cases in ways):
+        parts += 1
+    return parts
+
+
+def every_situation(mod):
+    """{check: every situation that a full run has an answer about, or a reason for leaving it out}."""
+    return {key: {f'{script.stem}: {case["name"]}' for script in mod.scripts_there() for world, cases in situations(script, key).items()
+                  if world in worlds(script, key) for case in cases} for key in WAYS}
 
 
 def scenes(script):
@@ -983,7 +1039,7 @@ def main():
         if args.only or args.quick or args.after_fixes or len(mods) != 1:
             parser.error('--pieces is for one mod, and says itself what to run')
         one, pieces = Mod(mods[0], os.environ | workshop(), Path()), json.loads(args.pieces.read_text())
-        if unknown := set(pieces) - set(every_piece(one)):
+        if unknown := {p for p in pieces if cut.read(p)[0] not in every_piece(one) or cut.read(p)[2] > most_parts(one, cut.read(p)[0])}:
             parser.error(f'{mods[0]} has no such pieces: {", ".join(sorted(unknown))}')
         one.pieces = pieces
         chosen = for_pieces(pieces, one.own_mistakes(), 'wasm' in one.manifest)
