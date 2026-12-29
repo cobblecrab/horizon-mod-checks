@@ -420,6 +420,7 @@ step = [
 [[case]]
 world = "not stored"
 name = "storeItems off and dying with a grid open"
+cannot_tell = "In Java chance decides whether what was in the grid is lost or falls on the ground (B28, D106)"
 players = ["Anna"]
 ticks = 60
 # Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.

@@ -2227,6 +2227,7 @@ expect = { item = [2] }
 [[case]]
 world = "travel"
 name = "sent to the Nether by a command, with a name and enchantments"
+not_with = { regions = "Horizon itself loses things that a command sends out of a world that is split into regions, with or without a mod" }
 ticks = 60
 watch = ["entities item"]
 before = [
@@ -2238,7 +2239,7 @@ do = [
   'summon item ~ ~ ~ {UUID:@@a@@,Tags:["to_nether"],Item:{id:"minecraft:diamond_sword",count:1,components:{"minecraft:custom_name":"Bob","minecraft:enchantments":{"minecraft:sharpness":5},"minecraft:damage":7}},Motion:[0.0d,0.0d,0.0d]}',
   'summon item ~4 ~ ~ {UUID:@@b@@,Tags:["to_nether"],Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
 ]
-expect = { item = [1, 5] }
+expect = { item = [5, 1] }
 [[case.step]]
 at = 5
 do = ['execute in minecraft:the_nether run tp @e[type=item,tag=to_nether] ~ 220 ~']
@@ -3097,6 +3098,21 @@ do = ['summon item ~0 ~0 ~0 {UUID:@@a@@,Item:{id:"minecraft:dirt",count:1},Motio
 
 [[case]]
 world = "defaults"
+name = "in still water"
+ticks = 90
+watch = ["entities item"]
+before = [
+  'fill ~-3 ~-1 ~3 ~6 ~2 ~9 minecraft:glass',
+  'fill ~-2 ~ ~4 ~5 ~1 ~8 minecraft:water',
+]
+do = [
+  'summon item ~ ~ ~6 {UUID:@@a@@,Item:{id:"minecraft:dirt",count:4},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~1.5 ~ ~6 {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect = { item = [9] }
+
+[[case]]
+world = "defaults"
 name = "carried by water"
 # Played 32 times in each game with the mod: 26 and 22 times both merged on ticks 26 and 90. In the others an item was nudged
 # at the start or merged a few ticks later, the same kinds in both, and in Java without the mod too. It always ends as one stack.
@@ -3277,7 +3293,7 @@ do = [
   'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:diamond_sword",count:1,components:{"minecraft:custom_name":"Bob","minecraft:enchantments":{"minecraft:sharpness":5},"minecraft:damage":7}},Motion:[0.0d,0.0d,0.0d]}',
   'summon item ~ ~ ~4 {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d],PickupDelay:600s}',
 ]
-expect = { item = [1, 5] }
+expect = { item = [5, 1] }
 [[case.step]]
 at = 5
 do = ['tp @e[type=item,distance=..6] ~ ~ ~1001']

@@ -69,16 +69,21 @@ def end_together():
     signal.signal(signal.SIGINT, stop)
 
 
+def children():
+    """{process: the ones it started that still run, or whose end it hasn't read yet}"""
+    found = {}
+    for stat in Path('/proc').glob('[0-9]*/stat'):
+        try:
+            found.setdefault(int(stat.read_text().rpartition(')')[2].split()[1]), []).append(int(stat.parent.name))
+        except (OSError, ValueError):  # it ended meanwhile
+            pass
+    return found
+
+
 def kill(first):
     """Ends a process and everything it started. Horizon's server starts the game in a group of its own, so
     ending only the server's group would leave the game running for ever."""
-    parents = {}
-    for stat in Path('/proc').glob('[0-9]*/stat'):
-        try:
-            parents.setdefault(int(stat.read_text().rpartition(')')[2].split()[1]), []).append(int(stat.parent.name))
-        except (OSError, ValueError):  # it ended meanwhile
-            pass
-    left = [first]
+    parents, left = children(), [first]
     while left:
         pid = left.pop()
         left += parents.get(pid, [])
@@ -194,9 +199,10 @@ class Server:
             self.rcon.close()
             self.rcon = None
         if self.process and self.process.poll() is None:
-            self.ask_to_stop()
+            until = time.time() + STOPPING
+            self.ask_to_stop(until if asked else 0)
             try:
-                self.process.wait(STOPPING)
+                self.process.wait(max(1, until - time.time()))
             except subprocess.TimeoutExpired:
                 self.ended_badly(f'the server was told to stop and still ran {STOPPING} seconds later, so it had to be killed')
                 asked = False
@@ -212,8 +218,8 @@ class Server:
         with (self.folder / ENDED).open('a') as file:
             file.write(f'{how}\n')
 
-    def ask_to_stop(self):
-        """Anything a server needs besides the `stop` command."""
+    def ask_to_stop(self, until):
+        """Anything a server needs besides the `stop` command, which it got when there is time left for it."""
 
     # -- the same controls for both games
 
@@ -395,9 +401,15 @@ class HorizonServer(Server):
             raise ServerError(f'horizon-server {args[0]} failed:\n{done.stdout}{done.stderr}')
         return done.stdout
 
-    def ask_to_stop(self):
-        # horizon-server stays up after its game stops, until it is interrupted
-        self.process.send_signal(signal.SIGINT)
+    def ask_to_stop(self, until):
+        # horizon-server stays up after its game stops, until it is interrupted. Interrupted while the game still stops, it takes
+        # a crash for a good end. So first the game ends, and after a crash horizon-server ends by itself with an error.
+        while time.time() < until and self.process.pid in children():
+            time.sleep(0.05)
+        try:
+            self.process.wait(0.5 if until else 0)
+        except subprocess.TimeoutExpired:
+            self.process.send_signal(signal.SIGINT)
 
     def launch(self):
         self.spawn([self.setup['program'], '--dir', self.folder, 'run'], self.environment())

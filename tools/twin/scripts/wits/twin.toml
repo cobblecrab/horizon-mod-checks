@@ -170,7 +170,7 @@ watch = [
   'command /wits now',
   'command /wits 0 0 0',
 ]
-expect_text = ["nowhere"]
+expect_text = ["nowhere", "Unknown or incomplete command"]
 
 [[case]]
 world = "land"

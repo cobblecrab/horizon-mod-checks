@@ -8243,6 +8243,10 @@ expect_text = [
   "Test passed",
   "Test failed",
 ]
+never = [
+  { says = "minecraft:note_block[instrument=guitar]", why = "none of these blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=chime]", why = "none of these blocks sounds like that" },
+]
 
 [[case]]
 world = "flat_6"
@@ -9954,6 +9958,9 @@ expect_text = [
   "Test passed",
   "Test failed",
 ]
+never = [
+  { says = "minecraft:water", why = "water never gets past a full block" },
+]
 
 [[case]]
 world = "flat_6"
@@ -11430,6 +11437,12 @@ watch = [
 expect_text = [
   "Test passed",
   "Test failed",
+]
+never = [
+  { says = "#minecraft:mineable/hoe", why = "none of the other mods' blocks counts as this" },
+  { says = "#minecraft:mineable/shovel", why = "none of the other mods' blocks counts as this" },
+  { says = "#minecraft:soul_speed_blocks", why = "none of the other mods' blocks counts as this" },
+  { says = "#minecraft:sword_efficient", why = "none of the other mods' blocks counts as this" },
 ]
 
 [[case]]
@@ -13220,6 +13233,23 @@ expect_text = [
   "Test passed",
   "Test failed",
 ]
+never = [
+  { says = "minecraft:note_block[instrument=basedrum]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=snare]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=hat]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=bass]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=flute]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=bell]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=guitar]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=chime]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=xylophone]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=iron_xylophone]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=cow_bell]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=didgeridoo]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=bit]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=banjo]", why = "none of the other mods blocks sounds like that" },
+  { says = "minecraft:note_block[instrument=pling]", why = "none of the other mods blocks sounds like that" },
+]
 
 [[case]]
 world = "flat_6"
@@ -14622,6 +14652,9 @@ watch = [
 expect_text = [
   "Test passed",
   "Test failed",
+]
+never = [
+  { says = "minecraft:water", why = "water never gets past a full block" },
 ]
 
 [[case]]

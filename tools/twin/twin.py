@@ -424,7 +424,10 @@ class Player:
         noted = snbt.parse(answer, found.end())[0] if found else {}
         for name, commands in lists(case).items():
             for number, command in enumerate(commands):
-                if not command.startswith('!') and (state := noted.get(f'{name}_{number}')) != 1:
+                state = noted.get(f'{name}_{number}')
+                if state == 0 and command.startswith('gamerule '):  # Horizon says so when the rule was set to that already, Java doesn't
+                    continue
+                if not command.startswith('!') and state != 1:
                     out[f'{name} {number + 1}: {in_words(command)}'] = 'never ran' if state is None else 'did not work'
         return out
 
@@ -548,6 +551,9 @@ class Player:
                 else:
                     rest_filled = fill(rest, slot, play['labels'], play['case'].get('players', ()), self.spacing)
                     out[f'command {rest_filled}'] = heard[kind, rest].rstrip('\n')  # Java ends some answers with one
+                    # Fuel goes on burning while a server stops and starts, and as long as a running clock isn't read
+                    if (self.running or self.reopens) and rest.endswith(' lit_time_remaining') and (left := re.search(r': (\d+)$', out[f'command {rest_filled}'])):
+                        out[f'command {rest_filled}'] = {'about': int(left[1]), 'within': 400}
             if play in last and (not_well := self.ended(play['case']) if self.server.regions else self.worked(play['case'], heard['worked', ''])):
                 out['commands that did nothing'] = not_well
             play['readings'].append(masked(out, [m['pattern'] for m in self.script.get('mask', [])]))
@@ -712,6 +718,7 @@ class Player:
         # met twice, so only what two readings in a row agree on is taken.
         def calm(play):
             return not compare.differences(*map(without_age, play['readings'][-2:]))
+        on_the_way = {play['slot']: [bot.menus + bot.heard for (slot, _), bot in self.players.bots.items() if slot == play['slot']] for play in batch}
         self.read_all(batch, batch)
         for _ in range(10):
             time.sleep(0.5)
@@ -726,7 +733,7 @@ class Player:
             self.server.run(self.at(play['slot'], 'kill @e[type=!player,distance=..99]'))
         self.players.leave({slot for slot, _ in self.players.bots})
         self.players.bots.clear()
-        return {play['case']['name']: {'readings': play['readings'], **({'restless': True} if play['slot'] in restless else {}),
+        return {play['case']['name']: {'readings': play['readings'], 'on the way': on_the_way[play['slot']], **({'restless': True} if play['slot'] in restless else {}),
                                        **({'regions': True} if self.server.regions else {})} for play in batch}
 
 
@@ -924,12 +931,15 @@ def judge(case, runs, ignore, tolerance, running=False, decided=None, mod=None):
     said = json.dumps(java[0])
     # A running clock goes on past the script's last tick, so what is there by then can be more than expected,
     # and what was said before the world was reopened is gone.
+    if running is True:  # it is read once at the end, but the robots kept what they saw and heard on the way
+        said += json.dumps(runs['java'][0].get('on the way', []))
     if (not running and out['java_end'] != case.get('expect', out['java_end'])) or running != REOPEN and not all(
             text in said for text in case.get('expect_text', [])):
         return out | {'verdict': 'script wrong', 'why': 'the original did not do what the script expects'}
     if (question := refused(java[0])) and not any(text in question[1] for text in case.get('expect_text', [])):
         return out | {'verdict': 'script wrong', 'why': f'the original can\'t read "{question[0]}": {question[1][:120]}'}
-    if all_answered_no(java[0]) and 'nothing_left' not in case:
+    never = [] if running else [kind for kind in always_no(java[0], mod) if not any(one['says'] in kind for one in case.get('never', [])) and 'nothing_left' not in case]
+    if never and all_answered_no(java[0]):  # with the clock running only the end is read, and the frozen play shows that it happens
         return out | {'verdict': 'script wrong', 'why': 'every question is answered with no in the original too, so nothing of it ever happened. If that is right, say why in nothing_left'}
     if running and nothing_there(java[0][-1]) and 'nothing_left' not in case:
         return out | {'verdict': 'script wrong', 'why': 'nothing is there at the end in the original, so any mistake looks the same. If that is right, say why in nothing_left'}
@@ -937,7 +947,7 @@ def judge(case, runs, ignore, tolerance, running=False, decided=None, mod=None):
         return out | {'verdict': 'script wrong', 'why': f'{len(idle)} commands do nothing in the original, such as "{next(iter(idle))}". If that is right, say why in may_fail'}
     if running == REOPEN and 'stop_loses' in case:
         return out | kept_on_stop(case['stop_loses']['items'], [one[-1] for one in java], port[-1])
-    if not running and (never := [kind for kind in always_no(java[0], mod) if not any(one['says'] in kind for one in case.get('never', [])) and 'nothing_left' not in case]):
+    if never:
         return out | {'verdict': 'script wrong', 'why': f'the original never says yes to "{never[0]}"{f" and {len(never) - 1} more kinds" if never[1:] else ""}, so it tests nothing. If that is right, say why in never'}
     repeats = [against(java[0], other) for other in java[1:]]
     if running:

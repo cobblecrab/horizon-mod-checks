@@ -68,7 +68,7 @@ def export(own, folder, item=None):
         item(source)
     elif item:
         change(source, item)
-    command([own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
+    command([Path(__file__).resolve().parents[1] / 'launcher-build/launcher.sh', own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
              '--trust-native-code'], env={**os.environ, **own.get('launcher_env', {})})
     # The launcher also keeps the server of every version it ever made, 1.5 GB each.
     if home := own.get('launcher_env', {}).get('HORIZON_LAUNCHER_HOME'):

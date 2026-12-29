@@ -37,19 +37,8 @@ echo '{}' > "$resources/horizon-resources.json"
 touch "$data"/versions/{base,native-ours}/.installed
 printf '{"base": "base", "horizon": "%s", "target": "server"}\n' "$commit" > "$data/versions/native-ours/native-mods.json"
 
-build=(env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data"
-  XDG_CONFIG_HOME="$work/config" HORIZON_LAUNCHER_TRASH="$work/trash" HORIZON_LAUNCHER_NO_SELF_UPDATE=1
-  HORIZON_NO_AUDIO=1 HORIZON_SDK_BASE="$(realpath "$SDK_BASE")"
-  "$LAUNCHER" native-build "$work/mods" --server-output "$work/engine" --version native-ours
-  --profile optimized --trust-native-code)
-# On GitHub's computers a copy of a few of Horizon's own files answers as its site, see tools/public/checks.yml. Only the launcher
-# may see that: Horizon's mod kit wants today's list, and gets it from the real site.
-if [ -n "${SITE_COPY:-}" ]; then
-  cp /etc/hosts "$work/hosts.before"
-  trap 'sudo cp "$work/hosts.before" /etc/hosts' EXIT
-  echo "127.0.0.1 dl.playhorizon.dev" | sudo tee -a /etc/hosts > /dev/null
-  "${build[@]}"
-  exit
-fi
-# exec, so that stopping this script stops the launcher too
-exec "${build[@]}"
+exec env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data" \
+  XDG_CONFIG_HOME="$work/config" HORIZON_LAUNCHER_TRASH="$work/trash" HORIZON_LAUNCHER_NO_SELF_UPDATE=1 \
+  HORIZON_NO_AUDIO=1 HORIZON_SDK_BASE="$(realpath "$SDK_BASE")" \
+  "$(dirname "$(realpath "$0")")/launcher.sh" "$LAUNCHER" native-build "$work/mods" --server-output "$work/engine" --version native-ours \
+  --profile optimized --trust-native-code

@@ -17,6 +17,9 @@ and only a decision of the owner about that row does (`--decided ROW=CODE`, whic
     row = "B1"
     why = "..."
 
+Some things are the same in the game while the tables differ, because a port does them in its code. Then `shown_by` names the
+situation of twin.toml next to it that plays exactly this, and no decision is needed. Without such a situation it counts as different.
+
 Ends with 0, with 1 when something differs, with 2 when a side didn't answer, and with 3 when the mod has none of these.
 
 A text only counts as missing in ours when it can be seen: the name of a block or item that neither game has, because it
@@ -334,7 +337,7 @@ def compare(java, port, mod, shared_tags):
     return wrong, changed
 
 
-def split_known(wrong, known, decided):
+def split_known(wrong, known, decided, situations=()):
     """Takes out what KNOWN.toml explains and a decision of the owner allows. A row that explains nothing any more is an
     error of its own. Also gives every difference as it goes on the list: one for each pattern and kind of value."""
     left, explained, used, listed = collections.defaultdict(list), collections.defaultdict(list), set(), {}
@@ -343,7 +346,7 @@ def split_known(wrong, known, decided):
             row = next((i for i, k in enumerate(known) if fnmatchcase(fact, k['fact']) and fnmatchcase(name, k['ids'].replace('[', '[[]'))
                         and k.get('java', a) == a and k.get('port', b) == b), None)
             about = {} if row is None else known[row]
-            code = decided.get(about.get('row'))
+            code = decided.get(about.get('row')) or ('seen in the game' if about.get('shown_by') in situations else None)
             used |= {row}
             if code:
                 explained[f'{code}: {about["why"]}'].append(name)
@@ -387,16 +390,21 @@ def main():
     unread = [n for n in java['recipe'] if n in has and n not in files]
     java['recipe'] = {n: {'id': n, 'book': f['book'], **f['recipe']} for n, f in java['recipe'].items() if n not in unread}
     port['recipe'] = {n: {'id': n, 'book': tab(f), **f} for n, f in (plain_recipes(setup) | files).items()}
+    for recipe in (*java['recipe'].values(), *port['recipe'].values()):  # one is what a game makes when no number is written
+        if isinstance(recipe.get('result'), dict):
+            recipe['result'] = {'count': 1, **recipe['result']}
     java_tags = {tag for facts in (java['block'], java['item']) for f in facts.values() for tag in f.get('tags', ())}
     # A tag of Minecraft's or NeoForge's own that only one side has isn't the port's doing. Any other one is
     shared = {tag for tag in java_tags | port_tags if tag in java_tags & port_tags or tag.split(':')[0] not in ('minecraft', 'neoforge')}
     wrong, changed = compare(java, port, args.mod, shared)
     known = tomllib.loads(args.known.read_text()).get('different', []) if args.known and args.known.exists() else []
+    script = args.known.parent / 'twin.toml' if args.known else None
+    situations = {case['name'] for case in tomllib.loads(script.read_text())['case']} if script and script.exists() else ()
     *theirs, ours = texts
     theirs = {language: {k: v for one in theirs for k, v in one.get(language, {}).items()} for one in theirs for language in one}
     things = {f['id'] for side in (java, port) for kind in ('block', 'item') for f in side[kind].values()}
     other_texts, unseen = compare_texts(theirs, ours, args.mod, things)
-    wrong, explained, unused, told = split_known(wrong | other_texts, known, dict(one.split('=', 1) for one in args.decided))
+    wrong, explained, unused, told = split_known(wrong | other_texts, known, dict(one.split('=', 1) for one in args.decided), situations)
     own = {kind: sum(n.startswith(f'{args.mod}:') for n in java[kind]) for kind in java}
     own['text'] = sum(map(len, theirs.values()))
     result = {'compared': own, 'different': lines(wrong), 'minecraft_changed': lines(changed), 'known': {w: len(n) for w, n in explained.items()},

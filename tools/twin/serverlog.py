@@ -8,7 +8,7 @@ LINE = re.compile(r'^\[[\d:.]+\] \[(.*?)/(INFO|WARN|ERROR|FATAL)\](?: \[[^\]]*\]
 # What isn't a complaint: how busy this computer is, and what the script itself does
 SLOW = 'regions: a merge took', 'regions: a spare game took', '[Anticheat] Calibration warning'
 BUSY = "Can't keep up! Is the server overloaded?"
-NO_COMPLAINT = BUSY, 'Rover_', *SLOW
+NO_COMPLAINT = BUSY, 'Rover_', *SLOW, '[lan] before play last minute: '  # the last one is a table that is mostly zeros
 # Horizon repeats every answer and every word of a player as information. The twin run compares the answers themselves
 TALK = 'System chat:', '[Not Secure]', '<', '[CHAT]'
 DIED = re.compile(r'panicked at|memory allocation of|stack overflow|overflowed its stack|SIG(SEGV|ABRT|BUS|ILL)|the game stopped unexpectedly')
@@ -16,6 +16,7 @@ DIED = re.compile(r'panicked at|memory allocation of|stack overflow|overflowed i
 BAD = re.compile(r"\b(lost|losing|skip(s|ped|ping)?|refus\w*|fail(s|ed|ure|ures)?|could ?n[o']t|cannot|can't|unable|missing|left out|ignored|ignoring|invalid|corrupt\w*|"
                  r'errors?|exceptions?|abort\w*|recovered|overflow\w*|not correct|dropped)\b', re.I)
 OWN = re.compile(r'^\[[a-z][a-z0-9_]*\] ')  # how a mod of ours starts what it says by itself
+STARTED = re.compile(r'\]: Done \([\d.]+s\)!')
 GONE = re.compile(r'\b(lost|skipped|dropped|left out|missing|failed)\b', re.I)  # here the number matters too
 OFTEN = 10, 20  # a complaint that the plain game has too is a new one when it comes this many times as often, and this many more
 FLOOD = 300  # an ordinary line that only the mod's server says this often fills the log
@@ -59,10 +60,12 @@ class Heard:
     """What the servers of one set said: how often each kind of line came, and the biggest number in it."""
 
     def __init__(self, folder):
-        self.complaints, self.ordinary = {}, {}
+        self.complaints, self.ordinary, self.starts = {}, {}, 0
         for server in sorted(p for p in folder.glob('*') if p.is_dir()):
+            both = said(server)
+            self.starts += max(1, *(sum(bool(STARTED.search(line)) for line in lines) for lines in both))
             for kind, pick in ((self.complaints, trouble), (self.ordinary, ordinary)):
-                sides = [self.counted(server, lines, pick) for lines in said(server)]
+                sides = [self.counted(server, lines, pick) for lines in both]
                 for key in dict.fromkeys(key for side in sides for key in side):
                     times, most, example = max((side[key] for side in sides if key in side), key=lambda s: s[0])
                     before = kind.get(key, (0, 0, example))
@@ -98,6 +101,7 @@ def new_complaints(port, plain, java=None):
     original = Heard(java).complaints if java and java.exists() else {}
 
     def far_more(now, before):
+        before *= max(1, ours.starts / max(1, theirs.starts))  # what a server says at each start comes as often as it starts
         return now > before * OFTEN[0] and now > before + OFTEN[1]
     for key, (times, most, line) in ours.complaints.items():
         known = theirs.complaints.get(key)

@@ -51,6 +51,8 @@ def case(name, do, watch, text, ticks=1, read=None, **more):
         lines += [f"{key} = [", *(f"  {json.dumps(v)}," for v in values), "]"]
     if "not_with" in more:
         lines.append("not_with = { " + ", ".join(f"{how} = {json.dumps(why)}" for how, why in more["not_with"].items()) + " }")
+    if more.get("never"):
+        lines += ["never = [", *(f"  {{ says = {json.dumps(what)}, why = {json.dumps(why)} }}," for what, why in more["never"].items()), "]"]
     if "before" in more:
         lines.append(f"before = {json.dumps(more['before'])}")
     for step in more.get("step", []):
@@ -83,7 +85,8 @@ def alone(things, of):
     place = [f"setblock {at(x, 0, z)} {ID}:{b}" for b, (x, z) in things]
     case(f"what each block counts as{of}", place,
          [shows(x, 0, z, f"#minecraft:{t}") for t in tags if t not in new for _, (x, z) in things],
-         ["Test passed", "Test failed"])
+         ["Test passed", "Test failed"],
+         never={f"#minecraft:{t}": "none of the other mods' blocks counts as this" for t in ("mineable/hoe", "mineable/shovel", "soul_speed_blocks", "sword_efficient")} if of else {})
 
     # Redstone goes through a conductor: a torch below, a lamp on top. The torch comes last, because nothing tells a lamp that
     # is put down later to look. "Test passed" can only come from a lamp that is lit, and "Test failed" from one that isn't.
@@ -99,7 +102,8 @@ def alone(things, of):
                    "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling"]
     case(f"the note each block plays{of}", place + [f"setblock {at(x, 1, z)} minecraft:note_block" for _, (x, z) in things],
          [shows(x, 1, z, f"minecraft:note_block[instrument={i}]") for i in instruments for _, (x, z) in things],
-         ["Test passed", "Test failed"], ticks=2, read=[2])
+         ["Test passed", "Test failed"], ticks=2, read=[2],
+         never={f"minecraft:note_block[instrument={i}]": f"none of {'the other mods' if of else 'these'} blocks sounds like that" for i in (instruments[1:] if of else ["guitar", "chime"])})
 
     # Something stuck in a block loses health and dies, except in glass. All that will die is dead long before the end, so a
     # running clock changes nothing.
@@ -121,7 +125,7 @@ def alone(things, of):
              f"setblock {at(x + 1, 0, z)} {ID}:{b}", f"setblock {at(x + 2, 0, z)} minecraft:air",
              f"setblock {at(x, 0, z)} minecraft:water")],
          [shows(x + 1, 0, z, f"{ID}:{b}") for b, (x, z) in things] + [shows(x + 2, 0, z, "minecraft:water") for _, (x, z) in things],
-         ["Test passed", "Test failed"], ticks=40, read=[40])
+         ["Test passed", "Test failed"], ticks=40, read=[40], never={"minecraft:water": "water never gets past a full block"})
 
     # A piston pushes it, and pulls it back.
     pushed = [t for t in things if t[0] != "obsidian_1x"]

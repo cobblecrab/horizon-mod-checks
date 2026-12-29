@@ -64,3 +64,23 @@ why = "Only the client uses it, and that runs on one thread"
 file = "src/wheel.rs"
 name = "clicked"
 why = "Only the client uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/lib.rs"
+name = "STATE"
+why = "Set once while the mod loads, before any region exists. It only points at the mod's state, and each part of that has its own entry here"
+
+[[shared]]
+file = "src/lib.rs"
+name = "STOPS"
+why = "Changed only when a server starts and when it stops, and no region ticks at either moment. One word, so it can't be read half"
+
+[[shared]]
+file = "src/lib.rs"
+name = "stuck"
+why = "One entry for each player, written and asked only for a player in the region that asks. A player is in one region at a time"
+
+[[shared]]
+file = "src/lib.rs"
+name = "closing"
+why = "One entry for each player. Every region looks at a copy of the list, but takes an entry out only for a player who ticks in it"
