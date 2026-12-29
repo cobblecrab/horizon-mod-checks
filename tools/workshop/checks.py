@@ -57,10 +57,10 @@ HOUR = 3600
 # What Horizon rightly says when a world was saved with another version of a mod
 NEWER = re.compile(r'changed mods may cause|when the world was saved, now|, saved with .*, now ')
 # The twin run's options for each way of playing
-WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'), 'shared': ('--threads', 'regions'),
+WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'),
         'world': ('--reopen',), 'update': ('--reopen',)}
 # How the clock goes in each way of playing. The original doesn't know regions, so with the same clock it plays the same
-CLOCKS = {'twin': 'stopped', 'parallel': 'running', 'regions': 'running', 'shared': 'running', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}
+CLOCKS = {'twin': 'stopped', 'parallel': 'running', 'regions': 'running', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}
 
 
 class Outcome(Exception):
@@ -91,6 +91,9 @@ def digest(*paths):
 def tail(text, lines=25):
     kept = [line[:300] for line in text.splitlines() if line.strip() and not re.match(r' *(Compiling|Checking|Downloaded) ', line)]
     return kept[-lines:]
+
+
+DROPPED = "is a source Horizon's releases list doesn't pin"  # what the launcher says of a Horizon that its site no longer offers
 
 
 def handed_over(mod, version):
@@ -143,6 +146,7 @@ class Mod:
         self.proved, self.relied = {}, {}  # the proofs of planted mistakes that this run made, and the old ones it counts on
         self.explained = []  # why nobody ever saw some planted mistakes, only when every one of those has a reason
         self.different = None  # what the check that runs now found different from Java, or None when it didn't look
+        self.fetching = None  # the program that gets the games ready meanwhile
         self.pieces = None  # what of a run this computer does, see every_piece(). None is all of it
 
     @functools.cached_property
@@ -287,6 +291,8 @@ class Mod:
             raise Outcome(NOT_TESTED, f'needs "{CHECKS["source"][0]}", which sets up Horizon\'s mod kit')
 
     def make_package(self):
+        """In a run on several computers only the one with the piece `package` checks it. The others need the same file, and
+        join.py refuses parts that made another one."""
         self.package.unlink(missing_ok=True)  # an old one must never pass for the new one
         if 'wasm' in self.manifest:  # without --wasm it packs whatever was built last, and doesn't say so
             paper = self.folder / 'horizon-mod.toml'
@@ -303,7 +309,9 @@ class Mod:
         # It packs a mod that changes the game's own functions, but leaves building it to the launcher.
         if code and not ('not yet supported by direct' in text and self.package.exists()):
             raise Outcome(FAIL, f'ended with {code}', tail(text))
-        self.check_package()
+        if self.pieces is None or 'package' in self.pieces:
+            self.check_package()
+        self.packed()
 
     def check_package(self):
         text = self.must('cargo', 'horizon-mod', 'check', self.package)
@@ -315,6 +323,8 @@ class Mod:
                 listed = 'uses.json' in inside.namelist()
             if not listed and 'has no uses table' not in self.call('cargo', 'horizon-mod', 'check')[1]:
                 raise Outcome(FAIL, 'the package has no uses.json')
+
+    def packed(self):
         raise Outcome(PASS, f'SHA-256 {hashlib.sha256(self.package.read_bytes()).hexdigest()[:16]}...')
 
     def rules(self):
@@ -349,8 +359,10 @@ class Mod:
         try:
             self.must(REPO / 'tools/launcher-build/build.sh', self.hz / 'launcher-work', package,
                       LAUNCHER=self.hz / 'launcher/horizon-launcher', SDK_BASE=self.env['FROZEN'], SOURCE=self.hz / 'src')
-        except Outcome:
+        except Outcome as end:
             self.engine.unlink(missing_ok=True)  # whatever lies there isn't this build, so nothing may play it
+            if refused := [line for line in end.details if DROPPED in line]:
+                raise Outcome(NOT_TESTED, "Horizon's site no longer offers the version we build for, so its launcher refused to build any mod. See docs/frozen-build.md", refused) from None
             raise
         if not self.engine.exists():
             raise Outcome(NOT_TESTED, 'the launcher said it worked, but there is no game')
@@ -380,6 +392,23 @@ class Mod:
 
     # -- with the games
 
+    def fetch_games(self, original):
+        return ['python3', TWIN / 'setup.py', self.hz / 'twin', '--horizon-files', self.env['FROZEN'],
+                '--horizon', self.env['TAG'], '--original', original, '--port',
+                self.folder if self.native else self.package, '--accept-minecraft-eula']
+
+    def fetch_early(self, log):
+        """Gets both games ready while the mod is packed and built, which doesn't need them."""
+        original = self.scripts / 'original.toml'
+        if original.exists():
+            self.fetching = subprocess.Popen([str(a) for a in self.fetch_games(original)], cwd=self.folder, stdout=log, stderr=subprocess.STDOUT,
+                                             stdin=subprocess.DEVNULL, env=self.env, start_new_session=True)
+
+    def stop_fetching(self):
+        if self.fetching and self.fetching.poll() is None:
+            os.killpg(self.fetching.pid, signal.SIGTERM)  # with what it started itself
+            self.fetching.wait()
+
     def setup(self):
         """The setup file of the twin run, with the game that `launcher` made. Fetches what is missing."""
         if hasattr(self, 'made_setup'):
@@ -388,9 +417,9 @@ class Mod:
         if not original.exists():
             raise Outcome(NOT_TESTED, f'{original.relative_to(REPO)} is missing, so the original can\'t be fetched')
         self.needs('launcher' if self.native else 'package')
-        self.must('python3', TWIN / 'setup.py', self.hz / 'twin', '--horizon-files', self.env['FROZEN'],
-                  '--horizon', self.env['TAG'], '--original', original, '--port',
-                  self.folder if self.native else self.package, '--accept-minecraft-eula')
+        if self.fetching:
+            self.fetching.wait()  # what went wrong there is tried again here, and told here
+        self.must(*self.fetch_games(original))
         text = (self.hz / 'twin' / f'{self.id}-{self.env["TAG"]}.toml').read_text()
         if self.native:
             text = text.replace('[horizon]\n', f'[horizon]\nwith_mods = {json.dumps(str(self.engine))}\n', 1)
@@ -501,28 +530,22 @@ class Mod:
         self.twin('parallel', *WAYS['parallel'])
 
     def regions(self):
-        self.twin('regions', *WAYS['regions'])
-
-    def shared(self):
-        """Everything regions share has its reason written down. And with a pause at each of those spots, so that two regions
-        really meet there, everything still ends as in Java. The build with the pauses is only for this and thrown away."""
+        """Many regions, once with the mod as it is and three times with a pause at each spot that regions share, so that two of
+        them really meet there. Everything they share has its reason written down. The build with the pauses is thrown away after it."""
         made = self.out / 'pausing'
         code, text = self.call('python3', TWIN / 'shared.py', self.folder, self.scripts / 'shared.toml', '--setup', self.setup(), '--out', made)
         try:
+            engine, wrong = made / 'server/horizon-engine', None
             if code == 1:
-                raise Outcome(FAIL, 'a shared spot has no good reason', few(tail(text, 40)))
-            if code:
-                raise Outcome(NOT_TESTED, 'the test build with the pauses couldn\'t be made', tail(text, 12))
-            note = tail(text, 1)[-1]
-            engine = made / 'server/horizon-engine'
-            if not engine.exists():
-                raise Outcome(PASS, note)
-            setup = self.out / 'setup-shared.toml'
-            setup.write_text(re.sub(r'(?m)^with_mods = .*$', lambda _: f'with_mods = {json.dumps(str(engine))}', self.setup().read_text()))
+                wrong = Outcome(FAIL, 'a shared spot has no good reason', few(tail(text, 40)))
+            elif code:
+                wrong = Outcome(NOT_TESTED, 'the test build with the pauses couldn\'t be made', tail(text, 12))
+            note = wrong.note if wrong else tail(text, 1)[-1]
             try:
-                self.twin('shared', *WAYS['shared'], setup=setup)
+                self.twin('regions', *WAYS['regions'], *(('--paused', engine) if engine.exists() else ()))
             except Outcome as end:
-                raise Outcome(end.status, f'{note}. {end.note}', end.details) from None
+                raise Outcome(max(end.status, wrong.status if wrong else PASS, key=(PASS, NOT_TESTED, FAIL).index), f'{note}. {end.note}',
+                              [*(wrong.details if wrong else []), *end.details][:60]) from None
         finally:
             shutil.rmtree(made, ignore_errors=True)
 
@@ -547,7 +570,7 @@ class Mod:
         silent = [r for r in results if not r['noticed'] and not r['error']]
         missed = [r['name'] for r in silent if not r['plays']]
         reasons = {r['name']: r['never_seen'] for r in every if str(r.get('never_seen', '')).strip()}
-        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all. '
+        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays with pauses at what regions share. Put a pause where it happens, in the mistake itself. '
                     f'{reasons.get(r["name"], "Nobody wrote down why")}' for r in silent if r['plays']]
         broken = [f'{r["name"]}: {r["error"].splitlines()[0][:200]}' for r in results if r['error']]
         if len(results) != len(rows) + len(self.relied):
@@ -720,7 +743,6 @@ CHECKS = {
     'twin': ('same as Java, tick by tick', Mod.same_as_java, False),
     'parallel': ('same as Java, parallel_tick', Mod.parallel, False),
     'regions': ('same as Java, many regions', Mod.regions, False),
-    'shared': ('same as Java, pausing at what regions share', Mod.shared, False),
     'world': ('save and reopen halfway', Mod.reopened, False),
     'mistakes': ('mistakes made on purpose', Mod.mistakes, False),
     'speed': ('speed and memory', Mod.speed, False),
@@ -728,7 +750,7 @@ CHECKS = {
 }
 NEEDED = {'tests': ('source',), 'lint': ('source',), 'package': ('source',),
           'delivered': ('package',), 'launcher': ('package',), 'starts': ('package', 'launcher'), 'twin': ('package', 'launcher'),
-          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'shared': ('package', 'launcher'), 'world': ('package', 'launcher'),
+          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'world': ('package', 'launcher'),
           'speed': ('package', 'launcher'), 'facts': ('package', 'launcher'), 'update': ('package', 'launcher'), 'mistakes': ('package', 'launcher', 'twin', 'regions')}
 
 
@@ -806,10 +828,9 @@ def length(seconds):
     return f'{seconds:.0f} s' if seconds < 90 else f'{seconds / 60:.0f} min'
 
 
-def check(name, env, chosen, out, pieces=None):
+def check(mod, chosen):
     """Runs the chosen checks on one mod and gives (title, version, [result])."""
-    mod, results = Mod(name, env, out), []
-    mod.pieces = pieces
+    out, pieces, results = mod.out, mod.pieces, []
     if 'mistakes' in chosen:
         mod.proven  # now, so that a file that changes meanwhile fits no proof
     for key, (title, method, _) in CHECKS.items():
@@ -882,16 +903,19 @@ def with_needed(chosen, needed=NEEDED):
     return chosen
 
 
-def for_pieces(pieces, rows):
-    """The checks for these pieces, with what they need. `rows` are the mistakes among them."""
+def for_pieces(pieces, rows, wasm=False):
+    """The checks for these pieces, with what they need. `rows` are the mistakes among them. Packing alone doesn't need Horizon's
+    check of the source: the package comes out the same without it (tried on five mods). Only a mod in WebAssembly is compiled then."""
     played = {'regions' if row.get('threads') else 'twin' for row in rows}
     needed = {**NEEDED, 'mistakes': tuple(n for n in NEEDED['mistakes'] if n not in ('twin', 'regions') or n in played)}
+    if 'package' not in pieces and not wasm:
+        needed['package'] = ()
     return with_needed({p.partition('/')[0] for p in pieces}, needed)
 
 
 def worlds(script, mode):
     """The worlds a script plays in. Each has a server of its own, so what happens in one can't matter to another."""
-    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen', 'shared': 'regions'}.get(mode, mode)
+    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
 
 
@@ -958,7 +982,7 @@ def main():
         if unknown := set(pieces) - set(every_piece(one)):
             parser.error(f'{mods[0]} has no such pieces: {", ".join(sorted(unknown))}')
         one.pieces = pieces
-        chosen = for_pieces(pieces, one.own_mistakes())
+        chosen = for_pieces(pieces, one.own_mistakes(), 'wasm' in one.manifest)
         args.trial = True  # a part is no run for the map: join.py saves the whole
 
     if args.after_fixes and (args.only or args.quick):
@@ -975,14 +999,26 @@ def main():
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     runs = hz / 'checks' / stamp
     runs.mkdir(parents=True)
-    with (runs / 'setup.log').open('w') as log:
-        if subprocess.run([str(REPO / 'tools/workshop/setup.sh')], stdout=log, stderr=subprocess.STDOUT,
-                          env=env | ({'CHOSEN': ' '.join(chosen)} if args.pieces else {})).returncode:
-            print(f'NOT TESTED: this computer could not be set up, see {log.name}')
-            return 2
+    found = [Mod(name, env, runs / name) for name in mods]
+    with (runs / 'setup.log').open('w') as log, (runs / 'games.log').open('w') as games:
+        if any(key in chosen for key, (_, _, quick) in CHECKS.items() if not quick):
+            found[0].fetch_early(games)
+        try:
+            return run(found, args, chosen, pieces, runs, log)
+        finally:
+            found[0].stop_fetching()
+            held.close()
+
+
+def run(found, args, chosen, pieces, runs, log):
+    env = found[0].env
+    if subprocess.run([str(REPO / 'tools/workshop/setup.sh')], stdout=log, stderr=subprocess.STDOUT,
+                      env=env | ({'CHOSEN': ' '.join(chosen)} if args.pieces else {})).returncode:
+        print(f'NOT TESTED: this computer could not be set up, see {log.name}')
+        return 2
     codes, short = [], []
-    for name in mods:
-        out = runs / name
+    for mod in found:
+        name, out, mod.pieces = mod.id, mod.out, pieces
         out.mkdir()
         before = saved.here(name)
         wanted, left = chosen, {}
@@ -990,7 +1026,7 @@ def main():
             why, left = after_fixes(name, env['TAG'])
             wanted = with_needed(why)
             left = {key: kinds for key, kinds in left.items() if key not in wanted}
-        title, version, results = check(name, env, wanted, out, pieces)
+        title, version, results = check(mod, wanted)
         text = report(title, results, env['TAG'], out)
         (out / 'report.txt').write_text(text + '\n')
         (out / 'report.json').write_text(json.dumps({
@@ -1004,17 +1040,16 @@ def main():
                 print(f'Saved for the map: {file}', flush=True)
                 if any(r['check'] == 'package' and r['status'] == PASS for r in results):
                     print(f'This version is kept: {keep.tested(REPO / "mods" / name / "target/horizon-mod" / f"{name}.hmod", name, version)}', flush=True)
-                run = json.loads(file.read_text())
-                if run['full']:
-                    print(*remember(run, earlier), sep='\n', flush=True)
+                told = json.loads(file.read_text())
+                if told['full']:
+                    print(*remember(told, earlier), sep='\n', flush=True)
                 elif not code(results):
                     print('Not done yet: this wasn\'t a full run, and only a full run on the final version counts.', flush=True)
             except Exception as error:
                 print(f'NOT SAVED for the map: {error!r}', flush=True)
         codes.append(code(results))
         short.append(f'{("PASS", "FAIL", "NOT TESTED")[codes[-1]]:13} {title}: {conclusion(results)}')
-    held.close()
-    if len(mods) > 1:
+    if len(found) > 1:
         print('\n' + '\n'.join(short))
     return 1 if 1 in codes else max(codes)
 

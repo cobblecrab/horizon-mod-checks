@@ -25,7 +25,7 @@ import checks
 TIMES = Path(__file__).resolve().parent / 'times'
 UNKNOWN = 1200  # seconds, for a kind that was never measured at all
 # How many servers a check has going at once, see twin.py: the seconds of its worlds count for less than they are
-AT_ONCE = {'twin': 6, 'world': 6, 'update': 6, 'parallel': 3, 'regions': 3, 'shared': 3}
+AT_ONCE = {'twin': 6, 'world': 6, 'update': 6, 'parallel': 3, 'regions': 3}
 
 
 def kind(piece):
@@ -119,11 +119,15 @@ def learned(mod, run):
     found = {r['check']: r['took'] for r in json.loads((run / 'report.json').read_text())['checks']
              if r['note'] != 'not asked for'}
     for key, at_once in AT_ONCE.items():
+        played = {}
         for script in mod.scripts_there():
             for world in checks.worlds(script, key):
                 seconds = [int(p.read_text()) for p in (run / f'{script.stem}-{key}').glob(f'*/{world}/took')]
                 if seconds:
-                    found[f'{key}/{script.stem}:{world}'] = max(max(seconds), sum(seconds) / at_once)
+                    played[f'{key}/{script.stem}:{world}'] = max(1, *seconds, sum(seconds) / at_once)
+        # A world that had to be played twice, or a game that was made first, is only in the time of the whole check
+        more = found[key] / sum(played.values()) if played and key in found else 1
+        found |= {piece: took * more for piece, took in played.items()}
     if 'speed' in found and (run / 'speed/speed.json').exists():  # with the time for what every size needs, such as the game with the idle mod
         rows = json.loads((run / 'speed/speed.json').read_text())
         rest = max(0, found['speed'] - sum(r.get('took', 0) for r in rows))

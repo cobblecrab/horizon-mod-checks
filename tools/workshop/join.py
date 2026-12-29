@@ -84,6 +84,9 @@ def join(parts, expected):
         if any(part[what] != parts[0][what] for part in parts):
             raise Mixed(f'the parts are not of the same run: they differ in "{what}"')
     seen(parts)
+    packed = {r['note'] for part in parts for r in part['checks'] if r['check'] == 'package' and r['status'] == PASS}
+    if len(packed) > 1:  # each computer packs it itself
+        raise Mixed(f'the computers did not play the same package: {", ".join(sorted(packed))}')
     return [joined(key, title, [r for part in parts for r in part['checks'] if r['check'] == key and r['note'] != LEFT_OUT],
                    [p for p in expected if p.partition('/')[0] == key]) for key, (title, *_) in CHECKS.items()]
 

@@ -348,3 +348,60 @@ put = '''    let settings = settings::get();
         return;
     };
 '''
+
+# The next three got past our checks in the gap search of December 27, 2026 (T1-01, T1-02 and T1-06).
+[[break]]
+name = "one that arrives in another region loses its name and enchantments"
+threads = true
+try = ["travel"]
+by = ["a sword with a name and enchantments, moved into another player's region"]
+side = "horizon"
+file = "src/mixins/merging.rs"
+find = '''    for id in here {
+        search_for(game, id);
+'''
+put = '''    for &id in &here {
+        let mut items = game.dropped.lift();
+        items.iter_mut().filter(|item| item.id == id).for_each(|item| item.stack.extra = None);
+        game.put_back_dropped(items);
+    }
+    for id in here {
+        search_for(game, id);
+'''
+
+[[break]]
+name = "one that arrives in another region can never be picked up"
+threads = true
+try = ["travel"]
+by = ["a sword with a name and enchantments, moved into another player's region"]
+side = "horizon"
+file = "src/mixins/merging.rs"
+find = '''    for id in here {
+        search_for(game, id);
+'''
+put = '''    for &id in &here {
+        let mut items = game.dropped.lift();
+        items.iter_mut().filter(|item| item.id == id).for_each(|item| item.pickup_delay = i64::from(i16::MAX));
+        game.put_back_dropped(items);
+    }
+    for id in here {
+        search_for(game, id);
+'''
+
+[[break]]
+name = "what merges in water is doubled"
+threads = true
+try = ["defaults"]
+by = ["in still water"]
+side = "horizon"
+file = "src/mixins/merging.rs"
+find = '''        let item = &mut items[i];
+        item.stack.count = drop.count;
+'''
+put = '''        let mut drop = drop.clone();
+        if items[i].was_touching_water && drop.count > items[i].stack.count {
+            drop.count += drop.count - items[i].stack.count;
+        }
+        let item = &mut items[i];
+        item.stack.count = drop.count;
+'''

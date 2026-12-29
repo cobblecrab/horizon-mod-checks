@@ -33,7 +33,10 @@ if [ ! -x "$HZ/launcher/horizon-launcher" ]; then
   [ "$program" = "$HZ/launcher/horizon-launcher" ] || ln -sf "$program" "$HZ/launcher/horizon-launcher"
 fi
 
-at_commit "$HZ/src" https://github.com/horizon-rust/horizon.git "$COMMIT"
+# A computer that got the built parts ready-made needs the source for only a few things
+if needed_for rules || needed_for speed || [ ! -x "$HZ/tool/bin/cargo-horizon-mod" ] || [ ! -f "$HZ/launcher-work/launcher/native/source/$COMMIT/.horizon-revision" ]; then
+  at_commit "$HZ/src" https://github.com/horizon-rust/horizon.git "$COMMIT"
+fi
 if needed_for papers; then
   at_commit "$HZ/atm" https://github.com/AllTheMods/ATM-11.git 08e362476679449bd91af11cf3882fb834daf2e2 & atm=$!
   # Horizon's list changes daily, and has to be looked at right before a mod is started: always the newest.

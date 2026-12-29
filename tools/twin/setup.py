@@ -9,11 +9,13 @@ new files and the new TAG; each build gets a folder of its own. README.md has th
 """
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import shutil
 import subprocess
 import tarfile
+import time
 import tomllib
 import urllib.parse
 import urllib.request
@@ -37,7 +39,14 @@ def fetch(url, path, check=None):
     if path.exists() and sound(path.read_bytes()):
         return path
     request = urllib.request.Request(url, headers={'User-Agent': 'twin-run'})
-    data = urllib.request.urlopen(request, timeout=300).read()
+    for left in (2, 1, 0):  # thousands of files, so now and then a line breaks
+        try:
+            data = urllib.request.urlopen(request, timeout=300).read()
+            break
+        except (OSError, http.client.HTTPException) as error:
+            if not left or getattr(error, 'code', 500) < 500:
+                raise
+            time.sleep(3)
     if not sound(data):
         raise SystemExit(f'{url} is not the file it should be')
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -103,7 +112,7 @@ def minecraft(root, version):
         name = f'{item["hash"][:2]}/{item["hash"]}'
         jobs[root / 'assets/objects' / name] = (f'{OBJECTS}/{name}', item['hash'])
     print(f'Minecraft {version}: {len(jobs)} files', flush=True)
-    with ThreadPoolExecutor(16) as pool:
+    with ThreadPoolExecutor(64) as pool:
         list(pool.map(lambda job: fetch(job[1][0], job[0], ('sha1', job[1][1])), jobs.items()))
 
 
@@ -136,23 +145,37 @@ def main():
     original, packed = tomllib.loads(args.original.read_text()), args.port.suffix == '.hmod'
     root.mkdir(parents=True, exist_ok=True)
 
-    minecraft(root / 'mc', args.minecraft)
-    java = unpack(fetch(JDK, root / 'jdk.tar.gz'), root / 'jdk') / 'bin/java'
-    env = {**os.environ, 'JAVA_HOME': str(java.parent.parent)}
-
+    theirs = '.'.join(original['neoforge'].split('.')[:3])
+    for version in (theirs, args.minecraft):  # first, because more than one job below reads these
+        about_version(root / 'mc', version)
     neoforge = root / f'neoforge-{original["neoforge"]}'
-    if not next(neoforge.glob('libraries/net/neoforged/neoforge/*/unix_args.txt'), None):
-        installer = fetch(NEOFORGE.format(original['neoforge']), root / 'neoforge-installer.jar')
-        neoforge.mkdir(exist_ok=True)
-        call(java, '-jar', installer, '--installServer', neoforge, env=env)
-    java_reports, java_protocol = reports(root / 'mc', '.'.join(original['neoforge'].split('.')[:3]), java)
-    horizon_reports, horizon_protocol = reports(root / 'mc', args.minecraft, java)
-    kept = saved.parent / 'originals'
-    jar = original_jar(original, root / 'mods', kept / args.original.resolve().parent.name if kept.is_dir() else None)
     source = root / 'originals' / args.original.resolve().parent.name
-    if not source.exists():
-        call('git', 'clone', '-q', original['repository'], source)
-    call('git', '-C', source, 'checkout', '-q', original['commit'])
+    kept = saved.parent / 'originals'
+
+    def install(java, env):
+        if not next(neoforge.glob('libraries/net/neoforged/neoforge/*/unix_args.txt'), None):
+            installer = fetch(NEOFORGE.format(original['neoforge']), root / 'neoforge-installer.jar')
+            neoforge.mkdir(exist_ok=True)
+            call(java, '-jar', installer, '--installServer', neoforge, env=env)
+
+    def read_original():
+        jar = original_jar(original, root / 'mods', kept / args.original.resolve().parent.name if kept.is_dir() else None)
+        if not source.exists():
+            call('git', 'clone', '-q', original['repository'], source)
+        call('git', '-C', source, 'checkout', '-q', original['commit'])
+        return jar
+
+    # None of these needs another one, only that Java is there
+    with ThreadPoolExecutor() as pool:
+        files, read = pool.submit(minecraft, root / 'mc', args.minecraft), pool.submit(read_original)
+        java = unpack(fetch(JDK, root / 'jdk.tar.gz'), root / 'jdk') / 'bin/java'
+        env = {**os.environ, 'JAVA_HOME': str(java.parent.parent)}
+        installed = pool.submit(install, java, env)
+        said = [pool.submit(reports, root / 'mc', version, java) for version in dict.fromkeys((theirs, args.minecraft))]
+        for job in (files, installed):
+            job.result()
+        jar = read.result()
+        (java_reports, java_protocol), (horizon_reports, horizon_protocol) = said[0].result(), said[-1].result()
 
     home = root / 'launcher-home'
     folders = {'HORIZON_SDK_BASE': str(saved), 'XDG_DATA_HOME': str(home / 'data'),

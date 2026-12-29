@@ -9,7 +9,6 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use mod_api::ConfigKind;
 use toml_edit::Value;
 
-use crate::ID;
 use crate::config_file::{self, Checked, Verdict};
 use crate::ores::{ORES, SWITCHES};
 
@@ -91,10 +90,10 @@ impl Row {
     /// What a value in the file means; `None` for one it can't have.
     fn read(&self, value: &Value) -> Option<f64> {
         match self.kind {
-            // The original lets "true" and "false" in quotes through as right, and then can't use them: see `is_on`.
+            // The original lets "true" and "false" in quotes through as right, and then fails. Here they count (B25).
             Kind::Switch { .. } => {
-                let word = || value.as_str()?.to_ascii_lowercase().parse::<bool>().ok();
-                value.as_bool().map(f64::from).or_else(|| word().map(|_| UNREADABLE))
+                let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
+                value.as_bool().or_else(word).map(f64::from)
             }
             Kind::Number { .. } => value.as_float().or_else(|| value.as_integer().map(|whole| whole as f64)),
         }
@@ -180,21 +179,7 @@ static VALUES: LazyLock<[AtomicU64; COUNT]> =
 pub fn number(setting: usize) -> f64 {
     f64::from_bits(VALUES[setting].load(Ordering::Relaxed))
 }
-/// What a switch says that is written in quotes.
-const UNREADABLE: f64 = f64::NAN;
-
-/// Whether it can be used at all. No number says what a switch in quotes does.
-pub fn is_readable(setting: usize) -> bool {
-    !matches!(ROWS[setting].kind, Kind::Switch { .. }) || !number(setting).is_nan()
-}
-/// Why the game stops, for the crash report.
-pub fn told(setting: usize) -> String {
-    let key = ROWS[setting].key;
-    format!("[{ID}] {key} in geore-common.toml is written in quotes, which the mod can't read. Take the quotes away.")
-}
-/// Asked about a switch in quotes, the original fails with a ClassCastException, which stops the game. So does this.
 pub fn is_on(setting: usize) -> bool {
-    assert!(is_readable(setting), "{}", told(setting));
     number(setting) != 0.0
 }
 pub fn set(setting: usize, value: f64) {
@@ -285,8 +270,7 @@ pub mod tests {
         let text = COMMON_TEXT.replace("generateCoalGeore = true", "generateCoalGeore = 1");
         assert_eq!(parse(COMMON, &text).1.text, COMMON_TEXT);
         let quoted = COMMON_TEXT.replace("generateCoalGeore = true", "generateCoalGeore = \"False\"");
-        let (read, checked) = (value(&quoted, 0), parse(COMMON, &quoted).1.text);
-        assert!(read.is_nan() && checked == quoted, "the file stays, and the switch can't be read");
+        assert_eq!((value(&quoted, 0), parse(COMMON, &quoted).1.text), (0.0, quoted), "it counts, and the file stays");
         // A whole number is a number.
         assert_eq!(value("[ \"Balancing\" . Growth ]\n\"coal\" = 2", growth(0)), 2.0);
     }

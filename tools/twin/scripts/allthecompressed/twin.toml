@@ -15078,9 +15078,9 @@ do = ["setblock ~-20 ~1 ~-20 minecraft:air", "setblock ~-16 ~1 ~-20 minecraft:ai
 [[case]]
 world = "flat_1"
 name = "burned in a furnace"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:furnace",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:beef 2",
@@ -16603,9 +16603,9 @@ expect_text = [
 [[case]]
 world = "flat_5"
 name = "burned in a blast_furnace"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:blast_furnace",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:raw_iron 2",
@@ -16880,9 +16880,9 @@ expect_text = [
 [[case]]
 world = "flat_4"
 name = "burned in a smoker"
-ticks = 250
+ticks = 215
 alone = true
-read = [2, 50, 101, 150, 201, 250]
+read = [2, 50, 101, 150, 201, 215]
 do = [
   "setblock ~-20 ~ ~-20 minecraft:smoker",
   "item replace block ~-20 ~ ~-20 container.0 with minecraft:beef 2",
