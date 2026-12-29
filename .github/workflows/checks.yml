@@ -54,6 +54,7 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers $LEFT_OUT | tee plan.txt
+          python3 tools/workshop/trygroups.py "$COMPUTERS" > groups/all.json
           { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "groups=$(cat groups/all.json)" >> "$GITHUB_OUTPUT"
 
