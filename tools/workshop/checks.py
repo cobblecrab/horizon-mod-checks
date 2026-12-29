@@ -357,6 +357,9 @@ class Mod:
             raise Outcome(PASS)
         if code:
             raise Outcome(FAIL, f'ended with {code}', tail(text))
+        # A list that cargo has to complete first makes another package on a computer that tested than on one that only packs.
+        if (self.folder / 'Cargo.lock').exists() and self.call('cargo', 'metadata', '--locked', '--format-version', '1')[0]:
+            raise Outcome(FAIL, "Cargo.lock doesn't fit this Horizon. Run `cargo metadata --format-version 1 > /dev/null` in the mod's folder and save it")
         raise Outcome(PASS)
 
     def kit(self, *words, **how):
@@ -529,6 +532,7 @@ class Mod:
             return sent.parent, got[0]
         game = None
         try:
+            self.old_horizon(sent)
             with self.one_build:
                 game = self.build_game([sent, *self.beside()], self.out / 'old-game', *self.hurry('update'))
             return sent.parent, game
@@ -536,6 +540,15 @@ class Mod:
             raise Outcome(NOT_TESTED, f'{sent.parent.name} can\'t be built any more', end.details[-6:])
         finally:
             games.give(self, 'update', game)
+
+    def old_horizon(self, package):
+        """Right after a move to a newer Horizon the version before was made for the old one, and is built for that one."""
+        with zipfile.ZipFile(package) as inside:
+            commit = tomllib.loads(inside.read('horizon-mod.toml').decode())['native']['horizon']
+        files, lists = Path(self.env['FROZEN']), REPO / 'horizon-files-before.txt'  # only the public test project has that list there
+        if commit != self.env['COMMIT'] and not (files / f'sdk-{commit}').exists() and lists.exists() and commit in lists.read_text():
+            with self.one_build:
+                self.must(REPO / 'fetch.sh', files, LIST=lists)
 
     def hurry(self, key):
         """The words before a program that builds a game: others wait for one that they get from here."""
@@ -1288,7 +1301,7 @@ def run(found, args, chosen, pieces, runs, log, rows, builds):
     """`rows` and `builds` are for `check`, which says why nobody names them there. That goes for this one too."""
     env = found[0].env
     if subprocess.run([str(REPO / 'tools/workshop/setup.sh')], stdout=log, stderr=subprocess.STDOUT,
-                      env=env | ({'CHOSEN': ' '.join([*chosen, *(['other-mods'] if any(mod.others_beside() for mod in found) else [])])} if args.pieces else {})).returncode:
+                      env=env | ({'CHOSEN': ' '.join([*chosen, *(['other-mods'] if any(mod.others_beside() or mod.manifest.get('dependencies') for mod in found) else [])])} if args.pieces else {})).returncode:
         print(f'NOT TESTED: this computer could not be set up, see {log.name}')
         return 2
     codes, short = [], []

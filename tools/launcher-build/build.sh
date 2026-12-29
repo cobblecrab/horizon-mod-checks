@@ -27,6 +27,7 @@ for mod in "$@"; do unzip -q "$mod" -d "$place/mods/$(basename "$mod" .hmod)"; d
 source=$data/native/source/$commit
 if [ ! -f "$source/.pin" ] && [ ! -f "$source/.horizon-revision" ]; then  # .pin: the launcher fetched it itself
   mkdir -p "$source"
+  git -C "$SOURCE" cat-file -e "$commit^{commit}" 2> /dev/null || git -C "$SOURCE" fetch -q --depth 1 https://github.com/horizon-rust/horizon.git "$commit"
   git -C "$SOURCE" archive "$commit" | tar -x -C "$source"
   find "$source" -type l -delete
   printf '%s' "$commit" > "$source/.horizon-revision"
