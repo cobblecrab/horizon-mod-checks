@@ -19,7 +19,7 @@ COMMAND = 'tools/workshop/checks.py'
 VERSIONS = 'tools/workshop/env.sh'  # the Horizon build, for every check
 PLAYED = ('twin', 'parallel', 'regions', 'world', 'update', 'mistakes')
 # What a check takes from the mod's folder in tools/twin/scripts. A file that isn't here is one that gets played
-SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed', 'hour'), 'facts.toml': ('facts',), 'shared.toml': ('regions',), 'own.toml': ('own',),
+SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed', 'hour'), 'facts.toml': ('facts',), 'shared.toml': ('regions',), 'own.toml': ('own', 'facts'),
            'log.toml': ('starts', *PLAYED)}
 # The checks that take no time, so nobody has to guess: they always run
 ALWAYS = ('papers', 'source', 'tests', 'lint', 'package', 'rules', 'delivered', 'launcher')

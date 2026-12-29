@@ -15,18 +15,21 @@ ids = "allthecompressed:honey_block_*"
 java = 0.5
 port = 1.0
 row = "B6"
-why = "Not a difference in the game: the mod's code halves the jump, as it does the speed"
+shown_by = "colors on a map, and how high somebody jumps"
+why = "Not a difference in the game: the mod's code halves the jump, and facts.py reads only what is written down. A program reads the jump in both running games"
 
 [[different]]
 fact = "map_color"
 ids = "allthecompressed:*_log_*[axis=x]"
 row = "B7"
-why = "Not a difference in the game: the mod's code shows a lying log's bark on a map, and facts.py reads only what is written down, the standing log's. The independent check read them in the running game"
+shown_by = "colors on a map, and how high somebody jumps"
+why = "Not a difference in the game: the mod's code shows a lying log's bark on a map, and facts.py reads only what is written down, the standing log's. A program reads the maps of both running games"
 
 [[different]]
 fact = "map_color"
 ids = "allthecompressed:*_log_*[axis=z]"
 row = "B7"
+shown_by = "colors on a map, and how high somebody jumps"
 why = "The same for logs lying the other way"
 
 [[different]]

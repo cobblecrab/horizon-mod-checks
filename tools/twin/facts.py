@@ -18,7 +18,7 @@ and only a decision of the owner about that row does (`--decided ROW=CODE`, whic
     why = "..."
 
 Some things are the same in the game while the tables differ, because a port does them in its code. Then `shown_by` names the
-situation of twin.toml next to it that plays exactly this, and no decision is needed. Without such a situation it counts as different.
+situation of twin.toml next to it that plays exactly this, or the test of own.toml, and no decision is needed. Without one it counts as different.
 
 Ends with 0, with 1 when something differs, with 2 when a side didn't answer, and with 3 when the mod has none of these.
 
@@ -403,7 +403,9 @@ def main():
     wrong, changed = compare(java, port, args.mod, shared)
     known = tomllib.loads(args.known.read_text()).get('different', []) if args.known and args.known.exists() else []
     script = args.known.parent / 'twin.toml' if args.known else None
-    situations = {case['name'] for case in tomllib.loads(script.read_text())['case']} if script and script.exists() else ()
+    situations = {case['name'] for case in tomllib.loads(script.read_text())['case']} if script and script.exists() else set()
+    own = args.known.parent / 'own.toml' if args.known else None
+    situations |= {test['name'] for test in tomllib.loads(own.read_text()).get('test', ())} if own and own.exists() else set()
     *theirs, ours = texts
     theirs = {language: {k: v for one in theirs for k, v in one.get(language, {}).items()} for one in theirs for language in one}
     things = {f['id'] for side in (java, port) for kind in ('block', 'item') for f in side[kind].values()}
