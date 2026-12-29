@@ -2224,8 +2224,25 @@ do = [
 ]
 expect = { item = [2] }
 
-# Not here: sending an item to another dimension with a command. Horizon's console can't do that yet
-# (docs/hosting.md), with or without our mod, see "What the checks can't do" in docs/checks.md.
+[[case]]
+world = "travel"
+name = "sent to the Nether by a command, with a name and enchantments"
+ticks = 60
+watch = ["entities item"]
+before = [
+  'execute in minecraft:the_nether run forceload add ~-16 ~-16 ~16 ~16',
+  '!wait 6',
+  'execute in minecraft:the_nether run fill ~-3 219 ~-3 ~3 224 ~3 minecraft:glass hollow',
+]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Tags:["to_nether"],Item:{id:"minecraft:diamond_sword",count:1,components:{"minecraft:custom_name":"Bob","minecraft:enchantments":{"minecraft:sharpness":5},"minecraft:damage":7}},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~4 ~ ~ {UUID:@@b@@,Tags:["to_nether"],Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect = { item = [1, 5] }
+[[case.step]]
+at = 5
+do = ['execute in minecraft:the_nether run tp @e[type=item,tag=to_nether] ~ 220 ~']
+
 
 [[case]]
 world = "travel"
@@ -3247,6 +3264,23 @@ expect = { item = [6] }
 [[case.step]]
 at = 5
 do = ['tp @e[type=item,distance=..3] ~ ~ ~1001']
+
+[[case]]
+world = "travel"
+name = "a sword with a name and enchantments, moved into another player's region"
+players = ["Anna", "Bert"]
+mode = "spectator"
+where = { Bert = ["~", "~", "~1000"] }
+ticks = 90
+watch = ["entities item"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:diamond_sword",count:1,components:{"minecraft:custom_name":"Bob","minecraft:enchantments":{"minecraft:sharpness":5},"minecraft:damage":7}},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~ ~ ~4 {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d],PickupDelay:600s}',
+]
+expect = { item = [1, 5] }
+[[case.step]]
+at = 5
+do = ['tp @e[type=item,distance=..6] ~ ~ ~1001']
 
 # Only how many there are has to be right with regions on: nothing here may be lost or doubled.
 
