@@ -271,20 +271,24 @@ class Mod:
 
     def source(self):
         """This also puts Horizon's mod kit in the mod's folder, which its tests need."""
-        code, text = self.call('cargo', 'horizon-mod', 'check', '--uses')
-        if "list isn't current" in text:  # a new computer has to fetch Horizon's list once, see docs/frozen-build.md
-            fetching = {k: v for k, v in self.env.items() if k != 'HORIZON_SDK_BASE'}
-            whole, self.env = self.env, fetching
-            try:
-                self.call('cargo', 'horizon-mod', 'check')
-            finally:
-                self.env = whole
-            code, text = self.call('cargo', 'horizon-mod', 'check', '--uses')
+        code, text = self.kit('check', '--uses')
         if code and 'SDK download' in text:
             raise Outcome(NOT_TESTED, "Horizon's mod kit could not be set up", tail(text))
         if code:
             raise Outcome(FAIL, f'ended with {code}', tail(text))
         raise Outcome(PASS)
+
+    def kit(self, *words, **how):
+        """Horizon's mod tool. A new computer has to fetch Horizon's list once, see docs/frozen-build.md."""
+        code, text = self.call('cargo', 'horizon-mod', *words, **how)
+        if "list isn't current" in text:
+            whole, self.env = self.env, {k: v for k, v in self.env.items() if k != 'HORIZON_SDK_BASE'}
+            try:
+                self.call('cargo', 'horizon-mod', *(word for word in words if word != '--uses'), **how)
+            finally:
+                self.env = whole
+            code, text = self.call('cargo', 'horizon-mod', *words, **how)
+        return code, text
 
     def has_kit(self):
         if not (self.folder / '.horizon/sdk').exists():
@@ -305,7 +309,7 @@ class Mod:
                               [f'{key}: {self.manifest["wasm"].get(key)} there, {new} now' for key, new in now['wasm'].items()
                                if self.manifest['wasm'].get(key) != new])
         else:
-            code, text = self.call('cargo', 'horizon-mod', 'build')
+            code, text = self.kit('build')
         # It packs a mod that changes the game's own functions, but leaves building it to the launcher.
         if code and not ('not yet supported by direct' in text and self.package.exists()):
             raise Outcome(FAIL, f'ended with {code}', tail(text))
@@ -374,7 +378,7 @@ class Mod:
         if not kept.exists():
             package, aside = source / 'target/horizon-mod/idle.hmod', made.with_name('engine-aside')
             package.unlink(missing_ok=True)
-            text = self.call('cargo', 'horizon-mod', 'build', cwd=source)[1]
+            text = self.kit('build', cwd=source)[1]
             if not package.exists():
                 raise Outcome(NOT_TESTED, 'the mod that does nothing could not be built', tail(text))
             shutil.rmtree(aside, ignore_errors=True)
