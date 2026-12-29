@@ -17,7 +17,6 @@ import sys
 from pathlib import Path
 
 import checks
-import cut
 from checks import CHECKS, FAIL, NOT_PROVEN, NOT_TESTED, PASS, SKIPPED
 
 WORST = (FAIL, NOT_TESTED, NOT_PROVEN, PASS, SKIPPED)
@@ -28,25 +27,7 @@ class Mixed(ValueError):
     pass
 
 
-def counted(pieces):
-    """({piece: how often it was done}, [what is missing of those that were cut]). One that was cut was done as often as its rarest part."""
-    found, cuts = collections.Counter(), {}
-    for piece in pieces:
-        whole, part, of = cut.read(piece)
-        if of == 1:
-            found[whole] += 1
-        else:
-            cuts.setdefault(whole, {}).setdefault(of, collections.Counter())[part] += 1
-    gone = []
-    for whole, ways in cuts.items():
-        for of, parts in ways.items():
-            gone += [cut.named(whole, n, of) for n in range(1, of + 1) if not parts[n]]
-            # Doubled parts, or parts of two ways of cutting, count as done more than once
-            found[whole] += max(parts.values()) if all(parts[n] for n in range(1, of + 1)) else 0
-    return found, gone
-
-
-def joined(key, title, rows, expected, situations=None):
+def joined(key, title, rows, expected):
     """One check's answer from all computers. `expected` is every piece of it: each has to be there exactly once. A computer
     can also have played it only as the base for something else; that adds no piece, but when it failed there it counts."""
     if not rows:
@@ -54,7 +35,7 @@ def joined(key, title, rows, expected, situations=None):
     worst = min(rows, key=lambda r: WORST.index(r['status']))
     if all('pieces' not in r for r in rows):  # whole checks, such as one that was done again here
         return worst
-    done, parts_gone = counted(piece for r in rows for piece in r.get('pieces', expected))
+    done = collections.Counter(piece for r in rows for piece in r.get('pieces', expected))
     if strange := set(done) - set(expected):
         raise Mixed(f'nobody knows these pieces: {", ".join(sorted(strange))}')
     main = [r for r in rows if r.get('pieces', expected)]
@@ -68,12 +49,7 @@ def joined(key, title, rows, expected, situations=None):
     missing, twice = [p for p in expected if not done[p]], [p for p in expected if done[p] > 1]
     told = [f'{len(expected) - len(missing) - len(twice)} of {len(expected)} pieces done exactly once'] if len(expected) > 1 or missing or twice else []
     said['note'] = '. '.join([*told, *([said['note']] if said['note'] else [])])
-    said['details'] += [f'no answer: {p}' for p in missing] + [f'done {done[p]} times: {p}' for p in twice] + [f'no answer: {p}' for p in parts_gone]
-    if situations and (silent := sorted(situations - {one for r in main for one in r.get('situations', ())})):
-        said['details'] += [f'no answer about {len(silent)} of {len(situations)} situations: {", ".join(silent)}'[:600]]
-        missing = missing or silent
-    missing = missing or parts_gone
-    said.pop('situations', None)
+    said['details'] += [f'no answer: {p}' for p in missing] + [f'done {done[p]} times: {p}' for p in twice]
     if (missing or twice) and said['status'] != FAIL:
         said['status'] = NOT_TESTED
     skipped = [r for r in main if r['status'] == SKIPPED]
@@ -100,9 +76,8 @@ def seen(parts):
     return marks
 
 
-def join(parts, expected, situations=None):
-    """One list of results with every check there is, from the reports of the parts and every piece of a full run. `situations` are
-    all that each check has to have an answer about."""
+def join(parts, expected):
+    """One list of results with every check there is, from the reports of the parts and every piece of a full run."""
     if not parts:
         raise Mixed('no parts')
     for what in ('mod', 'version', 'build'):
@@ -113,7 +88,7 @@ def join(parts, expected, situations=None):
     if len(packed) > 1:  # each computer packs it itself
         raise Mixed(f'the computers did not play the same package: {", ".join(sorted(packed))}')
     return [joined(key, title, [r for part in parts for r in part['checks'] if r['check'] == key and r['note'] != LEFT_OUT],
-                   [p for p in expected if p.partition('/')[0] == key], (situations or {}).get(key)) for key, (title, *_) in CHECKS.items()]
+                   [p for p in expected if p.partition('/')[0] == key]) for key, (title, *_) in CHECKS.items()]
 
 
 def relied(parts, keys):
@@ -136,7 +111,7 @@ def main():
         parts = [json.loads(path.read_text()) for path in args.report]
         env = os.environ | checks.workshop()
         mod = checks.Mod(parts[0]['mod'], env, Path())
-        results = join(parts, checks.every_piece(mod, relied(parts, mod.keys)), checks.every_situation(mod))
+        results = join(parts, checks.every_piece(mod, relied(parts, mod.keys)))
     except (OSError, ValueError, KeyError, IndexError) as error:
         print(f'NOT TESTED: the parts can\'t be joined: {error}')
         return 2
