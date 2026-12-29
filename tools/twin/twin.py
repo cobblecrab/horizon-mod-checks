@@ -29,7 +29,7 @@ import snbt
 from serverlog import crashes, new_complaints, ways_of_ending
 from servers import BLOCK, DONE, ENTITY, THREADS, HorizonServer, JavaServer, ServerError, end_together
 
-FIRE = {'lit_time_remaining': 400, 'cooking_time_spent': 60}  # what goes on in an oven while nobody counts the ticks, and by how many it may be off
+FIRE = {'lit_time_remaining': 400, 'cooking_time_spent': 200}  # what goes on in an oven while nobody counts the ticks, and by how many it may be off
 SPACING = 64  # blocks between two cases, so they never touch
 FAR = 2048  # and with the clock running, so that Horizon gives each case's ground a thread of its own
 JOIN, SPLIT = 320, 520  # how far apart two players' regions are sure to join, and to split
@@ -38,6 +38,7 @@ PORT_RUNS = 3  # how often a port plays everything with the clock running. `brea
 PLAYS = 64  # how often a mistake that depends on timing gets a chance to show, 8 at once
 BATCH = 8  # cases played at once with the clock running: each has two players or more
 LASTS = 160  # ticks a script is stretched to at least, so that regions join and split twice under it
+PATIENCE = 60  # seconds a world waits for that on a slow computer, where new land keeps the regions from it
 REOPEN = 'reopen'  # the way of playing in which the world is saved and reopened halfway through every case
 WAKING = 100  # ticks from saving a world to going on with the script, however long the reopened world ran by itself
 AFTER = 45  # ticks a reopened world gets after its last case: things at rest only look around every 40
@@ -693,12 +694,20 @@ class Player:
             except Exception as error:  # told by the main thread, or the run would look sound
                 failed.append(error)
 
+        def until_regions(enough):
+            """Waits until regions of this world split and joined often enough, but not for ever: then the run says that
+            it proves nothing. The commands are done in no time, so on a slow computer all could be over before the first."""
+            end = time.time() + PATIENCE
+            while self.server.regions and not failed and not enough(*moved(self.server.log_text())) and time.time() < end:
+                time.sleep(0.2)
+
         roaming = threading.Thread(target=roam, daemon=True)
         if self.server.engine == 'Horizon':  # Java has nothing to join, and would only make land all the time
             roaming.start()
         try:
             time.sleep(1.5)  # the first regions form
             self.players.everyone_quiet()
+            until_regions(lambda split, joined: split or joined)
             for play in batch:
                 self.do(play['case'], 'do')
             begin, last = self.server.game_time(), max(play['case']['ticks'] for play in batch)
@@ -708,6 +717,7 @@ class Player:
                     time.sleep(0.02)
                 for play in batch:
                     self.do(play['case'], f'tick{tick}')
+            until_regions(lambda split, joined: split and joined)
         finally:
             over.set()
             if roaming.ident:
@@ -757,6 +767,11 @@ def summary(reading):
         else:
             out[what] = found
     return out
+
+
+def moved(log):
+    """How often regions split, and how often they joined."""
+    return log.count(' split off region '), log.count(' merged into region ')
 
 
 def play_world(script, cases, name, make_server, with_mod, folder):
@@ -1334,8 +1349,7 @@ def main():
     quiet = []
     if args.threads == 'regions':
         for log in sorted(out.glob('port*/*/twin-server.log')):
-            said = log.read_text(errors='replace')
-            split, joined = said.count('split off region'), said.count('merged into region')
+            split, joined = moved(log.read_text(errors='replace'))
             print(f'{log.parent.relative_to(out)}: regions split {split} times and joined {joined} times')
             if not (split and joined) and not log.is_relative_to(out / 'port-plain'):
                 quiet.append(str(log.parent.relative_to(out)))

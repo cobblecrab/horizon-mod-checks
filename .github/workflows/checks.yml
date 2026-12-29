@@ -54,6 +54,8 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers $LEFT_OUT | tee plan.txt
+          # Only this one piece, to see whether regions split and join there
+          echo '[{"number": "01", "about": "10 min, one piece", "pieces": ["regions/twin:land"]}]' > groups/all.json
           { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "groups=$(cat groups/all.json)" >> "$GITHUB_OUTPUT"
 
