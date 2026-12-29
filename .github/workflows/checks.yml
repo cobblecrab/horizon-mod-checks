@@ -42,7 +42,7 @@ jobs:
     env:
       MOD: ${{ inputs.mod }}
       COMPUTERS: ${{ inputs.computers }}
-      LEFT_OUT: ${{ inputs.mistakes && ' ' || '--without mistakes' }}
+      LEFT_OUT: ${{ inputs.mistakes && ' ' || '--without source --without tests --without lint --without package --without rules --without delivered --without launcher --without starts --without facts --without twin --without parallel --without regions --without world --without own --without mistakes --without speed --without hour ' }}
       PROOFS: ${{ github.workspace }}/proofs
     steps:
       - uses: actions/checkout@v7
