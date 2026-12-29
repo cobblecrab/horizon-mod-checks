@@ -1,5 +1,0 @@
-# See tools/twin/README.md and docs/checks.md.
-
-[[setting]]
-name = "showSharedRecipesInChat"
-why = "only the player's own game reads it: turned off and on in both real windows, in the file while playing and after a restart, and on our settings page (B9, B19, B20)"

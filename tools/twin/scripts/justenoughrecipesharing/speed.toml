@@ -1,2 +1,0 @@
-# See tools/twin/speed.py. How long it takes to draw shared recipes in the chat is not measured by any check.
-nothing = "On the server it only works when somebody shares a recipe, and each player can do that once in 3 seconds"

@@ -1,6 +1,0 @@
-{
-  "values": [
-    { "id": "minecraft:bed", "required": false },
-    "minecraft:piston"
-  ]
-}

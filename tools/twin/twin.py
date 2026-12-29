@@ -1158,7 +1158,7 @@ def without_pauses(lines):
 
 def unexpected(lines, setup):
     """The lines without those the mod's log.toml expects, and the expected ones that never came. An expected line has a
-    reason and a highest number: with more of them than that, all of them count."""
+    reason and a highest number: with more of them than that, all of them count. One that only comes in a `situation` can't be missed at a start."""
     if 'log' not in setup:
         return lines, []
     left, missing = list(lines), []
@@ -1167,7 +1167,7 @@ def unexpected(lines, setup):
             raise ScriptError(f'{one["says"]}: an expected line needs a reason and how many there are at most')
         found = [line for line in left if re.search(one['says'], line)]
         if not found:
-            missing.append(one['says'])
+            missing += [] if one.get('situation') else [one['says']]
         elif len(found) <= one['most']:
             left = [line for line in left if line not in found]
     return left, missing

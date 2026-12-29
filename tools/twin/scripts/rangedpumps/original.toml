@@ -1,9 +1,0 @@
-# Ranged Pumps for NeoForge 26.1.2, the version All the Mods 11 uses.
-neoforge = "26.1.2.130"
-url = "https://cdn.modrinth.com/data/ceOkTRlU/versions/3zZyW9zS/rangedpumps-2.0.0.jar"
-sha512 = "50f2c26c36f46652b9ae4afeb4c1db7c330e666471bf3b6b3902eaed33ddb6fbbaf55a937f8e0e9e8036df61dac2d1cfd21d1f854a33522667bb495a46315fa4"
-repository = "https://github.com/refinedmods/rangedpumps"
-commit = "4632a3dfb0826f4f5a5813107e54910330b5ae8f"
-source_roots = ["src/main/java"]
-# Blocks that push and pull power and liquid, beside it in both games
-helper = "tools/test-machines"

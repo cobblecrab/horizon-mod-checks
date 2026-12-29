@@ -1,9 +1,0 @@
-# Charging Gadgets for NeoForge 26.1.2, the version All the Mods 11 uses.
-neoforge = "26.1.2.130"
-url = "https://edge.forgecdn.net/files/7983/152/charginggadgets-1.16.1.jar"
-sha512 = "a57e17f505744fbc1701a8ffedb04bd90ff7ded93bf23b6bdc4b1ea82902b4fa87a97db63ce7f984292c710347c9c3be0437320b296f5abf016fcc4f66ae86ac"
-repository = "https://github.com/Direwolf20-MC/ChargingGadgets"
-commit = "9e464f1c5fcdb5f02cb8b1020f0fa9c2f5b0e97a"
-source_roots = ["src/main/java"]
-# Batteries, fuels and a block that pushes power, beside it in both games
-helper = "tools/test-machines"

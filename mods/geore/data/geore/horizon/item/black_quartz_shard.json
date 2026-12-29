@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "geore:black_quartz_shard",
+    "minecraft:item_name": {
+      "translate": "item.geore.black_quartz_shard"
+    }
+  }
+}

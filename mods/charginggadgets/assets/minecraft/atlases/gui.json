@@ -1,9 +1,0 @@
-{
-  "sources": [
-    {
-      "type": "minecraft:single",
-      "resource": "charginggadgets:gui/charging_station",
-      "sprite": "charginggadgets:charging_station"
-    }
-  ]
-}

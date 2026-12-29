@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "geore:silver_shard",
+    "minecraft:item_name": {
+      "translate": "item.geore.silver_shard"
+    }
+  }
+}

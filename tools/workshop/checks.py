@@ -348,6 +348,8 @@ class Mod:
 
     def source(self):
         """This also puts Horizon's mod kit in the mod's folder, which its tests need."""
+        lock = self.folder / 'Cargo.lock'
+        listed = lock.read_bytes() if lock.exists() else None
         code, text = self.kit('check', '--uses')
         if code and 'SDK download' in text:
             raise Outcome(NOT_TESTED, "Horizon's mod kit could not be set up", tail(text))
@@ -358,7 +360,7 @@ class Mod:
         if code:
             raise Outcome(FAIL, f'ended with {code}', tail(text))
         # A list that cargo has to complete first makes another package on a computer that tested than on one that only packs.
-        if (self.folder / 'Cargo.lock').exists() and self.call('cargo', 'metadata', '--locked', '--format-version', '1')[0]:
+        if listed is not None and (lock.read_bytes() != listed or self.call('cargo', 'metadata', '--locked', '--format-version', '1')[0]):
             raise Outcome(FAIL, "Cargo.lock doesn't fit this Horizon. Run `cargo metadata --format-version 1 > /dev/null` in the mod's folder and save it")
         raise Outcome(PASS)
 
