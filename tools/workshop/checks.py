@@ -57,10 +57,10 @@ HOUR = 3600
 # What Horizon rightly says when a world was saved with another version of a mod
 NEWER = re.compile(r'changed mods may cause|when the world was saved, now|, saved with .*, now ')
 # The twin run's options for each way of playing
-WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'), 'shared': ('--threads', 'regions'),
+WAYS = {'twin': (), 'parallel': ('--threads', 'parallel', '--running'), 'regions': ('--threads', 'regions'),
         'world': ('--reopen',), 'update': ('--reopen',)}
 # How the clock goes in each way of playing. The original doesn't know regions, so with the same clock it plays the same
-CLOCKS = {'twin': 'stopped', 'parallel': 'running', 'regions': 'running', 'shared': 'running', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}
+CLOCKS = {'twin': 'stopped', 'parallel': 'running', 'regions': 'running', 'world': 'reopened', 'update': 'reopened', 'old-only': 'reopened'}
 
 
 class Outcome(Exception):
@@ -91,6 +91,9 @@ def digest(*paths):
 def tail(text, lines=25):
     kept = [line[:300] for line in text.splitlines() if line.strip() and not re.match(r' *(Compiling|Checking|Downloaded) ', line)]
     return kept[-lines:]
+
+
+DROPPED = "is a source Horizon's releases list doesn't pin"  # what the launcher says of a Horizon that its site no longer offers
 
 
 def handed_over(mod, version):
@@ -349,8 +352,10 @@ class Mod:
         try:
             self.must(REPO / 'tools/launcher-build/build.sh', self.hz / 'launcher-work', package,
                       LAUNCHER=self.hz / 'launcher/horizon-launcher', SDK_BASE=self.env['FROZEN'], SOURCE=self.hz / 'src')
-        except Outcome:
+        except Outcome as end:
             self.engine.unlink(missing_ok=True)  # whatever lies there isn't this build, so nothing may play it
+            if refused := [line for line in end.details if DROPPED in line]:
+                raise Outcome(NOT_TESTED, "Horizon's site no longer offers the version we build for, so its launcher refused to build any mod. See docs/frozen-build.md", refused) from None
             raise
         if not self.engine.exists():
             raise Outcome(NOT_TESTED, 'the launcher said it worked, but there is no game')
@@ -501,28 +506,22 @@ class Mod:
         self.twin('parallel', *WAYS['parallel'])
 
     def regions(self):
-        self.twin('regions', *WAYS['regions'])
-
-    def shared(self):
-        """Everything regions share has its reason written down. And with a pause at each of those spots, so that two regions
-        really meet there, everything still ends as in Java. The build with the pauses is only for this and thrown away."""
+        """Many regions, once with the mod as it is and three times with a pause at each spot that regions share, so that two of
+        them really meet there. Everything they share has its reason written down. The build with the pauses is thrown away after it."""
         made = self.out / 'pausing'
         code, text = self.call('python3', TWIN / 'shared.py', self.folder, self.scripts / 'shared.toml', '--setup', self.setup(), '--out', made)
         try:
+            engine, wrong = made / 'server/horizon-engine', None
             if code == 1:
-                raise Outcome(FAIL, 'a shared spot has no good reason', few(tail(text, 40)))
-            if code:
-                raise Outcome(NOT_TESTED, 'the test build with the pauses couldn\'t be made', tail(text, 12))
-            note = tail(text, 1)[-1]
-            engine = made / 'server/horizon-engine'
-            if not engine.exists():
-                raise Outcome(PASS, note)
-            setup = self.out / 'setup-shared.toml'
-            setup.write_text(re.sub(r'(?m)^with_mods = .*$', lambda _: f'with_mods = {json.dumps(str(engine))}', self.setup().read_text()))
+                wrong = Outcome(FAIL, 'a shared spot has no good reason', few(tail(text, 40)))
+            elif code:
+                wrong = Outcome(NOT_TESTED, 'the test build with the pauses couldn\'t be made', tail(text, 12))
+            note = wrong.note if wrong else tail(text, 1)[-1]
             try:
-                self.twin('shared', *WAYS['shared'], setup=setup)
+                self.twin('regions', *WAYS['regions'], *(('--paused', engine) if engine.exists() else ()))
             except Outcome as end:
-                raise Outcome(end.status, f'{note}. {end.note}', end.details) from None
+                raise Outcome(max(end.status, wrong.status if wrong else PASS, key=(PASS, NOT_TESTED, FAIL).index), f'{note}. {end.note}',
+                              [*(wrong.details if wrong else []), *end.details][:60]) from None
         finally:
             shutil.rmtree(made, ignore_errors=True)
 
@@ -547,7 +546,7 @@ class Mod:
         silent = [r for r in results if not r['noticed'] and not r['error']]
         missed = [r['name'] for r in silent if not r['plays']]
         reasons = {r['name']: r['never_seen'] for r in every if str(r.get('never_seen', '')).strip()}
-        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays, so it shows in fewer than 1 in {r["plays"] // 3} or not at all. '
+        unproven = [f'NOT PROVEN: {r["name"]}, never seen in {r["plays"]} plays with pauses at what regions share. Put a pause where it happens, in the mistake itself. '
                     f'{reasons.get(r["name"], "Nobody wrote down why")}' for r in silent if r['plays']]
         broken = [f'{r["name"]}: {r["error"].splitlines()[0][:200]}' for r in results if r['error']]
         if len(results) != len(rows) + len(self.relied):
@@ -720,7 +719,6 @@ CHECKS = {
     'twin': ('same as Java, tick by tick', Mod.same_as_java, False),
     'parallel': ('same as Java, parallel_tick', Mod.parallel, False),
     'regions': ('same as Java, many regions', Mod.regions, False),
-    'shared': ('same as Java, pausing at what regions share', Mod.shared, False),
     'world': ('save and reopen halfway', Mod.reopened, False),
     'mistakes': ('mistakes made on purpose', Mod.mistakes, False),
     'speed': ('speed and memory', Mod.speed, False),
@@ -728,7 +726,7 @@ CHECKS = {
 }
 NEEDED = {'tests': ('source',), 'lint': ('source',), 'package': ('source',),
           'delivered': ('package',), 'launcher': ('package',), 'starts': ('package', 'launcher'), 'twin': ('package', 'launcher'),
-          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'shared': ('package', 'launcher'), 'world': ('package', 'launcher'),
+          'parallel': ('package', 'launcher'), 'regions': ('package', 'launcher'), 'world': ('package', 'launcher'),
           'speed': ('package', 'launcher'), 'facts': ('package', 'launcher'), 'update': ('package', 'launcher'), 'mistakes': ('package', 'launcher', 'twin', 'regions')}
 
 
@@ -891,7 +889,7 @@ def for_pieces(pieces, rows):
 
 def worlds(script, mode):
     """The worlds a script plays in. Each has a server of its own, so what happens in one can't matter to another."""
-    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen', 'shared': 'regions'}.get(mode, mode)
+    said, how = tomllib.loads(script.read_text()), {'world': 'reopen', 'update': 'reopen'}.get(mode, mode)
     return [w['name'] for w in said['world'] if any(c['world'] == w['name'] and how not in c.get('not_with', {}) for c in said['case'])]
 
 

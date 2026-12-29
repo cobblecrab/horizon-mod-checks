@@ -31,8 +31,8 @@ name = "storeItems isn't read"
 try = ["not stored"]
 side = "horizon"
 file = "src/lib.rs"
-find = '''        if open.travelled || stores == Some(false) {'''
-put = '''        if open.travelled || stores == Some(false) && open.window < 0 {'''
+find = '''        if open.travelled || !settings::store_items() {'''
+put = '''        if open.travelled || !settings::store_items() && open.window < 0 {'''
 
 [[break]]
 name = "a full one is chosen again, so what it held is lost"

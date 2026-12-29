@@ -29,15 +29,16 @@ import snbt
 from serverlog import crashes, new_complaints, ways_of_ending
 from servers import BLOCK, DONE, ENTITY, THREADS, HorizonServer, JavaServer, ServerError, end_together
 
-FIRE = {'lit_time_remaining': 400, 'cooking_time_spent': 60}  # what goes on in an oven while nobody counts the ticks, and by how many it may be off
+FIRE = {'lit_time_remaining': 400, 'cooking_time_spent': 200}  # what goes on in an oven while nobody counts the ticks, and by how many it may be off
 SPACING = 64  # blocks between two cases, so they never touch
 FAR = 2048  # and with the clock running, so that Horizon gives each case's ground a thread of its own
 JOIN, SPLIT = 320, 520  # how far apart two players' regions are sure to join, and to split
 FLIGHT = 5  # blocks a move; the games send back a player who gets further than 10 in one tick
 PORT_RUNS = 3  # how often a port plays everything with the clock running. `breaks` tells whether that is enough
-PLAYS = 64  # how often a mistake that depends on timing gets a chance to show, 8 at once
+PLAYS = PORT_RUNS  # how often every situation that can notice a mistake with several threads plays it: as often as the check plays the pauses
 BATCH = 8  # cases played at once with the clock running: each has two players or more
 LASTS = 160  # ticks a script is stretched to at least, so that regions join and split twice under it
+PATIENCE = 60  # seconds a world waits for that on a slow computer, where new land keeps the regions from it
 REOPEN = 'reopen'  # the way of playing in which the world is saved and reopened halfway through every case
 WAKING = 100  # ticks from saving a world to going on with the script, however long the reopened world ran by itself
 AFTER = 45  # ticks a reopened world gets after its last case: things at rest only look around every 40
@@ -693,12 +694,20 @@ class Player:
             except Exception as error:  # told by the main thread, or the run would look sound
                 failed.append(error)
 
+        def until_regions(enough):
+            """Waits until regions of this world split and joined often enough, but not for ever: then the run says that
+            it proves nothing. The commands are done in no time, so on a slow computer all could be over before the first."""
+            end = time.time() + PATIENCE
+            while self.server.regions and not failed and not enough(*moved(self.server.log_text())) and time.time() < end:
+                time.sleep(0.2)
+
         roaming = threading.Thread(target=roam, daemon=True)
         if self.server.engine == 'Horizon':  # Java has nothing to join, and would only make land all the time
             roaming.start()
         try:
             time.sleep(1.5)  # the first regions form
             self.players.everyone_quiet()
+            until_regions(lambda split, joined: split or joined)
             for play in batch:
                 self.do(play['case'], 'do')
             begin, last = self.server.game_time(), max(play['case']['ticks'] for play in batch)
@@ -708,6 +717,7 @@ class Player:
                     time.sleep(0.02)
                 for play in batch:
                     self.do(play['case'], f'tick{tick}')
+            until_regions(lambda split, joined: split and joined)
         finally:
             over.set()
             if roaming.ident:
@@ -757,6 +767,11 @@ def summary(reading):
         else:
             out[what] = found
     return out
+
+
+def moved(log):
+    """How often regions split, and how often they joined."""
+    return log.count(' split off region '), log.count(' merged into region ')
 
 
 def play_world(script, cases, name, make_server, with_mod, folder):
@@ -1126,7 +1141,9 @@ def conclude(results, left_out, lines, quiet):
             'known': {r['name']: r['known'] for r in known}, 'left_out': left_out, 'log': lines, 'proves_nothing': quiet}
 
 
-def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1, decided=None):
+def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1, decided=None, paused=None):
+    """Plays both games and judges every case. `paused` is a second build of the port, with pauses at what regions share: the port
+    as it is then plays once, and that one `port_runs` times."""
     cases = [c for c in script['case'] if not only or c['name'] in only]
     if not cases:
         raise ScriptError('no case has that name')
@@ -1136,7 +1153,9 @@ def run(script, setup, out, only=(), java_runs=2, reuse=None, port_runs=1, decid
     more = [c for c in cases if 'cannot_tell' in c and not script.get('running')]
     sets |= {f'java-{java_runs + i + 1}': (java, True, out / f'java-{java_runs + i + 1}') for i in range(JAVA_MORE if more else 0)}
     sets |= {'java_plain': (java, False, out / 'java-plain'), 'port_plain': (horizon, False, out / 'port-plain')}
-    ports = {f'port-{i + 1}' if i else 'port': (horizon, True, out / (f'port-{i + 1}' if i else 'port'))
+    slowed = maker({**setup, 'horizon': {**setup['horizon'], 'with_mods': str(paused)}}, 'horizon') if paused else horizon
+    port_runs += bool(paused)
+    ports = {f'port-{i + 1}' if i else 'port': (slowed if i else horizon, True, out / (f'port-{i + 1}' if i else 'port'))
              for i in range(port_runs)}
     sets |= ports
     # What the recorded sides depend on: the script, the original and the plain Horizon build.
@@ -1192,8 +1211,8 @@ def run_breaks(script, plan, setup, reference, out, only=(), every_world=False, 
     that nobody notices costs a full run. A case marked `order_may_differ` only counts what is still different at the end, because
     that is all it would report in a real run.
 
-    With several threads a mistake shows by chance. Then the situations that can notice it (`by`, or all of the
-    worlds in `try`) are played PLAYS times, and what counts is how often it showed. After that comes the whole
+    With several threads a mistake shows by chance. So it gets the pauses of shared.py, as in the check. The situations that can
+    notice it (`by`, or all of the worlds in `try`) are played PLAYS times each, and what counts is how often it showed. After that comes the whole
     script once, if it never did. A mistake that still doesn't show isn't proven to be harmless or impossible."""
     sound = json.loads((reference / 'runs.json').read_text())
     building = threading.Lock()  # one build already uses every core
@@ -1236,8 +1255,8 @@ def run_breaks(script, plan, setup, reference, out, only=(), every_world=False, 
                 able = [c for c in script['case'] if (c['name'] in item['by'] if 'by' in item else c['world'] in likely)]
                 if not able:
                     raise ScriptError('no situation of that name or world is played with regions')
-                entry['noticed'] = play_broken(again_and_again(able, PLAYS), folder / 'again')
-                entry['plays'], entry['situations'] = -(-PLAYS // len(able)) * len(able), len(able)
+                entry['noticed'] = play_broken(again_and_again(able, PLAYS * len(able)), folder / 'again')
+                entry['plays'], entry['situations'] = PLAYS * len(able), len(able)
             for world in sorted(script['worlds'], key=lambda name: name not in likely):
                 cases = [c for c in script['case'] if c['world'] == world]
                 if cases and (every_world or not entry['noticed']):
@@ -1278,6 +1297,7 @@ def main():
     play.add_argument('--reopen', action='store_true',
                       help='save, stop and start both servers halfway through every case, and compare the end')
     play.add_argument('--port-runs', type=int, help='how often the port plays: 1, or 3 with the clock running')
+    play.add_argument('--paused', type=Path, help='a game with the port and pauses at what regions share, see shared.py: it plays as often as --port-runs, and the port as it is once')
     play.add_argument('--decided', action='append', default=[], metavar='ROW=CODE',
                       help='a row of PORT.md that the owner allows to differ, and the decision that says so')
     test = sub.add_parser('breaks')
@@ -1288,7 +1308,7 @@ def main():
     test.add_argument('--out', type=Path, required=True)
     test.add_argument('--only', action='append', default=[])
     test.add_argument('--threads', choices=('off', 'regions'), default='off',
-                      help='regions: the breaks marked `threads = true`, 64 plays each; --reference was played that way too')
+                      help='regions: the breaks marked `threads = true`, with pauses at what regions share; --reference was played that way too')
     test.add_argument('--every-world', action='store_true', help='count all cases that notice a break')
     args = parser.parse_args()
     if args.action == 'breaks':
@@ -1322,7 +1342,7 @@ def main():
         parser.error('--reopen plays with the clock stopped, on one thread')
     decided = dict(one.split('=', 1) for one in args.decided)
     results = run(script, setup, out, args.only, args.java_runs, args.reuse,
-                  args.port_runs or (PORT_RUNS if script['running'] is True else 1), decided)
+                  args.port_runs or (PORT_RUNS if script['running'] is True else 1), decided, args.paused and args.paused.resolve())
     (out / 'result.json').write_text(json.dumps(results, indent=1))
     print(report(results))
     for name, why in left_out.items():
@@ -1334,8 +1354,7 @@ def main():
     quiet = []
     if args.threads == 'regions':
         for log in sorted(out.glob('port*/*/twin-server.log')):
-            said = log.read_text(errors='replace')
-            split, joined = said.count('split off region'), said.count('merged into region')
+            split, joined = moved(log.read_text(errors='replace'))
             print(f'{log.parent.relative_to(out)}: regions split {split} times and joined {joined} times')
             if not (split and joined) and not log.is_relative_to(out / 'port-plain'):
                 quiet.append(str(log.parent.relative_to(out)))

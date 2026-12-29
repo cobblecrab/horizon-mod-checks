@@ -13,9 +13,9 @@ from pathlib import PurePosixPath
 
 COMMAND = 'tools/workshop/checks.py'
 VERSIONS = 'tools/workshop/env.sh'  # the Horizon build, for every check
-PLAYED = ('twin', 'parallel', 'regions', 'shared', 'world', 'update', 'mistakes')
+PLAYED = ('twin', 'parallel', 'regions', 'world', 'update', 'mistakes')
 # What a check takes from the mod's folder in tools/twin/scripts. A file that isn't here is one that gets played
-SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed',), 'facts.toml': ('facts',), 'shared.toml': ('shared',),
+SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed',), 'facts.toml': ('facts',), 'shared.toml': ('regions',),
            'log.toml': ('starts', *PLAYED)}
 # The checks that take no time, so nobody has to guess: they always run
 ALWAYS = ('papers', 'source', 'tests', 'lint', 'package', 'rules', 'delivered', 'launcher')
@@ -27,7 +27,7 @@ KINDS = (
     (r'src/tests\.rs', 'tests', ()),
     (r'assets/[^/]+/(lang|models|textures|items|blockstates|sounds|font)/.*|assets/[^/]+/sounds\.json', 'looks', ('starts', 'facts', 'twin')),
     (r'data/[^/]+/(recipe|advancement|loot_table|tags|context_int_provider)/.*', 'data', SAME),
-    (r'data/.*\.json|src/.*|Cargo\.(toml|lock)|horizon-mod\.toml', 'code', (*SAME, 'parallel', 'regions', 'shared', 'speed')),
+    (r'data/.*\.json|src/.*|Cargo\.(toml|lock)|horizon-mod\.toml', 'code', (*SAME, 'parallel', 'regions', 'speed')),
 )
 UNPLACED = 'a file nobody can place'
 # Where the owner's decisions are: the map's daily copy, or in the public project only which rows they allow

@@ -25,7 +25,7 @@ import checks
 TIMES = Path(__file__).resolve().parent / 'times'
 UNKNOWN = 1200  # seconds, for a kind that was never measured at all
 # How many servers a check has going at once, see twin.py: the seconds of its worlds count for less than they are
-AT_ONCE = {'twin': 6, 'world': 6, 'update': 6, 'parallel': 3, 'regions': 3, 'shared': 3}
+AT_ONCE = {'twin': 6, 'world': 6, 'update': 6, 'parallel': 3, 'regions': 3}
 
 
 def kind(piece):

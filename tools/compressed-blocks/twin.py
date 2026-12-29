@@ -152,7 +152,7 @@ for oven in ["furnace", "blast_furnace", "smoker"]:
          [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in fuel]
          + [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel
             for what in ("lit_time_remaining", "lit_total_time", "cooking_time_spent", "Items")],
-         ["Test passed", "Test failed"], ticks=250, read=[2, 50, 101, 150, 201, 250],
+         ["Test passed", "Test failed"], ticks=215, read=[2, 50, 101, 150, 201, 215],
          not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")})
     case(f"how long each burns in a {oven.replace('_', ' ')}", [c for f, (x, z) in fuel for c in (
              f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat}",

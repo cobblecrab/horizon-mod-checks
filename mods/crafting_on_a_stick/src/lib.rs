@@ -7,9 +7,9 @@
 //! 1.21.0 version; `MOD.md` says what changed.
 use mod_api::{
     AnvilCraftPostEvent, ClientHost, ClientTickPreEvent, Component, Compound, Config, ConfigFile,
-    ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, ContainerClickEvent, ContainerOpenedEvent, DataPackFilesEvent, EntityTravelToDimensionEvent, Flow, GameRuleValue, Hand, Hooks, Host, HostSide,
+    ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, DataPackFilesEvent, Flow, GameRuleValue, Hand, Hooks, Host, HostSide,
     HostTransaction, InputKeyEvent, InteractionResult, ItemKey, ItemNameEvent, ItemPart, ItemPlace, ItemResource,
-    ItemStack, ItemTooltipEvent, ItemTossEvent, LevelRef, LevelTickPostEvent, MenuReplace, PlayerLeavingEvent, PlayerLoggedInEvent, RandomSource,
+    ItemStack, ItemTooltipEvent, ItemTossEvent, LevelRef, LevelTickPostEvent, MenuReplace, PlayerLoggedInEvent, RandomSource,
     RegisterConfigsEvent, Registrar, RegistrationContext, RenderFramePreEvent, ScreenMouseButtonPressedPreEvent,
     ScreenMouseButtonReleasedPreEvent, ScreenRenderPostEvent, ServerHost, ServerStartingEvent, ServerStoppingEvent, StationClosingEvent, Tag,
     Text, UseItemEvent,
@@ -39,7 +39,7 @@ static STATE: OnceLock<Arc<State>> = OnceLock::new();
 /// Whether a stick of `player` closes because they leave (`gone`) or because the server stops. Then what is in it falls to
 /// the ground.
 pub fn drops(player: u128, gone: bool) -> bool {
-    let closes = (gone || STOPS.load(Ordering::Relaxed)) && settings::store_items().is_some();
+    let closes = gone || STOPS.load(Ordering::Relaxed);
     closes && STATE.get().is_some_and(|state| state.open.lock().unwrap().remove(&player).is_some())
 }
 
@@ -237,10 +237,6 @@ struct State {
     died: Mutex<HashSet<u128>>,
     /// Where each player's grid went that closed this tick, and in which dimension.
     kept: Mutex<HashMap<u128, (ItemPlace, LevelRef)>>,
-    /// Whose crafting table couldn't close, because `storeItems` is in quotes (`fails_to_close`).
-    stuck: Mutex<HashSet<u128>>,
-    /// Whose crafting table has to close after a command that failed because of it.
-    closing: Mutex<HashSet<u128>>,
 }
 
 #[derive(Default)]
@@ -323,15 +319,6 @@ impl State {
             }
             self.close(host, player);
         }
-        let closing: Vec<u128> = self.closing.lock().unwrap().iter().copied().collect();
-        for player in closing {
-            if ticks_here(host, player, level) {
-                self.closing.lock().unwrap().remove(&player);
-                if !self.is_stuck(player) {
-                    self.close(host, player);
-                }
-            }
-        }
     }
 
     fn close(&self, host: &mut dyn ServerHost, player: u128) {
@@ -371,43 +358,6 @@ impl State {
             .retain(|player| !ticks_here(host, *player, level));
     }
 
-    /// `storeItems` in quotes: the original asks for it whenever its crafting table closes, and fails with a
-    /// ClassCastException. When the player closed it, only that fails. The game still holds the menu open: what is in it
-    /// is out of reach, no other menu opens, and clicks in the inventory do nothing. When the game itself closes it, that
-    /// stops the game, and so it does later when the player leaves or no longer has the stick.
-    fn fails_to_close(&self, host: &mut dyn ServerHost, player: u128, inputs: &mut [Option<ItemStack>]) {
-        eprintln!("{UNREADABLE}");
-        let dead = host.player(player).is_some_and(|player| player.entity().is_alive(host) == Some(false));
-        assert!(!dead && self.has_table(host, player), "{UNREADABLE}");
-        inputs.fill(None);
-        // What is on the pointer is thrown right after this. It stays in the menu too.
-        self.died.lock().unwrap().insert(player);
-        self.stuck.lock().unwrap().insert(player);
-    }
-
-    fn has_table(&self, host: &mut dyn ServerHost, player: u128) -> bool {
-        self.key(CRAFTING_TABLE).is_some_and(|key| self.find(host, player, key, |_| true).is_some())
-    }
-
-    fn is_stuck(&self, player: u128) -> bool {
-        self.stuck.lock().unwrap().contains(&player)
-    }
-
-    /// Whether the menu the game holds for this player is a crafting table it won't be able to close.
-    fn cannot_close(&self, player: u128) -> bool {
-        let open = self.open.lock().unwrap().get(&player).map(|open| open.item);
-        let table = || open.and_then(|item| self.path(item)) == Some(CRAFTING_TABLE);
-        self.is_stuck(player) || settings::store_items().is_none() && table()
-    }
-
-    /// The game closes a menu whose stick is gone. For those it can't close, that stops the game.
-    fn check_stuck(&self, host: &mut dyn ServerHost, level: LevelRef) {
-        let stuck: Vec<u128> = self.stuck.lock().unwrap().iter().copied().collect();
-        for player in stuck {
-            assert!(!ticks_here(host, player, level) || self.has_table(host, player), "{UNREADABLE}");
-        }
-    }
-
     /// Opens the station of the item `stack` for `player`, the one in `place`: its stored grid
     /// goes into the menu and leaves the item. Nothing happens while one is open, which only a
     /// late packet from the wheel can ask for (`openContainer`).
@@ -418,7 +368,7 @@ impl State {
         let Some(station) = STATIONS.iter().find(|station| station.path == path) else {
             return;
         };
-        if self.open.lock().unwrap().contains_key(&player) || self.is_stuck(player) {
+        if self.open.lock().unwrap().contains_key(&player) {
             return;
         }
         let Some(menu_key) = host
@@ -569,9 +519,6 @@ impl ItemPart for Stick {
     }
 }
 
-/// Why the game stops, for the crash report.
-const UNREADABLE: &str = "[crafting_on_a_stick] storeItems in crafting_on_a_stick-common.toml is written in quotes, which \
-    the mod can't read. Take the quotes away.";
 /// Whether the server is stopping by itself: then nobody's menu gets closed.
 static STOPS: AtomicBool = AtomicBool::new(false);
 
@@ -621,7 +568,6 @@ impl Hooks for Mod {
             self.state.forget_died(host, event.level);
             self.state.take_out_travelled(host, event.level);
             self.state.close_travelled(host, event.level);
-            self.state.check_stuck(host, event.level);
             self.state.open_asked(host, event.level);
         }
     }
@@ -677,14 +623,8 @@ impl Hooks for Mod {
         self.state.open.lock().unwrap().remove(&event.player);
         self.state.asked.lock().unwrap().remove(&event.player);
         self.state.died.lock().unwrap().remove(&event.player);
-        self.state.stuck.lock().unwrap().remove(&event.player);
         self.state.kept.lock().unwrap().remove(&event.player);
         LEFT.lock().unwrap().remove(&event.player);
-    }
-
-    /// The game closes a player's menu when they leave.
-    fn player_leaving(&self, _: &mut dyn ServerHost, event: &mut PlayerLeavingEvent<'_>) {
-        assert!(STOPS.load(Ordering::Relaxed) || !self.state.cannot_close(event.player), "{UNREADABLE}");
     }
 
     /// The sticks in the tag that Curios asks for its slot. Horizon lets a mod ship no file in Curios' name, so it is
@@ -697,31 +637,10 @@ impl Hooks for Mod {
 
     fn server_starting(&self, _: &mut dyn ServerHost, _: &mut ServerStartingEvent) {
         STOPS.store(false, Ordering::Relaxed);
-        self.state.stuck.lock().unwrap().clear();
-        self.state.closing.lock().unwrap().clear();
     }
 
     fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
         STOPS.store(true, Ordering::Relaxed);
-    }
-
-    /// Opening a menu closes the one before it first.
-    fn container_opened(&self, _: &mut dyn ServerHost, event: &mut ContainerOpenedEvent<'_>) -> Flow {
-        if self.state.is_stuck(event.player) { Flow::Cancel } else { Flow::Continue }
-    }
-
-    fn container_click(&self, _: &mut dyn ServerHost, event: &mut ContainerClickEvent<'_>) -> Flow {
-        if self.state.is_stuck(event.player) { Flow::Cancel } else { Flow::Continue }
-    }
-
-    /// Going to another dimension closes the menu first. A portal does that in the middle of a tick, a command fails.
-    fn entity_travel_to_dimension(&self, host: &mut dyn ServerHost, event: &mut EntityTravelToDimensionEvent<'_>) -> Flow {
-        let Some(player) = event.entity.uuid(host).filter(|player| self.state.cannot_close(*player)) else {
-            return Flow::Continue;
-        };
-        assert_eq!(event.cause, "teleport", "{UNREADABLE}");
-        self.state.closing.lock().unwrap().insert(player);
-        Flow::Cancel
     }
 
     /// What a player held on the pointer when they died with a menu open is lost too (`dies_with`).
@@ -743,11 +662,6 @@ impl Hooks for Mod {
         if open.window != event.window {
             return;
         }
-        let stores = settings::store_items();
-        if stores.is_none() && self.state.path(open.item) == Some(CRAFTING_TABLE) {
-            self.state.fails_to_close(host, event.player, event.inputs);
-            return;
-        }
         if self.state.dies_with(host, event.player, open.item) {
             event.inputs.fill(None);
             // What is on the pointer is thrown right after this.
@@ -757,7 +671,7 @@ impl Hooks for Mod {
         if self.state.path(open.item) != Some(CRAFTING_TABLE) {
             return;
         }
-        if open.travelled || stores == Some(false) {
+        if open.travelled || !settings::store_items() {
             return;
         }
         let kept: Vec<Option<ItemStack>> = event

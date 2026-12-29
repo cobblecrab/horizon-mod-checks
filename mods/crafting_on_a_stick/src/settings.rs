@@ -45,11 +45,10 @@ impl Layout {
 }
 
 /// Region threads read this while the config loader may be writing it.
-static STORE: RwLock<Option<bool>> = RwLock::new(Some(true));
+static STORE: RwLock<bool> = RwLock::new(true);
 static LAYOUT: RwLock<Layout> = RwLock::new(Layout::Round);
 
-/// `None` when it is written in quotes: the original lets that through as right, and fails when it wants to know.
-pub fn store_items() -> Option<bool> {
+pub fn store_items() -> bool {
     *STORE.read().unwrap_or_else(|e| e.into_inner())
 }
 
@@ -75,16 +74,14 @@ pub fn load_client(text: &str) -> Checked {
     checked
 }
 
-fn parse_store_items(text: &str) -> (Option<bool>, Checked) {
-    let quoted = |value: &Value| {
-        value.as_str().is_some_and(|word| word.to_ascii_lowercase().parse::<bool>().is_ok())
+fn parse_store_items(text: &str) -> (bool, Checked) {
+    // The original also lets "true" and "false" in quotes through as right, and then fails. Here they count (B26).
+    let switch = |value: &Value| {
+        let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
+        value.as_bool().or_else(word)
     };
-    let checked = check(COMMON_TEXT, text, |_, value| right_if(value.is_bool() || quoted(value)));
-    let store_items = match checked.get(STORE_ITEMS) {
-        Some(value) if quoted(value) => None,
-        value => Some(value.and_then(Value::as_bool).unwrap_or(true)),
-    };
-    (store_items, checked)
+    let checked = check(COMMON_TEXT, text, |_, value| right_if(switch(value).is_some()));
+    (checked.get(STORE_ITEMS).and_then(switch).unwrap_or(true), checked)
 }
 
 /// Any word is right for the file. In any case of letters, and an unknown one is the round wheel,
@@ -117,22 +114,23 @@ mod tests {
     #[test]
     fn the_default_files_hold_the_originals_defaults() {
         let (store_items, checked) = parse_store_items(COMMON_TEXT);
-        assert!(store_items == Some(true) && checked.right);
+        assert!(store_items && checked.right);
         let (layout, checked) = parse_layout(CLIENT_TEXT);
         assert!(layout == Layout::Round && checked.right);
     }
 
     #[test]
     fn values_are_read_and_unusable_ones_are_the_default() {
-        assert_eq!(parse_store_items("storeItems = false # off").0, Some(false));
-        for (quoted, read) in [("False", None), ("true", None), ("no", Some(true))] {
-            let (store_items, checked) = parse_store_items(&format!("storeItems = \"{quoted}\""));
-            assert_eq!((store_items, checked.text == COMMON_TEXT), (read, read.is_some()), "{quoted}");
+        assert!(!parse_store_items("storeItems = false # off").0);
+        for (quoted, read, stays) in [("False", false, true), ("true", true, true), ("no", true, false)] {
+            let text = format!("#Whether to store items in the crafting stations when they are closed\nstoreItems = \"{quoted}\"\n");
+            let (store_items, checked) = parse_store_items(&text);
+            assert_eq!((store_items, checked.text), (read, if stays { text } else { COMMON_TEXT.to_owned() }), "{quoted}");
         }
         let (store_items, checked) = parse_store_items("storeItems = 3");
-        assert!(store_items == Some(true) && !checked.right);
+        assert!(store_items && !checked.right);
         assert_eq!(checked.text, COMMON_TEXT);
-        assert_eq!(parse_store_items("").0, Some(true));
+        assert!(parse_store_items("").0);
         for (text, layout) in [
             ("wheelType = \"LIST\"", Layout::List),
             ("wheelType = \"square\"", Layout::Round),

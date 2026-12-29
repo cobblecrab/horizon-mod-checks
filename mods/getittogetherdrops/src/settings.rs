@@ -80,11 +80,7 @@ fn number(value: &Value) -> Option<f64> {
     value.as_float().or_else(|| value.as_integer().map(|whole| whole as f64))
 }
 
-/// Whether `checkY` is `"true"` or `"false"` in quotes. The original lets that through as right, and then can't use it.
-pub fn unreadable(checked: &Checked) -> bool {
-    checked.get("checkY").is_some_and(Value::is_str)
-}
-
+/// The original also lets "true" and "false" in quotes through as right, and then its game stops. Here they count (B15).
 fn switch(value: &Value) -> Option<bool> {
     let word = || value.as_str()?.to_ascii_lowercase().parse().ok();
     value.as_bool().or_else(word)
@@ -151,9 +147,10 @@ pub mod tests {
 
     #[test]
     fn unusable_values_become_the_defaults() {
-        for (quoted, lost) in [("False", true), ("true", true), ("no", false)] {
-            let (_, checked) = parse(&format!("checkY = \"{quoted}\""));
-            assert_eq!(unreadable(&checked), lost, "{quoted}");
+        for (quoted, read, stays) in [("False", false, true), ("true", true, true), ("no", true, false)] {
+            let text = DEFAULT_TEXT.replace("checkY = true", &format!("checkY = \"{quoted}\""));
+            let (settings, checked) = parse(&text);
+            assert_eq!((settings.check_y, checked.text == text), (read, stays), "{quoted}");
         }
         assert_eq!(parse("radius = \"4.5\"\ncheckY = 1").0, Settings::DEFAULT);
         assert!(parse("radius = nan").0.radius.is_nan());

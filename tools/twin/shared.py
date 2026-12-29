@@ -128,6 +128,14 @@ def read(folder):
     return {str(p.relative_to(folder)): p.read_text() for p in sorted(Path(folder).glob('src/**/*.rs'))}
 
 
+def put_in(folder):
+    """Puts the pauses in this copy of a mod. Says how many touches have them, and the touches it couldn't do."""
+    made, count, not_done = pausing(read(folder))
+    for file, text in made.items():
+        (Path(folder) / file).write_text(text)
+    return count, not_done
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('mod', type=Path)
@@ -143,14 +151,11 @@ def main():
     if not any(there.values()):
         print(f'{len(there)} shared things, and none of them can change' if there else 'regions share nothing in this mod')
         return 0
-    made, count, not_done = pausing(sources)
+    _, count, not_done = pausing(sources)
     if not_done or not count:
         print('no pause can be put at: ' + ', '.join(not_done or ['any of them']))
         return 2
 
-    def put_in(source):
-        for file, text in made.items():
-            (source / file).write_text(text)
     try:
         breaks.export(tomllib.loads(args.setup.read_text())['horizon'], args.out, put_in)
     except breaks.BuildError as error:

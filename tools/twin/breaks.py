@@ -5,6 +5,8 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+import shared
+
 
 class BuildError(RuntimeError):
     pass
@@ -54,9 +56,16 @@ def java(item, setup, folder):
 
 
 def port(item, setup, folder):
-    """Builds the changed port into a server of its own with Horizon's launcher."""
+    """Builds the changed port into a server of its own with Horizon's launcher. A mistake with several threads gets the
+    pauses too, as in the check: they bring two regions to the same spot, and nobody has to wait for that to happen."""
     own = setup['horizon']
-    return {**setup, 'horizon': {**own, 'with_mods': export(own, folder, item)}}
+
+    def with_pauses(source):
+        change(source, item)
+        _, not_done = shared.put_in(source)
+        if not_done:
+            raise BuildError(f'{item["name"]}: no pause can be put at {", ".join(not_done)}')
+    return {**setup, 'horizon': {**own, 'with_mods': export(own, folder, with_pauses if item.get('threads') else item)}}
 
 
 def export(own, folder, item=None):
