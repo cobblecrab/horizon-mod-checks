@@ -10,7 +10,7 @@ class H(http.server.BaseHTTPRequestHandler):
         here = root / path
         if '..' not in path and here.is_file(): code, body = 200, here.read_bytes()
         else:
-            cmd = ['curl', '-sS', '-w', '\n%{http_code}', f'https://dl.playhorizon.dev/{path}']
+            cmd = ['curl', '-sSL', '-w', '\n%{http_code}', f'https://dl.playhorizon.dev/{path}']
             if real != 'proxy': cmd[1:1] = ['--resolve', f'dl.playhorizon.dev:443:{real}']
             env = {k: v for k, v in os.environ.items() if k not in ('SSL_CERT_FILE', 'NO_PROXY', 'no_proxy')}
             out = subprocess.run(cmd, capture_output=True, env=env).stdout
