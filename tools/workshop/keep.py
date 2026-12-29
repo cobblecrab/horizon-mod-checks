@@ -53,20 +53,24 @@ def keep(data, mod, name):
 def originals(get=True):
     """(mod, what is wrong or None) for every mod with an original.toml."""
     for paper in sorted(REPO.glob('tools/twin/scripts/*/original.toml')):
-        mod, original = paper.parent.name, tomllib.loads(paper.read_text())
-        kept = FILES / 'originals' / mod
-        name = twin_setup.file_name(original)
-        try:
-            if not (kept / name).exists():
-                if not get:
-                    yield mod, 'not kept yet'
-                    continue
-                with tempfile.TemporaryDirectory() as aside:
-                    twin_setup.original_jar(original, aside, kept)
-            good = hashlib.sha512((kept / name).read_bytes()).hexdigest() == original['sha512']
-            yield mod, None if good else f'{kept / name} is not the file it should be'
-        except (OSError, SystemExit) as error:
-            yield mod, f'could not be kept: {error}'
+        for mod, original in twin_setup.beside(tomllib.loads(paper.read_text()), paper.parent.name):
+            yield mod, kept_well(mod, original, get)
+
+
+def kept_well(mod, original, get):
+    """What is wrong with our copy of one original, or None."""
+    kept = FILES / 'originals' / mod
+    name = twin_setup.file_name(original)
+    try:
+        if not (kept / name).exists():
+            if not get:
+                return 'not kept yet'
+            with tempfile.TemporaryDirectory() as aside:
+                twin_setup.original_jar(original, aside, kept)
+        good = hashlib.sha512((kept / name).read_bytes()).hexdigest() == original['sha512']
+        return None if good else f'{kept / name} is not the file it should be'
+    except (OSError, SystemExit) as error:
+        return f'could not be kept: {error}'
 
 
 def main():

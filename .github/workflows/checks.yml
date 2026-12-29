@@ -1,4 +1,4 @@
-# Plays one mod's checks on many of GitHub's computers and joins the answers. Only started by hand.
+# Plays the checks of one mod, or of several in one pile, on many of GitHub's computers and joins the answers. Only started by hand.
 name: Checks
 run-name: Checks of ${{ inputs.mod }}
 
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mod:
-        description: The mod's folder
+        description: The mod's folder, or several with a space between them
         required: true
         default: getittogetherdrops
       computers:
@@ -49,51 +49,115 @@ jobs:
         with:
           persist-credentials: false
       - name: Is every file there?
-        run: python3 tools/public/complete.py "$MOD"
+        run: python3 tools/public/complete.py $MOD
+      # What the original and plain Horizon said in earlier runs, for each world and only while nothing that decides it changed. Only
+      # answers and server logs, nothing of Minecraft, see tools/twin/recorded.py.
+      - name: Fetch what the games without our mod said in earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          key: recorded-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: recorded-
+          path: /home/runner/recorded
       - id: split
         run: |
           set -o pipefail
-          python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers $LEFT_OUT | tee plan.txt
+          python3 tools/workshop/split.py $MOD "$COMPUTERS" groups --without papers $LEFT_OUT --recorded /home/runner/recorded | tee plan.txt
           { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "groups=$(cat groups/all.json)" >> "$GITHUB_OUTPUT"
 
   part:
     needs: split
-    name: Group ${{ matrix.group.number }}, about ${{ matrix.group.about }}
+    name: Group ${{ matrix.group.number }}, ${{ matrix.group.mod }}, about ${{ matrix.group.about }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read  # to see whether the computer that builds a game for the others is ready
     strategy:
       fail-fast: false
       matrix:
         group: ${{ fromJSON(needs.split.outputs.groups) }}
     env:
-      MOD: ${{ inputs.mod }}
+      MOD: ${{ matrix.group.mod }}
       PIECES: ${{ toJSON(matrix.group.pieces) }}
       PROOFS: ${{ github.workspace }}/proofs
       FROZEN: /home/runner/horizon-files
       HZ: /home/runner/hz
+      TWIN_RECORDED: /home/runner/recorded
+      GAMES: /home/runner/games  # what one computer builds for the others, see tools/workshop/games.py
+      GIVES: ${{ matrix.group.gives }}
+      GETS: ${{ matrix.group.gets }}
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1  # for the kept files, and then they are made again
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Add what Horizon needs
+      # git itself instead of the usual ready-made step, because that waits forever when a download hangs: one computer once stood
+      # still for 11 minutes. Horizon's own signed list and source of our version come along, which its site no longer offers
+      - name: Get our files, and Horizon's list and source
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -qq -y libxkbcommon-x11-0 libasound2t64 libasound2-dev pkg-config > /dev/null
-          rustup toolchain install stable --profile minimal --component clippy
-          rustup target add wasm32-unknown-unknown
+          get() { local n; for n in 1 2 3; do rm -rf "$1"; git init -q "$1"; timeout -k 5 "$3" git -C "$1" fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$2" && git -C "$1" -c advice.detachedHead=false checkout -q FETCH_HEAD && return; echo "Try $n for $2 didn't work or took over $3 s"; done; return 1; }
+          get "$RUNNER_TEMP/ours" "$GITHUB_SHA" 40 & ours=$!
+          get "$RUNNER_TEMP/horizon-copy" horizon-fbf1ec3-list 60 & site=$!
+          wait $ours; wait $site
+          rm -rf "$RUNNER_TEMP/horizon-copy/.git"; cp -a "$RUNNER_TEMP/ours/." .; rm -rf "$RUNNER_TEMP/ours"; echo "All of it after $SECONDS s"
+          echo "IMAGE=$ImageVersion" >> "$GITHUB_ENV"
+      # Four free parts of Ubuntu that Horizon needs. Its site hung once, and one computer waited more than three minutes for it
+      - name: Fetch Ubuntu's parts from an earlier run
+        id: ubuntu
+        uses: actions/cache/restore@v6
+        with:
+          key: ubuntu-parts-${{ env.IMAGE }}
+          path: /home/runner/ubuntu-parts
+      - name: Fetch what Horizon needs, and Horizon's files
+        run: |
+          # A download that hangs is stopped and tried again: one computer once waited four minutes for nothing
+          again() { local n; for n in 1 2 3; do $AS timeout -k 5 "$1" "${@:2}" && return; echo "Try $n didn't work or took over $1 s: ${*:2:4}"; done; return 1; }
+          system="libxkbcommon-x11-0 libasound2t64 libasound2-dev pkg-config"; apt="apt-get -qq -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o DPkg::Lock::Timeout=60"
+          ubuntu="-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=/dev/null"
+          # Only Ubuntu's own list: the lists of other companies that GitHub adds are slow now and then, and nothing here is from them
+          kept=/home/runner/ubuntu-parts
+          fetch() { local AS=sudo; get() { again 25 $apt install -y --download-only $system; }; again 20 $apt $ubuntu update && sudo $apt --fix-broken install -y > /dev/null && get || { again 40 $apt update; get; }; mkdir -p $kept; cp /var/cache/apt/archives/*.deb $kept/; sudo $apt install -y $system > /dev/null; }
+          (ls $kept 2> /dev/null || true; for n in 1 2; do sudo dpkg -iB $kept/*.deb > dpkg.txt 2>&1 && break; done; grep -A3 "^dpkg" dpkg.txt || true; [ -z "$(sudo dpkg --audit 2>&1)" ] && dpkg -s $system > /dev/null && echo "Ubuntu's parts were kept" || fetch; echo "The system's parts after $SECONDS s"; dpkg -s $system > /dev/null) & packages=$!
+          (again 60 rustup toolchain install stable --profile minimal --component clippy; again 60 rustup target add wasm32-unknown-unknown; echo "Rust after $SECONDS s") & rust=$!
+          (./fetch.sh "$FROZEN" && echo "Horizon's files after $SECONDS s") & files=$!
+          wait $packages; wait $rust; wait $files
           nproc; free -g; df -h /
-      - name: Fetch Horizon's files
-        run: ./fetch.sh "$FROZEN"
-      - name: Get Horizon's own signed list and source of our version, which its site no longer offers
-        uses: actions/checkout@v7
+      # Horizon's own mod tool and the parts of its game that its launcher built for our version, with Horizon's licence. Nothing of
+      # Minecraft may ever be in here: anybody can read it. The computer that does the launcher's check starts from nothing every
+      # time, as a friend's computer does, and fills this when it is empty.
+      # Every speed scene is compared with the game with a mod in it that does nothing, and that game is always the same
+      - name: Fetch the game with a mod that does nothing
+        id: idle
+        if: contains(join(matrix.group.pieces), 'speed/') || contains(join(matrix.group.pieces), 'hour/')
+        uses: actions/cache/restore@v6
         with:
-          persist-credentials: false
-          ref: horizon-site
-          path: horizon-copy
-      - name: Hand them to Horizon's launcher, which still checks the signature and every file itself
+          key: horizon-idle-${{ hashFiles('tools/twin/idle-mod/**', 'tools/workshop/env.sh', 'tools/workshop/quick-build.toml', 'tools/launcher-build/build.sh') }}
+          path: /home/runner/hz/kept/idle
+      # Our own tools for the tests, which no friend's computer has. So the one with the launcher gets them ready-made too
+      - name: Fetch the tools that pack and measure
+        id: tools
+        uses: actions/cache/restore@v6
+        with:
+          key: horizon-tools-${{ hashFiles('tools/workshop/env.sh', 'tools/workshop/quick-build.toml') }}
+          path: &tools |
+            /home/runner/hz/tool
+            /home/runner/hz/perf
+      - name: Fetch Horizon's built parts from an earlier run
+        id: parts
+        uses: actions/cache/restore@v6
+        with:
+          key: horizon-parts-${{ hashFiles('tools/workshop/env.sh', 'tools/workshop/quick-build.toml', 'tools/launcher-build/build.sh') }}
+          lookup-only: ${{ contains(matrix.group.pieces, 'launcher') }}
+          path: &parts |
+            /home/runner/hz/tool
+            /home/runner/hz/perf
+            /home/runner/hz/launcher-work/launcher/rust
+            /home/runner/hz/launcher-work/launcher/cargo
+            /home/runner/hz/launcher-work/launcher/native/source
+            /home/runner/hz/launcher-work/launcher/native/sdk
+            /home/runner/hz/launcher-work/launcher/native/tools
+            /home/runner/hz/launcher-work/launcher/native/prebuilt
+            /home/runner/hz/launcher-work/launcher/native/prebuilt-package
+      - name: Hand Horizon's own list and source to its launcher, which still checks the signature and every file itself
         run: |
-          mv horizon-copy "$RUNNER_TEMP/horizon-copy"
           real=$(getent ahostsv4 dl.playhorizon.dev | awk '{print $1; exit}'); echo "$real"
           c=$RUNNER_TEMP/site; mkdir "$c"; cd "$c"
           openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days 2 -subj "/CN=throwaway test" -addext basicConstraints=critical,CA:TRUE
@@ -104,32 +168,122 @@ jobs:
           sudo sh -c "nohup python3 '$RUNNER_TEMP/horizon-copy/mirror.py' '$RUNNER_TEMP/horizon-copy/horizon-site' '$c/c.pem' '$c/k.pem' '$real' 443 > '$c/log' 2>&1 &"
           echo "SSL_CERT_FILE=$c/all.pem" >> "$GITHUB_ENV"; echo "SITE_COPY=1" >> "$GITHUB_ENV"  # for tools/launcher-build/build.sh
           sleep 2; curl -fsS --cacert all.pem --resolve dl.playhorizon.dev:443:127.0.0.1 https://dl.playhorizon.dev/dist/releases.json | cmp - "$RUNNER_TEMP/horizon-copy/horizon-site/dist/releases.json"
-      - name: Play
+      # What the original and plain Horizon said in earlier runs, for each world and only while nothing that decides it changed. Only
+      # answers and server logs, nothing of Minecraft, see tools/twin/recorded.py.
+      - name: Fetch what the games without our mod said in earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          key: recorded-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: recorded-
+          path: /home/runner/recorded
+      # In the background, because a computer that builds a game for the others hands it over while it plays
+      - name: Begin to play
+        id: begin
+        env:
+          GH_TOKEN: ${{ github.token }}  # may only read, and only the fetching gets it
         run: |
-          export BUILDS=$PWD/builds CHECKS_SAVED=$RUNNER_TEMP/saved
-          printf '%s' "$PIECES" > "$RUNNER_TEMP/pieces.json"
-          code=0
-          python3 tools/workshop/checks.py "$MOD" --pieces "$RUNNER_TEMP/pieces.json" || code=$?
-          df -h /
-          mkdir -p "$RUNNER_TEMP/part"
-          cp "$HZ"/checks/*/"$MOD"/report.json "$RUNNER_TEMP/part/"
-          cp "$HZ"/checks/*/"$MOD"/speed/speed.json "$RUNNER_TEMP/part/" 2>/dev/null || true
-          python3 tools/public/answers.py gather "$HZ"/checks/*/"$MOD" "$RUNNER_TEMP/part/answers.json"
-          python3 tools/workshop/split.py "$MOD" --learn "$HZ"/checks/*/"$MOD" && cp "tools/workshop/times/$MOD.json" "$RUNNER_TEMP/part/times.json"
-          # 1 and 2 are answers of the checks (FAIL, NOT TESTED), which the last job reads
-          [ "$code" -le 2 ]
+          [ -z "$GETS" ] || nohup bash tools/public/games.sh $GETS > "$RUNNER_TEMP/games.log" 2>&1 &
+          unset GH_TOKEN
+          nohup sh -c 'bash tools/public/play.sh > "$RUNNER_TEMP/play.log" 2>&1; echo $? > "$RUNNER_TEMP/play.code"' > /dev/null 2>&1 &
+      # Horizon's built parts with a mod of ours in them, and with Horizon's licence. Nothing of Minecraft may ever be in here
+      - name: Wait for the game that others need too
+        id: game
+        if: matrix.group.gives
+        run: |
+          there=$GAMES/out/$GIVES
+          until [ -e "$there" ] || [ -e "$RUNNER_TEMP/play.code" ]; do sleep 1; done
+          [ -e "$there" ] || { echo "There is no game to hand over"; exit 0; }
+          source tools/workshop/env.sh
+          cp "$HZ/launcher-work/launcher/native/source/$COMMIT/LICENSE" "$there/LICENSE-HORIZON"; for l in mods/*/LICENSE; do cp "$l" "$there/LICENSE-$(basename "$(dirname "$l")")"; done
+          python3 tools/public/parts.py --only "$there" || { echo "So the others build it themselves"; exit 0; }
+          tar --zstd -cf "$RUNNER_TEMP/game.tar.zst" -C "$GAMES/out" "$GIVES"; ls -la "$RUNNER_TEMP/game.tar.zst"; echo "yes=1" >> "$GITHUB_OUTPUT"
+      - name: Hand it to the others
+        if: steps.game.outputs.yes
+        uses: actions/upload-artifact@v7
+        with:
+          name: game-${{ matrix.group.mod }}-${{ matrix.group.gives }}
+          path: ${{ runner.temp }}/game.tar.zst
+          compression-level: 0
+          retention-days: 1
+      - name: Play
+        if: "!cancelled() && steps.begin.outcome == 'success'"
+        run: |
+          until [ -e "$RUNNER_TEMP/play.log" ]; do sleep 1; done
+          tail -n +1 -f "$RUNNER_TEMP/play.log" & shown=$!
+          until [ -e "$RUNNER_TEMP/play.code" ]; do sleep 1; done
+          sleep 1; kill "$shown"; cat "$RUNNER_TEMP/games.log" 2>/dev/null || true
+          exit "$(cat "$RUNNER_TEMP/play.code")"
       - name: Keep the answers and nothing else
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: part-${{ matrix.group.number }}
+          name: part-${{ matrix.group.mod }}-${{ matrix.group.number }}
           path: |
             ${{ runner.temp }}/part/report.json
             ${{ runner.temp }}/part/answers.json
             ${{ runner.temp }}/part/times.json
+            ${{ runner.temp }}/part/ours.json
+            ${{ runner.temp }}/part/alone.json
             ${{ runner.temp }}/part/speed.json
+            ${{ runner.temp }}/part/hour.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Hand over what the games without our mod said
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: recorded-${{ matrix.group.mod }}-${{ matrix.group.number }}
+          path: ${{ runner.temp }}/recorded
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Keep Ubuntu's parts for the next run
+        if: always() && contains(matrix.group.pieces, 'launcher') && steps.ubuntu.outputs.cache-hit != 'true'
+        continue-on-error: true  # one computer for each mod does this, and only the first can
+        uses: actions/cache/save@v6
+        with:
+          key: ubuntu-parts-${{ env.IMAGE }}
+          path: /home/runner/ubuntu-parts
+      - name: May the game with a mod that does nothing be kept?
+        id: idle-whole
+        if: always() && steps.idle.outcome == 'success' && steps.idle.outputs.cache-hit != 'true'
+        run: |
+          source tools/workshop/env.sh
+          for there in "$HZ"/kept/idle/*/; do cp "$HZ/launcher-work/launcher/native/source/$COMMIT/LICENSE" "$there/LICENSE-HORIZON"; done
+          python3 tools/public/parts.py --only "$HZ/kept/idle" && echo "yes=1" >> "$GITHUB_OUTPUT"
+      - name: Keep the game with a mod that does nothing for the next run
+        if: always() && steps.idle-whole.outputs.yes
+        uses: actions/cache/save@v6
+        with:
+          key: ${{ steps.idle.outputs.cache-primary-key }}
+          path: /home/runner/hz/kept/idle
+      - name: May the tools be kept?
+        id: tools-whole
+        if: always() && contains(matrix.group.pieces, 'package') && steps.tools.outputs.cache-hit != 'true'
+        run: |
+          CHOSEN=speed tools/workshop/setup.sh
+          source tools/workshop/env.sh
+          python3 tools/public/parts.py --only "$HZ/tool" && python3 tools/public/parts.py --only "$HZ/perf" && echo "yes=1" >> "$GITHUB_OUTPUT"
+      - name: Keep the tools for the next run
+        if: always() && steps.tools-whole.outputs.yes
+        continue-on-error: true  # one computer for each mod does this, and only the first can
+        uses: actions/cache/save@v6
+        with:
+          key: ${{ steps.tools.outputs.cache-primary-key }}
+          path: *tools
+      - name: Are Horizon's built parts whole, and free of Minecraft?
+        id: whole
+        if: always() && contains(matrix.group.pieces, 'launcher') && steps.parts.outputs.cache-hit != 'true'
+        run: |
+          CHOSEN=speed tools/workshop/setup.sh
+          source tools/workshop/env.sh
+          python3 tools/public/parts.py "$HZ" && echo "yes=1" >> "$GITHUB_OUTPUT"
+      - name: Keep Horizon's built parts for the next run
+        if: always() && steps.whole.outputs.yes
+        uses: actions/cache/save@v6
+        with:
+          key: ${{ steps.parts.outputs.cache-primary-key }}
+          path: *parts
 
   join:
     name: Join the answers
@@ -138,6 +292,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
+      MOD: ${{ inputs.mod }}
       PROOFS: ${{ github.workspace }}/proofs
     steps:
       - uses: actions/checkout@v7
@@ -149,8 +304,36 @@ jobs:
           pattern: part-*
       - name: Join the parts
         run: |
-          set +e
-          python3 tools/workshop/join.py parts/*/report.json > report.txt
-          code=$?
-          { echo '```'; cat report.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-          exit "$code"
+          worst=0
+          for mod in $MOD; do
+            code=0
+            python3 tools/workshop/join.py parts/part-"$mod"-*/report.json > report.txt || code=$?
+            { echo '```'; cat report.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$code" -eq 0 ] || worst=1
+          done
+          exit "$worst"
+      # What the original and plain Horizon said in earlier runs, for each world and only while nothing that decides it changed. Only
+      # answers and server logs, nothing of Minecraft, see tools/twin/recorded.py.
+      - name: Fetch again what the games without our mod said in earlier runs
+        if: always()
+        uses: actions/cache/restore@v6
+        with:
+          key: recorded-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: recorded-
+          path: /home/runner/recorded
+      - uses: actions/download-artifact@v8
+        if: always()
+        continue-on-error: true
+        with:
+          path: new
+          pattern: recorded-*
+      - name: Put what the games without our mod said together
+        if: always()
+        run: mkdir -p new && python3 tools/twin/recorded.py join /home/runner/recorded new new/*
+      - name: Keep it for the next run
+        if: always()
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          key: recorded-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /home/runner/recorded

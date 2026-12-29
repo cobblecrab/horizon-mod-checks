@@ -46,12 +46,12 @@ pub(in crate::game) fn remember(root: &Path, dim: Dim, save: &Arc<SaveDir>, terr
 
 /// The game found a start of a structure for someone, nobody having been there. Java makes and saves it then.
 pub(in crate::game) fn found(game: &Game<'_>, chunk: (i32, i32)) {
-    use ::mod_wits::kept::{asked_about, loaded};
+    use ::mod_wits::kept::{asked_about, loaded, now};
     use ::mod_wits::search::REACH;
     let mut near = (-REACH..=REACH).flat_map(|dx| (-REACH..=REACH).map(move |dz| (chunk.0 + dx, chunk.1 + dz)));
     // Beside loaded ground Java has the start already, and keeps it.
     if !near.any(|at| game.world.chunks.contains_key(&at) || loaded(game.dim.id(), at).is_some()) {
-        asked_about(&game.save.root, chunk, 0, game.world.game_time);
+        asked_about(&game.save.root, chunk, 0, now(game.world.game_time), Vec::new());
     }
 }
 
@@ -99,14 +99,14 @@ pub(in crate::game) fn names_at(game: &Game<'_>, ground: &Ground<'_>, pos: [i32;
     // chunk refers to never changes once it is made.
     use horizon_core::nbt::Tag;
     let record = |x: i32, z: i32| save.and_then(|save| save.raw_chunk(x, z));
+    let status = |record: &horizon_core::nbt::NamedTag| match record.tag.get("Status")? {
+        Tag::String(status) => Some(status.to_string_lossy().trim_start_matches("minecraft:").to_owned()),
+        _ => None,
+    };
     let refs = refs.or_else(|| {
         let record = record(chunk.0, chunk.1)?;
-        let status = match record.tag.get("Status")? {
-            Tag::String(status) => status.to_string_lossy(),
-            _ => return None,
-        };
         // Put down before the references are looked for.
-        if ["empty", "structure_starts"].contains(&status.trim_start_matches("minecraft:")) {
+        if ["empty", "structure_starts"].contains(&&*status(&record)?) {
             return None;
         }
         let mut refs = Vec::new();
@@ -125,31 +125,21 @@ pub(in crate::game) fn names_at(game: &Game<'_>, ground: &Ground<'_>, pos: [i32;
         chunks.and_then(|chunks| chunks.get(&(x, z))).and_then(|chunk| chunk.structure_starts.iter().find(|start| *start.name == *name))
     };
     let folder = save.map(|save| save.root.clone()).unwrap_or_default();
-    let now = game.world.game_time;
+    let now = ::mod_wits::kept::now(game.world.game_time);
     let came_back = |name: &str, x: i32, z: i32| {
-        use ::mod_wits::kept::{left, loaded};
-        use ::mod_wits::search::REACH;
+        use ::mod_wits::kept::{left, loaded, read_back};
         if left(&folder, (x, z), now) {
             return true;
         }
-        if chunks.is_some_and(|chunks| chunks.contains_key(&(x, z))) {
-            return own(name, x, z).is_none();
-        }
-        // In another region's memory.
-        if let Some(new) = loaded(dimension, (x, z)) {
-            return !new;
-        }
-        if record(x, z).is_some() {
+        let here = chunks.is_some_and(|chunks| chunks.contains_key(&(x, z)));
+        let new = if here { Some(own(name, x, z).is_some()) } else { loaded(dimension, (x, z)) };
+        // Not in memory anywhere: read back if it was ever saved.
+        if !new.unwrap_or_else(|| record(x, z).is_none()) {
             return true;
         }
-        // Nobody made that chunk. Java has its starts from when it made ground nearby.
-        let near = || (-REACH..=REACH).flat_map(|dx| (-REACH..=REACH).map(move |dz| (x + dx, z + dz)));
-        let own = |at| Some(chunks?.get(&at)?.generated);
-        let mut held = near().filter_map(|at| own(at).or_else(|| loaded(dimension, at))).peekable();
-        if held.peek().is_some() {
-            return held.any(|new| !new);
-        }
-        near().any(|(x, z)| record(x, z).is_some())
+        // Made since, or not at all. Java has its starts from when it made ground nearby, which can be long before.
+        // Horizon also saves half made chunks around it, farther out than Java makes starts.
+        read_back(dimension, (x, z), |x, z| record(x, z).and_then(|record| status(&record)).as_deref() == Some("full"))
     };
     let holds = |start: &horizon_world::worldgen::structure::start::StructureStart| {
         use horizon_world::worldgen::structure::start::Piece;
@@ -214,13 +204,15 @@ pub(in crate::game) fn names_at(game: &Game<'_>, ground: &Ground<'_>, pos: [i32;
         for [x, _, z] in &places {
             around.extend((-8..=8).flat_map(|dx| (-8..=8).map(move |dz| ((x >> 4) + dx, (z >> 4) + dz))));
         }
-        for (x, z) in around {
+        for &(x, z) in &around {
             let starts = terrain.starts_at(x, z);
             names.extend(starts.iter().filter(|start| holds(start)).map(|start| start.name.to_string()));
         }
         // Not saved yet, but another region has it.
         if ::mod_wits::kept::loaded(dimension, chunk).is_none() {
-            ::mod_wits::kept::asked_about(&folder, chunk, 8, now);
+            // Java read these back for this question: ground nearby was made and put away before.
+            let back = around.into_iter().filter(|&(x, z)| terrain.starts_at(x, z).iter().any(|start| came_back(&start.name, x, z)));
+            ::mod_wits::kept::asked_about(&folder, chunk, 8, now, back.collect());
         }
     }
     names

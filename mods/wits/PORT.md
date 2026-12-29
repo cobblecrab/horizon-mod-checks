@@ -14,11 +14,13 @@ Every file of the original, at the commit in `MOD.md`.
 |---|---|---|
 | Command `/wits`, for everyone | `WITSCommand` | B1, B2, B5 |
 | Command `/witsop <dimension> <location>`, for operators | `WITSCommand` | B3, B4 |
-| The search | `WITSCommand.listStructuresAtSpot` | B6, B7, B8 |
+| The search | `WITSCommand.listStructuresAtSpot` | B6, B7, B8, B17 |
 | The answer's text | `WITSCommand.listStructuresAtSpot` | B9, B10, B11 |
 | Who sees the answer | `sendSuccess(.., !isPlayer())` | B12 |
 | Loader start-up | `WITS`, `Main` (Fabric, NeoForge), `GeneralUtils` | not needed: only registers the commands |
 | Settings, items, blocks, tags, recipes, language files, tick code | none | |
+| Its picture in a list of mods | `wits_logo.png` | not needed: no command shows it |
+| Handing the commands to the game | `registerCommand` | not needed: Horizon has its own way |
 
 ## Behaviour
 
@@ -35,7 +37,7 @@ rows without `played:` are delivered as never seen in the game.
 | B3 | `/witsop` needs operator level 2 | observed: original source (`LEVEL_GAMEMASTERS`) | `register_commands` | played:0342a42 step 13 of TESTING.md, in 1.4.3-horizon.1 | done |
 | B4 | It takes any dimension and a position, `~` and `^` included, and looks at the block that position is in | observed: original source | `register_commands`, mixin `open_dimension` | played:0342a42 twin run, the same as Java: a stronghold, a fortress and a bastion from the overworld, an End city, as typed in the console | done |
 | B5 | Both commands return 1, with or without structures | observed: original source | `run_mod_command` | played:0342a42 step 15 of TESTING.md, in 1.4.3-horizon.1 | done |
-| B6 | A structure counts when the box of its start holds the block; being in one of its pieces isn't needed. That box changes once its chunk was saved and read back: a village loses the height kept free above it, a shipwreck moves to where it lies | observed: original source; vanilla: `StructureStart.loadStaticStart` | mixins `find_starts`, `located`, `sold_maps`, `came_at_once`, `search::read_back` | played:0342a42 step 4 of TESTING.md, in 1.4.3-horizon.1; `tools/wits/boxes.py`, 19 kinds, 128 of 133 the same as Java, the rest differ in Minecraft 26.4 itself | done |
+| B6 | A structure counts when the box of its start holds the block; being in one of its pieces isn't needed. That box changes once its chunk was saved and read back: a village loses the height kept free above it, a shipwreck moves to where it lies | observed: original source; vanilla: `StructureStart.loadStaticStart` | mixins `find_starts`, `located`, `sold_maps`, `came_at_once`, `sent_there`, `handed_over`, `handed_to_region`, `search::read_back` | played:0342a42 step 4 of TESTING.md, in 1.4.3-horizon.1; `tools/wits/coming.py`, 9 of 9 on 0.8; `tools/wits/beside.py`, 6 of 6 on 0.8; `tools/wits/boxes.py`, 19 kinds, 128 of 133 the same as Java, the rest differ in Minecraft 26.4 itself | done |
 | B7 | Two overlapping starts of one structure are listed twice | observed: original source | mixin `find_starts` | rule:every_start_gets_its_own_line played:0342a42 step 14 of TESTING.md, in 1.4.3-horizon.1 | done |
 | B8 | The answer needs no visit: a place nobody has made is answered from its terrain, and a dimension opens when it is asked about | observed: original source; vanilla: `StructureManager` | mixins `find_starts`, `open_dimension` | rule:a_read_nobody_answers_is_not_an_empty_answer played:0342a42 twin run, the same as Java: ground nobody has made, beside ground that is used; the Nether asked first and again much later | done |
 | B9 | "There's no structures at your location." or "at the location." | observed: original source | `lib.rs` | rule:a_spot_without_structures_says_so played:0342a42 steps 1 and 7 of TESTING.md, in 1.4.3-horizon.1 | done |
@@ -46,6 +48,7 @@ rows without `played:` are delivered as never seen in the game.
 | B14 | With regions on, both commands answer for any place and any player, whichever region holds them. Only an `execute` that names two players or tests one first, such as `at A as B`, finds nobody when they are in different regions. Horizon's own commands have the same limit. Allowed by the pack owner (map, D106) | vanilla: one thread holds every place | mixins `find_starts`, `places`, `answers`, `about_whom`, `sent_along` | played:0342a42 `tools/wits/whom.py` and `tools/wits/passing.py`, Java beside Horizon with regions on | adapted |
 | B15 | A place past the edge of the world: the command breaks with "An unexpected error occurred", and `execute store` stores nothing. Minecraft 26.4.1 words the rest of that line differently than 26.1.2. Allowed by the pack owner (map, D106) | observed: played in the original, the twin run at 40000000 64 0; vanilla: the text `command.failed` | mixin `answers` | played:0342a42 twin run, the same as Java but for Minecraft's own words | done |
 | B16 | With regions on, a player who asks in the same moment as a teleport to a far place can get the answer for the place they left. Horizon moves the player a tick later, and its own commands do the same. In Java the player is there at once. Allowed by the pack owner (map, D106) | observed: both games, 24 tries at normal speed all the same, in a build slowed down on purpose 3 of 24 not | Horizon: `teleport_player_task` | | adapted |
+| B17 | A player who was near a village before, one chunk beyond where its start is made or on the way straight to it: whether Wits still counts the height kept free above it is chance in Java. Ours always counts it. Java saves the start when nobody is near for a moment, and how long that takes very likely depends on how busy the server is. Allowed by the pack owner (map, D106) | observed: played in the original 17 times, 11 times it counted, and the same village went both ways | `kept::came`, `kept::read_back` | played:0342a42 `tools/wits/beside.py` | adapted |
 
 ## Libraries
 

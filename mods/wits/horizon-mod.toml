@@ -1,6 +1,6 @@
 id = "wits"
 name = "Wits-H"
-version = "0.6"
+version = "0.8"
 description = "Use /wits to get the registry names of all structures where you are standing. Operators use /witsop <dimension> <coordinates> for any position in any dimension."
 authors = ["TelepathicGrunt (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
 license = "MIT"
@@ -12,7 +12,7 @@ ported_from = { id = "wits", version = "1.4.3+26.1", license = "MIT", url = "htt
 
 [native]
 game = "26.4.1"
-horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # The lookup itself, shared by the hooks below.
@@ -88,6 +88,35 @@ target = "horizon_client::game::dedicated::Game::update_dedicated_streaming"
 kind = "HEAD"
 helper = "src/mixins/came_at_once.rs"
 bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+# With [regions] on, Horizon brings a teleported player to another region's ground some ticks later, too late for the above.
+# In Java they are there at once, so the ground counts from the moment they are sent: by a command, or on any other way that
+# hands a player over.
+[[native.mixin]]
+id = "sent_there"
+target = "horizon_client::game::commands::Game::teleport_across"
+kind = "HEAD"
+helper = "src/mixins/sent_there.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "target", ty = "Target", value = "t" },
+  { name = "level", ty = "super::Dim", value = "level" },
+  { name = "pos", ty = "[f64; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "handed_over"
+target = "horizon_client::game::region_tasks::Tasks::hand_off"
+kind = "HEAD"
+helper = "src/mixins/handed_over.rs"
+bindings = [{ name = "hand_off", ty = "&HandOff", value = "&hand_off" }]
+
+[[native.mixin]]
+id = "handed_to_region"
+target = "horizon_client::game::region_tasks::Tasks::transfer_player"
+kind = "HEAD"
+helper = "src/mixins/handed_to_region.rs"
+bindings = [{ name = "arrival", ty = "Arrival", value = "arrival" }]
 
 # `execute as <player> run wits` finds a player of another region too: Horizon sends only the commands on a list of its own
 # to the region of whoever they are about.

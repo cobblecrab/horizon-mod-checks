@@ -1,6 +1,6 @@
 id = "getittogetherdrops"
 name = "Get It Together, Drops!-H"
-version = "0.9"
+version = "0.10"
 description = "Set how far apart dropped items may be and still merge into one stack."
 authors = ["scaileflorida"]
 license = "MIT"
@@ -13,7 +13,7 @@ ported_from = { id = "getittogetherdrops", version = "1.5.2", license = "MIT", u
 
 [native]
 game = "26.4.1"
-horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Items the mod handles count as full stacks, so the game's own merge leaves them alone.

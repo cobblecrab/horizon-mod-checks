@@ -35,7 +35,8 @@ def lying(*folders):
 
 def here(mod):
     """The fingerprints as the files lie in this folder."""
-    return touches.marks(mod, lying(f"mods/{mod}", "tools", touches.DECISIONS, touches.ALLOWED), lambda path: (REPO / path).read_text())
+    text = lambda path: (REPO / path).read_text()  # noqa: E731
+    return touches.marks(mod, lying(*(f"mods/{one}" for one in (mod, *touches.needed(mod, text))), "tools", touches.DECISIONS, touches.ALLOWED), text)
 
 
 def state(mod):

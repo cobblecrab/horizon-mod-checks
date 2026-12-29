@@ -9,13 +9,17 @@ import functools
 import hashlib
 import json
 import re
-from pathlib import PurePosixPath
+import sys
+from pathlib import Path, PurePosixPath
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'launcher-build'))
+import together  # noqa: E402
 
 COMMAND = 'tools/workshop/checks.py'
 VERSIONS = 'tools/workshop/env.sh'  # the Horizon build, for every check
-PLAYED = ('twin', 'parallel', 'regions', 'shared', 'world', 'update', 'mistakes')
+PLAYED = ('twin', 'parallel', 'regions', 'world', 'update', 'mistakes')
 # What a check takes from the mod's folder in tools/twin/scripts. A file that isn't here is one that gets played
-SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed',), 'facts.toml': ('facts',), 'shared.toml': ('shared',),
+SCRIPTS = {'breaks.toml': ('mistakes',), 'speed.toml': ('speed', 'hour'), 'facts.toml': ('facts',), 'shared.toml': ('regions',), 'own.toml': ('own',),
            'log.toml': ('starts', *PLAYED)}
 # The checks that take no time, so nobody has to guess: they always run
 ALWAYS = ('papers', 'source', 'tests', 'lint', 'package', 'rules', 'delivered', 'launcher')
@@ -23,12 +27,17 @@ SAME = ('starts', 'facts', 'twin', 'world', 'update')
 # The kinds of files in a mod, the first that fits. Each: what it matches, what to call it, and what it can touch besides
 # ALWAYS. The mistakes on purpose test our checks and not the mod, so they wait for the full run.
 KINDS = (
-    (r'[^/]+\.md|LICENSE|NOTICE|icon\.png|\.gitignore', 'words', ()),
+    (r'[^/]+\.md|LICENSE|COPYING(\.LESSER)?|NOTICE|icon\.png|\.gitignore', 'words', ()),
     (r'src/tests\.rs', 'tests', ()),
-    (r'assets/[^/]+/(lang|models|textures|items|blockstates|sounds|font)/.*|assets/[^/]+/sounds\.json', 'looks', ('starts', 'facts', 'twin')),
+    (r'assets/[^/]+/(lang|models|textures|items|blockstates|sounds|font|gui)/.*|assets/[^/]+/sounds\.json', 'looks', ('starts', 'facts', 'twin')),
     (r'data/[^/]+/(recipe|advancement|loot_table|tags|context_int_provider)/.*', 'data', SAME),
-    (r'data/.*\.json|src/.*|Cargo\.(toml|lock)|horizon-mod\.toml', 'code', (*SAME, 'parallel', 'regions', 'shared', 'speed')),
+    (r'data/.*\.(json|mcfunction)|src/.*|Cargo\.(toml|lock)|horizon-mod\.toml', 'code', (*SAME, 'parallel', 'regions', 'speed', 'hour', 'own')),
 )
+# The checks that never see the mods whose code this one calls: words, our own file, and the planted mistakes, which test our checks
+# These read the mod's pages or the file handed over, which its fingerprint leaves out. They only compare files, so luck plays
+# no part and their newest answer counts, also when an older one on the same code failed.
+PAGES = ('papers', 'rules', 'delivered')
+ALONE = ('papers', 'rules', 'delivered', 'mistakes')
 UNPLACED = 'a file nobody can place'
 # Where the owner's decisions are: the map's daily copy, or in the public project only which rows they allow
 DECISIONS, ALLOWED = 'map-backup/decisions.json', 'allowed.json'
@@ -137,7 +146,7 @@ def mentioned(said, folder, blobs):
                 found.append(path)
             elif path.count('/') > 1:  # a folder of a tool, never all of tools/
                 found += [p for p in blobs if p.startswith(path.rstrip('/') + '/')]
-    return [p for p in found if p.startswith('tools/') and p.endswith(('.py', '.sh', '.java', '.toml', '.rs'))
+    return [p for p in found if p.startswith('tools/') and p.endswith(('.py', '.sh', '.java', '.toml', '.rs', '-java.json'))
             and not p.startswith(('tools/twin/scripts/', 'tools/workshop/', 'tools/map/')) and not PurePosixPath(p).name.startswith('test_')]
 
 
@@ -146,9 +155,11 @@ def tool_files(mod, blobs, text):
     blobs = {path: blob for path, blob in blobs.items() if path.startswith('tools/')}
     original = f'tools/twin/scripts/{mod}/original.toml'
     writer = re.findall(r'(?m)^written_by *= *"([^"]+)"', text(original)) if original in blobs else []
+    programs = f'tools/twin/scripts/{mod}/own.toml'
+    own = re.findall(r'(?m)^program *= *"([^"]+)"', text(programs)) if programs in blobs else []
     found = {}
     for key, (_, said) in pieces(text(COMMAND)).items():
-        first = mentioned(said, 'tools/twin', blobs) + (writer if key in PLAYED else [])
+        first = mentioned(said, 'tools/twin', blobs) + (writer if key in PLAYED else own if key == 'own' else [])
         found[key] = {VERSIONS} & blobs.keys() | reached(first, blobs, text)
     return found
 
@@ -179,6 +190,20 @@ def other_rows(text):
     return [(row[0], row[1], row[-1] or 'no state') for row in rows if row[-1].strip('`').lower() not in ('done', 'coded')]
 
 
+def needed(mod, text):
+    """The mods of ours that are in every game with this one, because it or one of those calls their code."""
+    todo, found = [mod], set()
+    while todo:
+        name = todo.pop()
+        if name not in found:
+            try:
+                todo += together.named(text(f'mods/{name}/horizon-mod.toml'))
+            except (OSError, KeyError):  # not there yet: then nothing can be built with it, and the checks say so
+                pass
+            found.add(name)
+    return sorted(found - {mod})
+
+
 def total(lines):
     return hashlib.sha256('\0'.join(sorted(lines)).encode()).hexdigest()
 
@@ -192,9 +217,14 @@ def made_of(mod, blobs, text):
             quiets[path] = f'{path}\n{quiet(text(path)) if path.endswith(".py") else blobs[path]}'
         return quiets[path]
     found, allowed = {}, decided(mod, blobs, text)
+    beside = {f'mods/{name}': total(f'{path}\n{blob}' for path, blob in blobs.items() if path.startswith(f'mods/{name}/') and not path.endswith('.md'))
+              for name in needed(mod, text)}
+    if f'{scripts}original.toml' in blobs and (named := re.search(r'(?m)^helper\s*=\s*"([^"]+)"', text(f'{scripts}original.toml'))):  # our test mod
+        helper = named[1]
+        beside[helper] = total(f'{path}\n{blob}' for path, blob in blobs.items() if path.startswith(f'{helper}/') and not path.endswith('.md'))
     for key, files in tool_files(mod, blobs, text).items():
         script = [p for p in blobs if p.startswith(scripts) and not p.endswith('.md') and key in script_for(p[len(scripts):])]
-        found[key] = {'': own[key][0], **{path: line(path) for path in [*files, *script]}}
+        found[key] = {'': own[key][0], **{path: line(path) for path in [*files, *script]}, **({} if key in ALONE else beside)}
         # A decision about a row that a check asks for changes its answer. The planted mistakes ask for none
         rows = allowed if key == 'papers' else {} if key == 'mistakes' else {
             row for path in files | set(script) if not path.startswith('tools/twin/') or path in script
@@ -208,7 +238,7 @@ def made_of(mod, blobs, text):
 
 def marks(mod, blobs, text):
     """The fingerprints for a mod: {'mod': its own files, 'checks': {check: that check with everything it uses}}.
-    `blobs` is {path in the repo: git's hash of the contents}, and may hold other files too. `text(path)` reads one."""
+    `blobs` is {path in the repo: git's hash of the contents}, with the mods it needs too, and may hold other files. `text(path)` reads one."""
     folder = f'mods/{mod}/'
     return {'mod': total(f'{path}\n{blob}' for path, blob in blobs.items() if path.startswith(folder) and not path.endswith('.md')),
             'checks': {key: total(lines.values()) for key, lines in made_of(mod, blobs, text).items()}}
@@ -229,7 +259,7 @@ def script_for(name):
     """The checks that read this file of the mod's scripts."""
     if name in SCRIPTS:
         return SCRIPTS[name]
-    return ('starts', 'facts', 'speed', *PLAYED) if name == 'original.toml' else PLAYED
+    return ('starts', 'facts', 'speed', 'hour', 'own', *PLAYED) if name == 'original.toml' else PLAYED
 
 
 # -- picking checks after a change

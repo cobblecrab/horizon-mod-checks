@@ -22,6 +22,7 @@ properties = { level-type = "minecraft:normal", generate-structures = "true", br
 [[case]]
 world = "land"
 name = "in a village, over it and beside it"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 players = ["Anna"]
 mode = "creative"
 where = { Anna = [-496.5, 70.0, 576.5] }
@@ -39,6 +40,7 @@ step = [
 [[case]]
 world = "land"
 name = "in mineshafts, the Nether and the End"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 players = ["Anna"]
 mode = "creative"
 where = { Anna = [0.5, 100.0, 0.5] }
@@ -58,26 +60,30 @@ step = [
 [[case]]
 world = "land"
 name = "with and without operator rights"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 players = ["Anna"]
 mode = "creative"
 where = { Anna = [-496.5, 70.0, 576.5] }
-ticks = 9
+ticks = 12
 watch = ['heard Anna']
 expect_text = ["minecraft:village_plains", "Structure(s) at ", "command.unknown.command"]
+# The rights change a moment before they're needed: with regions on, Horizon itself sometimes tells a player's region a tick late
 step = [
   { at = 1, do = ['!Anna say witsop minecraft:overworld ~ ~ ~'] },
   { at = 2, do = ['!Anna say wits now'] },
-  { at = 3, do = ['op @@Anna@@', '!Anna say witsop minecraft:overworld ~ ~ ~'] },
-  { at = 4, do = ['!Anna say witsop minecraft:the_nether 64 65 264'] },
-  { at = 5, do = ['!Anna say execute in minecraft:the_nether positioned 64 65 264 run wits'] },
-  { at = 6, do = ['!Anna say witsop minecraft:nowhere ~ ~ ~', '!Anna say witsop minecraft:overworld ~ 300 ~'] },
-  { at = 7, do = ['deop @@Anna@@', '!Anna say witsop minecraft:overworld ~ ~ ~'] },
-  { at = 8, do = ['!Anna say wits'] },
+  { at = 3, do = ['op @@Anna@@'] },
+  { at = 5, do = ['!Anna say witsop minecraft:overworld ~ ~ ~'] },
+  { at = 6, do = ['!Anna say witsop minecraft:the_nether 64 65 264'] },
+  { at = 7, do = ['!Anna say execute in minecraft:the_nether positioned 64 65 264 run wits'] },
+  { at = 8, do = ['!Anna say witsop minecraft:nowhere ~ ~ ~', '!Anna say witsop minecraft:overworld ~ 300 ~'] },
+  { at = 9, do = ['deop @@Anna@@'] },
+  { at = 11, do = ['!Anna say witsop minecraft:overworld ~ ~ ~', '!Anna say wits'] },
 ]
 
 [[case]]
 world = "land"
 name = "the console asks as a player"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 not_with = { regions = "with regions on, Horizon's console gets no answer to `execute as <player> run` from any command, `seed` and `list` too" }
 players = ["Anna"]
 mode = "creative"
@@ -96,6 +102,7 @@ expect_text = ["minecraft:village_plains"]
 [[case]]
 world = "operators"
 name = "operators see what the console and a command block asked"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 not_with = { regions = "with regions on, Horizon itself tells operators of every console command as if a \"Player\" had given it" }
 players = ["Anna", "Bert"]
 mode = "creative"
@@ -114,6 +121,7 @@ step = [
 [[case]]
 world = "far apart"
 name = "two players 5000 blocks apart, then together"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 players = ["Anna", "Bert"]
 mode = "creative"
 where = { Anna = [-496.5, 70.0, 576.5], Bert = [4500.5, 100.0, 576.5] }
@@ -140,6 +148,7 @@ step = [
 [[case]]
 world = "far apart"
 name = "a third player stands in the fortress"
+not_survival = "They hang in the air at places in nature. The mod never looks at the mode"
 players = ["Carl", "Dora"]
 mode = "creative"
 where = { Carl = [9000.5, 100.0, 576.5], Dora = [9004.5, 100.0, 576.5] }
@@ -147,7 +156,7 @@ ticks = 6
 watch = ['heard Carl', 'heard Dora']
 expect_text = ["minecraft:fortress"]
 step = [
-  { at = 1, do = ['op @@Dora@@', '!Dora say witsop minecraft:the_nether 64 65 264'] },
+  { at = 1, do = ['op @@Dora@@', '!wait 1', '!Dora say witsop minecraft:the_nether 64 65 264'] },
   { at = 2, do = ['execute in minecraft:the_nether run tp @@Carl@@ 64 65 264', '!wait 2'] },
   { at = 3, do = ['!Dora say witsop minecraft:the_nether 64 65 264', '!Carl say wits'] },
   { at = 4, do = ['!Dora say witsop minecraft:the_nether 64 65 264', '!Carl say wits'] },

@@ -3,8 +3,8 @@
 - Original: Crafting On A Stick 26.4-1.0, NeoForge, https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick
 - Licence: GPL-3.0 / GPL-3.0 -> publishable (this pack stays private)
 - Horizon pin: 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
-- Shape: native, with two mixins
-- Scope of this version: everything the original does, but for Curios and the recipe viewer.
+- Shape: native, with nine mixins
+- Scope of this version: everything the original does, but for the recipe viewer.
 
 ## Parts list
 
@@ -24,10 +24,12 @@ Every file of the original, at the commit in `MOD.md`.
 | The wheel | `CoasWheelScreen`, `RoundWheelLayout`, `ListWheelLayout`, `WheelPolygon` | B12, B13, B19, B20 |
 | The message from the wheel to the server | `SBOpen`, `IWheelItem` | B14 |
 | Settings | `NeoForgeConfigIntegration` | B9, B13, B17, B26 |
-| Curios slot | `CuriosIntegration`, `data/curios`, `textures/slot` | B15 | A Curios slot of its own | observed: original source | none. The tag that says what fits in it is there: `data_pack_files` | | blocked |
+| Curios slot | `CuriosIntegration`, `data/curios`, `textures/slot` | B15 |
 | JEI | `CoasJei` | B16 |
 | Unused in the original | `PolygonalWheelLayout` | not needed |
 | Loader start-up and drawing helpers | `Coas`, `CoasEvents`, `CoasClientEvents`, `NeoForgeIntegration`, `Ref`, `GuiGraphicsMixin`, `ColoredPolygonRenderState` | not needed: Horizon's own calls do this |
+| Helpers, and ways to other loaders | `CoasUtils`, `IGuiGraphicsExtender`, `WheelLayoutSupplier`, `CoasIntegrations`, `IConfigIntegration`, `IInventoryExtender`, `IPlatformIntegration`, `MinecraftMenuBuilder` | the rows that use them |
+| Events it listens to | `RegisterPayloadHandlersEvent`, `RegisterClientPayloadHandlersEvent`, `RegisterKeyMappingsEvent`, `ClientTickEvent.Pre` | B11, B14 |
 
 ## Behaviour
 
@@ -53,7 +55,7 @@ rows without `played:` are delivered as never seen in the game.
 | B12 | Held with two or more, a wheel: fades in after 4 ticks over 6, the last pick in the middle, all anvils as one, crafting tables with different grids apart. Letting go or a left click opens the one nearest the pointer | observed: original source | `wheel.rs` | rule:the_round_wheel_puts_the_first_in_the_middle_and_the_rest_clockwise_from_the_top rule:the_wheel_grows_past_its_size_and_settles rule:every_number_of_sticks_has_a_layout played:0342a42 the real game, December 27: faded in and grew, four sticks around the last pick, three anvils as one, two crafting tables apart, opened by letting go and by a left click; Escape opens nothing; everything taken away while it is up: the "no tool" text | done |
 | B13 | A right click changes round to row and back, and keeps it in the settings file | observed: original source | `wheel.rs`, `settings.rs` | rule:a_changed_layout_is_all_that_changes rule:the_list_spreads_from_the_middle_with_the_extra_one_on_the_left played:0342a42 the real game, December 27: a right click made it a row and wrote `list` in the file, still there after a restart | done |
 | B14 | The server opens the first carried stick that matches the pick, components included | observed: original source | `open_picked` | rule:the_hash_ignores_key_order_and_sees_every_value played:0342a42 the real game, December 27: of two crafting tables, the one with an apple in it was picked and the apple was in its grid | done |
-| B15 | A Curios slot of its own | observed: original source | none | | blocked |
+| B15 | With Curios there, a slot of its own to wear one stick in. V, the wheel, the open menu, the stored grid and anvil wear look there too, after everything that is carried | observed: original source (`getFullInventory`) | `worn.rs`, `Place`, `first`, mixin `staying`, `data_pack_files`, `data/crafting_on_a_stick/curios` | played:0342a42 both real windows side by side, December 29, with Curios-H 0.1, the same as Java: the slot and its picture; V and the wheel open a worn stick; the grid stays in it and comes back; a carried one goes first; an anvil wears out and is gone; taken away by a command; sent far away and to the Nether; dying with keepInventory on and off. With `[regions]` on: the Nether, dying and leaving | done |
 | B16 | JEI lists the sticks as crafting stations | observed: original source | none: the JEI port has no way in for other mods | | blocked |
 | B17 | `storeItems` is read from the server's own file. It isn't sent to players, as Common settings never are in NeoForge | observed: original source (`ModConfig.Type.COMMON`) | `settings.rs` | played:0342a42 twin run, the same as Java: storeItems off | done |
 | B18 | Leaving the game with a stick open drops what is in it at the player's feet, and so does a server that stops | observed: original source | Horizon for a crafting table, change `dropping` for the rest | played:0342a42 twin run, the same as Java: leaving with a grid, a loom and an anvil open. A stopping server: four tries with a robot | done |
@@ -61,10 +63,10 @@ rows without `played:` are delivered as never seen in the game.
 | B20 | The round wheel's outline has 360 points, and what is nearest the pointer is measured to them | observed: original source | `wheel.rs` | rule:every_number_of_sticks_has_a_layout played:0342a42 the real game, December 27: looked at | done |
 | B21 | Stored items beyond the input slots go into the menu's other slots, over what is there. Only commands or other mods can make them | observed: original source | `State::open`, mixin `result` | played:0342a42 twin run, the same as Java: more stored than the grid holds | done |
 | B22 | Dying with a crafting table open, without keepInventory, loses the grid for good | observed: played in the original, the twin run | `State::forget_died` | played:0342a42 twin run, the same as Java: dying with a grid open | done |
-| B23 | Changing dimension closes the menu, and the grid goes back to the inventory, not into the stick | observed: original source (`isRemoved`) | `State::close_travelled` | played:0342a42 twin run, the same as Java: sent to the Nether with a grid open; with every other one open; storeItems off | done |
-| B24 | The same with `[regions]` on. Horizon closes the menu before the player leaves and doesn't say why, so a mixin tells it | vanilla: one thread | mixin `leaving` | played:0342a42 twin run with regions, the same as Java | done |
+| B23 | Changing dimension closes the menu where the player still stands. The grid and what is on the pointer go back to the inventory, not into the stick, and what doesn't fit falls there | observed: original source (`isRemoved`) and played in the original | mixins `leaving_level`, `leaving_portal`, `State::leaves` | played:0342a42 the same as Java, December 29: with a full bag and with room, by `/tp` from the console and from the player, a Nether portal, an End portal, a pearl and `/tp` to a player, for the crafting table, the loom, the anvil and the pointer. Both real windows, 12 times. Twin run on 0.4: with every other one open; storeItems off | done |
+| B24 | The same with `[regions]` on. There Horizon closes the menu before the player leaves and doesn't say why, so three more mixins close it just before that | vanilla: one thread | mixins `leaving_command`, `leaving_to_player`, `leaving_pearl` | played:0342a42 the same tries as B23 with regions, the same as Java, December 29 | done |
 | B25 | In Controls, the key is listed under a heading with the mod's name, below all of the game's keys. In Java it is among the game's own under Inventory. Horizon lists every mod's keys apart and doesn't let a mod change that list. Allowed by the pack owner (map, D106) | observed: original source (`KeyMapping.Category.INVENTORY`) | `register`; Horizon: `horizon-client-render/src/options_ui/layout.rs` | played:0342a42 the real game, December 27: the page. A mixin on it was written and refused: E_MIXIN_NOT_REPLACEABLE | adapted |
-| B26 | `storeItems` written in quotes, such as "false": closing the crafting table fails and what was in the grid is gone. No other menu opens after that, and the game stops when the player drops the stick, leaves or dies (map, D107) | observed: Java's ClassCastException in its log | `settings.rs` (`store_items`), `fails_to_close`, `cannot_close` | rule:values_are_read_and_unusable_ones_are_the_default played:0342a42 both games in 9 situations with that file, the same in each | done |
+| B26 | `storeItems` written in quotes counts: "true" is on and "false" is off. In Java closing the crafting table then fails and what was in the grid is gone. Any other word becomes the default, as in Java. Allowed by the pack owner (map, D107) | observed: Java's ClassCastException in its log | `settings.rs` (`parse_store_items`) | rule:values_are_read_and_unusable_ones_are_the_default | adapted |
 | B27 | With `[regions]` on, being teleported far away in the same dimension closes the menu. In Java it stays open. Horizon closes every menu then, a chest's too. Allowed by the pack owner (map, D106) | vanilla: one thread; Horizon: `teleport_player_task`, `guest_close_menus_and_tell` | Horizon | | adapted |
 | B28 | Killed by a command with a menu open and back in the same tick: what was in it is always lost. In Java chance decides whether it is lost or falls on the ground. Allowed by the pack owner (map, D106) | observed: played in the original twice, once each way | `State::dies_with`; Horizon closes the menu at once and reads what players send only in the next tick | | adapted |
 
@@ -72,7 +74,7 @@ rows without `played:` are delivered as never seen in the game.
 
 | Library | What this mod uses from it | Decision and reason |
 |---|---|---|
-| Curios (optional) | A slot | Left out until Curios is in the pack (B15) |
+| Curios (optional) | A slot, and what is worn in it | Linked with Curios-H 0.1. Without it the mod works as before (B15) |
 | JEI (optional) | Crafting stations | Left out until JEI is in the pack and takes other mods (B16) |
 | toml_edit 0.25 | In our own code: writes a changed setting without touching the rest of the file | From the Rust registry; the same as Drops and GeOre |
 
@@ -81,7 +83,7 @@ rows without `played:` are delivered as never seen in the game.
 | Rows | What is missing | Counterpart in NeoForge or Fabric | Request |
 |---|---|---|---|
 | B6 | Opening a station in the player's own turn sends somebody else's items. Fixed in newer code (0d5d3d8d); here it opens at the end of the tick | `player.openMenu` | not asked |
-| B23 | A station isn't closed when its player changes dimension, and a mod can't close one | `Player.remove` | not asked |
+| B23, B24 | A station isn't closed when its player changes dimension, a mod can't close one, and no hook says that a player is about to go | `Player.remove` | not asked |
 | B21 | Opening a station with something in its result slot | `ItemStack` in any slot of the menu | not asked |
 | B25 | Listing a mod's key under one of the game's own categories in Controls | `KeyMapping.Category` | not asked |
 
@@ -89,13 +91,13 @@ rows without `played:` are delivered as never seen in the game.
 
 The server does nothing until a stick is used, and the player's game checks one key per tick. What each player has open
 sits behind one lock that every region shares and holds for a moment. Read from the code; with
-regions on, each region opens the menus of its own players only (`ticks_here`), and one short list of who left for
-another dimension is shared (`LEFT`). The whole twin run with many threads was last played on 0.3. What changed since then
+regions on, each region opens the menus of its own players only (`ticks_here`), and closes
+the menu of a player it sends away. The whole twin run with many threads was last played on 0.3. What changed since then
 was played situation by situation.
 
 ## Debt
 
 | What | What goes wrong if nobody returns to it |
 |---|---|
-| Curios and JEI | Two parts stay missing after they are in the pack |
+| JEI | One part stays missing after it is in the pack |
 | The mixins fit one Horizon build only | The build must be kept, or the mixins checked again on the next one |

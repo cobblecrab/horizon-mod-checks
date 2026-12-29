@@ -12,6 +12,16 @@ why = "New in Minecraft 26.4: a furnace remembers how fast its fuel cooks"
 java = { "world/datapacks/metals/pack.mcmeta" = '{"pack":{"description":"twin","min_format":1,"max_format":9999}}', "world/datapacks/metals/data/c/tags/item/dusts/monazite.json" = '{"values": ["minecraft:apple", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/black_quartz.json" = '{"values": ["minecraft:bone", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/ruby.json" = '{"values": ["minecraft:brick", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/sapphire.json" = '{"values": ["minecraft:bucket", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/topaz.json" = '{"values": ["minecraft:clay_ball", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/aluminum.json" = '{"values": ["minecraft:coal", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/lead.json" = '{"values": ["minecraft:diamond", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/nickel.json" = '{"values": ["minecraft:emerald", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/osmium.json" = '{"values": ["minecraft:feather", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/platinum.json" = '{"values": ["minecraft:flint", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/silver.json" = '{"values": ["minecraft:gold_ingot", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/tin.json" = '{"values": ["minecraft:honeycomb", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/tungsten.json" = '{"values": ["minecraft:iron_ingot", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/uranium.json" = '{"values": ["minecraft:lapis_lazuli", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/zinc.json" = '{"values": ["minecraft:leather", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/allthemodium.json" = '{"values": ["minecraft:paper", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/unobtainium.json" = '{"values": ["minecraft:slime_ball", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/vibranium.json" = '{"values": ["minecraft:string", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/raw_materials/uraninite.json" = '{"values": ["minecraft:wheat", "minecraft:stick"]}' }
 horizon = { "world/datapacks/metals/pack.mcmeta" = '{"pack":{"description":"twin","min_format":1,"max_format":9999}}', "world/datapacks/metals/data/c/tags/item/dusts/monazite.json" = '{"values": ["minecraft:apple", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/black_quartz.json" = '{"values": ["minecraft:bone", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/ruby.json" = '{"values": ["minecraft:brick", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/sapphire.json" = '{"values": ["minecraft:bucket", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/gems/topaz.json" = '{"values": ["minecraft:clay_ball", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/aluminum.json" = '{"values": ["minecraft:coal", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/lead.json" = '{"values": ["minecraft:diamond", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/nickel.json" = '{"values": ["minecraft:emerald", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/osmium.json" = '{"values": ["minecraft:feather", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/platinum.json" = '{"values": ["minecraft:flint", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/silver.json" = '{"values": ["minecraft:gold_ingot", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/tin.json" = '{"values": ["minecraft:honeycomb", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/tungsten.json" = '{"values": ["minecraft:iron_ingot", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/uranium.json" = '{"values": ["minecraft:lapis_lazuli", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/ingots/zinc.json" = '{"values": ["minecraft:leather", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/allthemodium.json" = '{"values": ["minecraft:paper", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/unobtainium.json" = '{"values": ["minecraft:slime_ball", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/nuggets/vibranium.json" = '{"values": ["minecraft:string", "minecraft:stick"]}', "world/datapacks/metals/data/c/tags/item/raw_materials/uraninite.json" = '{"values": ["minecraft:wheat", "minecraft:stick"]}' }
 
+[files.stays]
+java = { "config/geore-common.toml" = "#General settings\n[General]\n\t#Generate Coal GeOre [Default: true]\n\tgenerateCoalGeore = true\n\t#Generate Copper GeOre [Default: true]\n\tgenerateCopperGeore = true\n\t#Generate Diamond GeOre [Default: true]\n\tgenerateDiamondGeore = true\n\t#Generate Emerald GeOre [Default: true]\n\tgenerateEmeraldGeore = true\n\t#Generate Gold GeOre [Default: true]\n\tgenerateGoldGeore = true\n\t#Generate Iron GeOre [Default: true]\n\tgenerateIronGeore = true\n\t#Generate Lapis GeOre [Default: true]\n\tgenerateLapisGeore = true\n\t#Generate Quartz GeOre [Default: true]\n\tgenerateQuartzGeore = true\n\t#Generate Quartz GeOre in the Nether [Default: true]\n\tgenerateQuartzInNetherGeore = true\n\t#Generate Redstone GeOre [Default: true]\n\tgenerateRedstoneGeore = true\n\t#Generate Budding Ancient Debris [Default: true]\n\tgenerateBuddingAncientDebris = true\n\t#Disable piston push for budding GeOre (Overrides the vanilla behavior of breaking the block upon being pushed) [Default: false]\n\tdisablePistonPushForBuddingGeOre = true\n\t#Disable immovability of Budding GeOre blocks (Enables a built-in datapack) [Default: false]\n\tdisableImmovability = false\n\n#Modded Generation settings\n[ModdedGeneration]\n\t#Generate Ruby GeOre [Default: false]\n\tgenerateRubyGeore = false\n\t#Generate Sapphire GeOre [Default: false]\n\tgenerateSapphireGeore = false\n\t#Generate Topaz GeOre [Default: false]\n\tgenerateTopazGeore = false\n\t#Generate Zinc GeOre [Default: false]\n\tgenerateZincGeore = false\n\t#Generate Uraninite GeOre [Default: false]\n\tgenerateUraniniteGeore = false\n\t#Generate Black Quartz GeOre [Default: false]\n\tgenerateBlackQuartzGeore = false\n\t#Generate Monazite GeOre [Default: false]\n\tgenerateMonaziteGeore = false\n\t#Generate Aluminum GeOre [Default: false]\n\tgenerateAluminumGeore = false\n\t#Generate Lead GeOre [Default: false]\n\tgenerateLeadGeore = false\n\t#Generate Nickel GeOre [Default: false]\n\tgenerateNickelGeore = false\n\t#Generate Osmium GeOre [Default: false]\n\tgenerateOsmiumGeore = false\n\t#Generate Platinum GeOre [Default: false]\n\tgeneratePlatinumGeore = false\n\t#Generate Silver GeOre [Default: false]\n\tgenerateSilverGeore = false\n\t#Generate Tin GeOre [Default: false]\n\tgenerateTinGeore = false\n\t#Generate Tungsten GeOre [Default: false]\n\tgenerateTungstenGeore = false\n\t#Generate Uranium GeOre [Default: false]\n\tgenerateUraniumGeore = false\n\t#Generate Allthemodium GeOre [Default: false]\n\tgenerateAllthemodiumGeore = false\n\t#Generate Vibranium GeOre [Default: false]\n\tgenerateVibraniumGeore = false\n\t#Generate Unobtainium GeOre [Default: false]\n\tgenerateUnobtainiumGeore = false\n\n#Per-ore balancing settings. Values are rate factors; 1 keeps the vanilla GeOre rate.\n[Balancing]\n\n\t#Growth rate factor. 0.2 is five times slower and 5 is five times faster. [Default: 1.0]\n\t[Balancing.Growth]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n\n\t#GeOre spawn rate factor. 0.2 is five times rarer and 5 is five times more common. [Default: 1.0]\n\t[Balancing.GeOreSpawnRate]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n" }
+horizon = { "config/geore-common.toml" = "#General settings\n[General]\n\t#Generate Coal GeOre [Default: true]\n\tgenerateCoalGeore = true\n\t#Generate Copper GeOre [Default: true]\n\tgenerateCopperGeore = true\n\t#Generate Diamond GeOre [Default: true]\n\tgenerateDiamondGeore = true\n\t#Generate Emerald GeOre [Default: true]\n\tgenerateEmeraldGeore = true\n\t#Generate Gold GeOre [Default: true]\n\tgenerateGoldGeore = true\n\t#Generate Iron GeOre [Default: true]\n\tgenerateIronGeore = true\n\t#Generate Lapis GeOre [Default: true]\n\tgenerateLapisGeore = true\n\t#Generate Quartz GeOre [Default: true]\n\tgenerateQuartzGeore = true\n\t#Generate Quartz GeOre in the Nether [Default: true]\n\tgenerateQuartzInNetherGeore = true\n\t#Generate Redstone GeOre [Default: true]\n\tgenerateRedstoneGeore = true\n\t#Generate Budding Ancient Debris [Default: true]\n\tgenerateBuddingAncientDebris = true\n\t#Disable piston push for budding GeOre (Overrides the vanilla behavior of breaking the block upon being pushed) [Default: false]\n\tdisablePistonPushForBuddingGeOre = true\n\t#Disable immovability of Budding GeOre blocks (Enables a built-in datapack) [Default: false]\n\tdisableImmovability = false\n\n#Modded Generation settings\n[ModdedGeneration]\n\t#Generate Ruby GeOre [Default: false]\n\tgenerateRubyGeore = false\n\t#Generate Sapphire GeOre [Default: false]\n\tgenerateSapphireGeore = false\n\t#Generate Topaz GeOre [Default: false]\n\tgenerateTopazGeore = false\n\t#Generate Zinc GeOre [Default: false]\n\tgenerateZincGeore = false\n\t#Generate Uraninite GeOre [Default: false]\n\tgenerateUraniniteGeore = false\n\t#Generate Black Quartz GeOre [Default: false]\n\tgenerateBlackQuartzGeore = false\n\t#Generate Monazite GeOre [Default: false]\n\tgenerateMonaziteGeore = false\n\t#Generate Aluminum GeOre [Default: false]\n\tgenerateAluminumGeore = false\n\t#Generate Lead GeOre [Default: false]\n\tgenerateLeadGeore = false\n\t#Generate Nickel GeOre [Default: false]\n\tgenerateNickelGeore = false\n\t#Generate Osmium GeOre [Default: false]\n\tgenerateOsmiumGeore = false\n\t#Generate Platinum GeOre [Default: false]\n\tgeneratePlatinumGeore = false\n\t#Generate Silver GeOre [Default: false]\n\tgenerateSilverGeore = false\n\t#Generate Tin GeOre [Default: false]\n\tgenerateTinGeore = false\n\t#Generate Tungsten GeOre [Default: false]\n\tgenerateTungstenGeore = false\n\t#Generate Uranium GeOre [Default: false]\n\tgenerateUraniumGeore = false\n\t#Generate Allthemodium GeOre [Default: false]\n\tgenerateAllthemodiumGeore = false\n\t#Generate Vibranium GeOre [Default: false]\n\tgenerateVibraniumGeore = false\n\t#Generate Unobtainium GeOre [Default: false]\n\tgenerateUnobtainiumGeore = false\n\n#Per-ore balancing settings. Values are rate factors; 1 keeps the vanilla GeOre rate.\n[Balancing]\n\n\t#Growth rate factor. 0.2 is five times slower and 5 is five times faster. [Default: 1.0]\n\t[Balancing.Growth]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n\n\t#GeOre spawn rate factor. 0.2 is five times rarer and 5 is five times more common. [Default: 1.0]\n\t[Balancing.GeOreSpawnRate]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n" }
+
+[files.breaks]
+java = { "config/geore-common.toml" = "#General settings\n[General]\n\t#Generate Coal GeOre [Default: true]\n\tgenerateCoalGeore = true\n\t#Generate Copper GeOre [Default: true]\n\tgenerateCopperGeore = true\n\t#Generate Diamond GeOre [Default: true]\n\tgenerateDiamondGeore = true\n\t#Generate Emerald GeOre [Default: true]\n\tgenerateEmeraldGeore = true\n\t#Generate Gold GeOre [Default: true]\n\tgenerateGoldGeore = true\n\t#Generate Iron GeOre [Default: true]\n\tgenerateIronGeore = true\n\t#Generate Lapis GeOre [Default: true]\n\tgenerateLapisGeore = true\n\t#Generate Quartz GeOre [Default: true]\n\tgenerateQuartzGeore = true\n\t#Generate Quartz GeOre in the Nether [Default: true]\n\tgenerateQuartzInNetherGeore = true\n\t#Generate Redstone GeOre [Default: true]\n\tgenerateRedstoneGeore = true\n\t#Generate Budding Ancient Debris [Default: true]\n\tgenerateBuddingAncientDebris = true\n\t#Disable piston push for budding GeOre (Overrides the vanilla behavior of breaking the block upon being pushed) [Default: false]\n\tdisablePistonPushForBuddingGeOre = false\n\t#Disable immovability of Budding GeOre blocks (Enables a built-in datapack) [Default: false]\n\tdisableImmovability = false\n\n#Modded Generation settings\n[ModdedGeneration]\n\t#Generate Ruby GeOre [Default: false]\n\tgenerateRubyGeore = false\n\t#Generate Sapphire GeOre [Default: false]\n\tgenerateSapphireGeore = false\n\t#Generate Topaz GeOre [Default: false]\n\tgenerateTopazGeore = false\n\t#Generate Zinc GeOre [Default: false]\n\tgenerateZincGeore = false\n\t#Generate Uraninite GeOre [Default: false]\n\tgenerateUraniniteGeore = false\n\t#Generate Black Quartz GeOre [Default: false]\n\tgenerateBlackQuartzGeore = false\n\t#Generate Monazite GeOre [Default: false]\n\tgenerateMonaziteGeore = false\n\t#Generate Aluminum GeOre [Default: false]\n\tgenerateAluminumGeore = false\n\t#Generate Lead GeOre [Default: false]\n\tgenerateLeadGeore = false\n\t#Generate Nickel GeOre [Default: false]\n\tgenerateNickelGeore = false\n\t#Generate Osmium GeOre [Default: false]\n\tgenerateOsmiumGeore = false\n\t#Generate Platinum GeOre [Default: false]\n\tgeneratePlatinumGeore = false\n\t#Generate Silver GeOre [Default: false]\n\tgenerateSilverGeore = false\n\t#Generate Tin GeOre [Default: false]\n\tgenerateTinGeore = false\n\t#Generate Tungsten GeOre [Default: false]\n\tgenerateTungstenGeore = false\n\t#Generate Uranium GeOre [Default: false]\n\tgenerateUraniumGeore = false\n\t#Generate Allthemodium GeOre [Default: false]\n\tgenerateAllthemodiumGeore = false\n\t#Generate Vibranium GeOre [Default: false]\n\tgenerateVibraniumGeore = false\n\t#Generate Unobtainium GeOre [Default: false]\n\tgenerateUnobtainiumGeore = false\n\n#Per-ore balancing settings. Values are rate factors; 1 keeps the vanilla GeOre rate.\n[Balancing]\n\n\t#Growth rate factor. 0.2 is five times slower and 5 is five times faster. [Default: 1.0]\n\t[Balancing.Growth]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n\n\t#GeOre spawn rate factor. 0.2 is five times rarer and 5 is five times more common. [Default: 1.0]\n\t[Balancing.GeOreSpawnRate]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n" }
+horizon = { "config/geore-common.toml" = "#General settings\n[General]\n\t#Generate Coal GeOre [Default: true]\n\tgenerateCoalGeore = true\n\t#Generate Copper GeOre [Default: true]\n\tgenerateCopperGeore = true\n\t#Generate Diamond GeOre [Default: true]\n\tgenerateDiamondGeore = true\n\t#Generate Emerald GeOre [Default: true]\n\tgenerateEmeraldGeore = true\n\t#Generate Gold GeOre [Default: true]\n\tgenerateGoldGeore = true\n\t#Generate Iron GeOre [Default: true]\n\tgenerateIronGeore = true\n\t#Generate Lapis GeOre [Default: true]\n\tgenerateLapisGeore = true\n\t#Generate Quartz GeOre [Default: true]\n\tgenerateQuartzGeore = true\n\t#Generate Quartz GeOre in the Nether [Default: true]\n\tgenerateQuartzInNetherGeore = true\n\t#Generate Redstone GeOre [Default: true]\n\tgenerateRedstoneGeore = true\n\t#Generate Budding Ancient Debris [Default: true]\n\tgenerateBuddingAncientDebris = true\n\t#Disable piston push for budding GeOre (Overrides the vanilla behavior of breaking the block upon being pushed) [Default: false]\n\tdisablePistonPushForBuddingGeOre = false\n\t#Disable immovability of Budding GeOre blocks (Enables a built-in datapack) [Default: false]\n\tdisableImmovability = false\n\n#Modded Generation settings\n[ModdedGeneration]\n\t#Generate Ruby GeOre [Default: false]\n\tgenerateRubyGeore = false\n\t#Generate Sapphire GeOre [Default: false]\n\tgenerateSapphireGeore = false\n\t#Generate Topaz GeOre [Default: false]\n\tgenerateTopazGeore = false\n\t#Generate Zinc GeOre [Default: false]\n\tgenerateZincGeore = false\n\t#Generate Uraninite GeOre [Default: false]\n\tgenerateUraniniteGeore = false\n\t#Generate Black Quartz GeOre [Default: false]\n\tgenerateBlackQuartzGeore = false\n\t#Generate Monazite GeOre [Default: false]\n\tgenerateMonaziteGeore = false\n\t#Generate Aluminum GeOre [Default: false]\n\tgenerateAluminumGeore = false\n\t#Generate Lead GeOre [Default: false]\n\tgenerateLeadGeore = false\n\t#Generate Nickel GeOre [Default: false]\n\tgenerateNickelGeore = false\n\t#Generate Osmium GeOre [Default: false]\n\tgenerateOsmiumGeore = false\n\t#Generate Platinum GeOre [Default: false]\n\tgeneratePlatinumGeore = false\n\t#Generate Silver GeOre [Default: false]\n\tgenerateSilverGeore = false\n\t#Generate Tin GeOre [Default: false]\n\tgenerateTinGeore = false\n\t#Generate Tungsten GeOre [Default: false]\n\tgenerateTungstenGeore = false\n\t#Generate Uranium GeOre [Default: false]\n\tgenerateUraniumGeore = false\n\t#Generate Allthemodium GeOre [Default: false]\n\tgenerateAllthemodiumGeore = false\n\t#Generate Vibranium GeOre [Default: false]\n\tgenerateVibraniumGeore = false\n\t#Generate Unobtainium GeOre [Default: false]\n\tgenerateUnobtainiumGeore = false\n\n#Per-ore balancing settings. Values are rate factors; 1 keeps the vanilla GeOre rate.\n[Balancing]\n\n\t#Growth rate factor. 0.2 is five times slower and 5 is five times faster. [Default: 1.0]\n\t[Balancing.Growth]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n\n\t#GeOre spawn rate factor. 0.2 is five times rarer and 5 is five times more common. [Default: 1.0]\n\t[Balancing.GeOreSpawnRate]\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcoal = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tcopper = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tdiamond = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\temerald = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tgold = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tiron = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlapis = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tquartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tredstone = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tancient_debris = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\truby = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsapphire = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttopaz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tzinc = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turaninite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tblack_quartz = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tmonazite = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\taluminum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tlead = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tnickel = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tosmium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tplatinum = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tsilver = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttin = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\ttungsten = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\turanium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tallthemodium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tvibranium = 1.0\n\t\t# Default: 1.0\n\t\t# Range: 0.01 ~ 5.0\n\t\tunobtainium = 1.0\n" }
+
+
+
 [[world]]
 name = "flat_1"
 [world.files.java]
@@ -106,12 +116,18 @@ name = "flat_4"
 
 [[world]]
 name = "grow_1"
+[world.properties]
+generator-settings = "{\"biome\": \"minecraft:plains\", \"layers\": [{\"block\": \"minecraft:bedrock\", \"height\": 1}, {\"block\": \"minecraft:dirt\", \"height\": 3}]}"
 
 [[world]]
 name = "grow_2"
+[world.properties]
+generator-settings = "{\"biome\": \"minecraft:plains\", \"layers\": [{\"block\": \"minecraft:bedrock\", \"height\": 1}, {\"block\": \"minecraft:dirt\", \"height\": 3}]}"
 
 [[world]]
 name = "grow_3"
+[world.properties]
+generator-settings = "{\"biome\": \"minecraft:plains\", \"layers\": [{\"block\": \"minecraft:bedrock\", \"height\": 1}, {\"block\": \"minecraft:dirt\", \"height\": 3}]}"
 
 [[world]]
 name = "tags"
@@ -670,6 +686,9 @@ name = "settings"
 		# Range: 0.01 ~ 5.0
 		unobtainium = 1.0
 '''
+
+[[world]]
+name = "changed"
 
 [[case]]
 world = "flat_1"
@@ -5345,6 +5364,45 @@ at = 9
 do = ["setblock ~-20 ~1 ~-20 minecraft:air", "setblock ~-14 ~1 ~-20 minecraft:air", "setblock ~-8 ~1 ~-20 minecraft:air", "setblock ~-2 ~1 ~-20 minecraft:air", "setblock ~4 ~1 ~-20 minecraft:air", "setblock ~10 ~1 ~-20 minecraft:air", "setblock ~16 ~1 ~-20 minecraft:air", "setblock ~22 ~1 ~-20 minecraft:air", "setblock ~-20 ~1 ~-14 minecraft:air", "setblock ~-14 ~1 ~-14 minecraft:air", "setblock ~-8 ~1 ~-14 minecraft:air", "setblock ~-2 ~1 ~-14 minecraft:air", "setblock ~4 ~1 ~-14 minecraft:air", "setblock ~10 ~1 ~-14 minecraft:air", "setblock ~16 ~1 ~-14 minecraft:air", "setblock ~22 ~1 ~-14 minecraft:air", "setblock ~-20 ~1 ~-8 minecraft:air", "setblock ~-14 ~1 ~-8 minecraft:air", "setblock ~-8 ~1 ~-8 minecraft:air", "setblock ~-2 ~1 ~-8 minecraft:air", "setblock ~4 ~1 ~-8 minecraft:air", "setblock ~10 ~1 ~-8 minecraft:air", "setblock ~16 ~1 ~-8 minecraft:air", "setblock ~22 ~1 ~-8 minecraft:air", "setblock ~-20 ~1 ~-2 minecraft:air", "setblock ~-14 ~1 ~-2 minecraft:air", "setblock ~-8 ~1 ~-2 minecraft:air", "setblock ~-2 ~1 ~-2 minecraft:air", "setblock ~4 ~1 ~-2 minecraft:air", "setblock ~10 ~1 ~-2 minecraft:air", "setblock ~16 ~1 ~-2 minecraft:air", "setblock ~22 ~1 ~-2 minecraft:air", "setblock ~-20 ~1 ~4 minecraft:air", "setblock ~-14 ~1 ~4 minecraft:air", "setblock ~-8 ~1 ~4 minecraft:air"]
 
 [[case]]
+world = "changed"
+name = "the settings file changed while playing"
+ticks = 30
+alone = true
+read = [8, 18, 30]
+do = [
+  "setblock ~ ~ ~ minecraft:sticky_piston[facing=east]",
+  "setblock ~1 ~ ~ geore:budding_coal",
+  "setblock ~ ~1 ~ minecraft:redstone_block",
+  "setblock ~6 ~ ~ minecraft:sticky_piston[facing=east]",
+  "setblock ~7 ~ ~ geore:budding_unobtainium",
+  "setblock ~6 ~1 ~ minecraft:redstone_block",
+]
+watch = [
+  "command execute if block ~1 ~ ~ geore:budding_coal",
+  "command execute if block ~2 ~ ~ geore:budding_coal",
+  "command execute if block ~7 ~ ~ geore:budding_unobtainium",
+  "command execute if block ~8 ~ ~ geore:budding_unobtainium",
+  "command execute if block ~1 ~ ~6 geore:budding_coal",
+  "command execute if block ~2 ~ ~6 geore:budding_coal",
+  "command execute if block ~7 ~ ~6 geore:budding_unobtainium",
+  "command execute if block ~8 ~ ~6 geore:budding_unobtainium",
+  "command execute if block ~1 ~ ~12 geore:budding_coal",
+  "command execute if block ~2 ~ ~12 geore:budding_coal",
+  "command execute if block ~7 ~ ~12 geore:budding_unobtainium",
+  "command execute if block ~8 ~ ~12 geore:budding_unobtainium",
+]
+expect_text = [
+  "Test passed",
+  "Test failed",
+]
+[[case.step]]
+at = 9
+do = ["!files stays", "!wait 4", "setblock ~ ~ ~6 minecraft:sticky_piston[facing=east]", "setblock ~1 ~ ~6 geore:budding_coal", "setblock ~ ~1 ~6 minecraft:redstone_block", "setblock ~6 ~ ~6 minecraft:sticky_piston[facing=east]", "setblock ~7 ~ ~6 geore:budding_unobtainium", "setblock ~6 ~1 ~6 minecraft:redstone_block"]
+[[case.step]]
+at = 19
+do = ["!files breaks", "!wait 4", "setblock ~ ~ ~12 minecraft:sticky_piston[facing=east]", "setblock ~1 ~ ~12 geore:budding_coal", "setblock ~ ~1 ~12 minecraft:redstone_block", "setblock ~6 ~ ~12 minecraft:sticky_piston[facing=east]", "setblock ~7 ~ ~12 geore:budding_unobtainium", "setblock ~6 ~1 ~12 minecraft:redstone_block"]
+
+[[case]]
 world = "flat_3"
 name = "who may carry budding blocks off"
 ticks = 4
@@ -6747,6 +6805,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_smelting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -6853,6 +6912,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_blasting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -6959,6 +7019,7 @@ expect_text = [
   "Test failed",
 ]
 never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -7141,6 +7202,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_smelting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -7247,6 +7309,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_blasting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -7353,6 +7416,7 @@ expect_text = [
   "Test failed",
 ]
 never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = []
 [[case.step]]
 at = 1
@@ -7534,6 +7598,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_smelting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = ["!files metals", "datapack enable \"file/metals\"", "reload", "!wait 4"]
 may_fail = "the first of these situations turned the pack on already"
 [[case.step]]
@@ -7641,6 +7706,7 @@ expect_text = [
   "Test failed",
   "geore:copper_ingot_from_blasting_copper_shard",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = ["!files metals", "datapack enable \"file/metals\"", "reload", "!wait 4"]
 may_fail = "the first of these situations turned the pack on already"
 [[case.step]]
@@ -7748,6 +7814,7 @@ expect_text = [
   "Test failed",
 ]
 never = [{ says = "smoker[lit=true]", why = "a smoker only cooks food" }]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 before = ["!files metals", "datapack enable \"file/metals\"", "reload", "!wait 4"]
 may_fail = "the first of these situations turned the pack on already"
 [[case.step]]
@@ -7900,6 +7967,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_3"
@@ -7949,6 +8017,7 @@ watch = [
 expect_text = [
   "block data: 800\"",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_1"
@@ -8021,6 +8090,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_3"
@@ -8070,6 +8140,7 @@ watch = [
 expect_text = [
   "block data: 400\"",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_4"
@@ -8142,6 +8213,7 @@ expect_text = [
   "Test failed",
 ]
 not_with = { parallel = "'how long each burns' asks it there: a fire is read at another moment in each game", regions = "'how long each burns' asks it there: a fire is read at another moment in each game" }
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_3"
@@ -8191,6 +8263,7 @@ watch = [
 expect_text = [
   "block data: 400\"",
 ]
+saves_late = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 
 [[case]]
 world = "flat_3"
@@ -8245,3 +8318,536 @@ before = ["scoreboard objectives add used_unobtainium minecraft.used:geore.unobt
 [[case.step]]
 at = 6
 do = ["!Anna hold 1"]
+
+[[case]]
+world = "flat_2"
+name = "a player digs with a wooden pickaxe"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 geore:iron_block",
+  "setblock ~-2 ~ ~ geore:budding_iron",
+  "setblock ~-2 ~ ~2 geore:iron_cluster",
+  "setblock ~ ~ ~-2 geore:large_iron_bud",
+  "setblock ~ ~ ~2 geore:medium_iron_bud",
+  "setblock ~2 ~ ~-2 geore:small_iron_bud",
+  "setblock ~2 ~ ~ geore:iron_tinted_glass",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:wooden_pickaxe",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "the cracks take about",
+]
+plain = false
+mode = "survival"
+players = ["Anna", "Bert"]
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 23"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 23"]
+[[case.step]]
+at = 5
+do = ["!Anna dig -2 0 2 1 23"]
+[[case.step]]
+at = 7
+do = ["!Anna dig 0 0 -2 1 23"]
+[[case.step]]
+at = 9
+do = ["!Anna dig 0 0 2 1 23"]
+[[case.step]]
+at = 11
+do = ["!Anna dig 2 0 -2 1 23"]
+[[case.step]]
+at = 13
+do = ["!Anna dig 2 0 0 1 9"]
+
+[[case]]
+world = "flat_3"
+name = "a player digs with an empty hand"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 geore:iron_block",
+  "setblock ~-2 ~ ~ geore:budding_iron",
+  "setblock ~-2 ~ ~2 geore:iron_cluster",
+  "setblock ~ ~ ~-2 geore:large_iron_bud",
+  "setblock ~ ~ ~2 geore:medium_iron_bud",
+  "setblock ~2 ~ ~-2 geore:small_iron_bud",
+  "setblock ~2 ~ ~ geore:iron_tinted_glass",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "the cracks take about",
+]
+plain = false
+mode = "survival"
+players = ["Anna", "Bert"]
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 150"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 150"]
+[[case.step]]
+at = 5
+do = ["!Anna dig -2 0 2 1 45"]
+[[case.step]]
+at = 7
+do = ["!Anna dig 0 0 -2 1 45"]
+[[case.step]]
+at = 9
+do = ["!Anna dig 0 0 2 1 45"]
+[[case.step]]
+at = 11
+do = ["!Anna dig 2 0 -2 1 45"]
+[[case.step]]
+at = 13
+do = ["!Anna dig 2 0 0 1 9"]
+
+[[case]]
+world = "flat_2"
+name = "a player digs with silk touch"
+ticks = 40
+alone = true
+read = [40]
+do = [
+  "setblock ~-2 ~ ~-2 geore:iron_block",
+  "setblock ~-2 ~ ~ geore:budding_iron",
+  "setblock ~-2 ~ ~2 geore:iron_cluster",
+  "setblock ~ ~ ~-2 geore:large_iron_bud",
+  "setblock ~ ~ ~2 geore:medium_iron_bud",
+  "setblock ~2 ~ ~-2 geore:small_iron_bud",
+  "setblock ~2 ~ ~ geore:iron_tinted_glass",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:iron_pickaxe[enchantments={\"minecraft:silk_touch\":1}]",
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "items all",
+]
+expect_text = [
+  "\"dug\"",
+]
+plain = false
+mode = "survival"
+players = ["Anna", "Bert"]
+where = { Bert = ["~", "~", "~-5"] }
+[[case.step]]
+at = 1
+do = ["!Anna dig -2 0 -2 1 8"]
+[[case.step]]
+at = 3
+do = ["!Anna dig -2 0 0 1 8"]
+[[case.step]]
+at = 5
+do = ["!Anna dig -2 0 2 1 8"]
+[[case.step]]
+at = 7
+do = ["!Anna dig 0 0 -2 1 8"]
+[[case.step]]
+at = 9
+do = ["!Anna dig 0 0 2 1 8"]
+[[case.step]]
+at = 11
+do = ["!Anna dig 2 0 -2 1 8"]
+[[case.step]]
+at = 13
+do = ["!Anna dig 2 0 0 1 9"]
+
+[[case]]
+world = "flat_3"
+name = "put down by a player on three sides"
+ticks = 20
+alone = true
+read = [20]
+do = [
+  "setblock ~-3 ~ ~-3 minecraft:stone",
+  "setblock ~-3 ~ ~ minecraft:stone",
+  "setblock ~-3 ~ ~3 minecraft:stone",
+  "setblock ~ ~ ~-3 minecraft:stone",
+  "setblock ~ ~ ~3 minecraft:stone",
+]
+watch = [
+  "command execute if block ~-3 ~1 ~-3 geore:iron_cluster[facing=up,waterlogged=false]",
+  "command execute if block ~-4 ~ ~-3 geore:iron_cluster[facing=west,waterlogged=false]",
+  "command execute if block ~-3 ~ ~-4 geore:iron_cluster[facing=north,waterlogged=false]",
+  "command execute if block ~-3 ~1 ~ geore:large_iron_bud[facing=up,waterlogged=false]",
+  "command execute if block ~-4 ~ ~ geore:large_iron_bud[facing=west,waterlogged=false]",
+  "command execute if block ~-3 ~ ~1 geore:large_iron_bud[facing=south,waterlogged=false]",
+  "command execute if block ~-3 ~1 ~3 geore:medium_iron_bud[facing=up,waterlogged=false]",
+  "command execute if block ~-4 ~ ~3 geore:medium_iron_bud[facing=west,waterlogged=false]",
+  "command execute if block ~-3 ~ ~4 geore:medium_iron_bud[facing=south,waterlogged=false]",
+  "command execute if block ~ ~1 ~-3 geore:small_iron_bud[facing=up,waterlogged=false]",
+  "command execute if block ~1 ~ ~-3 geore:small_iron_bud[facing=east,waterlogged=false]",
+  "command execute if block ~ ~ ~-4 geore:small_iron_bud[facing=north,waterlogged=false]",
+  "command execute if block ~ ~1 ~3 geore:ancient_debris_cluster[facing=up,waterlogged=false]",
+  "command execute if block ~1 ~ ~3 geore:ancient_debris_cluster[facing=east,waterlogged=false]",
+  "command execute if block ~ ~ ~4 geore:ancient_debris_cluster[facing=south,waterlogged=false]",
+  "heard Anna",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+plain = false
+mode = "survival"
+players = ["Anna"]
+[[case.step]]
+at = 2
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 1"]
+[[case.step]]
+at = 3
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 4"]
+[[case.step]]
+at = 4
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 2"]
+[[case.step]]
+at = 5
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 1"]
+[[case.step]]
+at = 6
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 4"]
+[[case.step]]
+at = 7
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 3"]
+[[case.step]]
+at = 8
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 1"]
+[[case.step]]
+at = 9
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 4"]
+[[case.step]]
+at = 10
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 3"]
+[[case.step]]
+at = 11
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 1"]
+[[case.step]]
+at = 12
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 5"]
+[[case.step]]
+at = 13
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 2"]
+[[case.step]]
+at = 14
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 1"]
+[[case.step]]
+at = 15
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 5"]
+[[case.step]]
+at = 16
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 3"]
+
+[[case]]
+world = "flat_2"
+name = "put down by a player on three sides into water"
+ticks = 20
+alone = true
+read = [20]
+do = [
+  "setblock ~-3 ~ ~-3 minecraft:stone",
+  "setblock ~-3 ~1 ~-3 minecraft:water",
+  "setblock ~-4 ~ ~-3 minecraft:water",
+  "setblock ~-3 ~ ~-4 minecraft:water",
+  "setblock ~-3 ~ ~ minecraft:stone",
+  "setblock ~-3 ~1 ~ minecraft:water",
+  "setblock ~-4 ~ ~ minecraft:water",
+  "setblock ~-3 ~ ~1 minecraft:water",
+  "setblock ~-3 ~ ~3 minecraft:stone",
+  "setblock ~-3 ~1 ~3 minecraft:water",
+  "setblock ~-4 ~ ~3 minecraft:water",
+  "setblock ~-3 ~ ~4 minecraft:water",
+  "setblock ~ ~ ~-3 minecraft:stone",
+  "setblock ~ ~1 ~-3 minecraft:water",
+  "setblock ~1 ~ ~-3 minecraft:water",
+  "setblock ~ ~ ~-4 minecraft:water",
+  "setblock ~ ~ ~3 minecraft:stone",
+  "setblock ~ ~1 ~3 minecraft:water",
+  "setblock ~1 ~ ~3 minecraft:water",
+  "setblock ~ ~ ~4 minecraft:water",
+]
+watch = [
+  "command execute if block ~-3 ~1 ~-3 geore:iron_cluster[facing=up,waterlogged=true]",
+  "command execute if block ~-4 ~ ~-3 geore:iron_cluster[facing=west,waterlogged=true]",
+  "command execute if block ~-3 ~ ~-4 geore:iron_cluster[facing=north,waterlogged=true]",
+  "command execute if block ~-3 ~1 ~ geore:large_iron_bud[facing=up,waterlogged=true]",
+  "command execute if block ~-4 ~ ~ geore:large_iron_bud[facing=west,waterlogged=true]",
+  "command execute if block ~-3 ~ ~1 geore:large_iron_bud[facing=south,waterlogged=true]",
+  "command execute if block ~-3 ~1 ~3 geore:medium_iron_bud[facing=up,waterlogged=true]",
+  "command execute if block ~-4 ~ ~3 geore:medium_iron_bud[facing=west,waterlogged=true]",
+  "command execute if block ~-3 ~ ~4 geore:medium_iron_bud[facing=south,waterlogged=true]",
+  "command execute if block ~ ~1 ~-3 geore:small_iron_bud[facing=up,waterlogged=true]",
+  "command execute if block ~1 ~ ~-3 geore:small_iron_bud[facing=east,waterlogged=true]",
+  "command execute if block ~ ~ ~-4 geore:small_iron_bud[facing=north,waterlogged=true]",
+  "command execute if block ~ ~1 ~3 geore:ancient_debris_cluster[facing=up,waterlogged=true]",
+  "command execute if block ~1 ~ ~3 geore:ancient_debris_cluster[facing=east,waterlogged=true]",
+  "command execute if block ~ ~ ~4 geore:ancient_debris_cluster[facing=south,waterlogged=true]",
+  "heard Anna",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+plain = false
+mode = "survival"
+players = ["Anna"]
+[[case.step]]
+at = 2
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 1"]
+[[case.step]]
+at = 3
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 4"]
+[[case.step]]
+at = 4
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:iron_cluster 2", "!Anna use_on -3 0 -3 2"]
+[[case.step]]
+at = 5
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 1"]
+[[case.step]]
+at = 6
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 4"]
+[[case.step]]
+at = 7
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:large_iron_bud 2", "!Anna use_on -3 0 0 3"]
+[[case.step]]
+at = 8
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 1"]
+[[case.step]]
+at = 9
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 4"]
+[[case.step]]
+at = 10
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:medium_iron_bud 2", "!Anna use_on -3 0 3 3"]
+[[case.step]]
+at = 11
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 1"]
+[[case.step]]
+at = 12
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 5"]
+[[case.step]]
+at = 13
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:small_iron_bud 2", "!Anna use_on 0 0 -3 2"]
+[[case.step]]
+at = 14
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 1"]
+[[case.step]]
+at = 15
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 5"]
+[[case.step]]
+at = 16
+do = ["item replace entity @@Anna@@ weapon.mainhand with geore:ancient_debris_cluster 2", "!Anna use_on 0 0 3 3"]
+
+[[case]]
+world = "flat_3"
+name = "turned and mirrored with a structure"
+ticks = 9
+alone = true
+read = [9]
+do = [
+  "setblock ~2 ~ ~2 minecraft:stone",
+  "setblock ~2 ~1 ~2 geore:iron_cluster[facing=up]",
+  "setblock ~5 ~2 ~2 minecraft:stone",
+  "setblock ~5 ~1 ~2 geore:iron_cluster[facing=down]",
+  "setblock ~8 ~1 ~3 minecraft:stone",
+  "setblock ~8 ~1 ~2 geore:iron_cluster[facing=north]",
+  "setblock ~11 ~1 ~1 minecraft:stone",
+  "setblock ~11 ~1 ~2 geore:iron_cluster[facing=south]",
+  "setblock ~15 ~1 ~2 minecraft:stone",
+  "setblock ~14 ~1 ~2 geore:iron_cluster[facing=west]",
+  "setblock ~16 ~1 ~2 minecraft:stone",
+  "setblock ~17 ~1 ~2 geore:iron_cluster[facing=east]",
+  "setblock ~2 ~ ~5 minecraft:stone",
+  "setblock ~2 ~1 ~5 geore:large_iron_bud[facing=up]",
+  "setblock ~5 ~2 ~5 minecraft:stone",
+  "setblock ~5 ~1 ~5 geore:large_iron_bud[facing=down]",
+  "setblock ~8 ~1 ~6 minecraft:stone",
+  "setblock ~8 ~1 ~5 geore:large_iron_bud[facing=north]",
+  "setblock ~11 ~1 ~4 minecraft:stone",
+  "setblock ~11 ~1 ~5 geore:large_iron_bud[facing=south]",
+  "setblock ~15 ~1 ~5 minecraft:stone",
+  "setblock ~14 ~1 ~5 geore:large_iron_bud[facing=west]",
+  "setblock ~16 ~1 ~5 minecraft:stone",
+  "setblock ~17 ~1 ~5 geore:large_iron_bud[facing=east]",
+  "setblock ~2 ~ ~8 minecraft:stone",
+  "setblock ~2 ~1 ~8 geore:medium_iron_bud[facing=up]",
+  "setblock ~5 ~2 ~8 minecraft:stone",
+  "setblock ~5 ~1 ~8 geore:medium_iron_bud[facing=down]",
+  "setblock ~8 ~1 ~9 minecraft:stone",
+  "setblock ~8 ~1 ~8 geore:medium_iron_bud[facing=north]",
+  "setblock ~11 ~1 ~7 minecraft:stone",
+  "setblock ~11 ~1 ~8 geore:medium_iron_bud[facing=south]",
+  "setblock ~15 ~1 ~8 minecraft:stone",
+  "setblock ~14 ~1 ~8 geore:medium_iron_bud[facing=west]",
+  "setblock ~16 ~1 ~8 minecraft:stone",
+  "setblock ~17 ~1 ~8 geore:medium_iron_bud[facing=east]",
+  "setblock ~2 ~ ~11 minecraft:stone",
+  "setblock ~2 ~1 ~11 geore:small_iron_bud[facing=up]",
+  "setblock ~5 ~2 ~11 minecraft:stone",
+  "setblock ~5 ~1 ~11 geore:small_iron_bud[facing=down]",
+  "setblock ~8 ~1 ~12 minecraft:stone",
+  "setblock ~8 ~1 ~11 geore:small_iron_bud[facing=north]",
+  "setblock ~11 ~1 ~10 minecraft:stone",
+  "setblock ~11 ~1 ~11 geore:small_iron_bud[facing=south]",
+  "setblock ~15 ~1 ~11 minecraft:stone",
+  "setblock ~14 ~1 ~11 geore:small_iron_bud[facing=west]",
+  "setblock ~16 ~1 ~11 minecraft:stone",
+  "setblock ~17 ~1 ~11 geore:small_iron_bud[facing=east]",
+  "setblock ~-1 ~3 ~-1 minecraft:structure_block[mode=save]{mode:\"SAVE\",name:\"twin:geore\",posX:1,posY:-3,posZ:1,sizeX:19,sizeY:3,sizeZ:13}",
+  "setblock ~-1 ~4 ~-1 minecraft:redstone_block",
+]
+watch = [
+  "command execute if block ~-2 ~6 ~2 geore:iron_cluster[facing=up]",
+  "command execute if block ~-2 ~6 ~5 geore:iron_cluster[facing=down]",
+  "command execute if block ~-2 ~6 ~8 geore:iron_cluster[facing=east]",
+  "command execute if block ~-2 ~6 ~11 geore:iron_cluster[facing=west]",
+  "command execute if block ~-2 ~6 ~14 geore:iron_cluster[facing=north]",
+  "command execute if block ~-2 ~6 ~17 geore:iron_cluster[facing=south]",
+  "command execute if block ~-5 ~6 ~2 geore:large_iron_bud[facing=up]",
+  "command execute if block ~-5 ~6 ~5 geore:large_iron_bud[facing=down]",
+  "command execute if block ~-5 ~6 ~8 geore:large_iron_bud[facing=east]",
+  "command execute if block ~-5 ~6 ~11 geore:large_iron_bud[facing=west]",
+  "command execute if block ~-5 ~6 ~14 geore:large_iron_bud[facing=north]",
+  "command execute if block ~-5 ~6 ~17 geore:large_iron_bud[facing=south]",
+  "command execute if block ~-8 ~6 ~2 geore:medium_iron_bud[facing=up]",
+  "command execute if block ~-8 ~6 ~5 geore:medium_iron_bud[facing=down]",
+  "command execute if block ~-8 ~6 ~8 geore:medium_iron_bud[facing=east]",
+  "command execute if block ~-8 ~6 ~11 geore:medium_iron_bud[facing=west]",
+  "command execute if block ~-8 ~6 ~14 geore:medium_iron_bud[facing=north]",
+  "command execute if block ~-8 ~6 ~17 geore:medium_iron_bud[facing=south]",
+  "command execute if block ~-11 ~6 ~2 geore:small_iron_bud[facing=up]",
+  "command execute if block ~-11 ~6 ~5 geore:small_iron_bud[facing=down]",
+  "command execute if block ~-11 ~6 ~8 geore:small_iron_bud[facing=east]",
+  "command execute if block ~-11 ~6 ~11 geore:small_iron_bud[facing=west]",
+  "command execute if block ~-11 ~6 ~14 geore:small_iron_bud[facing=north]",
+  "command execute if block ~-11 ~6 ~17 geore:small_iron_bud[facing=south]",
+  "command execute if block ~-2 ~11 ~-2 geore:iron_cluster[facing=up]",
+  "command execute if block ~-5 ~11 ~-2 geore:iron_cluster[facing=down]",
+  "command execute if block ~-8 ~11 ~-2 geore:iron_cluster[facing=south]",
+  "command execute if block ~-11 ~11 ~-2 geore:iron_cluster[facing=north]",
+  "command execute if block ~-14 ~11 ~-2 geore:iron_cluster[facing=east]",
+  "command execute if block ~-17 ~11 ~-2 geore:iron_cluster[facing=west]",
+  "command execute if block ~-2 ~11 ~-5 geore:large_iron_bud[facing=up]",
+  "command execute if block ~-5 ~11 ~-5 geore:large_iron_bud[facing=down]",
+  "command execute if block ~-8 ~11 ~-5 geore:large_iron_bud[facing=south]",
+  "command execute if block ~-11 ~11 ~-5 geore:large_iron_bud[facing=north]",
+  "command execute if block ~-14 ~11 ~-5 geore:large_iron_bud[facing=east]",
+  "command execute if block ~-17 ~11 ~-5 geore:large_iron_bud[facing=west]",
+  "command execute if block ~-2 ~11 ~-8 geore:medium_iron_bud[facing=up]",
+  "command execute if block ~-5 ~11 ~-8 geore:medium_iron_bud[facing=down]",
+  "command execute if block ~-8 ~11 ~-8 geore:medium_iron_bud[facing=south]",
+  "command execute if block ~-11 ~11 ~-8 geore:medium_iron_bud[facing=north]",
+  "command execute if block ~-14 ~11 ~-8 geore:medium_iron_bud[facing=east]",
+  "command execute if block ~-17 ~11 ~-8 geore:medium_iron_bud[facing=west]",
+  "command execute if block ~-2 ~11 ~-11 geore:small_iron_bud[facing=up]",
+  "command execute if block ~-5 ~11 ~-11 geore:small_iron_bud[facing=down]",
+  "command execute if block ~-8 ~11 ~-11 geore:small_iron_bud[facing=south]",
+  "command execute if block ~-11 ~11 ~-11 geore:small_iron_bud[facing=north]",
+  "command execute if block ~-14 ~11 ~-11 geore:small_iron_bud[facing=east]",
+  "command execute if block ~-17 ~11 ~-11 geore:small_iron_bud[facing=west]",
+  "command execute if block ~2 ~16 ~-2 geore:iron_cluster[facing=up]",
+  "command execute if block ~2 ~16 ~-5 geore:iron_cluster[facing=down]",
+  "command execute if block ~2 ~16 ~-8 geore:iron_cluster[facing=west]",
+  "command execute if block ~2 ~16 ~-11 geore:iron_cluster[facing=east]",
+  "command execute if block ~2 ~16 ~-14 geore:iron_cluster[facing=south]",
+  "command execute if block ~2 ~16 ~-17 geore:iron_cluster[facing=north]",
+  "command execute if block ~5 ~16 ~-2 geore:large_iron_bud[facing=up]",
+  "command execute if block ~5 ~16 ~-5 geore:large_iron_bud[facing=down]",
+  "command execute if block ~5 ~16 ~-8 geore:large_iron_bud[facing=west]",
+  "command execute if block ~5 ~16 ~-11 geore:large_iron_bud[facing=east]",
+  "command execute if block ~5 ~16 ~-14 geore:large_iron_bud[facing=south]",
+  "command execute if block ~5 ~16 ~-17 geore:large_iron_bud[facing=north]",
+  "command execute if block ~8 ~16 ~-2 geore:medium_iron_bud[facing=up]",
+  "command execute if block ~8 ~16 ~-5 geore:medium_iron_bud[facing=down]",
+  "command execute if block ~8 ~16 ~-8 geore:medium_iron_bud[facing=west]",
+  "command execute if block ~8 ~16 ~-11 geore:medium_iron_bud[facing=east]",
+  "command execute if block ~8 ~16 ~-14 geore:medium_iron_bud[facing=south]",
+  "command execute if block ~8 ~16 ~-17 geore:medium_iron_bud[facing=north]",
+  "command execute if block ~11 ~16 ~-2 geore:small_iron_bud[facing=up]",
+  "command execute if block ~11 ~16 ~-5 geore:small_iron_bud[facing=down]",
+  "command execute if block ~11 ~16 ~-8 geore:small_iron_bud[facing=west]",
+  "command execute if block ~11 ~16 ~-11 geore:small_iron_bud[facing=east]",
+  "command execute if block ~11 ~16 ~-14 geore:small_iron_bud[facing=south]",
+  "command execute if block ~11 ~16 ~-17 geore:small_iron_bud[facing=north]",
+  "command execute if block ~2 ~21 ~-2 geore:iron_cluster[facing=up]",
+  "command execute if block ~5 ~21 ~-2 geore:iron_cluster[facing=down]",
+  "command execute if block ~8 ~21 ~-2 geore:iron_cluster[facing=south]",
+  "command execute if block ~11 ~21 ~-2 geore:iron_cluster[facing=north]",
+  "command execute if block ~14 ~21 ~-2 geore:iron_cluster[facing=west]",
+  "command execute if block ~17 ~21 ~-2 geore:iron_cluster[facing=east]",
+  "command execute if block ~2 ~21 ~-5 geore:large_iron_bud[facing=up]",
+  "command execute if block ~5 ~21 ~-5 geore:large_iron_bud[facing=down]",
+  "command execute if block ~8 ~21 ~-5 geore:large_iron_bud[facing=south]",
+  "command execute if block ~11 ~21 ~-5 geore:large_iron_bud[facing=north]",
+  "command execute if block ~14 ~21 ~-5 geore:large_iron_bud[facing=west]",
+  "command execute if block ~17 ~21 ~-5 geore:large_iron_bud[facing=east]",
+  "command execute if block ~2 ~21 ~-8 geore:medium_iron_bud[facing=up]",
+  "command execute if block ~5 ~21 ~-8 geore:medium_iron_bud[facing=down]",
+  "command execute if block ~8 ~21 ~-8 geore:medium_iron_bud[facing=south]",
+  "command execute if block ~11 ~21 ~-8 geore:medium_iron_bud[facing=north]",
+  "command execute if block ~14 ~21 ~-8 geore:medium_iron_bud[facing=west]",
+  "command execute if block ~17 ~21 ~-8 geore:medium_iron_bud[facing=east]",
+  "command execute if block ~2 ~21 ~-11 geore:small_iron_bud[facing=up]",
+  "command execute if block ~5 ~21 ~-11 geore:small_iron_bud[facing=down]",
+  "command execute if block ~8 ~21 ~-11 geore:small_iron_bud[facing=south]",
+  "command execute if block ~11 ~21 ~-11 geore:small_iron_bud[facing=north]",
+  "command execute if block ~14 ~21 ~-11 geore:small_iron_bud[facing=west]",
+  "command execute if block ~17 ~21 ~-11 geore:small_iron_bud[facing=east]",
+  "command execute if block ~-2 ~26 ~2 geore:iron_cluster[facing=up]",
+  "command execute if block ~-5 ~26 ~2 geore:iron_cluster[facing=down]",
+  "command execute if block ~-8 ~26 ~2 geore:iron_cluster[facing=north]",
+  "command execute if block ~-11 ~26 ~2 geore:iron_cluster[facing=south]",
+  "command execute if block ~-14 ~26 ~2 geore:iron_cluster[facing=east]",
+  "command execute if block ~-17 ~26 ~2 geore:iron_cluster[facing=west]",
+  "command execute if block ~-2 ~26 ~5 geore:large_iron_bud[facing=up]",
+  "command execute if block ~-5 ~26 ~5 geore:large_iron_bud[facing=down]",
+  "command execute if block ~-8 ~26 ~5 geore:large_iron_bud[facing=north]",
+  "command execute if block ~-11 ~26 ~5 geore:large_iron_bud[facing=south]",
+  "command execute if block ~-14 ~26 ~5 geore:large_iron_bud[facing=east]",
+  "command execute if block ~-17 ~26 ~5 geore:large_iron_bud[facing=west]",
+  "command execute if block ~-2 ~26 ~8 geore:medium_iron_bud[facing=up]",
+  "command execute if block ~-5 ~26 ~8 geore:medium_iron_bud[facing=down]",
+  "command execute if block ~-8 ~26 ~8 geore:medium_iron_bud[facing=north]",
+  "command execute if block ~-11 ~26 ~8 geore:medium_iron_bud[facing=south]",
+  "command execute if block ~-14 ~26 ~8 geore:medium_iron_bud[facing=east]",
+  "command execute if block ~-17 ~26 ~8 geore:medium_iron_bud[facing=west]",
+  "command execute if block ~-2 ~26 ~11 geore:small_iron_bud[facing=up]",
+  "command execute if block ~-5 ~26 ~11 geore:small_iron_bud[facing=down]",
+  "command execute if block ~-8 ~26 ~11 geore:small_iron_bud[facing=north]",
+  "command execute if block ~-11 ~26 ~11 geore:small_iron_bud[facing=south]",
+  "command execute if block ~-14 ~26 ~11 geore:small_iron_bud[facing=east]",
+  "command execute if block ~-17 ~26 ~11 geore:small_iron_bud[facing=west]",
+]
+expect_text = [
+  "Test passed",
+]
+plain = false
+not_with = { regions = "with regions on Horizon itself puts no structure down far from the world's start, also without a mod" }
+[[case.step]]
+at = 3
+do = ["place template twin:geore ~ ~5 ~ clockwise_90 none"]
+[[case.step]]
+at = 4
+do = ["place template twin:geore ~ ~10 ~ 180 none"]
+[[case.step]]
+at = 5
+do = ["place template twin:geore ~ ~15 ~ counterclockwise_90 none"]
+[[case.step]]
+at = 6
+do = ["place template twin:geore ~ ~20 ~ none left_right"]
+[[case.step]]
+at = 7
+do = ["place template twin:geore ~ ~25 ~ none front_back"]

@@ -4,6 +4,7 @@
 [[scene]]
 name = "sticks lying about"
 copies = [1000]
+hour = 200
 apart = 2
 do = ['summon item ~ ~ ~ {Item:{id:"crafting_on_a_stick:crafting_table",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
 plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']

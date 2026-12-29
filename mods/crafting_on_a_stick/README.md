@@ -7,6 +7,7 @@ Nine workbenches you can carry and use anywhere. A port of
 - Crafting table, loom, grindstone, cartography table, stonecutter, smithing table and the three anvils. Craft one from the
   block and a stick, and turn it back the same way.
 - Use one to open it where you stand. It closes when you no longer carry it.
+- With Curios-H there too, you can wear one stick in a slot of its own. V opens it from there.
 - The crafting table keeps its grid in the item.
 - An anvil wears out as the block does: 12 in 100 uses turn it into the next anvil, and the last one breaks.
 - **V** opens a stick you carry without holding it. Hold V for a wheel with all of them. Right-click changes the wheel into
@@ -27,11 +28,14 @@ It is a native mod for Horizon `nightly-2026-12-25-0342a42`. The server and ever
 
 The codes match the rows in `PORT.md`.
 
-- (B15) No Curios slot for the sticks. Curios isn't on Horizon.
 - (B16) The recipe viewer doesn't list the sticks as places to craft.
 - (B25) In Controls, the key is listed under the mod's name. In the original it is among the game's own keys, under
   Inventory.
+- (B26) `storeItems = "true"` or `"false"`, in quotes, counts as if the quotes weren't there. In the original, closing the
+  crafting table then fails and its items are gone.
 - (B27) With `[regions]` on, being teleported far away closes an open menu, as it does a chest. In the original it stays
   open.
+- (B28) Killed by a command with a menu open and back in the same tick: what was in the menu is always lost. In the original
+  chance decides whether it is lost or falls on the ground.
 
 `PORT.md` lists every behaviour and how it was checked. `MOD.md` says which versions it was made from.

@@ -15,8 +15,8 @@ situations are played in both games, and everything that happens has to be the s
 There are no files of Minecraft or of the original mods in here. A run fetches them, and Horizon, from their own makers, uses
 them on that one computer, and saves only a report. The test servers can't be reached from outside. Whoever starts a run has to
 accept [Minecraft's EULA](https://aka.ms/MinecraftEULA) for them. Horizon stops offering old builds, so the game itself comes from an
-unchanged copy, with its licence and source code, in the branch `horizon-0342a42` of
-[horizon-mod-checks-2](https://github.com/scaileflorida/horizon-mod-checks-2/tree/horizon-0342a42).
+unchanged copy, with its licence and source code, in the branch `horizon-fbf1ec3` of
+[horizon-mod-checks-2](https://github.com/scaileflorida/horizon-mod-checks-2/tree/horizon-fbf1ec3).
 
 A result says PASS, FAIL, NOT PROVEN, NOT TESTED or SKIPPED. The check of our own notes isn't done here, so it says NOT TESTED.
 

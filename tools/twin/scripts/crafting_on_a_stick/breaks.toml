@@ -31,8 +31,8 @@ name = "storeItems isn't read"
 try = ["not stored"]
 side = "horizon"
 file = "src/lib.rs"
-find = '''        if open.travelled || stores == Some(false) {'''
-put = '''        if open.travelled || stores == Some(false) && open.window < 0 {'''
+find = '''        if open.leaves || !settings::store_items() {'''
+put = '''        if open.leaves || !settings::store_items() && open.window < 0 {'''
 
 [[break]]
 name = "a full one is chosen again, so what it held is lost"
@@ -80,8 +80,11 @@ name = "dying drops what the grid held"
 try = ["flat too"]
 side = "horizon"
 file = "src/lib.rs"
-find = '''            event.inputs.fill(None);'''
-put = '''            event.inputs.reverse();'''
+# Without `died` too: with it the game asks the mod about each stack it throws, and nothing would be different.
+find = '''            event.inputs.fill(None);
+            // What is on the pointer is thrown right after this.
+            self.state.died.lock().unwrap().insert(event.player);'''
+put = ''''''
 
 [[break]]
 name = "dying drops what is on the pointer"

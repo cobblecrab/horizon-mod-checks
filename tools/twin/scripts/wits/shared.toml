@@ -13,7 +13,22 @@ why = "Only written while ASKED is locked, so it always says what ASKED holds. A
 [[shared]]
 file = "src/kept.rs"
 name = "LOADED"
-why = "One entry for each chunk, and only the region that holds the chunk writes it. It can't be told in the wrong order: Horizon gives ground to the next region only once the last one has unloaded it, and tells mods of that before. Ground that moves in a split or merge stays in memory and isn't told at all"
+why = "One entry for each chunk, and only the region that holds the chunk writes it. The counts beside it are shared by regions close together, and are only added to and taken from under the same lock, so the order doesn't matter. It can't be told in the wrong order: Horizon gives ground to the next region only once the last one has unloaded it, and tells mods of that before. Ground that moves in a split or merge stays in memory and isn't told at all"
+
+[[shared]]
+file = "src/kept.rs"
+name = "NOW"
+why = "Every region tells it its own tick, and it only ever goes up. One that is a few ticks behind doesn't matter: people who are on the way count for 20"
+
+[[shared]]
+file = "src/kept.rs"
+name = "VIEW"
+why = "The server's view distance, which is the same in every region. One number, so it can't be read half"
+
+[[shared]]
+file = "src/kept.rs"
+name = "COMING"
+why = "Whole entries, added and read under one lock. Each only says that somebody goes to a place, and the same one twice changes nothing. Old ones leave while the lock is held"
 
 [[shared]]
 file = "src/mixins/places.rs"

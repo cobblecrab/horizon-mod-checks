@@ -4,7 +4,7 @@
 //! pointer. A right click switches between the round layout and the list.
 use super::config_file::{Folder, Shared};
 use super::settings::{self, Layout};
-use super::{ANVILS, CLIENT_FILE, ID, State, field, inventory_slots, transmute};
+use super::{ANVILS, CLIENT_FILE, ID, State, field, first, transmute, worn};
 use mod_api::{
     ClientHost, EquipmentSlot, Flow, GuiVertex, Host, InputKeyEvent, ItemResource,
     ItemStack, KeyAction, KeyRegistration, PayloadCodec, PayloadId, Registrar,
@@ -235,7 +235,7 @@ impl Wheel {
     }
 
     /// `getOptions`: the different sticks the player carries as the wheel shows them, in
-    /// inventory order (main slots, armour, off hand), the last pick first.
+    /// inventory order (main slots, armour, off hand, extra slots), the last pick first.
     fn options(&self, state: &State, host: &dyn ClientHost) -> Vec<ItemStack> {
         let equipment = [
             EquipmentSlot::Feet,
@@ -249,6 +249,7 @@ impl Wheel {
         for shown in carried
             .chain(equipment.map(|slot| host.local_equipment(slot)))
             .flatten()
+            .chain(worn::own(host))
             .filter_map(|stack| representative(state, host, stack))
         {
             if options.iter().all(|o| !o.is_stackable_with(&shown)) {
@@ -347,21 +348,15 @@ fn save_layout(host: &dyn ClientHost, layout: Layout) {
     folder.write(CLIENT_FILE, settings::with_layout(&text, layout).as_bytes());
 }
 
-/// `SBOpen.handle`: the first stick in the player's inventory that shows as `pick` opens.
+/// `SBOpen.handle`: the first stick the player carries or wears that shows as `pick` opens.
 fn open_picked(state: &State, host: &mut dyn ServerHost, player: u128, pick: &Pick) {
-    for slot in inventory_slots() {
-        let place = mod_api::ItemPlace::PlayerSlot { player, slot };
-        let Some(stack) = place.stack(host) else {
-            continue;
-        };
-        let Some(shown) = representative(state, host, stack.clone()) else {
-            continue;
-        };
-        let shown = Pick::of(host, &shown);
-        if shown.item == pick.item && shown.components == pick.components {
-            state.ask(player, place, stack.item());
-            return;
-        }
+    let found = first(host, player, |host, place, stack| {
+        let item = stack.item();
+        let shown = Pick::of(host, &representative(state, host, stack)?);
+        (shown.item == pick.item && shown.components == pick.components).then_some((place, item))
+    });
+    if let Some((place, item)) = found {
+        state.ask(player, place, item);
     }
 }
 

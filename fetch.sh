@@ -11,7 +11,7 @@ while read -r sum path addresses; do
   mkdir -p "$to/$(dirname "$path")"
   : > "$to/$path"
   for address in $addresses; do
-    curl -fsSL --retry 5 --retry-all-errors -o "$to/$path.piece" "$address"
+    curl -fsSL --connect-timeout 10 --speed-limit 100000 --speed-time 15 --retry 5 --retry-all-errors -o "$to/$path.piece" "$address"
     cat "$to/$path.piece" >> "$to/$path"
     rm "$to/$path.piece"
   done

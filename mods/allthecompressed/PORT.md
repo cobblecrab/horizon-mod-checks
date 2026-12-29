@@ -24,6 +24,9 @@ Every file of the original, at the commit in `MOD.md`.
 | Models, pictures, 7 languages | `assets` | B20 |
 | Picture maker for resource packs | `StackingSource`, `AllTheCompressedClient` | B19, B21 |
 | Loader start-up and helpers | `AllTheCompressed`, `ResourceUtil`, `TranslationKey`, `package-info` | not needed |
+| Its own kind of picture | `onRegisterSpriteSources` | B21 |
+| Recipes and their unlocking, also for mods that aren't there | `data/allthecompressed/recipe/compress/*`, `data/allthecompressed/recipe/decompress/*`, `data/allthecompressed/advancement/recipes/*` | B12, ours writes them itself. B22 for mods that aren't in the pack |
+| Powah's energizing recipes | `data/allthecompressed/recipe/energizing/*` | B22 |
 
 ## Behaviour
 
@@ -56,7 +59,7 @@ rows without `played:` are delivered as never seen in the game.
 | B18 | Every fireproof mob comes to magma, also those of other mods | vanilla: `fireImmune` | mixin `who` | rule:only_fireproof_mobs_spawn_on_magma played:0342a42 `tools/compressed-blocks/fireproof.py`: a made-up fireproof mob comes and a made-up normal one doesn't | done |
 | B19 | A picture maker that lays one texture over another, for resource packs. The original's own pictures don't use it | observed: original source | `stacking.rs`, mixin `said` | rule:stacks_pictures_as_the_original_does played:0342a42 the real game with 0.4, December 27: a resource pack with a trapdoor over a diamond block and glass over gold showed both; one with a missing picture gave the original's warning in the log | done |
 | B21 | A resource pack's entry for it that is written wrong, such as one without `base`: only that entry is left out. In Java the pack's whole list of pictures is. Allowed by the pack owner (map, D106) | observed: original source (a `MapCodec` inside the atlas file); Horizon puts all packs' lists together first and hands each entry over by itself (`horizon-client-render/src/packs.rs`), and a mod can't change that part (E_MIXIN_NOT_REPLACEABLE) | `register_sprite_sources` | | adapted |
-| B20 | Looks and translations | data: files identical to the original's, but for the magma's glow | `assets` | played:0342a42 steps 2, 4, 5 and 8 of TESTING.md, in 5.0.1-horizon.1 | done |
+| B20 | Looks and translations | data: files identical to the original's, but for the magma's glow and 26.4.1's new word for sides as bright as the top (45 models of xychorium storage) | `assets` | played:0342a42 steps 2, 4, 5 and 8 of TESTING.md, in 5.0.1-horizon.1 | done |
 
 ## Known in Horizon itself
 

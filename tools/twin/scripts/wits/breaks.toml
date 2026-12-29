@@ -74,6 +74,8 @@ put = '''        if !structures.is_empty() {
 [[break]]
 name = "asks its own region about a dimension that another one has"
 threads = true
+try = ["land"]
+by = ["what a question about another dimension gives back"]
 side = "horizon"
 file = "src/mixins/answers.rs"
 find = '''|| dimension == game.dim {'''

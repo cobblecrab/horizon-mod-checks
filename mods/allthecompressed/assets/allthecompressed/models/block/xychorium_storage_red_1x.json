@@ -38,12 +38,12 @@
         "ambient_occlusion": false,
         "color": "ffff0000"
       },
-      "shade": false,
       "to": [
         16,
         16,
         16
-      ]
+      ],
+      "shade_direction_override": "up"
     },
     {
       "faces": {

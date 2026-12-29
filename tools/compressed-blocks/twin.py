@@ -6,7 +6,11 @@ Compressed obsidian isn't pushed here: Minecraft 26.4.1 itself made obsidian sta
 """
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from twin_cases import digging, placing, turning  # noqa: E402
 
 MOD = Path(__file__).resolve().parents[2] / "mods/allthecompressed"
 ID = "allthecompressed"
@@ -55,6 +59,9 @@ def case(name, do, watch, text, ticks=1, read=None, **more):
         lines += ["never = [", *(f"  {{ says = {json.dumps(what)}, why = {json.dumps(why)} }}," for what, why in more["never"].items()), "]"]
     if "before" in more:
         lines.append(f"before = {json.dumps(more['before'])}")
+    lines += [f"{key} = {json.dumps(more[key])}" for key in ("players", "mode", "plain", "saves_late") if key in more]
+    if "where" in more:
+        lines.append("where = { " + ", ".join(f"{who} = {json.dumps(place)}" for who, place in more["where"].items()) + " }")
     for step in more.get("step", []):
         lines += ["[[case.step]]", f"at = {step['at']}", f"do = {json.dumps(step['do'])}"]
     cases.append("\n".join(lines))
@@ -140,6 +147,7 @@ def alone(things, of):
 alone(spots(ONCE, 4), "")
 alone(spots(OTHERS, 4), ", other mods' blocks")
 
+LATE = "a furnace that cooks is no change for the game, so both forget what it cooked since the land was last saved"
 # In a furnace: how long each burns, and that everything else doesn't. A fire is read at another moment in each game when the
 # clock runs, so there only what stays is asked: how long it burns, and what it made.
 for oven in ["furnace", "blast_furnace", "smoker"]:
@@ -152,13 +160,13 @@ for oven in ["furnace", "blast_furnace", "smoker"]:
          [shows(x, 0, z, f"minecraft:{oven}[lit=true]") for _, (x, z) in fuel]
          + [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel
             for what in ("lit_time_remaining", "lit_total_time", "cooking_time_spent", "Items")],
-         ["Test passed", "Test failed"], ticks=250, read=[2, 50, 101, 150, 201, 250],
-         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")})
+         ["Test passed", "Test failed"], ticks=215, read=[2, 50, 101, 150, 201, 215],
+         not_with={how: "'how long each burns' asks it there: a fire is read at another moment in each game" for how in ("parallel", "regions")}, saves_late=LATE)
     case(f"how long each burns in a {oven.replace('_', ' ')}", [c for f, (x, z) in fuel for c in (
              f"setblock {at(x, 0, z)} minecraft:{oven}", f"item replace block {at(x, 0, z)} container.0 with {meat}",
              f"item replace block {at(x, 0, z)} container.1 with {ID}:{f}")],
          [f"command data get block {at(x, 0, z)} {what}" for _, (x, z) in fuel for what in ("lit_total_time", "Items")],
-         ["minecraft:iron_ingot" if oven == "blast_furnace" else "minecraft:cooked_beef"], ticks=230, read=[3, 230])
+         ["minecraft:iron_ingot" if oven == "blast_furnace" else "minecraft:cooked_beef"], ticks=230, read=[3, 230], saves_late=LATE)
 
 # Nine become one, and one becomes nine, in a crafter.
 for tier in (1, 2, 9):
@@ -225,6 +233,24 @@ def beside(things, of):
 
 beside(spots(ONCE, 4), "")
 beside(spots(OTHERS, 4), ", other mods' blocks")
+
+# In survival, one block after another: how fast it goes, what drops and what it does to the tool.
+for how, tool, dug in [
+        ("with a wooden pickaxe", "minecraft:wooden_pickaxe", {"cobblestone_1x": 30, "cobblestone_9x": 30, "stone_1x": 23, "netherrack_1x": 6, "oak_log_1x": 60}),
+        ("with a wooden axe", "minecraft:wooden_axe", {"oak_log_1x": 30, "cobblestone_1x": 200}),
+        ("with an empty hand", "", {"cobblestone_1x": 200, "oak_log_1x": 60, "sand_1x": 15, "soul_sand_1x": 15, "glass_1x": 9, "antimatter_block": 0})]:
+    case(f"a player digs {how}", text=["the cracks take about"], **digging(tool, [(f"{ID}:{b}", ticks) for b, ticks in dug.items()]))
+
+# Logs and other blocks that lie on their side: put down by hand, and turned with a structure.
+KINDS = MOD / "data/allthecompressed/horizon/block"
+LYING = [name for name in ONCE if json.loads((KINDS / f"{name}.json").read_text()).get("template") == "minecraft:basalt"]
+assert len(LYING) == 13, LYING
+SIDE = {"up": "y", "down": "y", "north": "z", "south": "z", "west": "x", "east": "x"}
+for part in range(0, len(LYING), 8):
+    case(f"put down by a player on three sides, part {part // 8 + 1}", text=["Test passed"],
+         **placing([f"{ID}:{name}" for name in LYING[part:part + 8]], lambda block, side: f"{block}[axis={SIDE[side]}]"))
+case("turned and mirrored with a structure", text=["Test passed"],
+     **turning(ID, [(f"{ID}:{name}", axis) for name in LYING for axis in "xyz"], lambda block, axis: f"{block}[axis={axis}]"))
 
 print(f'''# Written by tools/compressed-blocks/twin.py. Don't edit.
 mod = "{ID}"

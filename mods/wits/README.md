@@ -19,5 +19,9 @@ The codes match the rows in `PORT.md`.
 - (B13) With several structures in one place, they can be listed in another order. The original has no fixed order.
 - (B14) On a server with `[regions]` on, `execute at <player> as <another player> run witsop ...` finds nobody when the two are in
   different regions. The game's own commands have the same limit there.
+- (B16) With `[regions]` on, `/wits` sent in the very moment you are teleported far away can answer about the place you left.
+  Horizon moves you a tick later, and its own commands do the same.
+- (B17) High above a new village, for a player who came straight from close by or was just out of its reach before, it's chance in
+  the original whether the village is named. Here it always is.
 
 `PORT.md` lists every behaviour and how it was checked. `MOD.md` says which versions it was made from.

@@ -55,3 +55,19 @@ side = "horizon"
 file = "data/allthecompressed/horizon/block/glass_1x.json"
 find = '''"redstone_conductor": false'''
 put = '''"redstone_conductor": true'''
+
+[[break]]
+name = "one block is twice as hard to dig"
+by = ["a player digs with a wooden pickaxe"]
+side = "horizon"
+file = "data/allthecompressed/horizon/block/stone_1x.json"
+find = '''"hardness": 1.5'''
+put = '''"hardness": 3'''
+
+[[break]]
+name = "one block breaks without a pickaxe as fast as with one"
+by = ["a player digs with an empty hand"]
+side = "horizon"
+file = "data/allthecompressed/horizon/block/cobblestone_1x.json"
+find = '''"requires_tool": true'''
+put = '''"requires_tool": false'''

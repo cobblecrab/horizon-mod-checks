@@ -12,11 +12,6 @@ why = "Written once while the mod loads, before any region exists, and only read
 
 [[shared]]
 file = "src/lib.rs"
-name = "LEFT"
-why = "One entry for each player. A player is in one region at a time, and the entry is written before that region hands the player over"
-
-[[shared]]
-file = "src/lib.rs"
 name = "open"
 why = "One entry for each player, and only the region that holds the player touches it"
 
@@ -29,11 +24,6 @@ why = "One entry for each player, written and taken by the region that holds the
 file = "src/lib.rs"
 name = "died"
 why = "One entry for each player, written and taken by the region that holds the player"
-
-[[shared]]
-file = "src/lib.rs"
-name = "kept"
-why = "One entry for each player. A region works on a copy, and only on players that tick in it"
 
 [[shared]]
 file = "src/settings.rs"
@@ -74,13 +64,3 @@ why = "Set once while the mod loads, before any region exists. It only points at
 file = "src/lib.rs"
 name = "STOPS"
 why = "Changed only when a server starts and when it stops, and no region ticks at either moment. One word, so it can't be read half"
-
-[[shared]]
-file = "src/lib.rs"
-name = "stuck"
-why = "One entry for each player, written and asked only for a player in the region that asks. A player is in one region at a time"
-
-[[shared]]
-file = "src/lib.rs"
-name = "closing"
-why = "One entry for each player. Every region looks at a copy of the list, but takes an entry out only for a player who ticks in it"

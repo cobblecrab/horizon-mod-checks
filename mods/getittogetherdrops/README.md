@@ -41,5 +41,6 @@ The codes match the rows in `PORT.md`.
 - With Horizon's region ticking on, items in two different regions don't see each other. Regions are several chunks
   apart, so this only matters with a very large radius. An item sent into another region searches there a few ticks
   after it arrives (B14).
+- `checkY = "true"` or `"false"`, in quotes, counts as if the quotes weren't there. The original stops the game (B15).
 
 `PORT.md` lists every behaviour and how it was checked. `MOD.md` says which versions it was made from.

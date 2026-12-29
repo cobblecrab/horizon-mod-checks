@@ -65,3 +65,12 @@ side = "horizon"
 file = "data/geore/horizon/block/large_iron_bud.json"
 find = '''"template": "minecraft:large_amethyst_bud"'''
 put = '''"template": "minecraft:medium_amethyst_bud"'''
+
+[[break]]
+name = "a pickaxe digs one cluster no faster than a hand"
+by = ["a player digs with a wooden pickaxe"]
+side = "horizon"
+file = "data/minecraft/tags/block/mineable/pickaxe.json"
+find = '''    "geore:iron_cluster",
+'''
+put = ''''''

@@ -2,8 +2,15 @@
 import os
 import shutil
 import subprocess
+import threading
+import tomllib
 import zipfile
 from pathlib import Path
+
+import shared
+
+
+BUILDING = threading.Lock()  # the launcher builds one at a time anyway
 
 
 class BuildError(RuntimeError):
@@ -54,9 +61,16 @@ def java(item, setup, folder):
 
 
 def port(item, setup, folder):
-    """Builds the changed port into a server of its own with Horizon's launcher."""
+    """Builds the changed port into a server of its own with Horizon's launcher. A mistake with several threads gets the
+    pauses too, as in the check: they bring two regions to the same spot, and nobody has to wait for that to happen."""
     own = setup['horizon']
-    return {**setup, 'horizon': {**own, 'with_mods': export(own, folder, item)}}
+
+    def with_pauses(source):
+        change(source, item)
+        _, not_done = shared.put_in(source)
+        if not_done:
+            raise BuildError(f'{item["name"]}: no pause can be put at {", ".join(not_done)}')
+    return {**setup, 'horizon': {**own, 'with_mods': export(own, folder, with_pauses if item.get('threads') else item)}}
 
 
 def export(own, folder, item=None):
@@ -64,13 +78,20 @@ def export(own, folder, item=None):
     mods, out = folder / 'mods', folder / 'server'
     source = mods / Path(own['source']).name
     shutil.copytree(own['source'], source, ignore=shutil.ignore_patterns('target', '.horizon'))
+    for other in map(Path, own.get('beside', [])):  # what this mod can't do without, and our test machines
+        name = tomllib.loads((other / 'horizon-mod.toml').read_text())['id']
+        shutil.copytree(other, mods / name, ignore=shutil.ignore_patterns('target', '.horizon'))
     if callable(item):
         item(source)
     elif item:
         change(source, item)
-    command([Path(__file__).resolve().parents[1] / 'launcher-build/launcher.sh', own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
-             '--trust-native-code'], env={**os.environ, **own.get('launcher_env', {})})
-    # The launcher also keeps the server of every version it ever made, 1.5 GB each.
-    if home := own.get('launcher_env', {}).get('HORIZON_LAUNCHER_HOME'):
-        shutil.rmtree(Path(home) / 'native/server-builds', ignore_errors=True)
+    home = own.get('launcher_env', {}).get('HORIZON_LAUNCHER_HOME')
+    with BUILDING:
+        for old in Path(home).glob('native/prebuilt-build/*/stage-*') if home else ():  # see ../launcher-build/build.sh
+            shutil.rmtree(old, ignore_errors=True)
+        command([Path(__file__).resolve().parents[1] / 'launcher-build/launcher.sh', own['launcher'], 'native-build', mods, '--server-output', out, '--version', own['version'],
+                 '--trust-native-code'], env={**os.environ, **own.get('launcher_env', {})})
+        # The launcher also keeps the server of every version it ever made, 1.5 GB each.
+        if home:
+            shutil.rmtree(Path(home) / 'native/server-builds', ignore_errors=True)
     return str(Path(out) / 'horizon-engine')

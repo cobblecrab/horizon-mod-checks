@@ -7,14 +7,14 @@
 //! 1.21.0 version; `MOD.md` says what changed.
 use mod_api::{
     AnvilCraftPostEvent, ClientHost, ClientTickPreEvent, Component, Compound, Config, ConfigFile,
-    ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, ContainerClickEvent, ContainerOpenedEvent, DataPackFilesEvent, EntityTravelToDimensionEvent, Flow, GameRuleValue, Hand, Hooks, Host, HostSide,
+    ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, DataPackFilesEvent, Flow, GameRuleValue, Hand, Hooks, Host, HostSide,
     HostTransaction, InputKeyEvent, InteractionResult, ItemKey, ItemNameEvent, ItemPart, ItemPlace, ItemResource,
-    ItemStack, ItemTooltipEvent, ItemTossEvent, LevelRef, LevelTickPostEvent, MenuReplace, PlayerLeavingEvent, PlayerLoggedInEvent, RandomSource,
+    ItemStack, ItemTooltipEvent, ItemTossEvent, LevelRef, LevelTickPostEvent, PlayerLoggedInEvent, RandomSource,
     RegisterConfigsEvent, Registrar, RegistrationContext, RenderFramePreEvent, ScreenMouseButtonPressedPreEvent,
     ScreenMouseButtonReleasedPreEvent, ScreenRenderPostEvent, ServerHost, ServerStartingEvent, ServerStoppingEvent, StationClosingEvent, Tag,
     Text, UseItemEvent,
 };
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
@@ -23,24 +23,41 @@ use config_file::Shared;
 pub mod config_file;
 mod settings;
 mod wheel;
+mod worn;
 
-/// The players a region sent to another dimension, for the mixin `leaving`.
-static LEFT: Mutex<BTreeSet<u128>> = Mutex::new(BTreeSet::new());
-
-/// `player` left for another dimension from a region, where Horizon closes their menu first.
-/// Without regions it doesn't, see `close_travelled`.
-pub fn left(player: u128) {
-    LEFT.lock().unwrap().insert(player);
-}
-
-/// What the mod knows, for the mixin `dropping`.
+/// What the mod knows, for the mixins.
 static STATE: OnceLock<Arc<State>> = OnceLock::new();
 
 /// Whether a stick of `player` closes because they leave (`gone`) or because the server stops. Then what is in it falls to
 /// the ground.
 pub fn drops(player: u128, gone: bool) -> bool {
-    let closes = (gone || STOPS.load(Ordering::Relaxed)) && settings::store_items().is_some();
+    let closes = gone || STOPS.load(Ordering::Relaxed);
     closes && STATE.get().is_some_and(|state| state.open.lock().unwrap().remove(&player).is_some())
+}
+
+/// `player` is about to go to another dimension, for the mixins `leaving_...`: their stick closes now, and nothing is stored
+/// in it (`Player.remove`, whose player `isRemoved`). Says whether they have one open.
+pub fn leaves(player: u128) -> bool {
+    let Some(state) = STATE.get() else {
+        return false;
+    };
+    state.open.lock().unwrap().get_mut(&player).map(|open| open.leaves = true).is_some()
+}
+
+/// Whether `player` has a stick open.
+pub fn has_open(player: u128) -> bool {
+    STATE.get().is_some_and(|state| state.open.lock().unwrap().contains_key(&player))
+}
+
+/// Whether `player` wears what keeps their menu `window` open, for the mixin `staying`.
+pub fn stays(player: u128, window: i32) -> bool {
+    let Some(state) = STATE.get() else {
+        return false;
+    };
+    let open = state.open.lock().unwrap().get(&player).copied();
+    open.filter(|open| open.window == window)
+        .and_then(|open| state.path(open.item))
+        .is_some_and(|path| worn::has(player, &state.keep(path)))
 }
 
 const ID: &str = "crafting_on_a_stick";
@@ -183,14 +200,76 @@ fn transmute(host: &dyn Host, stack: &ItemStack, item: ItemKey) -> Option<ItemSt
     ItemStack::from_nbt(host, &nbt)
 }
 
-/// Replaces the one item in `place` with `stack`. Says whether it did.
-fn put(host: &mut dyn ServerHost, place: &ItemPlace, stack: &ItemStack) -> bool {
-    let resource = ItemResource::of(stack);
-    host.transaction(|host, tx| match place.exchange(host, tx, &resource, 1) {
-        1 => Ok(()),
-        _ => Err(()),
-    })
-    .is_ok()
+/// Where a stick is (`Ref`): with what a player carries, or in one of their extra slots.
+#[derive(Clone)]
+enum Place {
+    Carried { player: u128, slot: i32 },
+    Worn { player: u128, id: String, index: usize },
+}
+
+impl Place {
+    fn stack(&self, host: &mut dyn ServerHost) -> Option<ItemStack> {
+        match self {
+            Self::Carried { player, slot } => ItemPlace::PlayerSlot { player: *player, slot: *slot }.stack(host),
+            Self::Worn { player, id, index } => worn::all(*player)
+                .into_iter()
+                .find(|(at, number, _)| at == id && number == index)
+                .map(|(_, _, stack)| stack),
+        }
+    }
+
+    /// Replaces the one item here with `stack`. Says whether it did.
+    fn put(&self, host: &mut dyn ServerHost, stack: &ItemStack) -> bool {
+        match self {
+            Self::Carried { player, slot } => {
+                let place = ItemPlace::PlayerSlot { player: *player, slot: *slot };
+                let resource = ItemResource::of(stack);
+                host.transaction(|host, tx| match place.exchange(host, tx, &resource, 1) {
+                    1 => Ok(()),
+                    _ => Err(()),
+                })
+                .is_ok()
+            }
+            Self::Worn { player, id, index } => worn::put(host, *player, id, *index, Some(stack.clone())),
+        }
+    }
+
+    /// Takes the one item `stack` away.
+    fn clear(&self, host: &mut dyn ServerHost, stack: &ItemStack) {
+        match self {
+            Self::Carried { player, slot } => {
+                let place = ItemPlace::PlayerSlot { player: *player, slot: *slot };
+                let gone = ItemResource::of(stack);
+                let _ = host.transaction(|host, tx| match place.extract(host, tx, &gone, 1) {
+                    1 => Ok(()),
+                    _ => Err(()),
+                });
+            }
+            Self::Worn { player, id, index } => {
+                worn::put(host, *player, id, *index, None);
+            }
+        }
+    }
+}
+
+/// The first thing that `player` has and `fits` says something about, in the order the original looks (`getFullInventory`):
+/// what they carry, then what they wear.
+fn first<T>(
+    host: &mut dyn ServerHost,
+    player: u128,
+    mut fits: impl FnMut(&dyn ServerHost, Place, ItemStack) -> Option<T>,
+) -> Option<T> {
+    for slot in inventory_slots() {
+        let place = Place::Carried { player, slot };
+        if let Some(stack) = place.stack(host)
+            && let Some(found) = fits(host, place, stack)
+        {
+            return Some(found);
+        }
+    }
+    worn::all(player)
+        .into_iter()
+        .find_map(|(id, index, stack)| fits(host, Place::Worn { player, id, index }, stack))
 }
 
 /// `Item.canFitInsideContainerItems`: anything but a shulker box.
@@ -213,15 +292,18 @@ fn ticks_here(host: &dyn ServerHost, player: u128, level: LevelRef) -> bool {
     })
 }
 
+fn is_dead(host: &dyn ServerHost, player: u128) -> bool {
+    host.player(player).is_some_and(|player| player.entity().is_alive(host) == Some(false))
+}
+
 /// What a player has open from this mod.
 #[derive(Clone, Copy)]
 struct Open {
     window: i32,
     /// The item it was opened with.
     item: ItemKey,
-    /// Where the player opened it, and whether they have left that dimension with it open.
-    level: LevelRef,
-    travelled: bool,
+    /// Whether it closes because the player goes to another dimension.
+    leaves: bool,
 }
 
 /// What the mod and its item parts share.
@@ -232,15 +314,9 @@ struct State {
     /// The station each player has open, by UUID.
     open: Mutex<HashMap<u128, Open>>,
     /// The stick each player asked to open in this tick, by UUID: its place and item.
-    asked: Mutex<HashMap<u128, (ItemPlace, ItemKey)>>,
+    asked: Mutex<HashMap<u128, (Place, ItemKey)>>,
     /// The players whose menu closed this tick because they died (`dies_with`).
     died: Mutex<HashSet<u128>>,
-    /// Where each player's grid went that closed this tick, and in which dimension.
-    kept: Mutex<HashMap<u128, (ItemPlace, LevelRef)>>,
-    /// Whose crafting table couldn't close, because `storeItems` is in quotes (`fails_to_close`).
-    stuck: Mutex<HashSet<u128>>,
-    /// Whose crafting table has to close after a command that failed because of it.
-    closing: Mutex<HashSet<u128>>,
 }
 
 #[derive(Default)]
@@ -276,7 +352,7 @@ impl State {
     /// `player` uses the stick `item` in `place`. It opens at the end of the same tick
     /// (`open_asked`): in a player's own turn Horizon 0342a42 opens a menu with the items of
     /// somebody else in its lower half. Its newer code doesn't (0d5d3d8d).
-    fn ask(&self, player: u128, place: ItemPlace, item: ItemKey) {
+    fn ask(&self, player: u128, place: Place, item: ItemKey) {
         // The first one counts, as using a second stick does nothing while a menu is open.
         self.asked
             .lock()
@@ -301,68 +377,6 @@ impl State {
         }
     }
 
-    /// A player who changes dimension takes no menu along: what is in it goes back to their
-    /// inventory, not into the stick (`Player.remove`, whose player `isRemoved`). Horizon 0342a42
-    /// forgets a station's items there, and a mod can't close one: a menu of the mod's own takes
-    /// its place and closes at once.
-    fn close_travelled(&self, host: &mut dyn ServerHost, level: LevelRef) {
-        let elsewhere: Vec<u128> = self
-            .open
-            .lock()
-            .unwrap()
-            .iter()
-            .filter(|(_, open)| open.level != level)
-            .map(|(player, _)| *player)
-            .collect();
-        for player in elsewhere {
-            if !ticks_here(host, player, level) {
-                continue;
-            }
-            if let Some(open) = self.open.lock().unwrap().get_mut(&player) {
-                open.travelled = true;
-            }
-            self.close(host, player);
-        }
-        let closing: Vec<u128> = self.closing.lock().unwrap().iter().copied().collect();
-        for player in closing {
-            if ticks_here(host, player, level) {
-                self.closing.lock().unwrap().remove(&player);
-                if !self.is_stuck(player) {
-                    self.close(host, player);
-                }
-            }
-        }
-    }
-
-    fn close(&self, host: &mut dyn ServerHost, player: u128) {
-        let _ = host.open_menu(player, 1, Text::literal(""), Vec::new(), MenuReplace::CloseFirst);
-        host.close_menu(player);
-        // Gone already when the menu closed.
-        self.open.lock().unwrap().remove(&player);
-    }
-
-    /// With regions, the menu of a player who changes dimension has closed before Horizon says
-    /// where they go, and the grid went into the stick. It comes out again where they arrive, for
-    /// `close_travelled`.
-    fn take_out_travelled(&self, host: &mut dyn ServerHost, level: LevelRef) {
-        let kept = self.kept.lock().unwrap().clone();
-        for (player, (place, before)) in kept {
-            if !ticks_here(host, player, level) {
-                continue;
-            }
-            self.kept.lock().unwrap().remove(&player);
-            if !LEFT.lock().unwrap().remove(&player) || level == before {
-                continue;
-            }
-            if let Some(stack) = place.stack(host).filter(|stack| self.path(stack.item()).is_some()) {
-                self.open(host, player, place, &stack);
-                if let Some(open) = self.open.lock().unwrap().get_mut(&player) {
-                    open.level = before;
-                }
-            }
-        }
-    }
-
     /// The menus of those who died in `level` this tick have closed.
     fn forget_died(&self, host: &dyn ServerHost, level: LevelRef) {
         self.died
@@ -371,54 +385,17 @@ impl State {
             .retain(|player| !ticks_here(host, *player, level));
     }
 
-    /// `storeItems` in quotes: the original asks for it whenever its crafting table closes, and fails with a
-    /// ClassCastException. When the player closed it, only that fails. The game still holds the menu open: what is in it
-    /// is out of reach, no other menu opens, and clicks in the inventory do nothing. When the game itself closes it, that
-    /// stops the game, and so it does later when the player leaves or no longer has the stick.
-    fn fails_to_close(&self, host: &mut dyn ServerHost, player: u128, inputs: &mut [Option<ItemStack>]) {
-        eprintln!("{UNREADABLE}");
-        let dead = host.player(player).is_some_and(|player| player.entity().is_alive(host) == Some(false));
-        assert!(!dead && self.has_table(host, player), "{UNREADABLE}");
-        inputs.fill(None);
-        // What is on the pointer is thrown right after this. It stays in the menu too.
-        self.died.lock().unwrap().insert(player);
-        self.stuck.lock().unwrap().insert(player);
-    }
-
-    fn has_table(&self, host: &mut dyn ServerHost, player: u128) -> bool {
-        self.key(CRAFTING_TABLE).is_some_and(|key| self.find(host, player, key, |_| true).is_some())
-    }
-
-    fn is_stuck(&self, player: u128) -> bool {
-        self.stuck.lock().unwrap().contains(&player)
-    }
-
-    /// Whether the menu the game holds for this player is a crafting table it won't be able to close.
-    fn cannot_close(&self, player: u128) -> bool {
-        let open = self.open.lock().unwrap().get(&player).map(|open| open.item);
-        let table = || open.and_then(|item| self.path(item)) == Some(CRAFTING_TABLE);
-        self.is_stuck(player) || settings::store_items().is_none() && table()
-    }
-
-    /// The game closes a menu whose stick is gone. For those it can't close, that stops the game.
-    fn check_stuck(&self, host: &mut dyn ServerHost, level: LevelRef) {
-        let stuck: Vec<u128> = self.stuck.lock().unwrap().iter().copied().collect();
-        for player in stuck {
-            assert!(!ticks_here(host, player, level) || self.has_table(host, player), "{UNREADABLE}");
-        }
-    }
-
     /// Opens the station of the item `stack` for `player`, the one in `place`: its stored grid
     /// goes into the menu and leaves the item. Nothing happens while one is open, which only a
     /// late packet from the wheel can ask for (`openContainer`).
-    fn open(&self, host: &mut dyn ServerHost, player: u128, place: ItemPlace, stack: &ItemStack) {
+    fn open(&self, host: &mut dyn ServerHost, player: u128, place: Place, stack: &ItemStack) {
         let Some(path) = self.path(stack.item()) else {
             return;
         };
         let Some(station) = STATIONS.iter().find(|station| station.path == path) else {
             return;
         };
-        if self.open.lock().unwrap().contains_key(&player) || self.is_stuck(player) {
+        if self.open.lock().unwrap().contains_key(&player) {
             return;
         }
         let Some(menu_key) = host
@@ -429,9 +406,6 @@ impl State {
             return;
         };
         let Some(handle) = host.player(player) else {
-            return;
-        };
-        let Some(level) = handle.level(host) else {
             return;
         };
         // What the crafting table kept from its last use.
@@ -459,7 +433,7 @@ impl State {
         if stack.get(&Container).is_some()
             && !emptied
                 .as_ref()
-                .is_some_and(|emptied| put(host, &place, emptied))
+                .is_some_and(|emptied| place.put(host, emptied))
         {
             return;
         }
@@ -470,7 +444,7 @@ impl State {
         if !beyond.is_empty() {
             let before = handle.inventory_slots(host).unwrap_or_default();
             for (slot, item) in menu_inventory().zip(beyond) {
-                if matches!(place, ItemPlace::PlayerSlot { slot: own, .. } if own == slot as i32) {
+                if matches!(place, Place::Carried { slot: own, .. } if own == slot as i32) {
                     continue;
                 }
                 if handle.set_inventory_slot(host, slot, item).is_ok() {
@@ -484,7 +458,7 @@ impl State {
                 let _ = handle.set_inventory_slot(host, slot, was);
             }
             if emptied.is_some() {
-                put(host, &place, stack);
+                place.put(host, stack);
             }
             return;
         };
@@ -493,8 +467,7 @@ impl State {
             Open {
                 window,
                 item: stack.item(),
-                level,
-                travelled: false,
+                leaves: false,
             },
         );
     }
@@ -504,10 +477,7 @@ impl State {
     /// it goes back to that inventory, which nobody gets any more: it is lost. With keepInventory
     /// they still carry the stick, so the menu stays open until they come back.
     fn dies_with(&self, host: &mut dyn ServerHost, player: u128, item: ItemKey) -> bool {
-        let dead = host
-            .player(player)
-            .is_some_and(|player| player.entity().is_alive(host) == Some(false));
-        if !dead || host.game_rule("minecraft:keep_inventory") != Ok(GameRuleValue::Bool(false)) {
+        if !is_dead(host, player) || host.game_rule("minecraft:keep_inventory") != Ok(GameRuleValue::Bool(false)) {
             return false;
         }
         let keep = self.path(item).map(|path| self.keep(path)).unwrap_or_default();
@@ -516,17 +486,15 @@ impl State {
             .any(|key| self.find(host, player, key, |_| true).is_some())
     }
 
-    /// The first stack of `item` in the player's inventory that `accept` takes, and its place.
+    /// The first stack of `item` that the player carries or wears and `accept` takes, and its place.
     fn find(
         &self,
         host: &mut dyn ServerHost,
         player: u128,
         item: ItemKey,
         accept: impl Fn(&ItemStack) -> bool,
-    ) -> Option<(ItemPlace, ItemStack)> {
-        inventory_slots().find_map(|slot| {
-            let place = ItemPlace::PlayerSlot { player, slot };
-            let stack = place.stack(host)?;
+    ) -> Option<(Place, ItemStack)> {
+        first(host, player, |_, place, stack| {
             (stack.item() == item && accept(&stack)).then_some((place, stack))
         })
     }
@@ -559,19 +527,13 @@ impl ItemPart for Stick {
             Hand::Main => host.player(event.player)?.selected_slot(host)? as i32,
             Hand::Off => -106,
         };
-        let place = ItemPlace::PlayerSlot {
-            player: event.player,
-            slot,
-        };
+        let place = Place::Carried { player: event.player, slot };
         self.0.ask(event.player, place, event.stack.item());
         // The client answered `Consume`, so the hand doesn't swing.
         Some(InteractionResult::Success)
     }
 }
 
-/// Why the game stops, for the crash report.
-const UNREADABLE: &str = "[crafting_on_a_stick] storeItems in crafting_on_a_stick-common.toml is written in quotes, which \
-    the mod can't read. Take the quotes away.";
 /// Whether the server is stopping by itself: then nobody's menu gets closed.
 static STOPS: AtomicBool = AtomicBool::new(false);
 
@@ -619,9 +581,6 @@ impl Hooks for Mod {
     fn level_tick_post(&self, host: HostSide<'_>, event: &mut LevelTickPostEvent) {
         if let HostSide::Server(host) = host {
             self.state.forget_died(host, event.level);
-            self.state.take_out_travelled(host, event.level);
-            self.state.close_travelled(host, event.level);
-            self.state.check_stuck(host, event.level);
             self.state.open_asked(host, event.level);
         }
     }
@@ -677,17 +636,9 @@ impl Hooks for Mod {
         self.state.open.lock().unwrap().remove(&event.player);
         self.state.asked.lock().unwrap().remove(&event.player);
         self.state.died.lock().unwrap().remove(&event.player);
-        self.state.stuck.lock().unwrap().remove(&event.player);
-        self.state.kept.lock().unwrap().remove(&event.player);
-        LEFT.lock().unwrap().remove(&event.player);
     }
 
-    /// The game closes a player's menu when they leave.
-    fn player_leaving(&self, _: &mut dyn ServerHost, event: &mut PlayerLeavingEvent<'_>) {
-        assert!(STOPS.load(Ordering::Relaxed) || !self.state.cannot_close(event.player), "{UNREADABLE}");
-    }
-
-    /// The sticks in the tag that Curios asks for its slot. Horizon lets a mod ship no file in Curios' name, so it is
+    /// The sticks in the tag that Curios asks what fits in their slot. Horizon lets a mod ship no file in Curios' name, so it is
     /// handed over here.
     fn data_pack_files(&self, _: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
         let sticks: Vec<String> = STATIONS.iter().map(|station| format!("\"{ID}:{}\"", station.path)).collect();
@@ -697,31 +648,10 @@ impl Hooks for Mod {
 
     fn server_starting(&self, _: &mut dyn ServerHost, _: &mut ServerStartingEvent) {
         STOPS.store(false, Ordering::Relaxed);
-        self.state.stuck.lock().unwrap().clear();
-        self.state.closing.lock().unwrap().clear();
     }
 
     fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
         STOPS.store(true, Ordering::Relaxed);
-    }
-
-    /// Opening a menu closes the one before it first.
-    fn container_opened(&self, _: &mut dyn ServerHost, event: &mut ContainerOpenedEvent<'_>) -> Flow {
-        if self.state.is_stuck(event.player) { Flow::Cancel } else { Flow::Continue }
-    }
-
-    fn container_click(&self, _: &mut dyn ServerHost, event: &mut ContainerClickEvent<'_>) -> Flow {
-        if self.state.is_stuck(event.player) { Flow::Cancel } else { Flow::Continue }
-    }
-
-    /// Going to another dimension closes the menu first. A portal does that in the middle of a tick, a command fails.
-    fn entity_travel_to_dimension(&self, host: &mut dyn ServerHost, event: &mut EntityTravelToDimensionEvent<'_>) -> Flow {
-        let Some(player) = event.entity.uuid(host).filter(|player| self.state.cannot_close(*player)) else {
-            return Flow::Continue;
-        };
-        assert_eq!(event.cause, "teleport", "{UNREADABLE}");
-        self.state.closing.lock().unwrap().insert(player);
-        Flow::Cancel
     }
 
     /// What a player held on the pointer when they died with a menu open is lost too (`dies_with`).
@@ -743,11 +673,6 @@ impl Hooks for Mod {
         if open.window != event.window {
             return;
         }
-        let stores = settings::store_items();
-        if stores.is_none() && self.state.path(open.item) == Some(CRAFTING_TABLE) {
-            self.state.fails_to_close(host, event.player, event.inputs);
-            return;
-        }
         if self.state.dies_with(host, event.player, open.item) {
             event.inputs.fill(None);
             // What is on the pointer is thrown right after this.
@@ -757,7 +682,11 @@ impl Hooks for Mod {
         if self.state.path(open.item) != Some(CRAFTING_TABLE) {
             return;
         }
-        if open.travelled || stores == Some(false) {
+        // Who died and still has the stick finds the grid on the ground (`isRemoved` when they come back).
+        if is_dead(host, event.player) {
+            return;
+        }
+        if open.leaves || !settings::store_items() {
             return;
         }
         let kept: Vec<Option<ItemStack>> = event
@@ -781,9 +710,7 @@ impl Hooks for Mod {
         let Some(filled) = with_stored(host, &stack, &by_menu_slot) else {
             return;
         };
-        if put(host, &place, &filled) {
-            LEFT.lock().unwrap().remove(&event.player);
-            self.state.kept.lock().unwrap().insert(event.player, (place, open.level));
+        if place.put(host, &filled) {
             for (slot, kept) in event.inputs.iter_mut().zip(&kept) {
                 if kept.is_some() {
                     *slot = None;
@@ -831,16 +758,9 @@ impl Hooks for Mod {
                 let worn = next.and_then(|next| transmute(host, &stack, next));
                 match &worn {
                     Some(worn) => {
-                        put(host, &place, worn);
+                        place.put(host, worn);
                     }
-                    None => {
-                        let gone = ItemResource::of(&stack);
-                        let _ =
-                            host.transaction(|host, tx| match place.extract(host, tx, &gone, 1) {
-                                1 => Ok(()),
-                                _ => Err(()),
-                            });
-                    }
+                    None => place.clear(host, &stack),
                 }
                 broke = next.is_none();
                 break;

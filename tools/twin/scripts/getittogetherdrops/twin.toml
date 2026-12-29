@@ -3245,11 +3245,114 @@ do = ['forceload add ~-16 ~2990 ~16 ~3010']
 at = 25
 do = ['!wait 3']
 
+# Players in survival pick up what lies on the ground, so what joined has to end in their pockets, and only once.
+
+[[case]]
+world = "defaults"
+name = "a player walks over drops that joined"
+players = ["Anna"]
+where = { Anna = ["~", "~", "~6"] }
+ticks = 60
+watch = ["entities item", "player Anna", "items all"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~1.8 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect_text = ["minecraft:dirt"]
+[[case.step]]
+at = 50
+do = ['!Anna walk 1 -6']
+
+[[case]]
+world = "defaults"
+name = "joined drops wait until the player may pick them up"
+players = ["Anna"]
+where = { Anna = ["~", "~", "~6"] }
+ticks = 90
+read = [45, 60, 90]
+watch = ["entities item", "player Anna", "items all"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:75s}',
+  'summon item ~1.8 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect_text = ["minecraft:dirt"]
+[[case.step]]
+at = 50
+do = ['!Anna walk 1 -6']
+
+[[case]]
+world = "defaults"
+name = "pockets with room for only a part of what joined"
+players = ["Anna"]
+where = { Anna = ["~", "~", "~6"] }
+ticks = 60
+watch = ["entities item", "player Anna", "items all"]
+do = [
+  'item replace entity @@Anna@@ container.0 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.1 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.2 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.3 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.4 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.5 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.6 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.7 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.8 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.9 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.10 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.11 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.12 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.13 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.14 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.15 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.16 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.17 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.18 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.19 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.20 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.21 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.22 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.23 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.24 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.25 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.26 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.27 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.28 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.29 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.30 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.31 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.32 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.33 with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.34 with minecraft:stone 64',
+  'item replace entity @@Anna@@ weapon.offhand with minecraft:stone 64',
+  'item replace entity @@Anna@@ container.35 with minecraft:dirt 60',
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:4},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~1.8 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect_text = ["minecraft:dirt"]
+[[case.step]]
+at = 50
+do = ['!Anna walk 1 -6']
+
+[[case]]
+world = "defaults"
+name = "a player who stands there picks up what falls apart and joins"
+players = ["Anna"]
+ticks = 60
+read = [5, 20, 60]
+watch = ["entities item", "player Anna", "items all"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:10s}',
+  'summon item ~2.2 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d],PickupDelay:10s}',
+  'summon item ~-2.2 ~ ~ {UUID:@@c@@,Item:{id:"minecraft:dirt",count:7},Motion:[0.0d,0.0d,0.0d],PickupDelay:10s}',
+]
+expect_text = ["minecraft:dirt"]
+
 # With regions on, these cross from one player's region to another's.
 
 [[case]]
 world = "travel"
 name = "moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }
@@ -3267,6 +3370,7 @@ do = ['tp @e[type=item,distance=..3] ~ ~ ~1001']
 [[case]]
 world = "travel"
 name = "never despawns, moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }
@@ -3284,6 +3388,7 @@ do = ['tp @e[type=item,distance=..3] ~ ~ ~1001']
 [[case]]
 world = "travel"
 name = "a sword with a name and enchantments, moved into another player's region"
+not_survival = "They only keep a region awake, and may not pick anything up"
 players = ["Anna", "Bert"]
 mode = "spectator"
 where = { Bert = ["~", "~", "~1000"] }
