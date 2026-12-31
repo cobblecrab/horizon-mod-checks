@@ -1,0 +1,1062 @@
+id = "lithostitched"
+name = "Lithostitched-H"
+version = "0.4"
+description = "Lets mods add landscapes, structures and ores to the world."
+authors = ["Apollo (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "lithostitched", version = "1.8.1", license = "MIT", url = "https://modrinth.com/mod/lithostitched" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# This mod changes the files a world is made from before the game reads them, and puts the result in their place. The rules
+# are in the crate; these modules gather the files, and are the game's side of the pieces that run while land is made.
+[[native.module]]
+id = "engine"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_engine"
+source = "src/game/engine.rs"
+
+[[native.module]]
+id = "ground"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_ground"
+source = "src/game/ground.rs"
+
+[[native.module]]
+id = "sampling"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_sampling"
+source = "src/game/sampling.rs"
+
+[[native.module]]
+id = "heights"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_heights"
+source = "src/game/heights.rs"
+
+[[native.module]]
+id = "structures"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_structures"
+source = "src/game/structures.rs"
+
+[[native.module]]
+id = "pieces"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_pieces"
+source = "src/game/pieces.rs"
+
+[[native.module]]
+id = "changed"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_changed"
+source = "src/game/changed.rs"
+
+[[native.module]]
+id = "kinds"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_kinds"
+source = "src/game/kinds.rs"
+
+[[native.module]]
+id = "mansion"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_mansion"
+source = "src/game/mansion.rs"
+
+[[native.module]]
+id = "monument"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_monument"
+source = "src/game/monument.rs"
+
+[[native.module]]
+id = "others"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_others"
+source = "src/game/others.rs"
+
+[[native.module]]
+id = "sky"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_sky"
+source = "src/game/sky.rs"
+
+[[native.module]]
+id = "hours"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_hours"
+source = "src/game/hours.rs"
+
+[[native.module]]
+id = "hours_creatures"
+file = "crates/horizon-client/src/game/mobs/creatures/mod.rs"
+name = "fnr_litho_creatures"
+source = "src/game/hours_creatures.rs"
+
+[[native.module]]
+id = "ships"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_ships"
+source = "src/game/ships.rs"
+
+[[native.module]]
+id = "shapes"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_shapes"
+source = "src/game/shapes.rs"
+
+[[native.module]]
+id = "tree"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_tree"
+source = "src/game/trees/tree.rs"
+
+[[native.module]]
+id = "tree_blocks"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_tree_blocks"
+source = "src/game/trees/blocks.rs"
+
+[[native.module]]
+id = "tree_decorator"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_tree_decorator"
+source = "src/game/trees/decorator.rs"
+
+[[native.module]]
+id = "tree_foliage"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_tree_foliage"
+source = "src/game/trees/foliage.rs"
+
+[[native.module]]
+id = "tree_trunk"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_tree_trunk"
+source = "src/game/trees/trunk.rs"
+
+[[native.module]]
+id = "types"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_types"
+source = "src/game/types.rs"
+
+[[native.module]]
+id = "waiting"
+file = "crates/horizon-client/src/game/world/world_gen_snapshot.rs"
+name = "fnr_litho_waiting"
+source = "src/game/waiting.rs"
+
+# Without this one Horizon can't build any mod with a change in that file, see the source.
+[[native.module]]
+id = "feature_words"
+file = "crates/horizon-client/src/game/modding/native_feature_types.rs"
+name = "mod_api"
+source = "src/game/feature_words.rs"
+
+[[native.mixin]]
+id = "mods_files"
+target = "horizon_client::game::resource_load::load_core"
+kind = "HEAD"
+helper = "src/mixins/mods_files.rs"
+bindings = [{ name = "resources", ty = "&::horizon_assets::resource_source::ResourceRoot", value = "resources" }]
+
+[[native.mixin]]
+id = "opening"
+target = "horizon_client::game::world_loading::make_streaming"
+kind = "HEAD"
+helper = "src/mixins/opening.rs"
+bindings = [
+  { name = "root", ty = "&::std::path::Path", value = "world_root" },
+  { name = "settings", ty = "::core::option::Option<&::horizon_core::nbt::Tag>", value = "gen_settings" },
+  { name = "level", ty = "::core::option::Option<&SaveDir>", value = "same_world" },
+]
+
+# These two and `world_data` come before other mods' changes to the same functions: they ask them again, and the others run then.
+[[native.mixin]]
+id = "world_files"
+target = "horizon_client::game::world_gen_snapshot::worldgen_overrides_with_selection"
+kind = "HEAD"
+cancellable = true
+priority = 200
+helper = "src/mixins/world_files.rs"
+bindings = [
+  { name = "root", ty = "&::std::path::Path", value = "world_root" },
+  { name = "resources", ty = "&::std::path::Path", value = "resources" },
+  { name = "biomes", ty = "&::horizon_client::biome::Biomes", value = "biomes" },
+  { name = "features", ty = "&[::std::string::String]", value = "enabled_features" },
+  { name = "saved", ty = "::core::option::Option<&::horizon_client::datapack::Selection>", value = "saved" },
+  { name = "additional", ty = "&[::std::sync::Arc<::horizon_client::datapack::DataPack>]", value = "additional" },
+]
+
+[[native.mixin]]
+id = "new_world_files"
+target = "horizon_client::game::world_loading::creation_worldgen_overrides"
+kind = "HEAD"
+cancellable = true
+priority = 200
+helper = "src/mixins/new_world_files.rs"
+bindings = [
+  { name = "folder", ty = "::core::option::Option<&::std::path::Path>", value = "pack_dir" },
+  { name = "resources", ty = "&::std::path::Path", value = "resources" },
+  { name = "chosen", ty = "&[::std::string::String]", value = "data_packs" },
+  { name = "biomes", ty = "&::horizon_client::biome::Biomes", value = "biomes" },
+  { name = "additional", ty = "&[::std::sync::Arc<::horizon_client::datapack::DataPack>]", value = "additional" },
+]
+
+# Before other mods' changes to the same function: this one asks it again with the changed files, and theirs run then.
+[[native.mixin]]
+id = "world_data"
+target = "horizon_client_lib::vanillagen::shared_data_with"
+kind = "HEAD"
+cancellable = true
+priority = 200
+helper = "src/mixins/world_data.rs"
+bindings = [
+  { name = "dir", ty = "&::std::path::Path", value = "dir" },
+  { name = "overrides", ty = "&::horizon_world::worldgen::overrides::WorldgenOverrides", value = "overrides" },
+  { name = "registry", ty = "&'static BlockRegistry", value = "registry" },
+]
+
+[[native.mixin]]
+id = "jigsaw_block"
+target = "horizon_client::game::jigsaw_blocks::Game::generate_jigsaw_block"
+kind = "HEAD"
+helper = "src/mixins/jigsaw_block.rs"
+bindings = [
+  { name = "game", ty = "&Game", value = "&*self" },
+  { name = "asked", ty = "&play::JigsawGenerate", value = "p" },
+]
+
+[[native.mixin]]
+id = "villager_clothes"
+target = "horizon_client::game::functions::overlay_files"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/villager_clothes.rs"
+bindings = [
+  { name = "stack", ty = "&PackStack", value = "stack" },
+  { name = "contributed", ty = "&Vec<(String, Vec<u8>)>", value = "&contributed" },
+]
+
+[[native.mixin]]
+id = "our_features"
+target = "horizon_client::game::native_feature_types::installed_feature_types"
+kind = "RETURN"
+helper = "src/mixins/our_features.rs"
+bindings = [{ name = "types", ty = "ModFeatureTypes", value = "$value" }]
+
+[[native.mixin]]
+id = "our_steps"
+target = "horizon_client::game::native_placement_modifier_types::installed_types"
+kind = "RETURN"
+helper = "src/mixins/our_steps.rs"
+bindings = [{ name = "types", ty = "ModPlacementModifierTypes", value = "$value" }]
+
+[[native.mixin]]
+id = "our_densities"
+target = "horizon_client::game::native_density_function::installed_density_function_types"
+kind = "RETURN"
+helper = "src/mixins/our_densities.rs"
+bindings = [{ name = "types", ty = "ModDensityFunctionTypes", value = "$value" }]
+
+[[native.mixin]]
+id = "our_biomes"
+target = "horizon_client::game::native_biome_source::installed_biome_mapper_types"
+kind = "RETURN"
+helper = "src/mixins/our_biomes.rs"
+bindings = [{ name = "types", ty = "ModBiomeMapperTypes", value = "$value" }]
+
+[[native.mixin]]
+id = "our_structures"
+target = "horizon_client::game::native_structure_types::installed_structure_types"
+kind = "RETURN"
+helper = "src/mixins/our_structures.rs"
+bindings = [{ name = "types", ty = "horizon_world::worldgen::structure::mod_types::ModStructureTypes", value = "$value" }]
+
+[[native.mixin]]
+id = "new_generator"
+target = "horizon_client::game::world_loading::keep_structure_references"
+kind = "HEAD"
+helper = "src/mixins/new_generator.rs"
+bindings = [
+  { name = "terrain", ty = "&VanillaTerrain", value = "inner" },
+  { name = "dimension", ty = "Dim", value = "dim" },
+  { name = "save", ty = "&Arc<SaveDir>", value = "save" },
+]
+
+[[native.mixin]]
+id = "known_biomes"
+target = "horizon_client::game::world_loading::biomes_for_packs"
+kind = "HEAD"
+cancellable = true
+priority = 200
+helper = "src/mixins/known_biomes.rs"
+bindings = [
+  { name = "resources", ty = "&std::path::Path", value = "resources" },
+  { name = "base", ty = "&Arc<horizon_client::biome::Biomes>", value = "base" },
+  { name = "enabled", ty = "&[&horizon_client::datapack::DataPack]", value = "enabled" },
+]
+
+[[native.mixin]]
+id = "new_chunks"
+target = "horizon_client::game::world_update::Game::finish_loaded_chunks"
+kind = "HEAD"
+helper = "src/mixins/new_chunks.rs"
+bindings = [{ name = "game", ty = "&mut Game", value = "self" }]
+
+[[native.mixin]]
+id = "new_elsewhere"
+target = "horizon_client::game::world_update::Game::finish_parked_loaded_chunks"
+kind = "HEAD"
+helper = "src/mixins/new_elsewhere.rs"
+bindings = [{ name = "game", ty = "&mut Game", value = "self" }, { name = "dimension", ty = "&str", value = "dimension" }]
+
+[[native.mixin]]
+id = "save_half_made"
+target = "horizon_client::game::native_chunk_save::Game::native_proto_snapshots"
+kind = "HEAD"
+helper = "src/mixins/save_half_made.rs"
+bindings = [{ name = "game", ty = "&mut Game", value = "self" }, { name = "protos", ty = "&[ProtoSave]", value = "protos" }]
+
+[[native.mixin]]
+id = "save_chunks"
+target = "horizon_client::game::native_chunk_save::Game::native_full_chunk_snapshots"
+kind = "HEAD"
+helper = "src/mixins/save_chunks.rs"
+bindings = [{ name = "game", ty = "&mut Game", value = "self" }]
+
+[[native.mixin]]
+id = "save_unseen"
+target = "horizon_client::game::native_chunk_save::Game::native_late_full_chunk_snapshot"
+kind = "HEAD"
+helper = "src/mixins/save_unseen.rs"
+bindings = [{ name = "game", ty = "&mut Game", value = "self" }, { name = "chunk", ty = "&Chunk", value = "chunk" }]
+
+[[native.mixin]]
+id = "new_ticks"
+target = "horizon_client::game::persist::Game::register_chunk_ticks"
+kind = "HEAD"
+helper = "src/mixins/new_ticks.rs"
+bindings = [
+    { name = "game", ty = "&mut Game", value = "self" },
+    { name = "key", ty = "(i32, i32)", value = "key" },
+]
+
+[[native.mixin]]
+id = "ship_files"
+target = "horizon_client::game::commands::place::Game::read_template_tag"
+kind = "RETURN"
+helper = "src/mixins/ship_files.rs"
+bindings = [
+  { name = "id", ty = "&str", value = "id" },
+  { name = "file", ty = "Option<Tag>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "place"
+target = "horizon_client::game::commands::place::Game::cmd_place_generated"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/place.rs"
+bindings = [
+  { name = "game", ty = "&mut Game", value = "self" },
+  { name = "id", ty = "&str", value = "id" },
+  { name = "ctx", ty = "&Context", value = "ctx" },
+]
+
+[[native.mixin]]
+id = "place_for_mod"
+target = "horizon_client::game::commands::place::Game::place_structure_for_mod"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/place_for_mod.rs"
+bindings = [
+  { name = "game", ty = "&mut Game", value = "self" },
+  { name = "structure", ty = "&str", value = "structure" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "sky_entering"
+target = "horizon_client::game::remote::level_state::Game::enter_remote_dimension_body"
+kind = "HEAD"
+helper = "src/mixins/sky_entering.rs"
+bindings = []
+
+[[native.mixin]]
+id = "sky_places_of"
+target = "horizon_client::game::resource_tables::Resources::environment_of"
+kind = "HEAD"
+helper = "src/mixins/sky_places_of.rs"
+bindings = [
+  { name = "resources", ty = "&Resources", value = "self" },
+  { name = "dimension", ty = "&str", value = "dimension_type" },
+]
+
+[[native.mixin]]
+id = "sky_places"
+target = "horizon_client::game::resource_tables::Resources::environment_of"
+kind = "RETURN"
+helper = "src/mixins/sky_places.rs"
+bindings = [{ name = "own", ty = "&Environment", value = "$value" }]
+
+[[native.mixin]]
+id = "sky_camera"
+target = "horizon_client::game::native_local_sounds::Game::update_audio_listener"
+kind = "HEAD"
+helper = "src/mixins/sky_camera.rs"
+bindings = [
+  { name = "at", ty = "[f64; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "sky_drawn"
+target = "horizon_client::game::end::Game::end_flash_sky"
+kind = "HEAD"
+helper = "src/mixins/sky_drawn.rs"
+bindings = [
+  { name = "game", ty = "&Game", value = "self" },
+  { name = "sky", ty = "&mut horizon_client::environment::Sky", value = "sky" },
+  { name = "partial", ty = "f64", value = "partial" },
+]
+
+[[native.mixin]]
+id = "sky_music"
+target = "horizon_client::game::music::Game::situational_music"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.res.music().at(dimension, biome, world_biomes!(self).pack_file(biome))"
+require = 1
+ordinal = 0
+helper = "src/mixins/sky_music.rs"
+bindings = [
+  { name = "value", ty = "(BackgroundMusic, f32)", value = "$value" },
+]
+
+[[native.mixin]]
+id = "sky_volume"
+target = "horizon_client::game::music::Game::tick_music_inner"
+kind = "MODIFY_ARG"
+selector = "self.music.tick"
+require = 1
+argument = 1
+ordinal = 0
+helper = "src/mixins/sky_volume.rs"
+bindings = [
+  { name = "volume", ty = "f32", value = "$value" },
+]
+
+[[native.mixin]]
+id = "sky_fog"
+target = "horizon_client::game::render_tick::Game::frame_fog"
+kind = "WRAP_OPERATION"
+selector = "horizon_client::fog::setup_fog"
+require = 1
+ordinal = 0
+helper = "src/mixins/sky_fog.rs"
+bindings = [
+  { name = "tables", ty = "&horizon_client::fog::FogTables", value = "$arg0" },
+  { name = "state", ty = "&horizon_client::fog::FogState", value = "$arg1" },
+  { name = "input", ty = "&FogInputs<'_>", value = "$arg2" },
+  { name = "own", ty = "impl FnOnce(&horizon_client::fog::FogTables, &horizon_client::fog::FogState, &FogInputs<'_>) -> FogData", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "sky_sounds"
+target = "horizon_client::game::music::Game::tick_ambience"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.res.ambient().at(self.dim.id(), biome, world_biomes!(self).pack_file(biome))"
+require = 1
+ordinal = 0
+helper = "src/mixins/sky_sounds.rs"
+bindings = [
+  { name = "sounds", ty = "horizon_client::ambience::AmbientSounds", value = "$value" },
+  { name = "biome", ty = "&str", value = "$local:biome:0" },
+]
+
+[[native.mixin]]
+id = "sky_eye"
+target = "horizon_client::game::render_tick::Game::tick_particle_spawns"
+kind = "HEAD"
+helper = "src/mixins/sky_eye.rs"
+bindings = [{ name = "game", ty = "&Game", value = "&*self" }]
+
+[[native.mixin]]
+id = "sky_around"
+target = "horizon_client::game::render_tick::Game::tick_particle_spawns"
+kind = "WRAP_OPERATION"
+selector = "animate_tick"
+require = 1
+ordinal = 0
+helper = "src/mixins/sky_around.rs"
+bindings = [
+  { name = "tables", ty = "&horizon_client::animate_tick::AnimateTables", value = "$arg0" },
+  { name = "engine", ty = "&mut horizon_client::particles::ParticleEngine", value = "$arg1" },
+  { name = "around", ty = "&AnimateContext<'_>", value = "$arg2" },
+  { name = "player", ty = "[i32; 3]", value = "$arg3" },
+  { name = "picked", ty = "Option<&mut Vec<horizon_client::animate_tick::AnimatePick>>", value = "$arg4" },
+  { name = "own", ty = "impl FnOnce(&horizon_client::animate_tick::AnimateTables, &mut horizon_client::particles::ParticleEngine, &AnimateContext<'_>, [i32; 3], Option<&mut Vec<horizon_client::animate_tick::AnimatePick>>) -> ()", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "sky_dimension"
+target = "horizon_client::game::Game::dimension_type"
+kind = "RETURN"
+helper = "src/mixins/sky_dimension.rs"
+bindings = [
+  { name = "facts", ty = "&horizon_world::dimension_type::DimensionFacts", value = "$value" },
+]
+
+[[native.mixin]]
+id = "skies"
+target = "horizon_client::game::world_loading::read_level_shapes"
+kind = "HEAD"
+helper = "src/mixins/skies.rs"
+bindings = [
+  { name = "root", ty = "&::std::path::Path", value = "world_root" },
+  { name = "resources", ty = "&::std::path::Path", value = "resources" },
+  { name = "biomes", ty = "&::horizon_client::biome::Biomes", value = "biomes" },
+  { name = "features", ty = "&[::std::string::String]", value = "enabled_features" },
+  { name = "additional", ty = "&[::std::sync::Arc<::horizon_client::datapack::DataPack>]", value = "additional" },
+]
+
+[[native.mixin]]
+id = "skies_shapes"
+target = "horizon_client::game::world_loading::read_level_shapes"
+kind = "MODIFY_ARG"
+selector = "horizon_client::save::merge_saved_world_gen_dimensions_from"
+require = 1
+ordinal = 0
+argument = 1
+helper = "src/mixins/skies_shapes.rs"
+bindings = [{ name = "overrides", ty = "&mut horizon_world::worldgen::overrides::WorldgenOverrides", value = "$value" }]
+
+[[native.mixin]]
+id = "skies_world"
+target = "horizon_client::game::world_entry::Game::bind_world_registries"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/skies_world.rs"
+bindings = [
+  { name = "game", ty = "&Game", value = "&*self" },
+  { name = "root", ty = "&::std::path::Path", value = "root" },
+  { name = "packs", ty = "&horizon_world::loot::PackOverlay", value = "overlay" },
+  { name = "content", ty = "&ResourceSource", value = "content" },
+  { name = "items", ty = "&Items", value = "items" },
+  { name = "damage", ty = "&horizon_world::damage_source::Catalog", value = "damage" },
+]
+
+# From here on: the timelines of single biomes, wherever the game asks for something at a place. In Java that is one list.
+
+[[native.mixin]]
+id = "hour_clocks"
+target = "horizon_client::game::chat::Game::advance_clock"
+kind = "RETURN"
+helper = "src/mixins/hour_clocks.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "hour_sleep_here"
+target = "horizon_client::game::Game::try_sleep"
+kind = "HEAD"
+helper = "src/mixins/hour_sleep_here.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_sleep_done"
+target = "horizon_client::game::Game::try_sleep"
+kind = "RETURN"
+helper = "src/mixins/hour_sleep_done.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_sleeping_here"
+target = "horizon_client::game::beds::Game::bed_can_sleep_now"
+kind = "HEAD"
+helper = "src/mixins/hour_sleeping_here.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_sleeping_done"
+target = "horizon_client::game::beds::Game::bed_can_sleep_now"
+kind = "RETURN"
+helper = "src/mixins/hour_sleeping_done.rs"
+bindings = [
+  { name = "own", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_bed_breaks_here"
+target = "horizon_client::game::respawn_anchor::Game::beds_destroy_on_use"
+kind = "HEAD"
+helper = "src/mixins/hour_bed_breaks_here.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_bed_breaks_done"
+target = "horizon_client::game::respawn_anchor::Game::beds_destroy_on_use"
+kind = "RETURN"
+helper = "src/mixins/hour_bed_breaks_done.rs"
+bindings = [
+  { name = "own", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_drip_done"
+target = "horizon_client::game::level_particles::Game::dripstone_drip_particle"
+kind = "RETURN"
+helper = "src/mixins/hour_drip_done.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_broken_begin"
+target = "horizon_client::game::native_player_break::Game::remove_block_as_player"
+kind = "BEFORE_CALL"
+selector = "self.with_level"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_broken_begin.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_broken_end"
+target = "horizon_client::game::native_player_break::Game::remove_block_as_player"
+kind = "AFTER_CALL"
+result = "bool"
+selector = "self.with_level"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_broken_end.rs"
+bindings = []
+
+[[native.mixin]]
+id = "hour_level"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::dimension"
+kind = "RETURN"
+helper = "src/mixins/hour_level.rs"
+bindings = [
+  { name = "own", ty = "LevelDimension", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_day_time"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::day_time"
+kind = "RETURN"
+helper = "src/mixins/hour_day_time.rs"
+bindings = [
+  { name = "own", ty = "i64", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_random_again"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::before_random_tick"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_random_again.rs"
+bindings = [
+]
+
+[[native.mixin]]
+id = "hour_tick_again"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::before_tick_block"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_tick_again.rs"
+bindings = [
+]
+
+[[native.mixin]]
+id = "hour_place_fluid_begin"
+target = "horizon_client::game::world_fluids::Game::level_place_fluid"
+kind = "BEFORE_CALL"
+selector = "self.with_level"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_place_fluid_begin.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_place_fluid_end"
+target = "horizon_client::game::world_fluids::Game::level_place_fluid"
+kind = "AFTER_CALL"
+result = "Option<FluidWrite>"
+selector = "self.with_level"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_place_fluid_end.rs"
+bindings = []
+
+[[native.mixin]]
+id = "hour_drip_here"
+target = "horizon_client::game::level_particles::Game::dripstone_drip_particle"
+kind = "HEAD"
+helper = "src/mixins/hour_drip_here.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "horizon_core::position::BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_hive"
+target = "horizon_client::game::beehives::<GameHive<'_, '_> as HiveHost>::bees_stay_in_hive"
+kind = "RETURN"
+helper = "src/mixins/hour_hive.rs"
+bindings = [
+  { name = "own", ty = "bool", value = "$value" },
+  { name = "at", ty = "[i32; 3]", value = "_at" },
+  { name = "hive", ty = "&GameHive<'_, '_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "hour_moon_game"
+target = "horizon_client::game::finalize_spawn::<FinalizeGame<'_, '_> as finalize::FinalizeLevel>::moon_phase"
+kind = "RETURN"
+helper = "src/mixins/hour_moon_game.rs"
+bindings = [
+  { name = "own", ty = "usize", value = "$value" },
+  { name = "level", ty = "&FinalizeGame<'_, '_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "hour_moon_pass"
+target = "horizon_client::game::natural_spawning::<PassLevel<'_, '_, '_> as horizon_client::mobs::finalize::FinalizeLevel>::moon_phase"
+kind = "RETURN"
+helper = "src/mixins/hour_moon_pass.rs"
+bindings = [
+  { name = "own", ty = "usize", value = "$value" },
+  { name = "level", ty = "&PassLevel<'_, '_, '_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "hour_random"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::before_random_tick"
+kind = "RETURN"
+helper = "src/mixins/hour_random.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+  { name = "level", ty = "&mut GameLevel<'_>", value = "&mut *self" },
+  { name = "ticks", ty = "&mut Ticks", value = "&mut *ticks" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+  { name = "state", ty = "&BlockStateId", value = "&*state" },
+  { name = "handled", ty = "&mut bool", value = "&mut *handled" },
+]
+
+[[native.mixin]]
+id = "hour_tick"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::before_tick_block"
+kind = "RETURN"
+helper = "src/mixins/hour_tick.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+  { name = "level", ty = "&mut GameLevel<'_>", value = "&mut *self" },
+  { name = "ticks", ty = "&mut Ticks", value = "&mut *ticks" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+  { name = "state", ty = "&BlockStateId", value = "&*state" },
+  { name = "handled", ty = "&mut bool", value = "&mut *handled" },
+]
+
+[[native.mixin]]
+id = "hour_sponge"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::before_on_place"
+kind = "RETURN"
+helper = "src/mixins/hour_sponge.rs"
+bindings = [
+  { name = "own", ty = "()", value = "$value" },
+  { name = "level", ty = "&mut GameLevel<'_>", value = "&mut *self" },
+  { name = "ticks", ty = "&mut Ticks", value = "&mut *ticks" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+  { name = "state", ty = "&BlockStateId", value = "&*state" },
+  { name = "handled", ty = "&mut bool", value = "&mut *handled" },
+]
+
+[[native.mixin]]
+id = "hour_look"
+target = "horizon_client::game::creatures::Game::finalize_spawn_event"
+kind = "HEAD"
+helper = "src/mixins/hour_look.rs"
+bindings = [
+  { name = "mob", ty = "&Mob", value = "&*mob" },
+]
+
+[[native.mixin]]
+id = "hour_look_grouped"
+target = "horizon_client::game::finalize_spawn::Game::finalize_grouped"
+kind = "HEAD"
+helper = "src/mixins/hour_look_grouped.rs"
+bindings = [
+  { name = "mob", ty = "&Mob", value = "&*mob" },
+]
+
+[[native.mixin]]
+id = "hour_slimes"
+target = "horizon_client::game::native_hooks::mob_spawn_checks::Game::native_mob_spawn_placement_check"
+kind = "WRAP_OPERATION"
+selector = "self.fire_mob_spawn_placement_check"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_slimes.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "$receiver" },
+  { name = "call", ty = "mod_api::__private::MobSpawnPlacementCheckCall<'_>", value = "$arg0" },
+  { name = "own", ty = "impl FnOnce(&Game<'_>, mod_api::__private::MobSpawnPlacementCheckCall<'_>) -> ()", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "hour_predict"
+target = "horizon_client::game::remote::Game::remote_use_bucket"
+kind = "WRAP_OPERATION"
+selector = "self.remote_use_bucket_body"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_predict.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "$receiver" },
+  { name = "stack", ty = "&ItemStack", value = "$arg0" },
+  { name = "own", ty = "impl FnOnce(&mut Game<'_>, &ItemStack) -> (bool, Option<DryChanges>, Vec<DrySound>)", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "hour_pour"
+target = "horizon_client::game::buckets::Game::bucket_target"
+kind = "RETURN"
+helper = "src/mixins/hour_pour.rs"
+bindings = [
+  { name = "own", ty = "[i32; 3]", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "hour_creaking_at"
+target = "horizon_client::game::end::Game::creaking_active_at"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_creaking_at.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_anchor"
+target = "horizon_client::game::respawn_anchor::Game::anchor_works_at"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_anchor.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "at", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_moon_light"
+target = "horizon_client::game::creatures::Game::moon_brightness_at"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_moon_light.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "world", ty = "&horizon_client::world::World", value = "world" },
+  { name = "dimension", ty = "Dim", value = "dimension" },
+  { name = "at", ty = "[f64; 3]", value = "at" },
+]
+
+[[native.mixin]]
+id = "hour_asked"
+target = "horizon_client::game::native_level_world::Game::level_environment_at"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_asked.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "level", ty = "LevelRef", value = "level" },
+  { name = "attribute", ty = "&str", value = "attribute" },
+  { name = "at", ty = "[f64; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_facts"
+target = "horizon_client::game::creatures::Game::biome_facts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_facts.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "x", ty = "i32", value = "x" },
+  { name = "y", ty = "i32", value = "y" },
+  { name = "z", ty = "i32", value = "z" },
+]
+
+[[native.mixin]]
+id = "hour_clock_item"
+target = "horizon_client::game::item_draw::Game::level_state_now"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_clock_item.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "dimension", ty = "&'static str", value = "dimension" },
+]
+
+[[native.mixin]]
+id = "hour_creaking"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::creaking_active"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_creaking.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "&*self" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_flowers"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::eyeblossom_open"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_flowers.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "&*self" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "hour_sun"
+target = "horizon_client::game::level_access::<GameLevel<'_> as LevelAccess>::sun_angle"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_sun.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "&*self" },
+  { name = "pos", ty = "horizon_core::position::BlockPos", value = "_pos" },
+]
+
+[[native.mixin]]
+id = "hour_piglins"
+target = "horizon_client::game::remote::Game::tick_remote_entities"
+kind = "WRAP_OPERATION"
+selector = "self.tick_remote_entities_body"
+require = 1
+ordinal = 0
+helper = "src/mixins/hour_piglins.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "$receiver" },
+  { name = "running", ty = "bool", value = "$arg0" },
+  { name = "own", ty = "impl FnOnce(&mut Game<'_>, bool) -> ()", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "hour_use"
+target = "horizon_client::game::Game::use_tool"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_use.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "stack", ty = "&ItemStack", value = "stack" },
+  { name = "on_block", ty = "bool", value = "allow_block_actions" },
+]
+
+[[native.mixin]]
+id = "hour_dispense"
+target = "horizon_client::game::dispense_bucket::Game::empty_bucket_contents"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_dispense.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "target", ty = "Pos", value = "target" },
+  { name = "stack", ty = "&ItemStack", value = "stack" },
+]
+
+[[native.mixin]]
+id = "hour_bed_broken"
+target = "horizon_client::game::respawn_anchor::Game::destroy_bed_on_use"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_bed_broken.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "head", ty = "[i32; 3]", value = "head" },
+]
+
+[[native.mixin]]
+id = "hour_dimension"
+target = "horizon_client::game::Game::dimension_type_of"
+kind = "RETURN"
+helper = "src/mixins/hour_dimension.rs"
+bindings = [
+  { name = "own", ty = "&'static horizon_world::dimension_type::DimensionFacts", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hour_respawn"
+target = "horizon_client::game::respawn_anchor::Game::find_respawn_and_use"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_respawn.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "config", ty = "RespawnConfig", value = "c" },
+  { name = "consume", ty = "bool", value = "consume" },
+]
+
+[[native.mixin]]
+id = "hour_rule"
+target = "horizon_client::game::raids::Game::gameplay_attribute"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_rule.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "key", ty = "&str", value = "key" },
+  { name = "at", ty = "[i32; 3]", value = "at" },
+]
+
+[[native.mixin]]
+id = "hour_beds_left"
+target = "horizon_client::game::beds::Game::free_left_beds"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_beds_left.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "hour_creatures"
+target = "horizon_client::game::creatures::Game::tick_creatures"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hour_creatures.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]

@@ -1,0 +1,5 @@
+[[different]]
+fact = "the whole language"
+ids = "ko_kr"
+row = "B11"
+why = "The original's Korean file misses a comma, so the game skips all of it. Ours has the comma, and the Korean names show."

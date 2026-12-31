@@ -1,0 +1,146 @@
+# Written by tools/macaw/breaks.py. Don't edit.
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them.
+
+[[break]]
+name = "one recipe gives two more"
+side = "horizon"
+by = ["crafted, part 4"]
+file = "data/mcwdoors/recipe/oak_modern_door.json"
+find = "\"count\": 3"
+put = "\"count\": 5"
+
+[[break]]
+name = "one door drops another"
+side = "horizon"
+by = ["what each drops, part 1"]
+file = "data/mcwdoors/loot_table/blocks/oak_modern_door.json"
+find = "\"name\": \"mcwdoors:oak_modern_door\""
+put = "\"name\": \"mcwdoors:oak_barn_door\""
+
+[[break]]
+name = "a wooden door opens by redstone only"
+side = "horizon"
+by = ["every door by hand, part 1"]
+file = "data/mcwdoors/horizon/block/oak_modern_door.json"
+find = "minecraft:oak_door"
+put = "minecraft:iron_door"
+
+[[break]]
+name = "a garage door opens only the column that is used"
+side = "horizon"
+by = ["a garage door by hand"]
+file = "src/garage.rs"
+find = "for [x, z] in AROUND {"
+put = "for [x, z] in AROUND.into_iter().take(0) {"
+
+[[break]]
+name = "a garage door doesn't go round a corner"
+side = "horizon"
+by = ["a garage door round a corner"]
+file = "src/garage.rs"
+find = "for [x, z] in AROUND {"
+put = "for [x, z] in AROUND.into_iter().filter(|[x, _]| *x != 0) {"
+
+[[break]]
+name = "a garage door rolls through a stone"
+side = "horizon"
+by = ["a garage door with a block in the way"]
+file = "src/garage.rs"
+find = "world.is_air(at) {"
+put = "(world.is_air(at) || at[1] % 2 != 0) {"
+
+[[break]]
+name = "a garage door stops one above the ground"
+side = "horizon"
+by = ["a garage door by hand"]
+file = "src/garage.rs"
+find = "while at[1] >= world.lowest() && world.is_air(at) {"
+put = "while at[1] >= world.lowest() && world.is_air(at) && world.is_air(down(at)) {"
+
+[[break]]
+name = "a garage door rolls up only halfway"
+side = "horizon"
+by = ["a garage door by hand"]
+file = "src/garage.rs"
+find = "            world.take(at);\n            at = down(at);"
+put = "            world.take(at);\n            at = down(down(at));"
+
+[[break]]
+name = "its own item in the hand rolls it too"
+side = "horizon"
+by = ["a garage door with its own in the hand"]
+file = "src/garage.rs"
+find = "stack.item() == self.item)"
+put = "stack.item() != self.item && false)"
+
+[[break]]
+name = "a garage door looks where the player looks"
+side = "horizon"
+by = ["a garage door put down by a player, part 1, turned 1", "a garage door put down by a player, part 1, turned 2", "a garage door put down by a player, part 1, turned 3"]
+file = "src/facing.rs"
+find = "turned(looks(event.context.placer()), 1)?"
+put = "turned(looks(event.context.placer()), 0)?"
+
+[[break]]
+name = "a structure turns a garage door the other way"
+side = "horizon"
+by = ["a garage door turned and mirrored: garage white door"]
+file = "src/facing.rs"
+find = "Clockwise90 => 1,\n        StructureRotation::Clockwise180 => 2,\n        StructureRotation::Counterclockwise90 => 3"
+put = "Clockwise90 => 3,\n        StructureRotation::Clockwise180 => 2,\n        StructureRotation::Counterclockwise90 => 1"
+
+[[break]]
+name = "a mirror turns a garage door"
+side = "horizon"
+by = ["a garage door turned and mirrored: garage white door"]
+file = "src/facing.rs"
+find = "*event.mirrored = event.state;"
+put = "let _ = &event.mirrored;"
+
+[[break]]
+name = "redstone below the door doesn't count"
+side = "horizon"
+by = ["a garage door with redstone two below"]
+file = "src/garage.rs"
+find = "[pos, down(pos)].into_iter()"
+put = "[pos].into_iter()"
+
+[[break]]
+name = "redstone rolls a garage door the other way"
+side = "horizon"
+by = ["a garage door closed, with redstone above"]
+file = "src/garage.rs"
+find = "toggle(&mut world, pos, powered, event.state);"
+put = "toggle(&mut world, pos, !powered, event.state);"
+
+[[break]]
+name = "one piece stays behind in the air"
+side = "horizon"
+by = ["a garage door closed, with redstone beside a lower piece"]
+file = "src/garage.rs"
+find = "        if world.piece(pos).is_none() {\n            return;\n        }\n"
+put = ""
+
+[[break]]
+name = "a middle piece gives a garage door back"
+side = "horizon"
+by = ["a player digs with an iron pickaxe"]
+file = "src/garage.rs"
+find = "flatten() == Some(\"top\");"
+put = "flatten().is_some();"
+
+[[break]]
+name = "things hang on a closed stable door"
+side = "horizon"
+by = ["what hangs on it and joins it, part 2"]
+file = "src/lib.rs"
+find = "\"west\" => (2048, 0.99875)"
+put = "\"west\" => (4095, 0.99875)"
+
+[[break]]
+name = "an open sliding door holds things"
+side = "horizon"
+by = ["what hangs on it and joins it, part 1", "what hangs on it and joins it, part 2", "what hangs on it and joins it, part 3"]
+file = "src/lib.rs"
+find = "sturdy: 0, flags: 133, path: \"DOOR_OPEN\", height: 0.0"
+put = "sturdy: 4095, flags: 133, path: \"DOOR_OPEN\", height: 0.0"

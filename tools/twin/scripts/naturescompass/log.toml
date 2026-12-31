@@ -1,0 +1,13 @@
+# Lines in Horizon's log that are expected. Java writes the same ones, with its own words in front.
+
+[[line]]
+says = 'BiomeSearchWorker [0-9a-f]{8}: (Starting search|Search (succeeded|failed|stopped)): '
+why = "Each search says in the log that it starts and how it ends, as in Java"
+most = 2000
+situation = "found where it starts"
+
+[[line]]
+says = 'payload naturescompass:search failed: typed payload naturescompass:search refused its body: InvalidValue'
+why = "The situation with a name that is none: Horizon says why it throws the player out. Java throws them out too, and says it in its own words"
+most = 10
+situation = "a name that is none"

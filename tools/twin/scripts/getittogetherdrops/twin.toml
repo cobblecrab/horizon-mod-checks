@@ -2055,6 +2055,55 @@ do = [
 ]
 expect = { "item" = [1, 1] }
 
+# Found by the independent check of 0.11: also at these settings the original does the searching itself, so a teleported one searches at once
+[[case]]
+world = "vanilla"
+name = "normal settings, moved next to a match"
+ticks = 60
+watch = ["entities item"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d]}',
+  'summon item ~10 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:9},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect = { item = [14] }
+[[case.step]]
+at = 5
+do = [
+  'tp @e[type=item,distance=..3] ~10.4 ~ ~',
+]
+
+[[case]]
+world = "vanilla"
+name = "normal settings, never despawning, moved next to a match"
+ticks = 60
+watch = ["entities item"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d],Age:-32768s}',
+  'summon item ~10 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:9},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect = { item = [14] }
+[[case.step]]
+at = 5
+do = [
+  'tp @e[type=item,distance=..3] ~10.4 ~ ~',
+]
+
+[[case]]
+world = "vanilla"
+name = "normal settings, nobody may pick it up, moved next to a match"
+ticks = 60
+watch = ["entities item"]
+do = [
+  'summon item ~ ~ ~ {UUID:@@a@@,Item:{id:"minecraft:dirt",count:5},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s}',
+  'summon item ~10 ~ ~ {UUID:@@b@@,Item:{id:"minecraft:dirt",count:9},Motion:[0.0d,0.0d,0.0d]}',
+]
+expect = { item = [14] }
+[[case.step]]
+at = 5
+do = [
+  'tp @e[type=item,distance=..3] ~10.4 ~ ~',
+]
+
 [[case]]
 world = "tags"
 name = "never-combine items stay apart"

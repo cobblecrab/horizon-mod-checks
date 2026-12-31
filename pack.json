@@ -1,0 +1,182 @@
+[
+ {
+  "id": "getittogetherdrops",
+  "version": "0.13",
+  "file": "builds/getittogetherdrops/0.13/getittogetherdrops-horizon-0.13.hmod",
+  "sha256": "e123e6677fe5fa7f924e80ad1831b0d6045912f4bdae62d00f7c1f540379c4c5"
+ },
+ {
+  "id": "wits",
+  "version": "0.10",
+  "file": "builds/wits/0.10/wits-horizon-0.10.hmod",
+  "sha256": "6f03b6efa09437d4c9c86b01baced7e7944548d5087971c879c29cc8e2004b52"
+ },
+ {
+  "id": "crafting_on_a_stick",
+  "version": "0.12",
+  "file": "builds/crafting_on_a_stick/0.12/crafting_on_a_stick-horizon-0.12.hmod",
+  "sha256": "1a111428330076a9c6a4466df401568351d1ca99115a5a8d1c690a9ce0496e86"
+ },
+ {
+  "id": "allthecompressed",
+  "version": "0.9",
+  "file": "builds/allthecompressed/0.9/allthecompressed-horizon-0.9.hmod",
+  "sha256": "2193d4e9d29a883443e14fb9814de79df662e8863c216a358b229aaf6174d2cd"
+ },
+ {
+  "id": "geore",
+  "version": "0.8",
+  "file": "builds/geore/0.8/geore-horizon-0.8.hmod",
+  "sha256": "8ca7032f7a13d712b995b7ae1dade3565262371244e1abb7a2272494b50c8d3b"
+ },
+ {
+  "id": "packingtape",
+  "version": "0.5",
+  "file": "builds/packingtape/0.5/packingtape-horizon-0.5.hmod",
+  "sha256": "5f6c55bfe94193bb7ca626c97f68501f5dab12c68d84a72f6a3e1ddce2f1c719"
+ },
+ {
+  "id": "transmog",
+  "version": "0.9",
+  "file": "builds/transmog/0.9/transmog-horizon-0.9.hmod",
+  "sha256": "2df9e99400edceb54b0809edf29f04f6b0e077f75176915f7b9e2b6df4108471"
+ },
+ {
+  "id": "naturescompass",
+  "version": "0.1.2",
+  "file": "builds/naturescompass/0.1.2/naturescompass-horizon-0.1.2.hmod",
+  "sha256": "4ff4c3a79ee883202f6a7e4bbd9b5ee158d2d1de82660401abf41ecb5e2ca73c"
+ },
+ {
+  "id": "explorerscompass",
+  "version": "0.3",
+  "file": "builds/explorerscompass/0.3/explorerscompass-horizon-0.3.hmod",
+  "sha256": "58d4a4595ae5ca4680c46b9489fee5767bbaf40eab72b2d0bd89461b29f2ce35"
+ },
+ {
+  "id": "luminax",
+  "version": "0.4",
+  "file": "builds/luminax/0.4/luminax-horizon-0.4.hmod",
+  "sha256": "9c5d33dab6c17e0dcc7c60b44743049c65c45a918c88f4eaf611f3449fd82fec"
+ },
+ {
+  "id": "charginggadgets",
+  "version": "0.8",
+  "file": "builds/charginggadgets/0.8/charginggadgets-horizon-0.8.hmod",
+  "sha256": "ad48fff722f81607ce28d2f3c80aac8bfc6aca85c8e3bc50943b957484fda655"
+ },
+ {
+  "id": "curios",
+  "version": "0.1.5",
+  "file": "builds/curios/0.1.5/curios-horizon-0.1.5.hmod",
+  "sha256": "3114c64dbe15d4e034fec036ee74490bc32112901bf7f170fb6e978469b3f2bc"
+ },
+ {
+  "id": "geckolib",
+  "version": "0.2.3",
+  "file": "builds/geckolib/0.2.3/geckolib-horizon-0.2.3.hmod",
+  "sha256": "810ffc7291dc45778ba10be5ce71d652a4859a4459ac04f1fd21a397cf8d2da7"
+ },
+ {
+  "id": "guideme",
+  "version": "0.3",
+  "file": "builds/guideme/0.3/guideme-horizon-0.3.hmod",
+  "sha256": "2866bed7bdd4b0a1bc2b7ecfd35b9b209ce4dfd5c783f7598b8504ec538fbf0e"
+ },
+ {
+  "id": "imfast",
+  "version": "0.4",
+  "file": "builds/imfast/0.4/imfast-horizon-0.4.hmod",
+  "sha256": "d9ff54d523f73fbe19b687350807f9e6f4c618c4b97ea10242047e425c7eddfc"
+ },
+ {
+  "id": "jei",
+  "version": "0.1.4",
+  "file": "builds/jei/0.1.4/jei-horizon-0.1.4.hmod",
+  "sha256": "fc9db9951dd643924e04718bc5cf35bf17bfc55a99f843864ba2eaac90651441"
+ },
+ {
+  "id": "justenoughprofessions",
+  "version": "0.2",
+  "file": "builds/justenoughprofessions/0.2/justenoughprofessions-horizon-0.2.hmod",
+  "sha256": "4849a2a30adccd4b69a2dddb7a0bea05d10e197fd58399cb5dd3f9f362f01256"
+ },
+ {
+  "id": "justenoughrecipesharing",
+  "version": "0.2",
+  "file": "builds/justenoughrecipesharing/0.2/justenoughrecipesharing-horizon-0.2.hmod",
+  "sha256": "7212d740540b9204ab2953f04098435b6b706fba5e8ef50a562699f3e58161ac"
+ },
+ {
+  "id": "mcwdoors",
+  "version": "0.1",
+  "file": "builds/mcwdoors/0.1/mcwdoors-horizon-0.1.hmod",
+  "sha256": "f0d63069bed57b80dbe727168c689b772a5cc1a19b2f3be04b734550df4f2c15"
+ },
+ {
+  "id": "mcwfences",
+  "version": "0.1",
+  "file": "builds/mcwfences/0.1/mcwfences-horizon-0.1.hmod",
+  "sha256": "5b285743facc0539190b9424ecd0ec3d1cc128f80424fe640de4e26102c37c1d"
+ },
+ {
+  "id": "mcwpaths",
+  "version": "0.1",
+  "file": "builds/mcwpaths/0.1/mcwpaths-horizon-0.1.hmod",
+  "sha256": "46e99cab91414e2319453f66e41d92bbcdb29fdf756d64e3f78d12d09b3f778a"
+ },
+ {
+  "id": "mcwtrpdoors",
+  "version": "0.1",
+  "file": "builds/mcwtrpdoors/0.1/mcwtrpdoors-horizon-0.1.hmod",
+  "sha256": "5536d5b718f70a2d80b916a6703b7bb4b666ebd7e3776a0f23f71605a199301c"
+ },
+ {
+  "id": "measurements",
+  "version": "0.3",
+  "file": "builds/measurements/0.3/measurements-horizon-0.3.hmod",
+  "sha256": "ad1a77eded4268c5e3e32fea53cde67e4627757bf14e5b4caf94223a0b6585a1"
+ },
+ {
+  "id": "modonomicon",
+  "version": "0.7",
+  "file": "builds/modonomicon/0.7/modonomicon-horizon-0.7.hmod",
+  "sha256": "c9aaea60d45310d6c38c2e955a66195bdbbdeeb25d835ffce69de0fb7db9bd63"
+ },
+ {
+  "id": "placebo",
+  "version": "0.1.1",
+  "file": "builds/placebo/0.1.1/placebo-horizon-0.1.1.hmod",
+  "sha256": "47073dc85644b481b008afabe48daf36af5574547483e7ef18c0adda0118b0e8"
+ },
+ {
+  "id": "rangedpumps",
+  "version": "0.3",
+  "file": "builds/rangedpumps/0.3/rangedpumps-horizon-0.3.hmod",
+  "sha256": "9866a96af91d92702292ca49634832b777eacaf289bb113b57e543086319136c"
+ },
+ {
+  "id": "toastcontrol",
+  "version": "0.1.2",
+  "file": "builds/toastcontrol/0.1.2/toastcontrol-horizon-0.1.2.hmod",
+  "sha256": "4d435640f6b7a417d578df45a05c011cecd05edef9b38c84209fee146a20f5ed"
+ },
+ {
+  "id": "unrestricted",
+  "version": "0.2",
+  "file": "builds/unrestricted/0.2/unrestricted-horizon-0.2.hmod",
+  "sha256": "ea44c6a11531d5af2b18f6b3daa980280b7e68210cab90a74b7b160ba2a5babc"
+ },
+ {
+  "id": "lithostitched",
+  "version": "0.4",
+  "file": "builds/lithostitched/0.4/lithostitched-horizon-0.4.hmod",
+  "sha256": "8f485bc3b8eafdea53e76a787540bfd6616b810f205efa9ed5e9e53ddde82461"
+ },
+ {
+  "id": "framedblocks",
+  "version": "0.7",
+  "file": "builds/framedblocks/0.7/framedblocks-horizon-0.7.hmod",
+  "sha256": "c903946f08d6b28dffd39433d41dac2c319f2520c0081f2944c9fce0ca26904b"
+ }
+]

@@ -1,0 +1,19 @@
+# How much the mod costs, see tools/twin/speed.py. Only its table is a thing of its own. In both games it does nothing by itself:
+# what turns above it is made on the player's own computer. Every tick ours looks who has a table open, which is nobody here,
+# so this shows what the mod costs all the time.
+
+[[scene]]
+name = "tables standing about"
+copies = [100, 1000]
+apart = 2
+do = ['setblock ~ ~ ~ transmog:transmogrification_table{Fuel:2b}']
+plain_do = ['setblock ~ ~ ~ minecraft:stone']
+
+[[scene]]
+name = "changed swords lying about"
+copies = [1000]
+hour = 200
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"minecraft:iron_sword",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:golden_sword",count:1}}}},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:iron_sword",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"

@@ -1,0 +1,11 @@
+FramedBlocks for Horizon is a port of FramedBlocks 11.4.1 to Horizon.
+
+Original author: XFactHD
+Original project: https://github.com/XFactHD/FramedBlocks
+Original licence: LGPL-3.0, reproduced in LICENSE
+The textures, models, recipes, names and other data are the original's. The code was rewritten in Rust in December 2026, following the original's.
+The light on flat sides follows the code of Horizon (https://github.com/horizon-rust/horizon), by its authors, also LGPL-3.0.
+The lists of blocks and items under the name "c" and the picture experimental_warning.png are files of NeoForge
+(https://github.com/neoforged/NeoForge), by its authors, LGPL-2.1, reproduced in LICENSE-NEOFORGE.
+
+The author didn't make and doesn't support this version. Report its problems to whoever gave you this pack.

@@ -1,0 +1,627 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/packingtape/advancement/recipes/tools/tape.json", "data/packingtape/loot_table/blocks/packaged_block.json", "data/packingtape/recipe/tape.json", "data/packingtape/tags/block/blacklist/pointless.json", "data/packingtape/tags/block_entity_type/blacklist/problematic.json", "minecraft:twin_not_there", "packingtape:blacklist/pointless", "packingtape:blacklist/problematic", "packingtape:blocks/packaged_block", "packingtape:recipes/tools/tape", "packingtape:tape", "packingtape:te_blacklist"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/packingtape/tags/block/blacklist/pointless.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/packingtape/tags/block/blacklist/pointless.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/packingtape/tags/block/blacklist/pointless.json" = "{\"values\": [\"minecraft:enchanting_table\", \"minecraft:bell\", \"minecraft:comparator\", \"minecraft:daylight_detector\", \"packingtape:packaged_block\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/packingtape/tags/block/blacklist/pointless.json" = "{\"values\": [\"minecraft:enchanting_table\", \"minecraft:bell\", \"minecraft:comparator\", \"minecraft:daylight_detector\", \"packingtape:packaged_block\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^tags/block/blacklist/pointless\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^tags/block/blacklist/pointless\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/packingtape/advancement/recipes/tools/tape.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/packingtape/advancement/recipes/tools/tape.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/packingtape/advancement/recipes/tools/tape.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_slime_ball\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:slime_ball\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"packingtape:tape\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"has_slime_ball\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/packingtape/advancement/recipes/tools/tape.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_slime_ball\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:slime_ball\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"packingtape:tape\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"has_slime_ball\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^advancement/recipes/tools/tape\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^advancement/recipes/tools/tape\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/packingtape/loot_table/blocks/packaged_block.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/packingtape/loot_table/blocks/packaged_block.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/packingtape/loot_table/blocks/packaged_block.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"entries\": [{\"type\": \"minecraft:item\", \"modifier\": {\"type\": \"minecraft:copy_components\", \"include\": [\"minecraft:custom_name\", \"packingtape:contained_block\"], \"source\": \"block_entity\"}, \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1, \"condition\": {\"type\": \"minecraft:survives_explosion\"}}], \"random_sequence\": \"packingtape:blocks/packaged_block\"}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/packingtape/loot_table/blocks/packaged_block.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"entries\": [{\"type\": \"minecraft:item\", \"modifier\": {\"type\": \"minecraft:copy_components\", \"include\": [\"minecraft:custom_name\", \"packingtape:contained_block\"], \"source\": \"block_entity\"}, \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1, \"condition\": {\"type\": \"minecraft:survives_explosion\"}}], \"random_sequence\": \"packingtape:blocks/packaged_block\"}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^loot_table/blocks/packaged_block\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^loot_table/blocks/packaged_block\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/packingtape/recipe/tape.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/packingtape/recipe/tape.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/packingtape/recipe/tape.json" = "{\"type\": \"minecraft:crafting_shapeless\", \"category\": \"equipment\", \"ingredients\": [\"#c:slime_balls\", \"#c:strings\", \"minecraft:paper\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/packingtape/recipe/tape.json" = "{\"type\": \"minecraft:crafting_shapeless\", \"category\": \"equipment\", \"ingredients\": [\"#c:slime_balls\", \"#c:strings\", \"minecraft:paper\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^recipe/tape\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^recipe/tape\\\\.json$\"}]}}"
+[files.spoiled_12.java]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/packingtape/tags/block_entity_type/blacklist/problematic.json" = "{ \"broken\": "
+[files.spoiled_12.horizon]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/packingtape/tags/block_entity_type/blacklist/problematic.json" = "{ \"broken\": "
+[files.spoiled_13.java]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/packingtape/tags/block_entity_type/blacklist/problematic.json" = "{\"values\": [\"minecraft:skull\", \"minecraft:banner\", \"minecraft:conduit\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_13.horizon]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/packingtape/tags/block_entity_type/blacklist/problematic.json" = "{\"values\": [\"minecraft:skull\", \"minecraft:banner\", \"minecraft:conduit\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_14.java]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^tags/block_entity_type/blacklist/problematic\\\\.json$\"}]}}"
+[files.spoiled_14.horizon]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^packingtape$\", \"path\": \"^tags/block_entity_type/blacklist/problematic\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:enchanting_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #packingtape:blacklist/pointless",
+  "command execute if block ~2 ~ ~ minecraft:enchanting_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:enchanting_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #packingtape:blacklist/pointless",
+  "command execute if block ~2 ~ ~ minecraft:enchanting_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:enchanting_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #packingtape:blacklist/pointless",
+  "command execute if block ~2 ~ ~ minecraft:enchanting_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if entity @a[name=@@Anna@@,advancements={packingtape:recipes/tools/tape=true}]",
+  "command advancement revoke @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if entity @a[name=@@Anna@@,advancements={packingtape:recipes/tools/tape=true}]",
+  "command advancement revoke @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if entity @a[name=@@Anna@@,advancements={packingtape:recipes/tools/tape=true}]",
+  "command advancement revoke @@Anna@@ only packingtape:recipes/tools/tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+ignore = [{ path = "command loot replace*", why = "without its file, Horizon says that the block has none, and Java that it gave nothing" }]
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command recipe take @@Anna@@ packingtape:tape",
+  "command recipe give @@Anna@@ packingtape:tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command recipe take @@Anna@@ packingtape:tape",
+  "command recipe give @@Anna@@ packingtape:tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command recipe take @@Anna@@ packingtape:tape",
+  "command recipe give @@Anna@@ packingtape:tape",
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block_entity_type: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_12", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_12", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block_entity_type: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_13", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_13", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block_entity_type: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ packingtape:packaged_block",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with packingtape:tape 5",
+  "item replace entity @@Anna@@ weapon.mainhand with packingtape:tape 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ packingtape:packaged_block",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_14", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_14", "!reload"]

@@ -1,0 +1,166 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. A number that is forgotten at a restart isn't among them:
+# breaks are played without one. tools/geckolib/numbers.py noticed that one in our own old version (geckolib-1 in MOD.md).
+
+[[break]]
+name = "a block's place is one too high"
+side = "horizon"
+file = "src/network.rs"
+find = '''Self(x << 38 | z << 12 | y)'''
+put = '''Self(x << 38 | z << 12 | (y + 1))'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'a mob counts as one with another look'
+side = "horizon"
+file = "src/network.rs"
+find = '''Being(VarInt(entity.id() as i32), false)'''
+put = '''Being(VarInt(entity.id() as i32), true)'''
+by = ['a mob moves in every way, for who is near']
+
+[[break]]
+name = 'a mob with another look counts as an ordinary one'
+side = "horizon"
+file = "src/network.rs"
+find = '''Being(VarInt(entity.id() as i32), true)'''
+put = '''Being(VarInt(entity.id() as i32), false)'''
+by = ['a cow moves in every way, for who is near']
+
+[[break]]
+name = "a player who moves isn't told"
+side = "horizon"
+file = "src/network.rs"
+find = '''if let Some(player) = host.living(entity).and_then(|living| living.player(host)) {'''
+put = '''if let Some(player) = host.living(entity).and_then(|living| living.player(host)).filter(|_| false) {'''
+by = ['a player moves in every way, for herself and who is near']
+
+[[break]]
+name = 'only the player who moves is told'
+side = "horizon"
+file = "src/network.rs"
+find = '''by.send_tracking_entity(host, entity, value)?;'''
+put = ''''''
+by = ['a player moves in every way, for herself and who is near']
+
+[[break]]
+name = 'the end of a movement has its other name'
+side = "horizon"
+file = "src/raw_animation.rs"
+find = '''Self::PlayOnce => "false".to_owned(),'''
+put = '''Self::PlayOnce => "play_once".to_owned(),'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'a movement that stays at its end repeats'
+side = "horizon"
+file = "src/raw_animation.rs"
+find = '''Self::HoldOnLastFrame => "hold_on_last_frame".to_owned(),
+            Self::Loop'''
+put = '''Self::HoldOnLastFrame => "true".to_owned(),
+            Self::Loop'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'a wait in a row takes no time'
+side = "horizon"
+file = "src/network.rs"
+find = '''wait: VarInt(s.wait_ticks) })'''
+put = '''wait: VarInt(0 * s.wait_ticks) })'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'a row of movements stops under another name'
+side = "horizon"
+file = "src/raw_animation.rs"
+find = '''.join(" -> "))'''
+put = '''.join(", "))'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'stopping a movement forgets which one'
+side = "horizon"
+file = "src/network.rs"
+find = '''&Told(who, Stop(controller, animation))'''
+put = '''&Told(who, Stop(controller, animation.filter(|_| false)))'''
+by = ['a block moves in every way, for who is near']
+
+[[break]]
+name = 'starting a movement forgets on which part'
+side = "horizon"
+file = "src/network.rs"
+find = '''&Told(who, Start(controller, animation))'''
+put = '''&Told(who, Start(controller.filter(|_| false), animation))'''
+by = ['an item in a hand moves in every way, for who is near']
+
+[[break]]
+name = 'the first number is 0'
+side = "horizon"
+file = "src/stack_ids.rs"
+find = '''LAST.fetch_add(1, Ordering::Relaxed) + 1;'''
+put = '''LAST.fetch_add(1, Ordering::Relaxed);'''
+by = ['each stack gets the next number and keeps it']
+
+[[break]]
+name = 'one number is left out each time'
+side = "horizon"
+file = "src/stack_ids.rs"
+find = '''LAST.fetch_add(1, Ordering::Relaxed) + 1;'''
+put = '''LAST.fetch_add(2, Ordering::Relaxed) + 1;'''
+by = ['each stack gets the next number and keeps it']
+
+[[break]]
+name = 'a stack gets a new number each time'
+side = "horizon"
+file = "src/item.rs"
+find = '''    own_id(stack).unwrap_or_else(|| {
+        let id'''
+put = '''    own_id(stack).filter(|_| false).unwrap_or_else(|| {
+        let id'''
+by = ['each stack gets the next number and keeps it']
+
+[[break]]
+name = 'a number is given but not written on the stack'
+side = "horizon"
+file = "src/item.rs"
+find = '''if let Err(error) = stack.apply_components(&patch) {'''
+put = '''if let Err(error) = stack.clone().apply_components(&patch) {'''
+by = ['each stack gets the next number and keeps it']
+
+[[break]]
+name = 'java: half of a stack keeps its number'
+side = "java"
+file = "common/src/main/java/com/geckolib/mixin/common/ItemStackMixin.java"
+find = '''if (count < instance.getCount() && copy.has'''
+put = '''if (count < 0 && copy.has'''
+by = ['half of a stack by hand', 'one thrown off a stack', 'a hopper takes one off a stack with a number']
+
+[[break]]
+name = 'java: a dragged stack keeps its number'
+side = "java"
+file = "common/src/main/java/com/geckolib/mixin/common/AbstractContainerMenuMixin.java"
+find = '''if (copy.has(GeckoLibConstants.STACK_ANIMATABLE_ID_COMPONENT.get()))'''
+put = '''if (count < 0)'''
+by = ['a stack dragged over two places']
+
+[[break]]
+name = "java: other numbers don't stack"
+side = "java"
+file = "common/src/main/java/com/geckolib/mixin/common/ItemStackMixin.java"
+find = '''return GeckoLibUtil.areComponentsMatchingIgnoringGeckoLibId(components, components2);'''
+put = '''return false;'''
+by = ['two on the ground with other numbers', 'one picked up beside another number']
+
+[[break]]
+name = 'java: numbers start again at 1'
+side = "java"
+file = "common/src/main/java/com/geckolib/cache/AnimatableIdCache.java"
+find = '''return ++this.lastId;'''
+put = '''return 1;'''
+by = ['each stack gets the next number and keeps it']
+
+[[break]]
+name = 'java: a mob starts another movement'
+side = "java"
+file = "common/src/main/java/com/geckolib/service/GeckoLibNetworking.java"
+find = '''new EntityAnimTriggerPacket(entity.getId(), isReplacedEntity, Optional.ofNullable(controllerName), animName)'''
+put = '''new EntityAnimTriggerPacket(entity.getId(), isReplacedEntity, Optional.ofNullable(controllerName), animName + "x")'''
+by = ['a mob moves in every way, for who is near']

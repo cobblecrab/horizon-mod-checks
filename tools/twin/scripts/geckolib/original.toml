@@ -1,0 +1,10 @@
+# The original this script plays against.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/8BmcQJ2H/versions/1MNDO4Vd/geckolib-neoforge-26.1.2-5.5.3.jar"
+sha512 = "461ee6e3d04ec3f8e9f7262a31f5996cc73593a7250f2fd1bede09d498275a80acbf15ed1377229fde6539279c7d31403eab3bc4549d7e432eab7ae49fe26dc7"
+# Its source (MIT), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/bernie-g/geckolib"
+commit = "1f10ad02f5f7cbcdffe549368ec78fc3e30908bf"
+source_roots = ["common/src/main/java", "neoforge/src/main/java"]
+# A block, a mob and an item that it moves: alone it does nothing on a server.
+helper = "tools/test-models"

@@ -1,0 +1,9 @@
+# How much the mod costs, see tools/twin/speed.py. By itself Placebo only looks at two things: whether a falling anvil landed, and
+# whether a task waits at the end of a tick. The scene has both: many anvils land in the same moment, and after that nothing happens.
+# What its parts cost when another mod uses them, such as gear for many mobs, is measured with that mod.
+
+[[scene]]
+name = "anvils that land all at once"
+copies = [100, 1000]
+apart = 2
+do = ['summon falling_block ~ ~9 ~ {BlockState:{Name:"minecraft:anvil",id:"minecraft:anvil"},HurtEntities:0b,Time:1}']

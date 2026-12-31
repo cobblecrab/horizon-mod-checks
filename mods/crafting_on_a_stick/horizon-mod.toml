@@ -1,6 +1,6 @@
 id = "crafting_on_a_stick"
 name = "Crafting on a Stick-H"
-version = "0.9"
+version = "0.12"
 description = "Workbenches on a stick: crafting table, loom, grindstone, cartography table, stonecutter, smithing table and anvil, usable anywhere."
 authors = ["OfekN (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
 license = "GPL-3.0-only"

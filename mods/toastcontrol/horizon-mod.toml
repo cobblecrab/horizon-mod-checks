@@ -1,0 +1,147 @@
+id = "toastcontrol"
+name = "Toast Control-H"
+version = "0.1.2"
+description = "Lets you hide, move and change the pop-ups in the corner of the screen."
+authors = ["Shadows_of_Fire (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "client"
+# The launcher asks this of every mod. This one adds nothing to the game's lists.
+capabilities = ["registries"]
+ported_from = { id = "toastcontrol", version = "10.0.0", license = "MIT", url = "https://modrinth.com/mod/toast-control" }
+
+[dependencies]
+placebo = "^0.1"
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# Java keeps all pop-ups in one place, and the original swaps that place for its own. Horizon keeps them in seven, each with its own code
+# for the rows, the sliding and the drawing. So one function of ours does all of them at the end of the frame, where Java does too, and
+# the seven do nothing. Each module reaches the private parts of one place.
+[[native.module]]
+id = "popup"
+file = "crates/horizon-client/src/game/native_hooks/client_toasts.rs"
+name = "fnr_toastcontrol_popup"
+source = "src/game/popup.rs"
+
+[[native.module]]
+id = "advancement"
+file = "crates/horizon-client/src/game/interface/advancements/mod.rs"
+name = "fnr_toastcontrol"
+source = "src/game/advancement.rs"
+
+[[native.module]]
+id = "hint"
+file = "crates/horizon-client/src/game/interface/tutorial.rs"
+name = "fnr_toastcontrol"
+source = "src/game/hint.rs"
+
+[[native.module]]
+id = "packs_module"
+file = "crates/horizon-client/src/game/world/server_packs.rs"
+name = "fnr_toastcontrol"
+source = "src/game/packs.rs"
+
+[[native.module]]
+id = "frame"
+file = "crates/horizon-client/src/game/native_hooks/client_toasts.rs"
+name = "fnr_toastcontrol"
+source = "src/game/frame.rs"
+
+[[native.mixin]]
+id = "advancements"
+target = "horizon_client::game::advancements::Game::draw_toasts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/advancements.rs"
+
+[[native.mixin]]
+id = "hints"
+target = "horizon_client::game::tutorial::super::Game::draw_tutorial_toasts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hints.rs"
+
+[[native.mixin]]
+id = "packs"
+target = "horizon_client::game::server_packs::Game::draw_pack_toasts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/packs.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+  { name = "hidden", ty = "bool", value = "hidden" },
+]
+
+[[native.mixin]]
+id = "narrator"
+target = "horizon_client::game::narrator::Game::draw_narrator_toast"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/narrator.rs"
+
+[[native.mixin]]
+id = "worlds"
+target = "horizon_client::game::native_hooks::Game::settle_title_toasts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/worlds.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "rows"
+target = "horizon_client::game::advancements::Game::toast_slots_used"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rows.rs"
+
+[[native.mixin]]
+id = "song"
+target = "horizon_client::game::music::Game::draw_music_toast"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/song.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "hidden", ty = "bool", value = "hidden" },
+]
+
+[[native.mixin]]
+id = "all"
+target = "horizon_client::game::native_hooks::client_toasts::Game::draw_mod_toasts"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/all.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+]
+
+# The setting "force_time" counts frames, also those that show the last pop-ups again.
+[[native.mixin]]
+id = "frames"
+target = "horizon_client::game::hud_throttle::Game::reuse_hud"
+kind = "HEAD"
+helper = "src/mixins/frames.rs"
+
+# The see-through backgrounds are Minecraft's own pictures with less colour, made from the player's own game when it reads its files.
+[[native.module]]
+id = "pictures_module"
+file = "crates/horizon-client/src/game/interface/client_reload/mod.rs"
+name = "fnr_toastcontrol"
+source = "src/game/pictures.rs"
+
+[[native.mixin]]
+id = "pictures"
+target = "horizon_client::game::client_reload::runtime_sprites::stage_runtime_sprites"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pictures.rs"
+bindings = [
+  { name = "root", ty = "&ResourceRoot", value = "&root" },
+  { name = "sprites", ty = "&[RuntimeSprite]", value = "sprites" },
+]

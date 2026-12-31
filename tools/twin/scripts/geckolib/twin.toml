@@ -1,0 +1,569 @@
+# Twin run of GeckoLib 5.5.3 and our port, with tools/test-models beside it: a block, a mob and an item that GeckoLib moves, and a command
+# that starts and stops their movements. What a player sees of it is drawn in their own game: tools/tries/geckolib-pictures.
+# What a server does: it tells who can see a thing that it moves (B28), and gives a stack a number of its own (B29, B35).
+tolerance = 0.0
+plain = false  # everything here has GeckoLib's own messages or data in it
+channels = [
+  [1, "geckolib:blockentity_anim_trigger", "geckolib", 1], [1, "geckolib:stop_triggered_blockentity_anim", "geckolib", 1],
+  [1, "geckolib:stateless_block_entity_play_anim", "geckolib", 1], [1, "geckolib:stateless_block_entity_stop_anim", "geckolib", 1],
+  [1, "geckolib:entity_anim_trigger", "geckolib", 1], [1, "geckolib:stop_triggered_entity_anim", "geckolib", 1],
+  [1, "geckolib:stateless_entity_play_anim", "geckolib", 1], [1, "geckolib:stateless_entity_stop_anim", "geckolib", 1],
+  [1, "geckolib:singleton_anim_trigger", "geckolib", 1], [1, "geckolib:stop_triggered_singleton_anim", "geckolib", 1],
+  [1, "geckolib:stateless_singleton_play_anim", "geckolib", 1], [1, "geckolib:stateless_singleton_stop_anim", "geckolib", 1],
+]
+
+[messages]
+"geckolib:blockentity_anim_trigger" = "long ?string string"
+"geckolib:stop_triggered_blockentity_anim" = "long ?string ?string"
+"geckolib:stateless_block_entity_play_anim" = "long [string string number]"
+"geckolib:stateless_block_entity_stop_anim" = "long string"
+"geckolib:entity_anim_trigger" = "entity bool ?string string"
+"geckolib:stop_triggered_entity_anim" = "entity bool ?string ?string"
+"geckolib:stateless_entity_play_anim" = "entity bool [string string number]"
+"geckolib:stateless_entity_stop_anim" = "entity bool string"
+"geckolib:singleton_anim_trigger" = "string number ?string string"
+"geckolib:stop_triggered_singleton_anim" = "string number ?string ?string"
+"geckolib:stateless_singleton_play_anim" = "string number [string string number]"
+"geckolib:stateless_singleton_stop_anim" = "string number string"
+
+# Every kind of thing has a world of its own: a player also hears what moves at the neighbours', 64 blocks away.
+[[world]]
+name = "blocks"
+
+[[case]]
+world = "blocks"
+name = "a block moves in every way, for who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'setblock ~2 ~ ~ testmodels:model',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block start'] },
+  { at = 2, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block find'] },
+  { at = 3, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block unknown'] },
+  { at = 4, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block end'] },
+  { at = 5, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block end_controller'] },
+  { at = 6, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block end_animation'] },
+  { at = 7, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block end_all'] },
+  { at = 8, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block once'] },
+  { at = 9, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block loop'] },
+  { at = 10, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block hold'] },
+  { at = 11, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block long'] },
+  { at = 12, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block empty'] },
+  { at = 13, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block still'] },
+  { at = 14, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block still_long'] },
+]
+
+# The number of a mob says which one moves
+[[world]]
+name = "mobs"
+
+[[case]]
+world = "mobs"
+name = "a mob moves in every way, for who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'summon testmodels:mob ~3 ~ ~ {UUID:@@mob@@,Tags:["mob"],NoAI:1b,Silent:1b}',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob start'] },
+  { at = 2, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob find'] },
+  { at = 3, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob unknown'] },
+  { at = 4, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob end'] },
+  { at = 5, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob end_controller'] },
+  { at = 6, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob end_animation'] },
+  { at = 7, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob end_all'] },
+  { at = 8, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob once'] },
+  { at = 9, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob loop'] },
+  { at = 10, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob hold'] },
+  { at = 11, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob long'] },
+  { at = 12, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob empty'] },
+  { at = 13, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob still'] },
+  { at = 14, do = ['!Anna say execute as @e[tag=mob] at @s run testmodels mob still_long'] },
+]
+
+# A mob of the game itself that gets a model in the place of its own
+[[world]]
+name = "other mobs"
+
+[[case]]
+world = "other mobs"
+name = "a cow moves in every way, for who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'summon cow ~3 ~ ~ {UUID:@@cow@@,Tags:["cow"],NoAI:1b,Silent:1b}',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other start'] },
+  { at = 2, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other find'] },
+  { at = 3, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other unknown'] },
+  { at = 4, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other end'] },
+  { at = 5, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other end_controller'] },
+  { at = 6, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other end_animation'] },
+  { at = 7, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other end_all'] },
+  { at = 8, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other once'] },
+  { at = 9, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other loop'] },
+  { at = 10, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other hold'] },
+  { at = 11, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other long'] },
+  { at = 12, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other empty'] },
+  { at = 13, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other still'] },
+  { at = 14, do = ['!Anna say execute as @e[tag=cow] at @s run testmodels other still_long'] },
+]
+
+# A player who moves is told so too
+[[world]]
+name = "players"
+
+[[case]]
+world = "players"
+name = "a player moves in every way, for herself and who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+]
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say testmodels other start'] },
+  { at = 2, do = ['!Anna say testmodels other find'] },
+  { at = 3, do = ['!Anna say testmodels other unknown'] },
+  { at = 4, do = ['!Anna say testmodels other end'] },
+  { at = 5, do = ['!Anna say testmodels other end_controller'] },
+  { at = 6, do = ['!Anna say testmodels other end_animation'] },
+  { at = 7, do = ['!Anna say testmodels other end_all'] },
+  { at = 8, do = ['!Anna say testmodels other once'] },
+  { at = 9, do = ['!Anna say testmodels other loop'] },
+  { at = 10, do = ['!Anna say testmodels other hold'] },
+  { at = 11, do = ['!Anna say testmodels other long'] },
+  { at = 12, do = ['!Anna say testmodels other empty'] },
+  { at = 13, do = ['!Anna say testmodels other still'] },
+  { at = 14, do = ['!Anna say testmodels other still_long'] },
+]
+
+# The number here is the one that the item got, so it is compared
+[[world]]
+name = "items"
+
+[[case]]
+world = "items"
+name = "an item in a hand moves in every way, for who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'item replace entity @@Anna@@ weapon.mainhand with testmodels:wand',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+  "player Anna",
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say testmodels item start'] },
+  { at = 2, do = ['!Anna say testmodels item find'] },
+  { at = 3, do = ['!Anna say testmodels item unknown'] },
+  { at = 4, do = ['!Anna say testmodels item end'] },
+  { at = 5, do = ['!Anna say testmodels item end_controller'] },
+  { at = 6, do = ['!Anna say testmodels item end_animation'] },
+  { at = 7, do = ['!Anna say testmodels item end_all'] },
+  { at = 8, do = ['!Anna say testmodels item once'] },
+  { at = 9, do = ['!Anna say testmodels item loop'] },
+  { at = 10, do = ['!Anna say testmodels item hold'] },
+  { at = 11, do = ['!Anna say testmodels item long'] },
+  { at = 12, do = ['!Anna say testmodels item empty'] },
+  { at = 13, do = ['!Anna say testmodels item still'] },
+  { at = 14, do = ['!Anna say testmodels item still_long'] },
+]
+
+# Worn on the head, by a mob
+[[world]]
+name = "worn"
+
+[[case]]
+world = "worn"
+name = "an item on a head moves in every way, for who is near"
+players = ["Anna", "Bert", "Carl"]
+where = { Bert = ["~2", "~", "~3"], Carl = ["~", "~", "~400"] }
+ticks = 17
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'summon husk ~3 ~ ~ {UUID:@@husk@@,Tags:["husk"],NoAI:1b,Silent:1b,equipment:{head:{id:"testmodels:wand",count:1}}}',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+  "heard Carl",
+  "command data get entity @e[tag=husk,limit=1] equipment",
+]
+expect_text = ["main", "nobody", "hold_on_last_frame", "RawAnimation{go -> internal.wait -> hit -> end}"]
+step = [
+  { at = 1, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn start'] },
+  { at = 2, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn find'] },
+  { at = 3, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn unknown'] },
+  { at = 4, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn end'] },
+  { at = 5, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn end_controller'] },
+  { at = 6, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn end_animation'] },
+  { at = 7, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn end_all'] },
+  { at = 8, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn once'] },
+  { at = 9, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn loop'] },
+  { at = 10, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn hold'] },
+  { at = 11, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn long'] },
+  { at = 12, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn empty'] },
+  { at = 13, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn still'] },
+  { at = 14, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn still_long'] },
+]
+
+# 
+[[world]]
+name = "coming and going"
+
+[[case]]
+world = "coming and going"
+name = "only who is there while it starts is told"
+players = ["Anna", "Bert"]
+where = { Bert = ["~2", "~", "~3"] }
+ticks = 16
+do = [
+  'op @@Anna@@',
+  '!wait 1',
+  'setblock ~2 ~ ~ testmodels:model',
+]
+watch = [
+  "heard Anna",
+  "heard Bert",
+]
+expect_text = ["main"]
+step = [
+  { at = 1, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block loop'] },
+  { at = 2, do = ['!Bert leave', '!wait 1'] },
+  { at = 3, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block start'] },
+  { at = 4, do = ['!Bert join', '!wait 1'] },
+  { at = 7, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block hold'] },
+  { at = 9, do = ['setblock ~2 ~ ~ air'] },
+  { at = 10, do = ['setblock ~2 ~ ~ testmodels:model'] },
+  { at = 11, do = ['!Anna say execute positioned ~2 ~ ~ run testmodels block once'] },
+]
+
+# Every stack gets a number that nobody else has, also after both games stopped and started again
+[[world]]
+name = "numbers"
+
+[[case]]
+world = "numbers"
+name = "each stack gets the next number and keeps it"
+players = ["Anna", "Bert"]
+where = { Bert = ["~2", "~", "~3"] }
+ticks = 20
+do = [
+  'op @@Anna@@',
+  'op @@Bert@@',
+  '!wait 1',
+  'item replace entity @@Anna@@ hotbar.0 with testmodels:wand',
+  'item replace entity @@Anna@@ hotbar.1 with testmodels:wand 5',
+  'item replace entity @@Bert@@ hotbar.0 with testmodels:wand',
+  'summon husk ~3 ~ ~ {UUID:@@husk@@,Tags:["husk"],NoAI:1b,Silent:1b,equipment:{mainhand:{id:"testmodels:wand",count:1},head:{id:"testmodels:wand",count:1}}}',
+]
+watch = [
+  "player Anna",
+  "player Bert",
+  "command data get entity @e[tag=husk,limit=1] equipment.mainhand",
+  "command data get entity @e[tag=husk,limit=1] equipment.head",
+  "heard Anna",
+]
+expect_text = ["geckolib:stack_animatable_id", "main"]
+step = [
+  { at = 1, do = ['!Anna say testmodels item number'] },
+  { at = 2, do = ['!Bert say testmodels item number'] },
+  { at = 3, do = ['!Anna say testmodels item number'] },
+  { at = 4, do = ['!Anna hold 1'] },
+  { at = 5, do = ['!Anna say testmodels item number'] },
+  { at = 6, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels item number'] },
+  { at = 7, do = ['!Anna say execute as @e[tag=husk] at @s run testmodels worn number'] },
+  { at = 12, do = ['item replace entity @@Bert@@ hotbar.2 with testmodels:wand', '!Bert hold 2'] },
+  { at = 13, do = ['!Bert say testmodels item number'] },
+  { at = 14, do = ['!Bert say testmodels item start'] },
+  { at = 15, do = ['!Bert hold 0'] },
+  { at = 16, do = ['!Bert say testmodels item start'] },
+]
+
+# What a number means for stacking. Any item can carry one, so these are the game's own sticks
+[[world]]
+name = "stacks"
+
+[[case]]
+world = "stacks"
+name = "two on the ground with other numbers"
+ticks = 50
+do = [
+  'summon item ~3 ~ ~3 {UUID:@@a@@,PickupDelay:500,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":5L}}}',
+  'summon item ~3.3 ~ ~3 {UUID:@@b@@,PickupDelay:500,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":6L}}}',
+]
+watch = [
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:2}}]',
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:1}}]',
+]
+on_purpose = [
+  { watch = 'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:2}}]', port = 'Test failed', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:1}}]', port = 'Test passed. Count: 2', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+expect_text = ["Test passed"]
+
+[[case]]
+world = "stacks"
+name = "two on the ground with the same number"
+ticks = 50
+do = [
+  'summon item ~3 ~ ~3 {UUID:@@a@@,PickupDelay:500,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":5L}}}',
+  'summon item ~3.3 ~ ~3 {UUID:@@b@@,PickupDelay:500,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":5L}}}',
+]
+watch = [
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:2}}]',
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:1}}]',
+]
+expect_text = ["Test passed"]
+
+[[case]]
+world = "stacks"
+name = "a hopper puts one with another number on it"
+ticks = 20
+do = [
+  'setblock ~3 ~ ~3 chest',
+  'item replace block ~3 ~ ~3 container.0 with minecraft:stick[geckolib:stack_animatable_id=5L]',
+  'setblock ~3 ~1 ~3 hopper{Items:[{Slot:0b,id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":6L}}]}',
+]
+watch = [
+  'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2}]',
+  'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}]',
+  'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:1,components:{"geckolib:stack_animatable_id":5L}}]',
+  'command execute if data block ~3 ~ ~3 Items[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}]',
+]
+on_purpose = [
+  { watch = 'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2}]', port = 'Test failed', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}]', port = 'Test failed', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:1,components:{"geckolib:stack_animatable_id":5L}}]', port = 'Test passed. Count: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command execute if data block ~3 ~ ~3 Items[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}]', port = 'Test passed. Count: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'Items[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}]', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["Test passed"]
+
+[[case]]
+world = "stacks"
+name = "a hopper takes one off a stack with a number"
+ticks = 40
+do = [
+  'setblock ~3 ~ ~3 chest',
+  'setblock ~3 ~1 ~3 hopper{Items:[{Slot:0b,id:"minecraft:stick",count:2,components:{"geckolib:stack_animatable_id":5L}}]}',
+]
+watch = [
+  'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2}]',
+  'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}]',
+  'command execute if data block ~3 ~1 ~3 Items[{Slot:0b}]',
+]
+on_purpose = [
+  { watch = 'command execute if data block ~3 ~ ~3 Items[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}]', port = 'Test passed. Count: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'Items[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}]', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["Test passed"]
+
+[[case]]
+world = "stacks"
+name = "half of a stack by hand"
+players = ["Anna"]
+mode = "survival"
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=5L] 4',
+]
+watch = [
+  'command data get entity @@Anna@@ Inventory[{Slot:0b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:0b,count:2}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:1b,count:2}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:1b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count',
+]
+on_purpose = [
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:1b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', port = '@@Anna@@ has the following entity data: 2', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'data get entity @@Anna@@ Inventory[{Slot:1b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["has the following entity data"]
+step = [
+  { at = 1, do = ['!Anna click 36 1 click'] },
+  { at = 2, do = ['!Anna click 37 0 click'] },
+]
+
+[[case]]
+world = "stacks"
+name = "a whole stack by hand"
+players = ["Anna"]
+mode = "survival"
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=5L] 4',
+]
+watch = [
+  "player Anna",
+]
+expect_text = ["geckolib:stack_animatable_id"]
+step = [
+  { at = 1, do = ['!Anna click 36 0 click'] },
+  { at = 2, do = ['!Anna click 39 0 click'] },
+  { at = 4, do = ['!Anna click 39 0 shift'] },
+]
+
+[[case]]
+world = "stacks"
+name = "one put on another with another number by hand"
+players = ["Anna"]
+mode = "survival"
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=6L]',
+  'item replace entity @@Anna@@ hotbar.1 with minecraft:stick[geckolib:stack_animatable_id=5L]',
+]
+watch = [
+  'command data get entity @@Anna@@ Inventory[{Slot:0b}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:0b}].components."geckolib:stack_animatable_id"',
+  'command data get entity @@Anna@@ Inventory[{Slot:1b}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:1b}].components."geckolib:stack_animatable_id"',
+]
+on_purpose = [
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:0b}].count', port = '@@Anna@@ has the following entity data: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:0b}].components."geckolib:stack_animatable_id"', port = '@@Anna@@ has the following entity data: 5L', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:1b}].count', port = '@@Anna@@ has the following entity data: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:1b}].components."geckolib:stack_animatable_id"', port = '@@Anna@@ has the following entity data: 6L', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+expect_text = ["has the following entity data"]
+step = [
+  { at = 1, do = ['!Anna click 37 0 click'] },
+  { at = 2, do = ['!Anna click 36 0 click'] },
+  { at = 3, do = ['!Anna click 37 0 click'] },
+]
+
+[[case]]
+world = "stacks"
+name = "one thrown off a stack"
+players = ["Anna"]
+mode = "survival"
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=5L] 4',
+  '!Anna hold 0',
+]
+watch = [
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{count:1}}]',
+  'command execute if entity @e[type=item,distance=..8,nbt={Item:{components:{"geckolib:stack_animatable_id":5L}}}]',
+  'command data get entity @@Anna@@ Inventory[{Slot:0b,count:3,components:{"geckolib:stack_animatable_id":5L}}].count',
+]
+on_purpose = [
+  { watch = 'command execute if entity @e[type=item,distance=..8,nbt={Item:{components:{"geckolib:stack_animatable_id":5L}}}]', port = 'Test passed. Count: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'entity @e[type=item,distance=..8,nbt={Item:{components:{"geckolib:stack_animatable_id":5L}}}]', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["Test passed"]
+step = [
+  { at = 1, do = ['!Anna drop'] },
+]
+
+[[case]]
+world = "stacks"
+name = "one picked up beside another number"
+players = ["Anna"]
+mode = "survival"
+ticks = 30
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=5L]',
+]
+watch = [
+  'command data get entity @@Anna@@ Inventory[{Slot:0b}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:0b,count:1,components:{"geckolib:stack_animatable_id":5L}}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}].count',
+]
+on_purpose = [
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:0b}].count', port = '@@Anna@@ has the following entity data: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:0b,count:1,components:{"geckolib:stack_animatable_id":5L}}].count', port = '@@Anna@@ has the following entity data: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}].count', port = '@@Anna@@ has the following entity data: 1', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'data get entity @@Anna@@ Inventory[{Slot:1b,count:1,components:{"geckolib:stack_animatable_id":6L}}].count', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["has the following entity data"]
+step = [
+  { at = 1, do = ['summon item ~ ~ ~ {UUID:@@a@@,PickupDelay:0,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:stick",count:1,components:{"geckolib:stack_animatable_id":6L}}}'] },
+]
+
+[[case]]
+world = "stacks"
+name = "a stack dragged over two places"
+players = ["Anna"]
+mode = "survival"
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ hotbar.0 with minecraft:stick[geckolib:stack_animatable_id=5L] 4',
+]
+watch = [
+  'command data get entity @@Anna@@ Inventory[{Slot:9b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:9b,count:2}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:10b,count:2}].count',
+  'command data get entity @@Anna@@ Inventory[{Slot:10b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count',
+]
+on_purpose = [
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:9b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', port = '@@Anna@@ has the following entity data: 2', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+  { watch = 'command data get entity @@Anna@@ Inventory[{Slot:10b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', port = '@@Anna@@ has the following entity data: 2', row = "B35", why = "Horizon has no place where a mod can say what counts when two stacks are compared or split" },
+]
+never = [
+  { says = 'data get entity @@Anna@@ Inventory[{Slot:9b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', why = "Only ours does this (B35), and on_purpose looks at it" },
+  { says = 'data get entity @@Anna@@ Inventory[{Slot:10b,count:2,components:{"geckolib:stack_animatable_id":5L}}].count', why = "Only ours does this (B35), and on_purpose looks at it" },
+]
+expect_text = ["has the following entity data"]
+step = [
+  { at = 1, do = ['!Anna click 36 0 click'] },
+  { at = 2, do = ['!Anna click -999 0 drag', '!Anna click 9 1 drag', '!Anna click 10 1 drag', '!Anna click -999 2 drag'] },
+]

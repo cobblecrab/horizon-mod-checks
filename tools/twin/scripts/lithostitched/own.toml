@@ -1,0 +1,93 @@
+# Programs that only this mod has, for what no script can say. See tools/twin/README.md and docs/checks.md.
+# New land from data packs that use every part of the mod: every block, biome and chest of 100 chunks in the same place as in Java.
+# Not here: "roads", a town whose streets go another way where the two Minecraft versions make the ground differently. "jig" and "deep" have towns.
+
+[[test]]
+name = "land: ores"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "w1", "big1", "ch", "ore2"]
+
+[[test]]
+name = "land: dripstone, dungeons and wells"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "drip", "dungeon", "well"]
+
+[[test]]
+name = "land: features that choose, and conditions for where they stand"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "lists", "conditions", "half"]
+
+[[test]]
+name = "land: buildings that a feature puts down"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "b_house", "b_rot", "b_beast", "b_wet"]
+
+[[test]]
+name = "land: ground, terrain and weather"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "surface", "terrain", "climate"]
+
+[[test]]
+name = "land: which biome stands where, part 1"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "biomes", "b_w", "b_e", "b_f"]
+
+[[test]]
+name = "land: which biome stands where, part 2"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "b_r", "b_pts", "b_alt", "b_full"]
+
+[[test]]
+name = "land: towns and what changes their blocks"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "jig", "proc", "proc2"]
+
+[[test]]
+name = "land: buildings that bend the land"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "bend", "beard_box", "bury", "encapsulate"]
+
+[[test]]
+name = "land: deep buildings, and the game's own with conditions"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "deep", "other", "vill"]
+
+[[test]]
+name = "land: trees, part 1"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "t_jungle", "t_pine", "t_pale", "t_heart"]
+
+[[test]]
+name = "land: trees, part 2"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "t_root", "t_roots", "t_decor", "t_litter"]
+
+[[test]]
+name = "land: trees, part 3"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "t_lists", "t_trunks", "t_plain", "t_plain2"]
+
+[[test]]
+name = "land: the game's own buildings with other blocks, part 1"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "big", "mines"]
+
+[[test]]
+name = "land: the game's own buildings with other blocks, part 2"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "fill", "pick"]
+
+[[test]]
+name = "land: with many regions"
+program = "tools/lithostitched/land.py"
+options = ["--threads", "regions", "--packs", "lists", "dungeon", "b_house", "jig"]
+
+[[test]]
+name = "land: with a tick on several threads"
+program = "tools/lithostitched/land.py"
+options = ["--threads", "parallel", "--packs", "ore2", "b_rot", "well"]
+
+[[test]]
+name = "land: what was repaired in 0.2"
+program = "tools/lithostitched/land.py"
+options = ["--packs", "mended", "places", "limits"]

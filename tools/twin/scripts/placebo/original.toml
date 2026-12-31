@@ -1,0 +1,10 @@
+# The original this mod is compared with.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/tCkE8p2N/versions/c4uzJQYp/Placebo-26.1.2-10.0.2.jar"
+sha512 = "a55e8d5833c8260aab27ef90b0f2db40b02d10cb49c3a32f66ac85f75cb1357d5519e69e5bcb61e277ebe724dd3852d769fd32806182910d88b11f7c53ca1dab"
+# Its source (MIT), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/Shadows-of-Fire/Placebo"
+commit = "8fcfa1e6e947e8f0f12044ad31ce4bef2145982a"
+source_roots = ["src/main/java"]
+# Placebo is only called by other mods, so this one does
+helper = "tools/test-placebo"

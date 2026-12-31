@@ -1,0 +1,33 @@
+id = "measurements"
+name = "Measurements-H"
+version = "0.3"
+description = "A tape measure to see how far things are apart."
+authors = ["Mrbysco (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "measurements", version = "4.0.0", license = "MIT", url = "https://www.curseforge.com/minecraft/mc-mods/measurements" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The box is drawn with the game's own debug lines, as in Java: behind water and glass, in front of mobs. The moments Horizon
+# offers mods for drawing are either before the mobs or after the water.
+[[native.mixin]]
+id = "box_lines"
+target = "horizon_client::game::structure_blocks::Game::bounding_box_gizmos"
+kind = "HEAD"
+helper = "src/mixins/box_lines.rs"
+bindings = [{ name = "gizmos", ty = "&mut Gizmos", value = "&mut *g" }, { name = "camera", ty = "[f64; 3]", value = "camera" }]
+
+# What the crosshair is on at the start of a tick, which the box follows. What Horizon tells mods is another moment, and it
+# looks through a mob that is too far to hit.
+[[native.mixin]]
+id = "aimed_at"
+target = "horizon_client::game::remote::Game::remote_handle_input"
+kind = "HEAD"
+helper = "src/mixins/aimed_at.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]

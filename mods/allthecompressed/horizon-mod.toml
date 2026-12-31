@@ -1,6 +1,6 @@
 id = "allthecompressed"
 name = "AllTheCompressed-H"
-version = "0.7"
+version = "0.9"
 description = "Compress blocks nine to one, up to nine times over, and back again without losing any."
 authors = ["Pdiddy973 (original mod)", "scaileflorida"]
 license = "MIT"
@@ -70,4 +70,18 @@ bindings = [
   { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
   { name = "ui", ty = "&RecipeUi", value = "ui" },
   { name = "book_type", ty = "BookType", value = "book_type" },
+]
+
+# What the base of a stacked picture says in its `.mcmeta` about getting smaller and see-through counts for the new picture
+# too. A mod can only hand over the pixels, so this lays the rest beside them, where the game reads it as with every picture.
+[[native.mixin]]
+id = "beside"
+target = "horizon_client::game::client_reload::texture_atlases::stage_sprite"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/beside.rs"
+bindings = [
+  { name = "origin", ty = "&SpriteOrigin", value = "origin" },
+  { name = "path", ty = "&str", value = "path" },
+  { name = "files", ty = "&mut BTreeMap<String, Resource>", value = "files" },
 ]

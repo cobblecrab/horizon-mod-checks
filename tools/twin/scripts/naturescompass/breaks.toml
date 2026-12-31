@@ -1,0 +1,203 @@
+# Mistakes put into ours on purpose. Each has to be noticed by the situations of its world.
+
+[[break]]
+name = "the spiral goes south first"
+try = ["land"]
+side = "horizon"
+file = "src/search.rs"
+find = "            Way::Here | Way::West => Way::North,"
+put = "            Way::Here | Way::West => Way::South,"
+
+[[break]]
+name = "it looks only at the height of the player"
+try = ["land"]
+side = "horizon"
+file = "src/search.rs"
+find = "out_from(start[1], low + 1, high, 64)"
+put = "out_from(start[1], low + 1, high, 4096)"
+
+[[break]]
+name = "next forgets the places found before"
+try = ["land"]
+side = "horizon"
+file = "src/hunt.rs"
+find = "                (biome, start, before)\n"
+put = "                (biome, start, before.into_iter().take(0).collect())\n"
+
+[[break]]
+name = "next takes joined land for another place"
+try = ["small"]
+side = "horizon"
+file = "src/search.rs"
+find = "(candidate.samples / 4).clamp(1, 10)"
+put = "(candidate.samples / 4).clamp(0, 0)"
+
+[[break]]
+name = "a search that ends on joined land says nothing"
+try = ["small"]
+side = "horizon"
+file = "src/search.rs"
+find = "    fn fail_if_over(&mut self) {\n        if !self.finished"
+put = "    fn fail_if_over(&mut self) {\n        if self.finished"
+
+[[break]]
+name = "one point too few"
+try = ["few points"]
+side = "horizon"
+file = "src/search.rs"
+find = "self.samples <= self.max_samples"
+put = "self.samples < self.max_samples"
+
+[[break]]
+name = "without room to search it goes on"
+try = ["no room"]
+side = "horizon"
+file = "src/search.rs"
+find = "        if search.max_radius > 0 && space > 0 {"
+put = "        if search.max_radius > 0 {"
+
+[[break]]
+name = "twice the wear"
+try = ["settings"]
+side = "horizon"
+file = "src/parts.rs"
+find = "number(stack, &DAMAGE).wrapping_add(1)"
+put = "number(stack, &DAMAGE).wrapping_add(2)"
+
+[[break]]
+name = "emptying mends it"
+try = ["settings"]
+side = "horizon"
+file = "src/parts.rs"
+find = "pub fn empty(stack: &mut ItemStack) {\n"
+put = "pub fn empty(stack: &mut ItemStack) {\n    stack.remove(&DAMAGE);\n"
+
+[[break]]
+name = "coordinates are always shown"
+try = ["settings"]
+side = "horizon"
+file = "src/hunt.rs"
+find = "matches!(outcome, Outcome::Found { .. }) && settings.display_coordinates"
+put = "matches!(outcome, Outcome::Found { .. })"
+
+[[break]]
+name = "creative costs levels"
+try = ["settings"]
+side = "horizon"
+file = "src/hunt.rs"
+find = "levels > 0 && player.has_infinite_materials(host) != Some(true)"
+put = "levels > 0"
+
+[[break]]
+name = "a player lands with their head in a block"
+try = ["flat"]
+side = "horizon"
+file = "src/teleport.rs"
+find = "free(y) && free(y + 1) && !free(y - 1)"
+put = "free(y) && !free(y - 1)"
+
+[[break]]
+name = "everybody may teleport"
+try = ["flat"]
+side = "horizon"
+file = "src/teleport.rs"
+find = "!settings::common().allow_teleport || !may(host, player)"
+put = "!settings::common().allow_teleport"
+
+[[break]]
+name = "allowTeleport is not read"
+try = ["no room"]
+side = "horizon"
+file = "src/teleport.rs"
+find = "!settings::common().allow_teleport || !may(host, player)"
+put = "!may(host, player)"
+
+[[break]]
+name = "a player lands in the middle of the block"
+try = ["flat"]
+side = "horizon"
+file = "src/teleport.rs"
+find = "[x, y, z].map(f64::from), rotation"
+put = "[x, y, z].map(|at| f64::from(at) + 0.5), rotation"
+
+[[break]]
+name = "any text is a biome"
+try = ["flat"]
+side = "horizon"
+file = "src/screen.rs"
+find = "Self::parse(&input.string()?).ok_or(PayloadDecodeError::InvalidValue)"
+put = "input.string().map(Self)"
+
+[[break]]
+name = "a second search leaves the first one running"
+try = ["moved away"]
+side = "horizon"
+file = "src/hunt.rs"
+find = "            last.stop.store(true, Ordering::Relaxed);\n"
+put = "            let _ = last.stop;\n"
+
+[[break]]
+name = "a number key loses the compass"
+try = ["moved"]
+side = "horizon"
+file = "src/carried.rs"
+find = "                0..9 => Click::Swap(slot, Spot::Slot { player: self.player, slot: self.button }),\n"
+put = ""
+
+[[break]]
+name = "a chest loses the compass"
+try = ["moved"]
+side = "horizon"
+file = "src/hunt.rs"
+find = "            _ => self.carried.write().in_menu(event.player, slot),"
+put = "            _ => None,"
+
+[[break]]
+name = "the mouse takes the answer along"
+try = ["moved away"]
+side = "horizon"
+file = "src/carried.rs"
+find = "(0, false, true) => Click::Copied(slot),\n            (0, true, false) => Click::Copied(pointer),"
+put = "(0, false, true) | (0, true, false) => Click::Swap(slot, pointer),"
+
+[[break]]
+name = "the answer goes to any compass"
+try = ["moved away"]
+side = "horizon"
+file = "src/carried.rs"
+find = " && parts::state(&stack) == Some(parts::SEARCHING))"
+put = ")"
+
+[[break]]
+name = "a dead player's compass gets no answer"
+try = ["moved"]
+side = "horizon"
+file = "src/lib.rs"
+find = "event.kind == \"minecraft:player\""
+put = "event.kind == \"minecraft:pig\""
+
+[[break]]
+name = "who comes back gets the answer"
+try = ["moved away"]
+side = "horizon"
+file = "src/lib.rs"
+find = "self.0.hunts.leaves(event.player);"
+put = "let _ = event.player;"
+
+[[break]]
+name = "what falls from the pointer of who leaves is lost"
+try = ["moved away"]
+side = "horizon"
+file = "src/carried.rs"
+find = "        self.falling.extend(pointer.map(|(&id, _)| (id, None)));\n"
+put = "        let _ = pointer.count();\n"
+
+# With regions on, only the part of the server that has the player can hand over what the search found.
+[[break]]
+name = "only the end of the tick hands over the answer"
+try = ["flat"]
+side = "horizon"
+threads = true
+file = "src/lib.rs"
+find = "            self.0.hunts.look(host, key);\n"
+put = "            let _ = (host, key);\n"

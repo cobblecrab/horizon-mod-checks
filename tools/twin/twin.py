@@ -64,7 +64,7 @@ FOREVER = {'Age': -32768, 'PickupDelay': 32767}
 ALONE = 'reload', 'stop', 'tick ', '!', 'op ', 'deop ', 'kick ', 'ban', 'pardon', 'whitelist ', 'save-'  # these can't be in a list that the game does at once
 ONLY_ASKS = 'data get ', 'execute if ', 'execute unless ', 'scoreboard players get ', 'time query '
 REFUSED = 'Unknown or incomplete', 'Incorrect argument', 'Expected ', '<--[HERE]', 'not loaded'
-WATCHES = ('entities', 'block', 'command', 'player', 'menu', 'numbers', 'heard', 'above', 'items')
+WATCHES = ('entities', 'block', 'command', 'player', 'menu', 'numbers', 'heard', 'chat', 'above', 'items')
 
 
 class ScriptError(ValueError):
@@ -292,6 +292,8 @@ def at_rest(entities, middle):
 class Player:
     """Plays the cases of one world on one running server."""
 
+    read_last = frozenset()  # which of those that play now were read for the last time
+
     def __init__(self, server, world, with_mod, running=False):
         self.server, self.world, self.with_mod = server, world, with_mod
         self.running, self.reopens = running is True, running == REOPEN
@@ -516,7 +518,7 @@ class Player:
         questions = self.things(self.kinds(batch), True)
         found = self.found(questions, self.server.ask(questions.values()))
         slots = {play['slot'] for play in batch}
-        self.over, self.now = (self.over | self.now) - slots, slots
+        self.over, self.now, self.read_last = (self.over | self.now) - slots, slots, set()
         self.strays = {tuple(e['UUID']) for some in found.values() for e in some if self.slot_of(e) not in slots}
 
     def slot_of(self, entity):
@@ -537,7 +539,8 @@ class Player:
                     if slot in self.over or lies in FROM_THE_LAND and not any(lies in str(play['case']) for play in batch):
                         continue
                 if slot not in own:
-                    if entity['UUID'][0] == 0x7717 or tuple(entity['UUID']) in self.strays:
+                    # Its own situation isn't read at this tick: what lies there isn't lost, so it's nobody else's
+                    if slot in self.now - self.read_last or entity['UUID'][0] == 0x7717 or tuple(entity['UUID']) in self.strays:
                         continue
                     slot = min(looking, key=lambda s: abs(s - slot))
                 near.setdefault((slot, kind), []).append(entity)
@@ -583,6 +586,7 @@ class Player:
         near = self.share_out(batch, found)
         # What a situation leaves on its own ground isn't its neighbour's once it's over
         ended = {play['slot'] for play in last}
+        self.read_last = self.read_last | ended
         self.strays |= {tuple(e['UUID']) for some in found.values() for e in some if self.slot_of(e) in ended}
         for play in batch:
             slot, out, heard = play['slot'], {}, answers[play['slot']]
@@ -724,6 +728,7 @@ class Player:
             self.server.step()
         for slot, label in here:
             self.players.join(slot, label, None)
+        self.players.say_where()
         self.players.everyone_quiet()
 
     def play_running(self, batch):
@@ -1044,6 +1049,23 @@ def stopped_alike(why, runs, decided):
     return {'verdict': 'same', 'why': f'the original stops and ours goes on, as decided ({why["row"]})'}
 
 
+def as_read(one, reading):
+    """A wanted difference with the names as they are in the readings: `@@Anna@@` was filled in there before the game was asked."""
+    names, seen = one['watch'].split('@@')[1::2], {}
+    if not names:
+        return one
+    pattern = ''.join(re.escape(part) if i % 2 == 0 else f'(?P<n{names.index(part)}>.+?)' if names.index(part) == i // 2 else f'(?P=n{names.index(part)})'
+                      for i, part in enumerate(one['watch'].split('@@')))
+    for watch in reading:
+        if found := re.fullmatch(pattern, watch):
+            seen = {f'@@{name}@@': found[f'n{names.index(name)}'] for name in names}
+            port = one['port']
+            for name, filled in seen.items():
+                port = port.replace(name, filled) if isinstance(port, str) else port
+            return one | {'watch': watch, 'port': port}
+    return one
+
+
 def judge(case, runs, ignore, tolerance, running=False, decided=None, mod=None):
     """One case's verdict from all its runs. Anything uncertain is never called the same. A difference that the script calls
     wanted only passes when its row is in `decided`, {row of PORT.md: the owner's decision}.
@@ -1068,6 +1090,7 @@ def judge(case, runs, ignore, tolerance, running=False, decided=None, mod=None):
     if case.get('spoils'):
         port = while_spoiled(port, java[0], case['spoils'], 'keeps_old' in case)
     # A difference made on purpose has to be exactly the one that is written down
+    case = case | {'on_purpose': [as_read(one, port[-1]) for one in case.get('on_purpose', [])]}
     wanted = [{**d, 'java': next((java[0][i][d['watch']] for i, now in enumerate(port[:len(java[0])])
                                   if now.get(d['watch']) == d['port'] != java[0][i].get(d['watch'])), None)} for d in case.get('on_purpose', [])]
     wanted, decided = [d for d in wanted if d['java'] is not None], decided or {}
@@ -1150,6 +1173,12 @@ def judge(case, runs, ignore, tolerance, running=False, decided=None, mod=None):
 # A build with pauses at what regions share spends most of a long tick waiting. Horizon tells of a tick after 5 seconds, and again
 # every 5 seconds, so one that is really stuck says more than this
 PAUSED = re.compile(r'region \d+ near chunk \S+ has ticked for [5-9]\.\d s ')
+
+
+def without_the_stops(lines, worlds):
+    """The lines without those of a world where ours has to stop with an error, as `stops_because` says: that situation itself looks whether it does."""
+    stops = tuple(name + end for name, world in worlds.items() if 'ours' in world.get('stops_because', {}) for end in (': ', ' ('))
+    return [line for line in lines if not line.startswith(stops)]
 
 
 def without_pauses(lines):
@@ -1561,6 +1590,7 @@ def main():
     plain, java = (out if (out / side).exists() else args.reuse.resolve() for side in ('port-plain', 'java-1'))
     lines = sorted({line for port in out.glob('port*') if port.name != 'port-plain'
                     for line in (without_pauses if args.paused and port.name != 'port' else list)(new_complaints(port, plain / 'port-plain', java / 'java-1'))})
+    lines = without_the_stops(lines, script['worlds'])
     # What a script spoils itself is complained about in each game's own words
     lines = [line for line in unexpected(lines, setup)[0] if not any(name in line for name in script.get('spoils', []))]
     quiet = []

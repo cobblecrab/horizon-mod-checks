@@ -1,0 +1,41 @@
+id = "justenoughprofessions"
+name = "Just Enough Professions (JEP)-H"
+version = "0.2"
+description = "Shows in JEI which block gives a villager which job."
+authors = ["Mrbysco (original mod)", "ShyNieke (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "justenoughprofessions", version = "11.0.2", license = "MIT", url = "https://modrinth.com/mod/just-enough-professions-jep" }
+
+[dependencies]
+jei = "^0.1"
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# Horizon tells mods which block is a work site, but not which job a work site gives. The game has that list, with the jobs of
+# other mods. This hands it over when the player comes into a world, just before JEI starts.
+[[native.module]]
+id = "jobs"
+file = "crates/horizon-client/src/game/native_hooks/client_player_logging_in.rs"
+name = "fnr_justenoughprofessions"
+source = "src/game/jobs.rs"
+
+[[native.mixin]]
+id = "logging_in"
+target = "horizon_client::game::native_hooks::client_player_logging_in::Game::native_client_player_logging_in"
+kind = "HEAD"
+helper = "src/mixins/logging_in.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+# A villager on a screen wears the clothes of its job, also when the job comes from another mod.
+[[native.mixin]]
+id = "dressed"
+target = "horizon_client::game::gui_entity::pose"
+kind = "HEAD"
+helper = "src/mixins/dressed.rs"
+bindings = [{ name = "mob", ty = "&mut Mob", value = "&mut *mob" }]

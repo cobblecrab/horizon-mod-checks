@@ -1,0 +1,2 @@
+# See tools/twin/facts.py.
+nothing = "The original has no blocks, items or recipes. It only changes five numbers in the game's checks of a move, and has three texts that nothing uses. Ours has the same file with texts"

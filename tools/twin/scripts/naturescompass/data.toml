@@ -1,0 +1,264 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/naturescompass/advancement/recipes/naturescompass/repair_natures_compass.json", "data/naturescompass/recipe/repair_natures_compass.json", "minecraft:twin_not_there", "naturescompass:recipes/naturescompass/repair_natures_compass", "naturescompass:repair_natures_compass"]
+channels = [[1, "naturescompass:search", "naturescompass", 0], [1, "naturescompass:search_for_next", "naturescompass", 0], [1, "naturescompass:teleport", "naturescompass", 0], [1, "naturescompass:sync", "naturescompass", 1]]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/naturescompass/advancement/recipes/naturescompass/repair_natures_compass.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/naturescompass/advancement/recipes/naturescompass/repair_natures_compass.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/naturescompass/advancement/recipes/naturescompass/repair_natures_compass.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_item\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"naturescompass:naturescompass\"]}]}}, \"has_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"naturescompass:repair_natures_compass\"}}}, \"requirements\": [[\"has_item\", \"has_recipe\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/naturescompass/advancement/recipes/naturescompass/repair_natures_compass.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_item\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"naturescompass:naturescompass\"]}]}}, \"has_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"naturescompass:repair_natures_compass\"}}}, \"requirements\": [[\"has_item\", \"has_recipe\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^naturescompass$\", \"path\": \"^advancement/recipes/naturescompass/repair_natures_compass\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^naturescompass$\", \"path\": \"^advancement/recipes/naturescompass/repair_natures_compass\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/naturescompass/recipe/repair_natures_compass.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/naturescompass/recipe/repair_natures_compass.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/naturescompass/recipe/repair_natures_compass.json" = "{\"type\": \"minecraft:crafting_shapeless\", \"group\": \"tools\", \"ingredients\": [\"naturescompass:naturescompass\", \"minecraft:compass\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/naturescompass/recipe/repair_natures_compass.json" = "{\"type\": \"minecraft:crafting_shapeless\", \"group\": \"tools\", \"ingredients\": [\"naturescompass:naturescompass\", \"minecraft:compass\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^naturescompass$\", \"path\": \"^recipe/repair_natures_compass\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^naturescompass$\", \"path\": \"^recipe/repair_natures_compass\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if entity @a[name=@@Anna@@,advancements={naturescompass:recipes/naturescompass/repair_natures_compass=true}]",
+  "command advancement revoke @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if entity @a[name=@@Anna@@,advancements={naturescompass:recipes/naturescompass/repair_natures_compass=true}]",
+  "command advancement revoke @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if entity @a[name=@@Anna@@,advancements={naturescompass:recipes/naturescompass/repair_natures_compass=true}]",
+  "command advancement revoke @@Anna@@ only naturescompass:recipes/naturescompass/repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command recipe take @@Anna@@ naturescompass:repair_natures_compass",
+  "command recipe give @@Anna@@ naturescompass:repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command recipe take @@Anna@@ naturescompass:repair_natures_compass",
+  "command recipe give @@Anna@@ naturescompass:repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with naturescompass:naturescompass 5",
+  "item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass 3",
+]
+watch = [
+  "command recipe take @@Anna@@ naturescompass:repair_natures_compass",
+  "command recipe give @@Anna@@ naturescompass:repair_natures_compass",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]

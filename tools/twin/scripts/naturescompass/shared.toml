@@ -1,0 +1,106 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/biomes.rs"
+name = "ORDER"
+why = "A number drawn once, for the order of the tags on the player's own screen. It never changes after that"
+
+[[shared]]
+file = "src/ground.rs"
+name = "KEPT"
+why = "What each dimension can have, which never changes while the world is open. Two regions that ask at once wait for each other and get the same answer. It is emptied when a world opens or closes, and then no region runs"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "running"
+why = "The searches themselves. The end of the server's tick takes the list out to work on it, and a player can ask for a search meanwhile. That one comes in the empty list, and the end of the tick puts both together under one lock, so none is lost"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "stop"
+why = "Says once and for all that a search is over. It only ever goes from no to yes, and only the search itself reads it"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "current"
+why = "The one search that the next one stops, as in Java. The new one takes its place in a single step, so no two regions can both think they stopped it. When two regions start a search in the same tick either can be the last one, as with two messages in one tick in Java"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "carried"
+why = "Which compass belongs to which search. Every region looks here, but only the one that has the compass changes that entry. The game is never asked anything while the lock is held, so no two parts can wait for each other. Only a player's death and the look at which compass fell ask the game while they hold it, and the game asks this mod nothing for those"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "busy"
+why = "Whether there is anything to look after. It is set and cleared under the lock of `running`, so it is never cleared while a search comes in"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "last"
+why = "Counts the searches. Each adds one in a single step, so no two get the same number"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "tick_start"
+why = "When the server's tick began. Only the tick itself writes and reads it"
+
+[[shared]]
+file = "src/hunt.rs"
+name = "tags"
+why = "Each biome's tags, until the data packs change. The start of a tick reads them, because a region doesn't see the files of the world's own data packs. A region that asks in the tick of a change reads them for itself and keeps nothing"
+
+[[shared]]
+file = "src/lib.rs"
+name = "news"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/lib.rs"
+name = "item"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/lib.rs"
+name = "needle"
+why = "Only the player's own game uses it, on the one thread that draws. A server never does"
+
+[[shared]]
+file = "src/lib.rs"
+name = "emptied"
+why = "Only the player's own game uses it, on the one thread that draws. A server never does"
+
+[[shared]]
+file = "src/screen.rs"
+name = "search"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "next"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "teleport"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "open"
+why = "Only the player's own game uses it, on the one thread that draws. A server never does"
+
+[[shared]]
+file = "src/screen.rs"
+name = "news"
+why = "Only the player's own game uses it, on the one thread that draws. A server never does"
+
+[[shared]]
+file = "src/settings.rs"
+name = "COMMON"
+why = "The settings. The game reads a changed file at once for the whole server, and who reads them gets one whole set, the old or the new one"
+
+[[shared]]
+file = "src/settings.rs"
+name = "CLIENT"
+why = "As COMMON, for the settings of a player's own game"

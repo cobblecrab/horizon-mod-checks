@@ -1,0 +1,12 @@
+# The original this script plays against.
+# The program that writes twin.toml. Changed it? Then write that file again: the plan of the big test reads it.
+written_by = "tools/framedblocks/twin.py"
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/wbgfS34j/versions/F1SeKa4u/FramedBlocks-11.4.1.jar"
+sha512 = "d2392dde154c372f28abb9d0de2a4bbf4ec4055bd167f4236e5d19a3292b72fee72926cb8164ef6a25c0209b884d8a7893db55418d39fdd13e62b7ac6741bcef"
+# Its source (LGPL-3.0), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/XFactHD/FramedBlocks"
+commit = "015b834a5d3b7b286c34c8129a1021c1a9350c09"
+source_roots = ["src/main/java"]
+# Blocks that push and pull power and liquid, as other mods do
+helper = "tools/test-machines"

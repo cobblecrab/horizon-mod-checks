@@ -1,0 +1,116 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/anvil.rs"
+name = "LISTENERS"
+why = "Mods add to it while they register, before any region exists. After that it's only read"
+
+[[shared]]
+file = "src/cached.rs"
+name = "known"
+why = "What was worked out, by everything it depends on. Two regions that miss the same thing both work it out and get the same answer. One lock for each look and each change"
+
+[[shared]]
+file = "src/color.rs"
+name = "TICKS"
+why = "Only the player's own game uses it: one number, counted up once a tick"
+
+[[shared]]
+file = "src/commands.rs"
+name = "FOLDER"
+why = "Written once while the mod registers, and only read after that"
+
+[[shared]]
+file = "src/effects.rs"
+name = "MADE"
+why = "A number that only goes up, in one step that can't be split, so no two regions get the same one"
+
+[[shared]]
+file = "src/gear.rs"
+name = "GEAR_SETS"
+why = "Regions only read it. It's changed as a whole when the data packs are read, and who is still reading keeps the old one to the end"
+
+[[shared]]
+file = "src/logging.rs"
+name = "SINK"
+why = "Written once when the first world opens, and only read after that"
+
+[[shared]]
+file = "src/logging.rs"
+name = "WAITING"
+why = "Lines from before a world opens. A line is written under its lock, so lines of two regions come one after the other"
+
+[[shared]]
+file = "src/mixes.rs"
+name = "MIXES"
+why = "As GEAR_SETS"
+
+[[shared]]
+file = "src/mixes.rs"
+name = "POTIONS"
+why = "Written and read while the data packs are read, which one thread does"
+
+[[shared]]
+file = "src/net.rs"
+name = "TOKENS"
+why = "Written once while the mod registers, and only read after that"
+
+[[shared]]
+file = "src/net.rs"
+name = "BUTTONS"
+why = "Mods add to it while they register, before any region exists. After that it's only read"
+
+[[shared]]
+file = "src/net.rs"
+name = "OWN_WORLD"
+why = "One yes or no, set when a world starts and when it stops"
+
+[[shared]]
+file = "src/net.rs"
+name = "IN"
+why = "Who is in. Each player is put in and taken out by their own joining and leaving, under one lock"
+
+[[shared]]
+file = "src/registry.rs"
+name = "ALL"
+why = "Mods add to it while they register, before any region exists. After that it's only read"
+
+[[shared]]
+file = "src/registry.rs"
+name = "now"
+why = "Swapped as a whole under its lock when the data packs were read. Whoever asked before keeps what it got"
+
+[[shared]]
+file = "src/registry.rs"
+name = "next"
+why = "Written and taken while the data packs are read, which one thread does"
+
+[[shared]]
+file = "src/registry.rs"
+name = "received"
+why = "Only the player's own game uses it, for what a server sends, one message after the other"
+
+[[shared]]
+file = "src/registry.rs"
+name = "callbacks"
+why = "Mods add to it while they register, before any region exists. After that it's only read"
+
+[[shared]]
+file = "src/scroll.rs"
+name = "ITEMS"
+why = "Mods add to it while they register. After that only the player's own game reads it"
+
+[[shared]]
+file = "src/scroll.rs"
+name = "PAGE"
+why = "Only the player's own game uses it, for the page of a tooltip"
+
+[[shared]]
+file = "src/scroll.rs"
+name = "LAST"
+why = "Only the player's own game uses it, for the last tooltip"
+
+[[shared]]
+file = "src/tasks.rs"
+name = "TASKS"
+why = "Any region may hand in a task, under its lock. They're worked off at the end of the server's tick, when no region is at work"

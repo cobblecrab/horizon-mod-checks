@@ -1,0 +1,88 @@
+# Lines of the original that no test runs, and why. See tools/twin/unseen.py.
+
+[[never]]
+file = "/gui/"
+why = "The window and the settings page, drawn on the player's own screen"
+
+[[never]]
+file = "/renderer/"
+why = "Draws the turning fragment above the table on the player's own screen"
+
+[[never]]
+file = "RenderUtils.java"
+why = "Which drawing is going on: only in the player's own game"
+
+[[never]]
+file = "MathUtils.java"
+why = "How far the fragment turned: only in the player's own game"
+
+[[never]]
+file = "TransmogrificationTableBlockEntity.java"
+code = "entity."
+why = "The turning of the fragment, which only the player's own game counts"
+
+[[never]]
+file = "TransmogUtils.java"
+code = "PvP"
+why = "The pause after a fight, only in the player's own game"
+
+[[never]]
+file = "TransmogUtils.java"
+code = "pvpTimerThread"
+why = "The pause after a fight, only in the player's own game"
+
+[[never]]
+file = "TransmogUtils.java"
+code = "appearanceItemStack"
+why = "What is drawn instead of an item, only in the player's own game"
+
+[[never]]
+file = "InventoryScreenMixin.java"
+why = "The player's own screen"
+
+[[never]]
+file = "ItemModelResolverMixin.java"
+why = "The drawing of an item, on the player's own screen"
+
+[[never]]
+file = "GuiGraphicsMixin.java"
+why = "The drawing of an item, on the player's own screen"
+
+[[never]]
+file = "GameRendererMixin.java"
+why = "The drawing of the hand, on the player's own screen"
+
+[[never]]
+file = "/mixin/LivingEntityMixin.java"
+why = "What others wear and when somebody is hit, in the player's own game"
+
+[[never]]
+file = "/mixin/PlayerMixin.java"
+code = "startPvP"
+why = "Only when it's the player's own game that hits"
+
+[[never]]
+file = "/mixin/ItemStackMixin.java"
+why = "The words under an item, made on the player's own screen"
+
+[[never]]
+file = "TransmogAppearanceItem.java"
+code = "tooltip"
+why = "The words under an item, made on the player's own screen"
+
+[[never]]
+file = "TransmogAppearanceItem.java"
+code = "consumer"
+why = "The words under an item, made on the player's own screen"
+
+[[never]]
+file = "TransmogNeoForgeClient.java"
+why = "Only in a player's own game"
+
+[[never]]
+file = "CuriosLayerMixin.java"
+why = "Its class is gone from Curios, so it never runs (B27)"
+
+[[never]]
+file = "ModCreativeModeTabs.java"
+why = "The list of the creative screen, made in a player's own game"

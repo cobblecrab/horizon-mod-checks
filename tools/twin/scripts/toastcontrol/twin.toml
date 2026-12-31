@@ -1,0 +1,70 @@
+# Twin run of Toast Control 10.0.0 and our port. The mod is only about the pop-ups in the player's own window, and nothing here sees that:
+# tools/tries/toastcontrol-beside-java plays both real windows. On a server the mod does nothing at all. So this checks that everything
+# that brings a pop-up is still told to the players, and that the server gets no settings file of the mod.
+tolerance = 0.0
+channels = [[1, "placebo:reload_sync_start", "2", 1], [1, "placebo:reload_sync_content", "2", 1], [1, "placebo:reload_sync_end", "2", 1], [1, "placebo:reload_sync_tags", "2", 1], [1, "placebo:button_click", "1", 0], [1, "placebo:patreon_disable", "1"]]
+
+[[world]]
+name = "told"
+
+# What brings the pop-up of an advancement. The chat tells it too, and that stays. The test's world has those messages off by itself.
+[[case]]
+world = "told"
+name = "an advancement"
+ticks = 8
+players = ["Anna"]
+do = [
+  'gamerule show_advancement_messages true',
+  'advancement grant @@Anna@@ only minecraft:story/mine_stone',
+  'advancement grant @@Anna@@ only minecraft:nether/explore_nether',
+]
+watch = [
+  'heard Anna',
+  'command execute if entity @a[name=@@Anna@@,advancements={minecraft:story/mine_stone=true}]',
+  'command execute if entity @a[name=@@Anna@@,advancements={minecraft:nether/explore_nether=true}]',
+]
+expect_text = ["passed"]
+
+# What brings the pop-up of a recipe.
+[[case]]
+world = "told"
+name = "a recipe"
+ticks = 8
+players = ["Anna"]
+do = [
+  'give @@Anna@@ minecraft:oak_planks 4',
+]
+watch = [
+  'player Anna',
+  'command execute if entity @a[name=@@Anna@@,advancements={minecraft:recipes/decorations/crafting_table=true}]',
+]
+expect_text = ["oak_planks"]
+
+# What brings the pop-up of a song: the jukebox plays on.
+[[case]]
+world = "told"
+name = "a song"
+ticks = 12
+players = ["Anna"]
+do = [
+  'setblock ~2 ~ ~2 minecraft:jukebox',
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:music_disc_cat',
+]
+watch = [
+  'player Anna',
+  'command data get block ~2 ~ ~2 RecordItem.id',
+  'command execute if block ~2 ~ ~2 minecraft:jukebox[has_record=true]',
+  'command execute if data block ~2 ~ ~2 ticks_since_song_started',
+]
+expect_text = ["music_disc_cat", "passed"]
+[[case.step]]
+at = 4
+do = ['!Anna use_on 2 0 2 1']
+
+# The settings are the player's own: a server has only Placebo's, and those of the test mod.
+[[case]]
+world = "told"
+name = "no settings file on a server"
+ticks = 2
+watch = ['command /pt ask files config']
+expect_text = ["placebo.cfg"]

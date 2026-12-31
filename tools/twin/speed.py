@@ -14,6 +14,7 @@ SCRIPT.toml has one `[[scene]]` or more:
     count = "item"           a kind of entity that must still be there at the end, once for each copy
     at_most = 5000           with `count`: instead of all of them, no more than this may be left with the mod in, which
                              shows that the mod really did something
+    row = "B12", up_to = 8   it may cost more than in Java: a row of PORT.md that a decision allows, and the most ms a tick it may cost
     dimensions, files        as in a world of the twin run
 
 Instead of scenes it can say `nothing = "why"`, for a mod that does nothing by itself.

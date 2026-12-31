@@ -1,0 +1,21 @@
+# See tools/twin/README.md and docs/checks.md. All five settings are only read by the player's own window, which no test here sees.
+
+[[setting]]
+name = "adaptiveScaling"
+why = "only the player's own window reads it: looked at in both real windows at GUI sizes 2 and 3 (B44)"
+
+[[setting]]
+name = "fullWidthLayout"
+why = "only the player's own window reads it: switched by its button in both real windows (B45)"
+
+[[setting]]
+name = "ignoreTranslatedGuides"
+why = "only the player's own window reads it. A page in German was looked at in both real windows with the setting off (B34). Switched on it was NOT TESTED in a real window"
+
+[[setting]]
+name = "hideMissingRecipeErrors"
+why = "only the player's own window reads it. A test in our code reads a page with it on (B20). Switched on it was NOT TESTED in a real window"
+
+[[setting]]
+name = "showDebugGuiOverlays"
+why = "only the player's own window reads it: switched on in both real windows (B52)"

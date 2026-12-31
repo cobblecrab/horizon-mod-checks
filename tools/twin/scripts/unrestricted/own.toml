@@ -1,0 +1,38 @@
+# See tools/twin/README.md and docs/checks.md.
+
+[[test]]
+name = "who is let in, the settings files and the log"
+program = "tools/unrestricted/server.py"
+settings = ["requireUnrestrictedClient", "requireUnrestrictedClientMessage"]
+
+[[setting]]
+name = "warnOnReportableServer"
+why = "only the player's own game reads it: on and off in both real windows (B13)"
+
+[[setting]]
+name = "hideWarningToast"
+why = "only the player's own game reads it: on and off in both real windows (B12)"
+
+[[setting]]
+name = "hideSystemMessageIndicators"
+why = "only the player's own game reads it: on and off in both real windows (B11)"
+
+[[setting]]
+name = "hideInsecureMessageIndicators"
+why = "only the player's own game reads it: on and off in both real windows (B10)"
+
+[[setting]]
+name = "disableTelemetry"
+why = "left out, as decided (B16): Horizon never sends that data"
+
+[[setting]]
+name = "allowBannedAccounts"
+why = "left out, as decided (B17): what gets around Microsoft's limits on an account"
+
+[[setting]]
+name = "allowMultiplayerDisabledAccounts"
+why = "left out, as decided (B17): what gets around Microsoft's limits on an account"
+
+[[setting]]
+name = "allowChatDisabledAccounts"
+why = "left out, as decided (B17): what gets around Microsoft's limits on an account"

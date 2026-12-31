@@ -1,0 +1,3 @@
+# See tools/twin/speed.py. Its scenes have no players who move, and only their moves use this mod. So what a move costs with it
+# isn't measured by any check.
+nothing = "It only acts when a player's move comes in, and then it leaves checks out. By itself it only sets two switches and looks for the owner of a single-player world, once a tick"

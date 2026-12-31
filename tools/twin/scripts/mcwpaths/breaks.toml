@@ -1,0 +1,114 @@
+# Written by tools/macaw/breaks.py. Don't edit.
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them.
+
+[[break]]
+name = "one recipe gives another number"
+side = "horizon"
+by = ["crafted, part 1"]
+file = "data/mcwpaths/recipe/oak_planks_path.json"
+find = "\"count\": 3"
+put = "\"count\": 4"
+
+[[break]]
+name = "one paving can be dug without a pickaxe"
+side = "horizon"
+by = ["a player digs with an empty hand"]
+file = "data/mcwpaths/horizon/block/andesite_running_bond.json"
+find = "\"requires_tool\": true"
+put = "\"requires_tool\": false"
+
+[[break]]
+name = "a pickaxe engraves nothing"
+side = "horizon"
+by = ["every block with its tool, part 1", "every block with its tool, part 2"]
+file = "src/lib.rs"
+find = "tools: \"minecraft:pickaxes\""
+put = "tools: \"minecraft:axes\""
+
+[[break]]
+name = "a shovel can't undo what it flattened"
+side = "horizon"
+by = ["every block with its tool, part 2"]
+file = "src/lib.rs"
+find = "if now { \"false\" } else { \"true\" }"
+put = "if now && self.property == \"engraved\" { \"false\" } else { \"true\" }"
+
+[[break]]
+name = "the tool doesn't wear"
+side = "horizon"
+by = ["other tools in the main hand, in survival"]
+file = "src/lib.rs"
+find = "slot, 1);"
+put = "slot, 0);"
+
+[[break]]
+name = "the tool in the other hand wears"
+side = "horizon"
+by = ["other tools in the off hand, in survival"]
+file = "src/lib.rs"
+find = "if click.hand == Hand::Main {"
+put = "if click.hand != Hand::Main {"
+
+[[break]]
+name = "a stick engraves bricks too"
+side = "horizon"
+by = ["something in both hands"]
+file = "src/lib.rs"
+find = "tags.is_in_tag(stack.item(), tool)) == Some(true)"
+put = "tags.is_in_tag(stack.item(), tool)).is_some()"
+
+[[break]]
+name = "a path looks where the player looks"
+side = "horizon"
+by = ["put down by a player, part 1, turned 1", "put down by a player, part 1, turned 2", "put down by a player, part 1, turned 3"]
+file = "src/facing.rs"
+find = "turned(looks(event.context.placer()), 1)?"
+put = "turned(looks(event.context.placer()), 0)?"
+
+[[break]]
+name = "a structure turns a path the other way"
+side = "horizon"
+by = ["turned and mirrored with a structure: oak planks path", "turned and mirrored with a structure: spruce planks path"]
+file = "src/facing.rs"
+find = "Clockwise90 => 1,\n        StructureRotation::Clockwise180 => 2,\n        StructureRotation::Counterclockwise90 => 3"
+put = "Clockwise90 => 3,\n        StructureRotation::Clockwise180 => 2,\n        StructureRotation::Counterclockwise90 => 1"
+
+[[break]]
+name = "a mirror turns a path"
+side = "horizon"
+by = ["turned and mirrored with a structure: oak planks path", "turned and mirrored with a structure: spruce planks path"]
+file = "src/facing.rs"
+find = "*event.mirrored = event.state;"
+put = "let _ = &event.mirrored;"
+
+[[break]]
+name = "things hang on a low path"
+side = "horizon"
+by = ["what hangs on it and joins it, part 1"]
+file = "src/lib.rs"
+find = "sturdy: 0, flags, path"
+put = "sturdy: 4095, flags, path"
+
+[[break]]
+name = "things don't hang on engraved bricks"
+side = "horizon"
+by = ["what hangs on it and joins it, part 1"]
+file = "src/lib.rs"
+find = "sturdy: 8001, flags: 645"
+put = "sturdy: 0, flags: 645"
+
+[[break]]
+name = "a thin path holds things like a whole block"
+side = "horizon"
+by = ["what hangs on it and joins it, part 1"]
+file = "src/lib.rs"
+find = "        return low(645);"
+put = "        return None;"
+
+[[break]]
+name = "engraved bricks stay as high as they were"
+side = "horizon"
+by = ["how high somebody stands on it, part 3"]
+file = "data/mcwpaths/horizon/block/podzol_path_block.json"
+find = "0.9375"
+put = "1.0"

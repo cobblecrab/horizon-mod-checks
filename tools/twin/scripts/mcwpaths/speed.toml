@@ -1,0 +1,8 @@
+# How much the mod costs, see tools/twin/speed.py. Paths do nothing by themselves, so each has an animal standing on it.
+
+[[scene]]
+name = "paths with a cow on each"
+copies = [1000]
+apart = 4
+do = ['setblock ~ ~ ~ mcwpaths:oak_planks_path', 'summon minecraft:cow ~ ~0.1 ~']
+plain_do = ['setblock ~ ~ ~ minecraft:oak_pressure_plate', 'summon minecraft:cow ~ ~0.1 ~']

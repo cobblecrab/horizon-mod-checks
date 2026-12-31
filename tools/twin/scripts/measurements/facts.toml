@@ -1,0 +1,8 @@
+# What facts.py finds different, each with its reason.
+
+[[different]]
+fact = "measurements.configuration.*.tooltip"
+ids = "en_us"
+java = "(nothing)"
+row = "B22"
+why = "The explanations on the settings page. NeoForge makes them from the comments in the settings file, and Horizon's page only shows what is in the language file. The words are those that Java shows"

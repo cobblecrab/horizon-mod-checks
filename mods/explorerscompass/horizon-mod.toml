@@ -1,0 +1,69 @@
+id = "explorerscompass"
+name = "Explorer's Compass-H"
+version = "0.3"
+description = "A compass that points to any structure you choose."
+authors = ["ChaosTheDude (original mod)", "scaileflorida"]
+license = "CC-BY-NC-SA-4.0"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "explorerscompass", version = "26.1-3.3.0", license = "CC-BY-NC-SA-4.0", url = "https://modrinth.com/mod/explorers-compass" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# What the compass asks about the ground and the world, answered from the game's terrain generator.
+[[native.module]]
+id = "ground"
+file = "crates/horizon-client/src/game/world/levels.rs"
+name = "explorerscompass"
+source = "src/mixins/ground.rs"
+
+# The question itself comes in place of a read that the mod API has. Every other read is left alone.
+[[native.mixin]]
+id = "asked"
+target = "horizon_client::game::native_level_refs::Game::level_structures_at"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/asked.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "level", ty = "LevelRef", value = "level" },
+]
+
+# A single-player game stands still behind the list, as it does behind any screen in Java. Horizon never does that for a
+# mod's own screen.
+[[native.mixin]]
+id = "pausing"
+target = "horizon_client::game::pointer_capture::Game::pauses_game"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pausing.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+# What the narrator says about the list.
+[[native.module]]
+id = "narrator"
+file = "crates/horizon-client/src/game/native_hooks/base.rs"
+name = "explorerscompass_narrator"
+source = "src/mixins/narrator.rs"
+
+# The narrator reads the list aloud as it does any list in Java. Horizon tells it about a mod's text boxes only.
+[[native.mixin]]
+id = "narrated"
+target = "horizon_client::game::native_hooks::base::Game::native_screen_render_post"
+kind = "HEAD"
+helper = "src/mixins/narrated.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "narrating"
+target = "horizon_client::game::native_hooks::base::Game::native_screen_render_post"
+kind = "RETURN"
+helper = "src/mixins/narrating.rs"
+bindings = [
+  { name = "value", ty = "()", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "self" },
+]

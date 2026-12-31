@@ -1,0 +1,9 @@
+# How much the mod costs, see tools/twin/speed.py. Trapdoors do nothing by themselves, so each has a redstone clock beside it that opens
+# and closes it all the time.
+
+[[scene]]
+name = "trapdoors that open and close all the time"
+copies = [1000]
+apart = 4
+do = ['setblock ~ ~ ~ minecraft:observer[facing=east]', 'setblock ~1 ~ ~ minecraft:observer[facing=west]', 'setblock ~2 ~ ~ mcwtrpdoors:oak_barn_trapdoor']
+plain_do = ['setblock ~ ~ ~ minecraft:observer[facing=east]', 'setblock ~1 ~ ~ minecraft:observer[facing=west]', 'setblock ~2 ~ ~ minecraft:oak_trapdoor']

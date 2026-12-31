@@ -1,0 +1,7 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = "payload justenoughrecipesharing:share_recipe_data failed: typed payload justenoughrecipesharing:share_recipe_data refused its body"
+why = "Nine players send a broken message in `what the original refuses`, and are thrown out as in Java. Horizon says so in its log"
+most = 9
+situation = "what the original refuses"

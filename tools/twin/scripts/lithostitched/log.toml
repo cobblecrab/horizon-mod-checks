@@ -1,0 +1,13 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = "Couldn't load tag try:all as it is missing following references: try:warm, try:mild, try:cold, try:new, try:newer"
+why = "Horizon reads the tags of a world's data pack once before the pack's own biomes are there, and says so, also without mods. After that the tag has all of them: every feature of these worlds goes by it"
+most = 7
+situation = "ores, place 1"
+
+[[line]]
+says = "Lithostitched: Couldn't apply modifier try:a: Unknown step no_such_step"
+why = "Java stops here. Ours leaves out only the wrong file and names it in the log, as the pack owner chose (PORT.md B4)"
+most = 1
+situation = "a data file with a wrong word"

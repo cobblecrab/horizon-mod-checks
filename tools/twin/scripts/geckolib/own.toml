@@ -1,0 +1,10 @@
+# Programs that only this mod has, see docs/checks.md. How things look, which no server sees, is tools/tries/geckolib-pictures: it plays both
+# real windows, and those can't run on every computer that checks.
+
+[[test]]
+name = "numbers with two regions at once, and after a restart"
+program = "tools/geckolib/numbers.py"
+
+[[test]]
+name = "a movement that throws everybody out in Java"
+program = "tools/geckolib/thrown_out.py"

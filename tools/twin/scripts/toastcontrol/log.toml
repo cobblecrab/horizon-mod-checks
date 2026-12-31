@@ -1,0 +1,6 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = '\[placebo\] Registered \d+ (placebo:brewing_mixes|placebo:gear_sets|placebotest:things)\.'
+why = "How much Placebo and our small test mod read. Java writes it as information, and so do we, but Horizon's console leaves that word out"
+most = 3

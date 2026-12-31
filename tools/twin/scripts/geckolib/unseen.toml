@@ -1,0 +1,158 @@
+# Lines of the original that no test runs, and why. See tools/twin/unseen.py.
+
+[[never]]
+file = "mixin/client/"
+why = "Only the player's own game does this: drawing, looked at in both real windows"
+
+[[never]]
+file = "/renderer/"
+why = "Only the player's own game does this: drawing, looked at in both real windows"
+
+[[never]]
+file = "/loading/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "/animation/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "cache/animation/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "cache/model/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "cache/BakedAnimationCache.java"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "cache/BakedModelCache.java"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "cache/GeckoLibResources.java"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "/model/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "/animatable/manager/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "/animatable/instance/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "/animatable/client/"
+why = "Only the player's own game does this: which drawing belongs to an item"
+
+[[never]]
+file = "animatable/stateless/StatelessAnimatable.java"
+why = "Only the player's own game does this: starts the movement that a message named. The short ways to ask for one end in what the test mod asks"
+
+[[never]]
+file = "animatable/stateless/StatelessAnimationController.java"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "animatable/stateless/"
+code = "handleClientAnimation"
+why = "Only the player's own game does this: a movement that it starts for itself"
+
+[[never]]
+file = "animatable/stateless/"
+code = "throw new"
+why = "Only for a mod that is written wrong"
+
+[[never]]
+file = "animatable/stateless/"
+code = ".begin()"
+why = "A short way to ask for what the test mod asks"
+
+[[never]]
+file = "animatable/stateless/"
+code = "relatedEntity.getId());"
+why = "A short way to ask for what the test mod asks"
+
+[[never]]
+file = "animatable/GeoBlockEntity.java"
+why = "Only the player's own game does this: starts the movement that a message named. Without a world a block can't be asked at all in ours"
+
+[[never]]
+file = "animatable/GeoEntity.java"
+why = "Only the player's own game does this: starts the movement that a message named"
+
+[[never]]
+file = "animatable/GeoReplacedEntity.java"
+why = "Only the player's own game does this: starts the movement that a message named"
+
+[[never]]
+file = "animatable/SingletonGeoAnimatable.java"
+why = "Only the player's own game does this: starts the movement that a message named"
+
+[[never]]
+file = "animatable/GeoItem.java"
+why = "Only the player's own game does this: which movement belongs to which item (B34), looked at in both real windows"
+
+[[never]]
+file = "/constant/"
+why = "Only the player's own game does this: names for what the drawing keeps, and movements that many mods have"
+
+[[never]]
+file = "/event/"
+why = "Lets one mod change another one's models. Left out with the pack owner's yes (B36)"
+
+[[never]]
+file = "cache/SyncedSingletonAnimatableCache.java"
+why = "Only the player's own game does this: finds the item that a message named"
+
+[[never]]
+file = "network/packet/"
+why = "Only the player's own game does this: reads a message. What is in it is compared by the situations"
+
+[[never]]
+file = "network/GeckoLibNetworkingNeoForge.java"
+why = "Nothing in GeckoLib sends a message to the server or to one player alone"
+
+[[never]]
+file = "/object/"
+why = "Only the player's own game does this: looked at in both real windows, and 27,000 questions were asked to the original's code and ours (MOD.md, Checks)"
+
+[[never]]
+file = "GeckoLibClient"
+why = "Only the player's own game does this: its start"
+
+[[never]]
+file = "GeckoLibClientNeoForge.java"
+why = "Only the player's own game does this: its start"
+
+[[never]]
+file = "service/GeckoLibPlatform.java"
+why = "Only the player's own game does this: its start"
+
+[[never]]
+file = "GeckoLibNeoForge.java"
+why = "Only the player's own game does this: its start"
+
+[[never]]
+file = "GeckoLibConstants.java"
+why = "Only makes the text of a mistake"
+
+[[never]]
+file = "util/"
+why = "Only the player's own game does this: drawing and reading files"
+
+[[never]]
+file = "mixin/common/HashedStackMixin.java"
+why = "A real player's game tells the server what it saw in a slot, and this decides whether the slot is sent once more. The test players never tell it, so every slot is always sent. **Not tried** with several numbers in a real window"
+
+[[never]]
+file = "mixin/common/ItemStackMixin.java"
+code = "return false;"
+why = "Both lists of data are always of the game's own kind"

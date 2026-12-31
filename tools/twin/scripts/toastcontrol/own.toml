@@ -1,0 +1,73 @@
+# See tools/twin/README.md and docs/checks.md. The scripts are in tools/tries/toastcontrol-beside-java, which plays both real windows.
+
+[[setting]]
+name = "advancements"
+why = "only the player's own game reads it: on and off in both real windows (B1)"
+
+[[setting]]
+name = "recipes"
+why = "only the player's own game reads it: on and off in both real windows (B1)"
+
+[[setting]]
+name = "system"
+why = "only the player's own game reads it: on and off in both real windows (B1)"
+
+[[setting]]
+name = "tutorial"
+why = "only the player's own game reads it: on and off in both real windows (B1)"
+
+[[setting]]
+name = "global_vanilla"
+why = "only the player's own game reads it: turned on in the real window, all pop-ups were gone (B2)"
+
+[[setting]]
+name = "global_modded"
+why = "only the player's own game reads it: turned on in the real window: Minecraft's own still came. No mod with a pop-up was there (B3)"
+
+[[setting]]
+name = "global"
+why = "only the player's own game reads it: turned on in the real window, all pop-ups were gone (B2)"
+
+[[setting]]
+name = "blocked_classes"
+why = "only the player's own game reads it: names that are there and one that is not, in both real windows (B4)"
+
+[[setting]]
+name = "force_time"
+why = "only the player's own game reads it: in both real windows (B6)"
+
+[[setting]]
+name = "translucent"
+why = "only the player's own game reads it: on and off in both real windows (B7)"
+
+[[setting]]
+name = "transparent"
+why = "only the player's own game reads it: on and off in both real windows (B8)"
+
+[[setting]]
+name = "toast_count"
+why = "only the player's own game reads it: in both real windows (B9)"
+
+[[setting]]
+name = "x_offset"
+why = "only the player's own game reads it: in both real windows (B10)"
+
+[[setting]]
+name = "y_offset"
+why = "only the player's own game reads it: in both real windows (B10)"
+
+[[setting]]
+name = "no_slide"
+why = "only the player's own game reads it: in both real windows (B11)"
+
+[[setting]]
+name = "start_left"
+why = "only the player's own game reads it: in both real windows (B12)"
+
+[[setting]]
+name = "top_down"
+why = "only the player's own game reads it: in both real windows (B13)"
+
+[[setting]]
+name = "print_classes"
+why = "only the player's own game reads it: in both real windows, for Minecraft's own (B5)"

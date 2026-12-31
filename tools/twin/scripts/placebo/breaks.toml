@@ -1,0 +1,674 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. What is only on a screen, and what a player's own
+# game makes of what a server sends, isn't played there.
+
+[[break]]
+name = "an anvil that breaks on a torch is told too"
+try = ["sets"]
+side = "horizon"
+file = "src/anvil.rs"
+find = '''            continue;
+'''
+put = ''''''
+
+[[break]]
+name = "an anvil is told in every tick after it landed"
+try = ["sets"]
+side = "horizon"
+file = "src/anvil.rs"
+find = '''let mut waiting = WAITING.take();'''
+put = '''let mut waiting = WAITING.with_borrow(Vec::clone);'''
+
+[[break]]
+name = "an anvil is told twice"
+try = ["sets"]
+side = "horizon"
+file = "src/anvil.rs"
+find = '''listeners.iter().for_each(|listener| listener(host, landed));'''
+put = '''listeners.iter().chain(listeners.iter()).for_each(|listener| listener(host, landed));'''
+
+[[break]]
+name = "sand is told like an anvil"
+try = ["sets"]
+side = "horizon"
+file = "src/mixins/anvil.rs"
+find = '''if anvil(block.state) && '''
+put = '''if '''
+
+[[break]]
+name = "no anvil is told at all"
+try = ["sets"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''            anvil::tell(host, event.level);
+'''
+put = '''            let _ = (host, event);
+'''
+
+[[break]]
+name = "a task starts one tick late"
+try = ["sets"]
+side = "horizon"
+file = "src/tasks.rs"
+find = '''if waiting.delay >= 0 {'''
+put = '''if waiting.delay >= -1 {'''
+
+[[break]]
+name = "a task that broke goes on"
+try = ["sets"]
+side = "horizon"
+file = "src/tasks.rs"
+find = '''                log::error!("{error}");
+                false'''
+put = '''                log::error!("{error}");
+                true'''
+
+[[break]]
+name = "a task that is done goes on"
+try = ["sets"]
+side = "horizon"
+file = "src/tasks.rs"
+find = '''Ok(status) => status == Status::Running,'''
+put = '''Ok(status) => status == Status::Running || waiting.delay == 0,'''
+
+[[break]]
+name = "a task runs before the tick instead of after it"
+try = ["sets"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''ServerTickPhase::ServerTickEnd { .. }'''
+put = '''ServerTickPhase::ServerTickStart { .. }'''
+
+[[break]]
+name = "a chance of nothing to drop is not set"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''if self.drop_chance >= 0.0'''
+put = '''if self.drop_chance > 0.0'''
+
+[[break]]
+name = "a count that is too big makes the file wrong"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''if (1..=99).contains(&count)'''
+put = '''if (1..=999).contains(&count)'''
+
+[[break]]
+name = "an item that may be missing makes the file wrong"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''return if optional { Ok(None) }'''
+put = '''return if optional && id == "minecraft:none" { Ok(None) }'''
+
+[[break]]
+name = "boots go on the legs"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''(EquipmentSlot::Feet, "boots", "feet")'''
+put = '''(EquipmentSlot::Feet, "leggings", "feet")'''
+
+[[break]]
+name = "nothing in a slot leaves there what was there"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''        if let Err(error) = living.set_equipment(host, slot, stack) {'''
+put = '''        if self.stack.is_none() {
+            return;
+        }
+        if let Err(error) = living.set_equipment(host, slot, stack) {'''
+
+[[break]]
+name = "an empty tag gives nothing instead of any set"
+try = ["sets"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''match only.filter(|only| !only.ids(&sets).is_empty()) {'''
+put = '''match only {'''
+
+# Two places refuse it, so the mistake takes both away
+[[break]]
+name = "a weight below nothing is fine"
+by = ["what was read"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''GearSet::read).checked(weighted::check);
+
+fn weight(value: &Value) -> Result<i32, String> {
+    let weight = field(value, "weight").ok_or_else(|| format!("No key weight in {value}"))?;
+    let weight = whole(weight).ok_or_else(|| format!("Not a number: {weight}"))?;
+    if weight < 0 {'''
+put = '''GearSet::read);
+
+fn weight(value: &Value) -> Result<i32, String> {
+    let weight = field(value, "weight").ok_or_else(|| format!("No key weight in {value}"))?;
+    let weight = whole(weight).ok_or_else(|| format!("Not a number: {weight}"))?;
+    if weight < -5 {'''
+
+[[break]]
+name = "an effect is not from a beacon by itself"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''yes_or_no(value, "ambient", true)'''
+put = '''yes_or_no(value, "ambient", false)'''
+
+[[break]]
+name = "an effect shows its bubbles by itself"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''yes_or_no(value, "visible", false)'''
+put = '''yes_or_no(value, "visible", true)'''
+
+[[break]]
+name = "the sign of an effect always shows"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''self.visible, self.visible)'''
+put = '''self.visible, true)'''
+
+[[break]]
+name = "an effect is always the weakest"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''self.instance(host, duration, random.part())'''
+put = '''self.instance(host, duration, random.part() * 0.0)'''
+
+[[break]]
+name = "a change of an attribute is gone after a restart"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''ModifierLifetime::Permanent)'''
+put = '''ModifierLifetime::Transient)'''
+
+[[break]]
+name = "two ways to change an attribute are swapped"
+try = ["sets"]
+side = "horizon"
+file = "src/effects.rs"
+find = '''"add_multiplied_base" => AttributeOperation::AddMultipliedBase'''
+put = '''"add_multiplied_base" => AttributeOperation::AddMultipliedTotal'''
+
+[[break]]
+name = "a step comes half a step late"
+try = ["sets"]
+side = "horizon"
+file = "src/step.rs"
+find = '''(level + 0.5 / self.steps as f32)'''
+put = '''(level + 0.0 / self.steps as f32)'''
+
+[[break]]
+name = "a step is a tenth when none is named"
+try = ["sets"]
+side = "horizon"
+file = "src/step.rs"
+find = '''None => 0.01,'''
+put = '''None => 0.1,'''
+
+[[break]]
+name = "luck does nothing"
+try = ["sets"]
+side = "horizon"
+file = "src/weighted.rs"
+find = '''(luck * self.quality()) as i32'''
+put = '''(luck * self.quality() * 0.0) as i32'''
+
+[[break]]
+name = "luck counts a little earlier"
+try = ["sets"]
+side = "horizon"
+file = "src/weighted.rs"
+find = '''(luck * self.quality()) as i32'''
+put = '''(luck * self.quality()).ceil() as i32'''
+
+[[break]]
+name = "what weighs less than nothing can still be picked"
+try = ["sets"]
+side = "horizon"
+file = "src/weighted.rs"
+find = '''.max(0)'''
+put = '''.max(1)'''
+
+[[break]]
+name = "things of another dimension are picked too"
+try = ["sets"]
+side = "horizon"
+file = "src/weighted.rs"
+find = '''self.dimensions().is_empty() || '''
+put = '''self.dimensions().len() < 9 || '''
+
+[[break]]
+name = "the lowest pack wins"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''&packs.last()?.1'''
+put = '''&packs.first()?.1'''
+
+[[break]]
+name = "a tag never starts anew"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''                    if replace {'''
+put = '''                    if replace && pack.is_empty() {'''
+
+[[break]]
+name = "a tag takes nothing out"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''Some(ids) if line.remove => values.retain(|id| !ids.contains(id)),'''
+put = '''Some(ids) if line.remove => drop(ids),'''
+
+[[break]]
+name = "a tag that misses something is left out"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''    resolved.insert(id.clone(), values);
+'''
+put = '''    if missing.is_empty() {
+        resolved.insert(id.clone(), values);
+    }
+'''
+
+[[break]]
+name = "files are in the order of the alphabet"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''        hash_order(&mut entries, |(id, ..)| id);'''
+put = '''        entries.sort_by(|a, b| a.0.cmp(&b.0));'''
+
+[[break]]
+name = "the order is that of a small table"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''    while things.len() * 4 > table * 3 {
+        table *= 2;'''
+put = '''    while things.len() > table * 99 {
+        table *= 2;'''
+
+[[break]]
+name = "a condition of NeoForge isn't known"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''"always" => Some(true),'''
+put = '''"always" => None,'''
+
+[[break]]
+name = "conditions are not asked"
+try = ["sets"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''} else if !facts.allowed(&file, path) {'''
+put = '''} else if !facts.allowed(&file, path) && path.is_empty() {'''
+
+[[break]]
+name = "what was read is not used"
+try = ["reload"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''            registry::publish();
+'''
+put = '''            if registry::all().iter().any(|one| one.send().0.is_empty()) {
+                registry::publish();
+            }
+'''
+
+[[break]]
+name = "levels cost too much from 16 on"
+try = ["sets"]
+side = "horizon"
+file = "src/xp.rs"
+find = '''37 + (level - 16) * 5'''
+put = '''37 + (level - 16) * 6'''
+
+[[break]]
+name = "levels cost too much below 16"
+try = ["sets"]
+side = "horizon"
+file = "src/xp.rs"
+find = '''7 + (level - 1) * 2'''
+put = '''7 + (level - 1) * 3'''
+
+[[break]]
+name = "somebody with just enough can not pay"
+try = ["sets"]
+side = "horizon"
+file = "src/xp.rs"
+find = '''if has < cost {'''
+put = '''if has <= cost {'''
+
+[[break]]
+name = "it is worked out again each time"
+try = ["sets"]
+side = "horizon"
+file = "src/cached.rs"
+find = '''        known.insert(key, new.clone());'''
+put = '''        drop(key);'''
+
+[[break]]
+name = "a big number of a button is cut"
+try = ["sets"]
+side = "horizon"
+file = "src/net.rs"
+find = '''listener(host, player, click.button)'''
+put = '''listener(host, player, click.button & 255)'''
+
+[[break]]
+name = "who joins gets nothing"
+try = ["sets"]
+side = "horizon"
+file = "src/net.rs"
+find = '''    who(|players| players.insert(player.uuid()));
+    tell(host, player);'''
+put = '''    who(|players| players.insert(player.uuid()));
+    let _ = host;'''
+
+[[break]]
+name = "nobody gets anything after it was read again"
+try = ["reload"]
+side = "horizon"
+file = "src/net.rs"
+find = '''    if who(|players| players.contains(&player.uuid())) {'''
+put = '''    if who(|players| !players.contains(&player.uuid())) {'''
+
+[[break]]
+name = "the registries are sent in another order"
+try = ["sets"]
+side = "horizon"
+file = "src/net.rs"
+find = '''registry::all().into_iter().filter'''
+put = '''registry::all().into_iter().rev().filter'''
+
+[[break]]
+name = "the held item starts with its count"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''["id", "count", "components"]'''
+put = '''["count", "id", "components"]'''
+
+[[break]]
+name = "an empty hand does not say why"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''    text.style.hover = Some('''
+put = '''    let _ = Some('''
+
+[[break]]
+name = "everybody may write loot tables to a file"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''Command::op(&format!("{ID} serialize_loot_table <{TABLE}:resource:minecraft:{TABLE}>"), 2)'''
+put = '''Command::new(&format!("{ID} serialize_loot_table <{TABLE}:resource:minecraft:{TABLE}>"))'''
+
+[[break]]
+name = "a command gives 1"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''if ran { 0 } else'''
+put = '''if ran { 1 } else'''
+
+[[break]]
+name = "a wrong loot table is told in another way"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''/children/serialize_loot_table/children/loot_table'''
+put = '''/children/serialize_loot_table/children/loot_tables'''
+
+[[break]]
+name = "a loot table comes in another folder"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''format!("datagen/{}/{TABLE}/{}.json"'''
+put = '''format!("datagen/{}/{TABLE}s/{}.json"'''
+
+[[break]]
+name = "a loot table that is typed out is told in another way"
+try = ["sets"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''&& Identifier::parse(text).is_err()'''
+put = '''&& Identifier::parse(text).is_err() && text.is_empty()'''
+
+[[break]]
+name = "a mix is not for lingering potions"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''BOTTLES.iter().map('''
+put = '''BOTTLES.iter().take(2).map('''
+
+[[break]]
+name = "a mix must be written in small letters"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''text("mix_type")?.to_lowercase().as_str()'''
+put = '''text("mix_type")?'''
+
+[[break]]
+name = "our recipes come before Minecraft's own"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''        None => 2,'''
+put = '''        None => 5,'''
+
+[[break]]
+name = "what changes the potion comes before what changes the bottle"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''ours.starts_with('c') => 1'''
+put = '''ours.starts_with('c') => 4'''
+
+[[break]]
+name = "another bottle forgets the potion"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''recipe(&self.from, json!(potion), &self.to, potion)'''
+put = '''recipe(&self.from, json!(potion), &self.to, "minecraft:water")'''
+
+[[break]]
+name = "an ingredient that brews nothing does not fit"
+try = ["brewing"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''vec![recipe(BOTTLES[0], json!([]), BOTTLES[0], "minecraft:water")]'''
+put = '''Vec::new()'''
+
+[[break]]
+name = "a number may be bigger than the most"
+try = ["settings changed"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''number.unwrap_or(usual).min(most).max(least)'''
+put = '''number.unwrap_or(usual).max(least)'''
+
+[[break]]
+name = "a part may be smaller than the least"
+try = ["settings changed"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''number.max(least).min(most)'''
+put = '''(number as f32).min(most)'''
+
+[[break]]
+name = "a yes or no that is neither stays in the file"
+try = ["settings changed"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''                property.value = text;
+                self.changed = true;
+                usual'''
+put = '''                usual'''
+
+[[break]]
+name = "a file that can not be read is thrown away"
+try = ["settings put aside"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''let _ = fs::rename(&config.file, aside);'''
+put = '''let _ = fs::remove_file(&config.file);'''
+
+[[break]]
+name = "a title is left out"
+try = ["nothing changed"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''line(&format!("# {}", self.title));'''
+put = '''line("#");'''
+
+[[break]]
+name = "a comment names another range"
+try = ["nothing changed"]
+side = "horizon"
+file = "src/cfg.rs"
+find = '''Default: {usual}; Range: [{least} ~ {most}]'''
+put = '''Default: {usual}; Range: [{least} - {most}]'''
+
+[[break]]
+name = "a step comes a quarter of a step late"
+try = ["sets"]
+side = "java"
+file = "src/main/java/dev/shadowsoffire/placebo/util/StepFunction.java"
+find = '''return this.min + (int) (this.steps * (level + 0.5F / this.steps)) * this.step;'''
+put = '''return this.min + (int) (this.steps * (level + 0.25F / this.steps)) * this.step;'''
+
+[[break]]
+name = "somebody with just enough can not pay in Java"
+try = ["sets"]
+side = "java"
+file = "src/main/java/dev/shadowsoffire/placebo/util/EnchantmentUtils.java"
+find = '''if (playerExperience >= cost) {'''
+put = '''if (playerExperience > cost) {'''
+
+[[break]]
+name = "all regions share what waits to be told"
+threads = true
+try = ["sets"]
+by = ["anvils that land"]
+side = "horizon"
+file = "src/anvil.rs"
+find = '''thread_local! {
+    /// Between an anvil's landing and the end of its level's tick, which is the same thread. With regions on, each region has its own
+    /// thread, and nobody else can look at its land.
+    static WAITING: RefCell<Vec<Landed>> = const { RefCell::new(Vec::new()) };
+}
+'''
+put = '''struct Everybodys(std::sync::Mutex<Vec<Landed>>);
+impl Everybodys {
+    fn take(&self) -> Vec<Landed> {
+        std::mem::take(&mut *self.0.lock().unwrap_or_else(PoisonError::into_inner))
+    }
+    fn with_borrow_mut(&self, with: impl FnOnce(&mut Vec<Landed>)) {
+        with(&mut self.0.lock().unwrap_or_else(PoisonError::into_inner));
+    }
+}
+static WAITING: Everybodys = Everybodys(std::sync::Mutex::new(Vec::new()));
+'''
+
+# What fresh eyes found.
+[[break]]
+# Letting them all in as they are can't be planted: then no world opens and there is nothing to compare (played in run 52683788680).
+name = "a mix with a wrong ingredient stays in"
+by = ["what was read"]
+side = "horizon"
+file = "src/mixes.rs"
+find = '''if !facts.ingredient(reagent) {
+            return Err(format!("Not an ingredient: {reagent}"));
+        }'''
+put = '''let brick = Value::from("minecraft:brick");
+        let reagent = if facts.ingredient(reagent) { reagent } else { &brick };'''
+
+[[break]]
+name = "whether a tag is empty isn't known"
+by = ["what was read"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''"tag_empty" => '''
+put = '''"tag_emptied" => '''
+
+[[break]]
+name = "a field that is null makes the file wrong"
+by = ["what was read"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''    value.get(key).filter(|field| !field.is_null())'''
+put = '''    value.get(key)'''
+
+[[break]]
+name = "the parts of an item in a gear set are not looked at"
+by = ["what was read"]
+side = "horizon"
+file = "src/game/data.rs"
+find = '''recipe_result(stack).is_some() && '''
+put = '''recipe_result(stack).is_some() || '''
+
+[[break]]
+name = "a number that is too big is the biggest there is"
+by = ["what was read"]
+side = "horizon"
+file = "src/registry.rs"
+find = '''.map(|number| number as i32)'''
+put = '''.map(|number| number.min(i64::from(i32::MAX)) as i32)'''
+
+[[break]]
+name = "a command that breaks down stores a 0"
+by = ["a command that breaks down"]
+side = "horizon"
+file = "src/mixins/answer_zero.rs"
+find = '''error.unexpected |= broke;'''
+put = '''error.unexpected |= broke && false;'''
+
+[[break]]
+name = "a pattern or a sound that doesn't exist is fine for an item"
+by = ["what was read"]
+side = "horizon"
+file = "src/game/data.rs"
+find = '''id.starts_with('!') || self.part(lists, id, value)'''
+put = '''id.starts_with('!') || self.part(lists, id, value) || true'''
+
+[[break]]
+name = "what a data pack adds to Minecraft's lists isn't known"
+by = ["what was read"]
+side = "horizon"
+file = "src/game/data.rs"
+find = '''                entry.ids.extend(ids);'''
+put = '''                let _ = ids;'''
+
+[[break]]
+name = "a tag in a list of ingredients is fine"
+try = ["brewing"]
+side = "horizon"
+file = "src/game/data.rs"
+find = '''there && !tag_in_list(ingredient) && '''
+put = '''there && '''
+
+[[break]]
+name = "the parts of an item that isn't there are not looked at"
+by = ["what was read"]
+side = "horizon"
+file = "src/gear.rs"
+find = '''            && !facts.parts('''
+put = '''            && false
+            && !facts.parts('''

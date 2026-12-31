@@ -1,0 +1,323 @@
+# Twin run of Unrestricted 26.1.2-1.0.0 and our port. In Java the players here don't have the mod, in ours they do: who is let in, the
+# settings files and the server's log are in tools/unrestricted/chat.py. What a window shows of the chat is in neither: MOD.md, Checks.
+tolerance = 0.0
+
+[[world]]
+name = "player chat"
+
+[[world]]
+name = "lines of the game"
+[world.files.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\n"
+[world.files.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\n"
+
+[[world]]
+name = "turned off"
+[world.files.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\n"
+[world.files.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\n"
+
+[[world]]
+name = "in quotes"
+[world.files.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = \"true\"\n"
+[world.files.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = \"true\"\n"
+
+# The world's own copy wins from the one in config.
+[[world]]
+name = "own copy"
+[world.files.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = false\n"
+"world/serverconfig/unrestricted-server.toml" = "convertToGameMessage = true\n"
+[world.files.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = false\n"
+"world/serverconfig/unrestricted-server.toml" = "convertToGameMessage = true\n"
+
+[[world]]
+name = "wrong value"
+[world.files.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = 5\n"
+[world.files.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = 5\n"
+
+[[world]]
+name = "changed while playing"
+
+[files.on.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\nrequireUnrestrictedClient = false\nrequireUnrestrictedClientMessage = \"No\"\nallowBannedAccounts = false\nallowMultiplayerDisabledAccounts = true\nallowChatDisabledAccounts = true\n"
+[files.on.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = true\nrequireUnrestrictedClient = false\nrequireUnrestrictedClientMessage = \"No\"\n"
+[files.off.java]
+"config/unrestricted-server.toml" = "convertToGameMessage = false\nrequireUnrestrictedClient = false\nrequireUnrestrictedClientMessage = \"No\"\nallowBannedAccounts = false\nallowMultiplayerDisabledAccounts = true\nallowChatDisabledAccounts = true\n"
+[files.off.horizon]
+"config/unrestricted-server.toml" = "convertToGameMessage = false\nrequireUnrestrictedClient = false\nrequireUnrestrictedClientMessage = \"No\"\n"
+
+# B1. Without the mod the signed lines are the end of it: Java throws Anna out. tools/unrestricted/server.py plays that too.
+[[case]]
+world = "player chat"
+name = "with and without a key and a signature"
+plain = false  # without the mod Java throws her out
+players = ["Anna", "Bert"]
+ticks = 10
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["signed after a key", "not signed"]
+step = [
+  { at = 2, do = ['!Anna chat before a key', '!Anna chat signed: signed before a key'] },
+  { at = 4, do = ['!Anna key'] },
+  { at = 6, do = ['!Anna chat after a key', '!Anna chat signed: signed after a key'] },
+  { at = 8, do = ['!Bert chat %s {"text":"x"} é'] },
+]
+
+# B4. `@a` and not `@a[...]`: for any other selector Horizon sends a line as if the console said it, also without the mod.
+[[case]]
+world = "player chat"
+name = "commands that say something"
+players = ["Anna", "Bert"]
+ticks = 14
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["psst", "all of you", "many", "not signed"]
+do = ['op @@Anna@@', '!wait 1']
+step = [
+  { at = 2, do = ['!Anna signed action me waves', '!Anna signed - me waves without a signature'] },
+  { at = 4, do = ['!Bert signed message msg @@Anna@@ psst %s {"text":"x"} é'] },
+  { at = 6, do = ['!Anna signed message say all of you'] },
+  { at = 8, do = ['!Bert signed - tell @@Bert@@ to myself'] },
+  { at = 10, do = ['!Anna signed message msg @a many'] },
+  { at = 12, do = ['!Anna say me in the old way', '!Anna say seed'] },
+]
+
+[[case]]
+world = "player chat"
+name = "a team"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 10
+watch = ['chat Anna', 'chat Bert', 'chat Cleo']
+expect_text = ["team only", "is red"]
+do = [
+  'team add talkers', 'team modify talkers color red', 'team modify talkers prefix "[T] "',
+  'team join talkers @@Anna@@', 'team join talkers @@Bert@@',
+]
+step = [
+  { at = 2, do = ['!Anna signed message teammsg team only'] },
+  { at = 4, do = ['!Cleo chat has no team'] },
+  { at = 6, do = ['!Bert signed - teammsg team again'] },
+  { at = 8, do = ['!Anna chat is red'] },
+]
+
+[[case]]
+world = "player chat"
+name = "the order"
+players = ["Anna"]
+ticks = 8
+watch = ['chat Anna']
+expect_text = ["commands.seed.success", "four"]
+do = ['op @@Anna@@', '!wait 1']
+step = [
+  { at = 2, do = ['!Anna chat one'] },
+  { at = 3, do = ['!Anna say seed'] },
+  { at = 4, do = ['!Anna chat two', '!Anna signed action me three', '!Anna chat four'] },
+  { at = 5, do = ['!Anna say seed'] },
+]
+
+# The console names somebody, but nobody said it: never changed.
+[[case]]
+world = "player chat"
+name = "what the console says"
+players = ["Anna", "Bert"]
+ticks = 8
+not_with = { regions = "with regions on, Horizon's console gets no answer to `execute as <player> run` from any command, and is called Server and not Rcon, also without the mod" }
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["disguised", "through the console", "a line of the game"]
+step = [
+  { at = 2, do = ['execute as @@Anna@@ run say through the console', 'execute as @@Anna@@ run me through the console'] },
+  { at = 6, do = ['msg @@Bert@@ from the console', 'tellraw @@Bert@@ "a line of the game"', 'execute as @@Anna@@ run say again'] },
+]
+
+# B5. The same again, and then nobody is named as the one who said it.
+[[case]]
+world = "lines of the game"
+name = "with and without a key and a signature, as lines of the game"
+plain = false  # without the mod Java throws her out
+players = ["Anna", "Bert"]
+ticks = 10
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["signed after a key", "chat.type.text"]
+step = [
+  { at = 2, do = ['!Anna chat before a key', '!Anna chat signed: signed before a key'] },
+  { at = 4, do = ['!Anna key'] },
+  { at = 6, do = ['!Anna chat after a key', '!Anna chat signed: signed after a key'] },
+  { at = 8, do = ['!Bert chat %s {"text":"x"} é'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "commands that say something, as lines of the game"
+players = ["Anna", "Bert"]
+ticks = 14
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["psst", "all of you", "many", "chat.type.emote", "commands.message.display.incoming", "commands.message.display.outgoing", "chat.type.announcement"]
+do = ['op @@Anna@@', '!wait 1']
+step = [
+  { at = 2, do = ['!Anna signed action me waves', '!Anna signed - me waves without a signature'] },
+  { at = 4, do = ['!Bert signed message msg @@Anna@@ psst %s {"text":"x"} é'] },
+  { at = 6, do = ['!Anna signed message say all of you'] },
+  { at = 8, do = ['!Bert signed - tell @@Bert@@ to myself'] },
+  { at = 10, do = ['!Anna signed message msg @a many'] },
+  { at = 12, do = ['!Anna say me in the old way', '!Anna say seed'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "a team, as lines of the game"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 10
+watch = ['chat Anna', 'chat Bert', 'chat Cleo']
+expect_text = ["team only", "is red", "chat.type.team.text", "chat.type.team.sent"]
+do = [
+  'team add talkers', 'team modify talkers color red', 'team modify talkers prefix "[T] "',
+  'team join talkers @@Anna@@', 'team join talkers @@Bert@@',
+]
+step = [
+  { at = 2, do = ['!Anna signed message teammsg team only'] },
+  { at = 4, do = ['!Cleo chat has no team'] },
+  { at = 6, do = ['!Bert signed - teammsg team again'] },
+  { at = 8, do = ['!Anna chat is red'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "the order, as lines of the game"
+players = ["Anna"]
+ticks = 8
+watch = ['chat Anna']
+expect_text = ["commands.seed.success", "four"]
+do = ['op @@Anna@@', '!wait 1']
+step = [
+  { at = 2, do = ['!Anna chat one'] },
+  { at = 3, do = ['!Anna say seed'] },
+  { at = 4, do = ['!Anna chat two', '!Anna signed action me three', '!Anna chat four'] },
+  { at = 5, do = ['!Anna say seed'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "what the console says, as lines of the game"
+players = ["Anna", "Bert"]
+ticks = 8
+not_with = { regions = "with regions on, Horizon's console gets no answer to `execute as <player> run` from any command, and is called Server and not Rcon, also without the mod" }
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["disguised", "through the console", "a line of the game"]
+step = [
+  { at = 2, do = ['execute as @@Anna@@ run say through the console', 'execute as @@Anna@@ run me through the console'] },
+  { at = 6, do = ['msg @@Bert@@ from the console', 'tellraw @@Bert@@ "a line of the game"', 'execute as @@Anna@@ run say again'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "somebody in the Nether"
+players = ["Anna", "Bert"]
+ticks = 10
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games. The mod never looks at the mode"
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["calls", "answers"]
+do = ['execute in minecraft:the_nether run tp @@Bert@@ ~ 128 ~']
+step = [
+  { at = 4, do = ['!Anna chat calls'] },
+  { at = 6, do = ['!Bert chat answers'] },
+]
+
+[[case]]
+world = "lines of the game"
+name = "a private message from the Nether"
+players = ["Anna", "Bert"]
+ticks = 10
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games. The mod never looks at the mode"
+not_with = { regions = "to somebody in another region Horizon itself sends /msg as a line that nobody said, also without the mod. The words look the same" }
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["commands.message.display.incoming", "from below"]
+do = ['execute in minecraft:the_nether run tp @@Bert@@ ~ 128 ~']
+step = [
+  { at = 6, do = ['!Bert signed message msg @@Anna@@ from below'] },
+]
+
+# B6
+[[case]]
+world = "own copy"
+name = "the world's own copy wins"
+players = ["Anna"]
+ticks = 8
+watch = ['chat Anna']
+expect_text = ["chat.type.text", "hello again"]
+step = [
+  { at = 2, do = ['!Anna chat hello'] },
+  { at = 6, do = ['!Anna chat hello again'] },
+]
+
+[[case]]
+world = "wrong value"
+name = "a wrong value becomes no"
+players = ["Anna"]
+ticks = 8
+watch = ['chat Anna']
+expect_text = ["not signed", "hello again"]
+step = [
+  { at = 2, do = ['!Anna chat hello'] },
+  { at = 6, do = ['!Anna chat hello again'] },
+]
+
+# B5 and B6. Nobody talks as a player again after a line was changed: that is the next one.
+[[case]]
+world = "changed while playing"
+name = "turned on while they play"
+players = ["Anna", "Bert"]
+ticks = 12
+watch = ['chat Anna', 'chat Bert']
+expect_text = ["when it is on", "not signed", "chat.type.text"]
+step = [
+  { at = 1, do = ['!Anna chat before'] },
+  { at = 2, do = ['!files on', '!wait 5'] },
+  { at = 3, do = ['!Anna chat when it is on'] },
+  { at = 5, do = ['!Bert signed action me too'] },
+  { at = 7, do = ['!files on', '!wait 5'] },
+  { at = 9, do = ['!Bert chat still on'] },
+]
+
+# B21. In Java the first line after it is turned off has a number that is too high, and everybody's game leaves.
+[[case]]
+world = "turned off"
+name = "turned off while they play"
+players = ["Anna", "Bert"]
+ticks = 10
+watch = ['command execute positioned ~ ~ ~ if entity @a[distance=..20]']
+expect_text = ["Test passed", "Test failed"]
+on_purpose = [{ watch = 'command execute positioned ~ ~ ~ if entity @a[distance=..20]', port = "Test passed. Count: 2", row = "B21", why = "a changed line gives its number back, so nobody leaves" }]
+not_with = { parallel = "In Java both players leave, and then there is nobody whose end can be compared", regions = "In Java both players leave, and then there is nobody whose end can be compared", reopen = "In Java both players leave, and a restart needs everybody there" }
+step = [
+  { at = 1, do = ['!Anna chat when it is on', '!Bert chat and me'] },
+  { at = 3, do = ['!files off', '!wait 5'] },
+  { at = 5, do = ['!Anna chat when it is off'] },
+  { at = 7, do = ['!Bert chat and me'] },
+]
+
+# B20. In Java nobody gets the line.
+[[case]]
+world = "in quotes"
+name = "true in quotes"
+players = ["Anna"]
+ticks = 6
+watch = ['chat Anna']
+expect_text = ["still here"]
+read = [6]
+on_purpose = [{ watch = "chat Anna", row = "B20", why = "ours reads the word in quotes, so chat goes on", port = [
+  [["chat.type.text", {}, [[["Anna_0", { insertion = "Anna_0", click_event = { action = "suggest_command", command = "/tell Anna_0 " }, hover_event = { action = "show_entity", id = "minecraft:player", name = "Anna_0", uuid = "827a4a02-01c1-343d-8ded-3628aef91b8d" } }]], [["hello", {}]]]]],
+  [["still here", {}]],
+] }]
+step = [
+  { at = 2, do = ['!Anna chat hello'] },
+  { at = 4, do = ['tellraw @@Anna@@ "still here"'] },
+]

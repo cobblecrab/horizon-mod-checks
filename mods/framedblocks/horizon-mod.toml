@@ -1,0 +1,932 @@
+id = "framedblocks"
+name = "FramedBlocks-H"
+version = "0.7"
+description = "Slopes, corners, panels and many more shapes that take on the look of any other block."
+authors = ["XFactHD (original mod)", "scaileflorida"]
+license = "LGPL-3.0"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "framedblocks", version = "11.4.1", license = "LGPL-3.0", url = "https://www.curseforge.com/minecraft/mc-mods/framedblocks" }
+
+[dependencies]
+# The pages of the framing saw and of putting on camos. FramedBlocks works without it too.
+jei = { version = "^0.1", optional = true }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The drawing asks this how the block inside a frame looks: its picture, colour and light.
+[[native.module]]
+id = "looks_of_blocks"
+file = "crates/horizon-client/src/game/modding/api_values.rs"
+name = "fnr_framedblocks_looks"
+source = "src/game/looks.rs"
+
+[[native.mixin]]
+id = "looks"
+target = "horizon_client::game::world_entry::Game::worker_context"
+kind = "RETURN"
+helper = "src/mixins/looks.rs"
+bindings = [
+  { name = "context", ty = "Arc<WorkerContext>", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "self" },
+]
+
+# A world can have its own copy of the server's settings. Horizon reads it for a mod, and gives no way to write it: this tells
+# where the world is.
+[[native.mixin]]
+id = "which_world"
+target = "horizon_client::game::native_configs::Game::native_configs_load"
+kind = "HEAD"
+helper = "src/mixins/which_world.rs"
+bindings = [{ name = "world", ty = "Option<&Path>", value = "world" }]
+
+[[native.mixin]]
+id = "settings"
+target = "horizon_client::game::render_settings::Game::apply_settings"
+kind = "HEAD"
+helper = "src/mixins/settings.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# A mod can give a quad only one light and colour. These two give each corner its own, once a section is ready to be shown.
+[[native.mixin]]
+id = "shown"
+target = "horizon_client::game::world_update::Game::update_world"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.advance_chunk_streaming()"
+ordinal = 0
+require = 1
+helper = "src/mixins/shown.rs"
+bindings = [{ name = "done", ty = "(Uploads, Vec<Arc<horizon_client::chunk::Chunk>>)", value = "$value" }]
+
+[[native.mixin]]
+id = "shown_at_once"
+target = "horizon_client::game::world_update::Game::flush_immediate_meshes"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.streaming.mesh_immediate(&mut self.world, mode, &nearby)"
+ordinal = 0
+require = 1
+helper = "src/mixins/shown_at_once.rs"
+bindings = [{ name = "uploads", ty = "Uploads", value = "$value" }]
+
+# With regions on, each group of players far from the others has a thread of its own. Horizon 0342a42 doesn't tell those
+# threads which blocks have code from a mod, so it ran the code of the block they are made like.
+[[native.mixin]]
+id = "region_blocks"
+target = "horizon_client::game::regions::Game::tick_region_phases"
+kind = "HEAD"
+helper = "src/mixins/region_blocks.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+# A rail that has done everything itself (src/rails.rs) isn't also treated by the game's own rule, which would drop a framed slope.
+[[native.mixin]]
+id = "rails"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::template_suppressed"
+kind = "RETURN"
+helper = "src/mixins/rails.rs"
+bindings = [
+  { name = "off", ty = "bool", value = "$value" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+# A framed powered rail drives a cart and a framed activator rail works it (src/game/tracks.rs).
+[[native.mixin]]
+id = "tracks"
+target = "horizon_client::game::cart_rails::Game::rail"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/tracks.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "cart", ty = "Option<u32>", value = "cart" },
+  { name = "x", ty = "i32", value = "x" },
+  { name = "y", ty = "i32", value = "y" },
+  { name = "z", ty = "i32", value = "z" },
+]
+
+# A framed slope with a rail on it doesn't stop carts (src/game/carts.rs).
+[[native.mixin]]
+id = "carts"
+target = "horizon_client::game::minecart_moves::Game::move_cart_once"
+kind = "WRAP_OPERATION"
+selector = "horizon_client::move_gate::entities_resolve"
+require = 1
+ordinal = 0
+helper = "src/mixins/carts.rs"
+bindings = [
+  { name = "_gate", ty = "&mut horizon_world::move_gate::MoveGate", value = "$arg0" },
+  { name = "around", ty = "&mut horizon_client::collisions::EntityCollisions<'_, SceneCollisions<'_, '_>>", value = "$arg1" },
+  { name = "bounds", ty = "horizon_core::geometry::Aabb", value = "$arg2" },
+  { name = "movement", ty = "Vec3", value = "$arg3" },
+  { name = "_step", ty = "f32", value = "$arg4" },
+  { name = "on_ground", ty = "bool", value = "$arg5" },
+  { name = "_own", ty = "impl FnOnce(&mut horizon_world::move_gate::MoveGate, &mut horizon_client::collisions::EntityCollisions<'_, SceneCollisions<'_, '_>>, horizon_core::geometry::Aabb, Vec3, f32, bool) -> horizon_client::Result<Vec3>", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "told_by_data"
+target = "horizon_client::game::commands::data::Game::set_data_of"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/told_by_data.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "at", ty = "&DataRef", value = "r" },
+  { name = "tag", ty = "&Tag", value = "&tag" },
+]
+
+[[native.mixin]]
+id = "only_books"
+target = "horizon_client::game::commands::items::Game::block_slot_set"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/only_books.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "pos", ty = "[i32; 3]", value = "p" },
+  { name = "stack", ty = "&Option<ItemStack>", value = "&stack" },
+]
+
+[[native.mixin]]
+id = "told_by_setblock"
+target = "horizon_client::game::commands::data::Game::load_block_entity_tag"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/told_by_setblock.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "tag", ty = "&horizon_core::nbt::Tag", value = "&tag" },
+]
+
+# Which sides of a frame hold a torch or let a fence join: the game takes them from the block ours is made like. src/steady.rs.
+[[native.module]]
+id = "steady_sides"
+file = "crates/horizon-client/src/game/modding/api_values.rs"
+name = "fnr_framedblocks_steady"
+source = "src/game/steady.rs"
+
+[[native.mixin]]
+id = "steady"
+target = "horizon_client::game::mods::register_block_entity_types"
+kind = "HEAD"
+helper = "src/mixins/steady.rs"
+bindings = [
+  { name = "root", ty = "&::std::path::Path", value = "root" },
+]
+
+# Animals that walk on frames: the game looks into each frame only while the setting for walking through them is on. src/quick.rs.
+[[native.module]]
+id = "quick_frames"
+file = "crates/horizon-client/src/game/modding/api_values.rs"
+name = "fnr_framedblocks_quick"
+source = "src/game/quick.rs"
+
+[[native.mixin]]
+id = "quick_window"
+target = "horizon_client::game::Game::tick"
+kind = "HEAD"
+helper = "src/mixins/quick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "quick_level"
+target = "horizon_client::game::Game::tick_world"
+kind = "HEAD"
+helper = "src/mixins/quick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+# What a frame shares with the block inside it, where the game doesn't ask a mod or a mod can't ask about that block: src/like.rs.
+[[native.module]]
+id = "like_of_blocks"
+file = "crates/horizon-client/src/game/modding/api_values.rs"
+name = "fnr_framedblocks_like"
+source = "src/game/like.rs"
+
+[[native.mixin]]
+id = "like_fire"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_fire_odds"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_fire.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "face", ty = "Direction", value = "face" },
+  { name = "odds", ty = "&mut Option<(i32, i32)>", value = "&mut *odds" },
+]
+
+[[native.mixin]]
+id = "like_lava"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_ignited_by_lava"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_lava.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "face", ty = "Direction", value = "face" },
+  { name = "ignites", ty = "&mut Option<bool>", value = "&mut *ignites" },
+]
+
+[[native.mixin]]
+id = "like_feeds_fire"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_is_fire_source"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_feeds_fire.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "source", ty = "&mut Option<bool>", value = "&mut *source" },
+]
+
+[[native.mixin]]
+id = "like_grows"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_can_sustain_plant"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_grows.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "plant", ty = "BlockStateId", value = "state" },
+  { name = "ground", ty = "BlockStateId", value = "ground" },
+  { name = "pos", ty = "BlockPos", value = "ground_pos" },
+  { name = "sustains", ty = "&mut Option<bool>", value = "&mut *sustains" },
+]
+
+# In the original a frame that has a floor and a wall version, or that a player chose the way of, also goes where somebody stands.
+[[native.mixin]]
+id = "goes_anywhere"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::is_unobstructed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/goes_anywhere.rs"
+bindings = [
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+# Only players press an obsidian plate. The game knows plates for everything and plates for all that lives.
+[[native.mixin]]
+id = "only_players"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::count_entities"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/only_players.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "area", ty = "Aabb", value = "area" },
+  { name = "query", ty = "EntityQuery", value = "query" },
+]
+
+[[native.mixin]]
+id = "in_flowing_water"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_state_for_placement"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/in_flowing_water.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "ticks", ty = "&Ticks", value = "ticks" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "context", ty = "&PlacementContext", value = "context" },
+  { name = "fluid", ty = "FluidState", value = "fluid" },
+  { name = "answer", ty = "&mut Option<Option<BlockStateId>>", value = "&mut *answer" },
+]
+
+[[native.mixin]]
+id = "like_stands"
+target = "horizon_client::game::level_access::<GameLevel as LevelAccess>::before_can_survive"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_stands.rs"
+bindings = [
+  { name = "level", ty = "&GameLevel<'_>", value = "self" },
+  { name = "plant", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "survives", ty = "&mut Option<bool>", value = "&mut *survives" },
+]
+
+[[native.mixin]]
+id = "like_beam"
+target = "horizon_client::game::native_hooks::beacon_color_multiplier::Game::native_beacon_color_multiplier"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_beam.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+  { name = "color", ty = "&mut Option<u32>", value = "&mut *color" },
+]
+
+[[native.mixin]]
+id = "like_crumb"
+target = "horizon_client::game::block_particles::Game::particle_sprite"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_crumb.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "like_boxes"
+target = "horizon_client::game::block_particles::Game::particle_shape"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_boxes.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "pointed_at"
+target = "horizon_client::game::native_state_shapes::Game::published_shapes"
+kind = "RETURN"
+helper = "src/mixins/pointed_at.rs"
+bindings = [
+  { name = "shapes", ty = "Option<&horizon_client::containers::PublishedShapes>", value = "$value" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "like_burst"
+target = "horizon_client::game::block_particles::Game::destroy_particles"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_burst.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "like_flies"
+target = "horizon_client_render::particles::ParticleEngine::add_with"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_flies.rs"
+bindings = [
+  { name = "engine", ty = "&mut ParticleEngine", value = "&mut *self" },
+  { name = "options", ty = "&ParticleOptions", value = "options" },
+  { name = "p", ty = "[f64; 3]", value = "p" },
+  { name = "v", ty = "[f64; 3]", value = "v" },
+  { name = "anyway", ty = "bool", value = "override_limiter" },
+  { name = "always", ty = "bool", value = "always_show" },
+]
+
+[[native.mixin]]
+id = "like_crack"
+target = "horizon_client::game::block_particles::Game::crack_particle"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_crack.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "face", ty = "[i32; 3]", value = "face" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "like_dust"
+target = "horizon_client::game::lan_particles::Game::landing_dust"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/like_dust.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "state", ty = "BlockStateId", value = "state" },
+  { name = "at", ty = "Vec3", value = "at" },
+  { name = "count", ty = "i32", value = "count" },
+  { name = "speed", ty = "f64", value = "speed" },
+]
+
+# The hammer and the wrench don't dig a frame: the player's own game has to know that at once.
+[[native.mixin]]
+id = "hit_by_tool"
+target = "horizon_client::game::remote::mining::Game::remote_mining_body"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hit_by_tool.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "start", ty = "bool", value = "start" },
+]
+
+# A blueprint puts down what was copied through the game's own way to put a block down: permissions, sounds, everything.
+[[native.mixin]]
+id = "paste"
+target = "horizon_client::game::native_hooks::use_item_hand::Game::item_on_interaction"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/paste.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "hit", ty = "&crate::game::Hit", value = "hit" },
+  { name = "hand", ty = "Hand", value = "hand" },
+]
+
+[[native.mixin]]
+id = "paste_guess"
+target = "horizon_client::game::remote::interaction_prediction::Game::remote_use_item_on"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/paste_guess.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "hand", ty = "Hand", value = "hand" },
+]
+
+[[native.mixin]]
+id = "paste_stat"
+target = "horizon_client::game::stats::Game::award_stat"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/paste_stat.rs"
+bindings = [
+  { name = "kind", ty = "&str", value = "ty" },
+]
+
+# The windows of the camo applicator and the framing saw: slots that the game itself moves things in and out of, as with a chest in a cart. src/game/applicator.rs.
+[[native.module]]
+id = "applicator_window"
+file = "crates/horizon-client/src/game/network/lan_crafting.rs"
+name = "fnr_framedblocks_applicator"
+source = "src/game/applicator.rs"
+
+[[native.mixin]]
+id = "applicator_opens"
+target = "horizon_client::game::native_menus::Game::player_menu_opening"
+kind = "HEAD"
+helper = "src/mixins/applicator_opens.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+]
+
+[[native.mixin]]
+id = "applicator_keeps"
+target = "horizon_client::game::minecarts::Game::store_cart_items"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/applicator_keeps.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "key", ty = "(i32, i32, i32)", value = "key" },
+]
+
+[[native.mixin]]
+id = "applicator_ticks"
+target = "horizon_client::game::lan_actions::menus::Game::lan_containers_tick"
+kind = "HEAD"
+helper = "src/mixins/applicator_ticks.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "applicator_closes"
+target = "horizon_client::game::lan_actions::menus::Game::close_guest_vehicle_menu"
+kind = "HEAD"
+helper = "src/mixins/applicator_closes.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "key", ty = "(i32, i32, i32)", value = "key" },
+]
+
+[[native.mixin]]
+id = "saw_clicks"
+target = "horizon_client::game::native_quick_move::Game::lan_mod_quick_move"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/saw_clicks.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "click", ty = "&play::ContainerClick", value = "p" },
+]
+
+[[native.mixin]]
+id = "roller_tip"
+target = "horizon_client::game::stations::Game::tooltip_with_carried"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/roller_tip.rs"
+bindings = [{ name = "stack", ty = "&ItemStack", value = "stack" }]
+
+# An item of ours shows the block it puts down with the blocks that are in it. Horizon only draws items from models that are in files, so the
+# quads take the place of the ones in the file.
+[[native.module]]
+id = "drawn_items"
+file = "crates/horizon-client/src/game/interface/item_draw.rs"
+name = "fnr_framedblocks_items"
+source = "src/game/items.rs"
+
+[[native.mixin]]
+id = "items"
+target = "horizon_client::game::item_draw::Game::resolve_item_uncached_into"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/items.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "stack", ty = "&ItemStack", value = "stack" },
+  { name = "display", ty = "DisplayContext", value = "display" },
+  { name = "owner", ty = "Option<&OwnerState>", value = "owner" },
+  { name = "seed", ty = "i32", value = "seed" },
+  { name = "hand", ty = "CitHand", value = "hand" },
+]
+
+# What the loot table of a block is rolled with, for what falls out of a frame (src/loot.rs).
+[[native.mixin]]
+id = "rolls"
+target = "horizon_client::game::spill::Game::roll_block_loot"
+kind = "HEAD"
+helper = "src/mixins/rolls.rs"
+bindings = [{ name = "roll", ty = "&horizon_client::items::BlockLootRoll<'_>", value = "&roll" }]
+
+[[native.mixin]]
+id = "rolls_in_level"
+target = "horizon_client::game::native_hooks::enchanted_block_loot::GameLevel::roll_block_loot"
+kind = "HEAD"
+helper = "src/mixins/rolls.rs"
+bindings = [{ name = "roll", ty = "&horizon_client::items::BlockLootRoll<'_>", value = "&roll" }]
+
+# The see-through picture of the block that a click would put down (src/ghost.rs). A mod that only draws can't ask how a block would stand,
+# and has no way to draw quads with a block's texture that aren't in a file.
+[[native.module]]
+id = "would_stand"
+file = "crates/horizon-client/src/game/network/remote/mod.rs"
+name = "fnr_framedblocks_ghost"
+source = "src/game/ghost.rs"
+
+[[native.mixin]]
+id = "ghost_asks"
+target = "horizon_client::game::native_custom_geometry::Game::fill_world_geometry"
+kind = "HEAD"
+helper = "src/mixins/ghost_asks.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "self" },
+  { name = "title", ty = "bool", value = "title" },
+  { name = "camera", ty = "[f64; 3]", value = "camera" },
+  { name = "entities", ty = "&mut Vec<Vertex>", value = "&mut *entities" },
+]
+
+[[native.mixin]]
+id = "ghost"
+target = "horizon_client::game::native_custom_geometry::Game::commit_model_instances"
+kind = "HEAD"
+helper = "src/mixins/ghost.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }, { name = "camera", ty = "DVec3", value = "camera" }, { name = "entities", ty = "&mut Vec<Vertex>", value = "&mut *entities" }]
+
+# What hangs in the item frames (src/held.rs). Horizon tells players only about maps that they hold or that hang in its own item frames, a mod
+# can't draw a map, and only entities have a name over them.
+[[native.module]]
+id = "framed_maps"
+file = "crates/horizon-client/src/game/blocks/maps/mod.rs"
+name = "fnr_framedblocks_maps"
+source = "src/game/maps.rs"
+
+[[native.mixin]]
+id = "maps_told"
+target = "horizon_client::game::maps::Game::lan_map_updates"
+kind = "HEAD"
+helper = "src/mixins/maps_told.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "conn", ty = "u32", value = "conn" }]
+
+[[native.module]]
+id = "framed_names"
+file = "crates/horizon-client/src/game/interface/names.rs"
+name = "fnr_framedblocks_names"
+source = "src/game/names.rs"
+
+[[native.mixin]]
+id = "names"
+target = "horizon_client::game::names::Game::name_tag_geometry"
+kind = "HEAD"
+helper = "src/mixins/names.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "self" },
+  { name = "camera", ty = "glam::DVec3", value = "camera" },
+  { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+  { name = "see_through", ty = "&mut Vec<Vertex>", value = "&mut *see_through" },
+]
+
+[[native.module]]
+id = "framed_chest"
+file = "crates/horizon-client/src/game/world/storage.rs"
+name = "fnr_framedblocks_chest"
+source = "src/game/chest.rs"
+
+[[native.module]]
+id = "framed_chest_slots"
+file = "crates/horizon-client/src/game/blocks/machines/mod.rs"
+name = "fnr_framedblocks_chest_slots"
+source = "src/game/chest_slots.rs"
+
+[[native.mixin]]
+id = "chest_partner"
+target = "horizon_client::game::storage::Game::chest_partner"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_partner.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }, { name = "key", ty = "(i32, i32, i32)", value = "key" }]
+
+[[native.mixin]]
+id = "chest_opened"
+target = "horizon_client::game::block_entity_anims::Game::container_openers_changed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_opened.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "key", ty = "(i32, i32, i32)", value = "key" }, { name = "open", ty = "bool", value = "open" }]
+
+[[native.mixin]]
+id = "chest_shut"
+target = "horizon_client::game::lan_actions::menus::Game::open_block_menu_with_opener"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_shut.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "conn", ty = "u32", value = "conn" }, { name = "pos", ty = "(i32, i32, i32)", value = "pos" }, { name = "spectator", ty = "bool", value = "spectator" }]
+
+[[native.module]]
+id = "framed_chest_menu"
+file = "crates/horizon-client/src/game/network/lan_actions/menus.rs"
+name = "fnr_framedblocks_chest_menu"
+source = "src/game/chest_menu.rs"
+
+[[native.mixin]]
+id = "chest_slots"
+target = "horizon_client::game::machines::Containers::view"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_slots.rs"
+bindings = [{ name = "containers", ty = "&Containers<'_>", value = "self" }, { name = "pos", ty = "Pos", value = "pos" }, { name = "blocked_chests", ty = "bool", value = "blocked_chests" }]
+
+# The bookshelf, the shelf and the hopper are the game's own with a frame around them: src/insides.rs.
+[[native.module]]
+id = "insides"
+file = "crates/horizon-client/src/game/blocks/machines/mod.rs"
+name = "fnr_framedblocks_insides"
+source = "src/game/insides.rs"
+
+[[native.module]]
+id = "saw_goes_on"
+file = "crates/horizon-client/src/game/blocks/machines/mod.rs"
+name = "fnr_framedblocks_saws"
+source = "src/game/saws.rs"
+
+[[native.module]]
+id = "shelf"
+file = "crates/horizon-client/src/game/blocks/shelf.rs"
+name = "fnr_framedblocks_shelf"
+source = "src/game/shelf.rs"
+
+[[native.module]]
+id = "cart_tracks"
+file = "crates/horizon-client/src/game/entities/cart_rails.rs"
+name = "fnr_framedblocks_tracks"
+source = "src/game/tracks.rs"
+
+[[native.module]]
+id = "cart_ways"
+file = "crates/horizon-client/src/game/entities/minecart_moves.rs"
+name = "fnr_framedblocks_carts"
+source = "src/game/carts.rs"
+
+[[native.module]]
+id = "turns"
+file = "crates/horizon-client/src/game/world/world_entry.rs"
+name = "fnr_framedblocks_turns"
+source = "src/game/turns.rs"
+
+[[native.mixin]]
+id = "turns_ready"
+target = "horizon_client::game::world_entry::Game::install_parts"
+kind = "HEAD"
+helper = "src/mixins/turns_ready.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+[[native.loop]]
+id = "hoppers"
+loop = "block_entities.tick"
+helper = "src/loops/hoppers.rs"
+with = "Hoppers"
+
+# The saw's own tick is told by the usual way, which copies all that is in it each time: src/loops/saws.rs does the ticks in between.
+[[native.loop]]
+id = "saws"
+loop = "block_entities.tick"
+helper = "src/loops/saws.rs"
+with = "Saws"
+
+[[native.mixin]]
+id = "hoppers_kept"
+target = "horizon_client::game::machines::Game::forget_gone_hoppers"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hoppers_kept.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "hoppers_wait"
+target = "horizon_client::game::block_entity_ticks::Game::sync_shulkers"
+kind = "HEAD"
+helper = "src/mixins/hoppers_wait.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "hoppers_catch"
+target = "horizon_client::game::machines::Game::hoppers_catch_items"
+kind = "HEAD"
+helper = "src/mixins/hoppers_catch.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "item_ticks", ty = "&FxHashMap<u32, Option<Vec3>>", value = "item_ticks" },
+]
+
+[[native.mixin]]
+id = "hoppers_awake"
+target = "horizon_client::game::machines::Game::sleep_idle_hopper"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/hoppers_awake.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "self" },
+    { name = "pos", ty = "Pos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "inside_changes"
+target = "horizon_client::game::machines::Game::container_changed"
+kind = "HEAD"
+helper = "src/mixins/inside_changes.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "Pos", value = "pos" }]
+
+[[native.mixin]]
+id = "inside_acts"
+target = "horizon_client::game::machines::Game::post_shelf_activation"
+kind = "HEAD"
+helper = "src/mixins/inside_acts.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "Pos", value = "pos" }]
+
+[[native.mixin]]
+id = "shelf_click"
+target = "horizon_client::game::shelf::Game::use_shelf"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/shelf_click.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "hit", ty = "&Hit", value = "hit" }]
+
+# What lies on a shelf is told to everybody who sees it.
+[[native.mixin]]
+id = "shelf_told"
+target = "horizon_client::game::api_values::super::Game::api_block_entity_update_tag"
+kind = "RETURN"
+helper = "src/mixins/shelf_told.rs"
+bindings = [{ name = "_done", ty = "()", value = "$value" }, { name = "entity", ty = "&crate::containers::ModBlockEntity", value = "entity" }, { name = "tag", ty = "&mut Option<horizon_core::nbt::Compound>", value = "tag" }]
+
+# The game takes a mod's sign for one of its own and draws no words of it, so `block_entity_submit` was never asked for a framed one.
+[[native.mixin]]
+id = "signs_drawn"
+target = "horizon_client::game::native_block_entity_draw::Game::untemplated_mod_block_entities"
+kind = "RETURN"
+helper = "src/mixins/signs_drawn.rs"
+bindings = [
+  { name = "near", ty = "Vec<([i32; 3], u32)>", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "shelf_draw"
+target = "horizon_client::game::shelf::Game::shelf_geometry"
+kind = "HEAD"
+helper = "src/mixins/shelf_draw.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }, { name = "camera", ty = "glam::DVec3", value = "camera" }, { name = "out", ty = "&mut Vec<Vertex>", value = "out" }]
+
+[[native.mixin]]
+id = "chest_signal"
+target = "horizon_client::game::machines::Containers::signal"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_signal.rs"
+bindings = [{ name = "containers", ty = "&Containers<'_>", value = "self" }, { name = "view", ty = "&View", value = "view" }]
+
+[[native.mixin]]
+id = "chest_quiet"
+target = "horizon_client::game::native_hooks::Game::mod_container_guest_opener_changed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/chest_quiet.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "(i32, i32, i32)", value = "pos" }]
+
+# What is written on a sign. Horizon's own code for signs only knows its own block entity, so one of ours stands in for it as long as that runs
+# (src/game/sign.rs), and the window is the mod's own (src/sign_screen.rs), as in the original.
+[[native.module]]
+id = "sign"
+file = "crates/horizon-client/src/game/interface/sign_edit.rs"
+name = "fnr_framedblocks_sign"
+source = "src/game/sign.rs"
+
+[[native.mixin]]
+id = "sign_applies"
+target = "horizon_client::game::sign_edit::Game::use_sign_applicator"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sign_applies.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "[i32; 3]", value = "pos" }, { name = "held", ty = "Option<&ItemStack>", value = "held" }]
+
+[[native.mixin]]
+id = "sign_uses_up"
+target = "horizon_client::game::sign_edit::Game::sign_consumes_click"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sign_uses_up.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "[i32; 3]", value = "pos" }]
+
+[[native.mixin]]
+id = "sign_empty_hand"
+target = "horizon_client::game::sign_edit::Game::use_sign_empty_hand"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sign_empty_hand.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }, { name = "pos", ty = "[i32; 3]", value = "pos" }]
+
+[[native.mixin]]
+id = "sign_opens"
+target = "horizon_client::game::sign_edit::Game::open_text_edit"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sign_opens.rs"
+bindings = [{ name = "_game", ty = "&mut Game<'_>", value = "self" }, { name = "_pos", ty = "(i32, i32, i32)", value = "pos" }, { name = "front", ty = "bool", value = "front" }]
+
+[[native.mixin]]
+id = "sign_runs"
+target = "horizon_client::game::sign_edit::Game::sign_can_execute_click_commands"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sign_runs.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }, { name = "pos", ty = "(i32, i32, i32)", value = "pos" }]
+
+[[native.module]]
+id = "framed_picked"
+file = "crates/horizon-client/src/game/blocks/block_items.rs"
+name = "fnr_framedblocks_picked"
+source = "src/game/picked.rs"
+
+[[native.mixin]]
+id = "picked"
+target = "horizon_client::game::block_items::Game::add_block_data"
+kind = "RETURN"
+helper = "src/mixins/picked.rs"
+bindings = [
+  { name = "_done", ty = "()", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "stack", ty = "&mut ItemStack", value = "&mut *stack" },
+]
+
+[[native.mixin]]
+id = "no_container"
+target = "horizon_client::game::commands::items::Game::block_container_size"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/no_container.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "pos", ty = "[i32; 3]", value = "p" },
+]
+
+# In Java a frame is as bright to the blocks beside it as the block inside it. Horizon only asks the state, which doesn't know tinted
+# glass from no camo at all: such a frame is drawn as the state that is bright. Nothing but the drawing sees that.
+[[native.mixin]]
+id = "bright_frames"
+target = "horizon_client::game::world_update::Game::update_world"
+kind = "HEAD"
+helper = "src/mixins/bright_frames.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "no_name"
+target = "horizon_client::game::spill::Pending::attach"
+kind = "HEAD"
+helper = "src/mixins/no_name.rs"
+bindings = [
+  { name = "pending", ty = "&mut Pending", value = "&mut *self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]

@@ -1,0 +1,2 @@
+# See tools/twin/facts.py.
+nothing = "It has no blocks, items, recipes or texts of its own. It only moves the things of other mods"

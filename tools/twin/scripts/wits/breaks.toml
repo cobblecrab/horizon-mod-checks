@@ -16,6 +16,7 @@ put = '''let mut places = vec![[x, pos[1], z], [x, pos[1] - 20, z]];'''
 
 [[break]]
 name = "one structure's overlapping starts are told once"
+try = ["land"]
 side = "horizon"
 file = "src/mixins/places.rs"
 find = '''    }
@@ -74,7 +75,7 @@ put = '''        if !structures.is_empty() {
 [[break]]
 name = "asks its own region about a dimension that another one has"
 threads = true
-try = ["land"]
+try = ["from afar"]
 by = ["what a question about another dimension gives back"]
 side = "horizon"
 file = "src/mixins/answers.rs"

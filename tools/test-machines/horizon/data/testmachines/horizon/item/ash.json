@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:stick",
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 49,
+      "speed_multiplier": 1.0
+    },
+    "minecraft:item_name": {
+      "translate": "item.testmachines.ash"
+    }
+  }
+}

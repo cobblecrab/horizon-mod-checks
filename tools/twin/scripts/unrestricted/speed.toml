@@ -1,0 +1,2 @@
+# See tools/twin/speed.py. What a changed line of chat costs isn't measured by any check: its scenes have no players who talk.
+nothing = "On a server it only works when somebody says something, or joins. With convertToGameMessage on, chat waits for the end of the tick, and each tick looks once at a yes or no and at who has something waiting"

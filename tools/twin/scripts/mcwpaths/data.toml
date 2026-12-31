@@ -1,0 +1,508 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/mcwpaths/advancement/recipes/diorite.json", "data/mcwpaths/loot_table/blocks/diorite_flagstone.json", "data/mcwpaths/recipe/diorite_flagstone.json", "data/mcwpaths/tags/block/stone_pavings.json", "mcwpaths:blocks/diorite_flagstone", "mcwpaths:diorite_flagstone", "mcwpaths:recipes/diorite", "mcwpaths:stone_pavings", "minecraft:twin_not_there"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwpaths/advancement/recipes/diorite.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwpaths/advancement/recipes/diorite.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwpaths/advancement/recipes/diorite.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_wood\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:diorite\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwpaths:diorite_clover_paving\"}}}, \"requirements\": [[\"has_wood\", \"has_the_recipe\"]]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwpaths/advancement/recipes/diorite.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_wood\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:diorite\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwpaths:diorite_clover_paving\"}}}, \"requirements\": [[\"has_wood\", \"has_the_recipe\"]]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^advancement/recipes/diorite\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^advancement/recipes/diorite\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwpaths/loot_table/blocks/diorite_flagstone.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwpaths/loot_table/blocks/diorite_flagstone.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwpaths/loot_table/blocks/diorite_flagstone.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwpaths/loot_table/blocks/diorite_flagstone.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^loot_table/blocks/diorite_flagstone\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^loot_table/blocks/diorite_flagstone\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwpaths/recipe/diorite_flagstone.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwpaths/recipe/diorite_flagstone.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwpaths/recipe/diorite_flagstone.json" = "{\"type\": \"minecraft:stonecutting\", \"ingredient\": \"minecraft:diorite\", \"result\": {\"count\": 1, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwpaths/recipe/diorite_flagstone.json" = "{\"type\": \"minecraft:stonecutting\", \"ingredient\": \"minecraft:diorite\", \"result\": {\"count\": 1, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^recipe/diorite_flagstone\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^recipe/diorite_flagstone\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/mcwpaths/tags/block/stone_pavings.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/mcwpaths/tags/block/stone_pavings.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/mcwpaths/tags/block/stone_pavings.json" = "{\"values\": [\"mcwpaths:andesite_diamond_paving\", \"mcwpaths:andesite_basket_weave_paving\", \"mcwpaths:andesite_square_paving\", \"mcwpaths:andesite_honeycomb_paving\", \"mcwpaths:andesite_clover_paving\", \"mcwpaths:andesite_dumble_paving\", \"mcwpaths:diorite_diamond_paving\", \"mcwpaths:diorite_basket_weave_paving\", \"mcwpaths:diorite_square_paving\", \"mcwpaths:diorite_honeycomb_paving\", \"mcwpaths:diorite_clover_paving\", \"mcwpaths:diorite_dumble_paving\", \"mcwpaths:granite_diamond_paving\", \"mcwpaths:granite_basket_weave_paving\", \"mcwpaths:granite_square_paving\", \"mcwpaths:granite_honeycomb_paving\", \"mcwpaths:granite_clover_paving\", \"mcwpaths:granite_dumble_paving\", \"mcwpaths:sandstone_diamond_paving\", \"mcwpaths:sandstone_basket_weave_paving\", \"mcwpaths:sandstone_square_paving\", \"mcwpaths:sandstone_honeycomb_paving\", \"mcwpaths:sandstone_clover_paving\", \"mcwpaths:sandstone_dumble_paving\", \"mcwpaths:red_sandstone_diamond_paving\", \"mcwpaths:red_sandstone_basket_weave_paving\", \"mcwpaths:red_sandstone_square_paving\", \"mcwpaths:red_sandstone_honeycomb_paving\", \"mcwpaths:red_sandstone_clover_paving\", \"mcwpaths:red_sandstone_dumble_paving\", \"mcwpaths:brick_diamond_paving\", \"mcwpaths:brick_basket_weave_paving\", \"mcwpaths:brick_square_paving\", \"mcwpaths:brick_honeycomb_paving\", \"mcwpaths:brick_clover_paving\", \"mcwpaths:brick_dumble_paving\", \"mcwpaths:cobblestone_diamond_paving\", \"mcwpaths:cobblestone_basket_weave_paving\", \"mcwpaths:cobblestone_square_paving\", \"mcwpaths:cobblestone_honeycomb_paving\", \"mcwpaths:cobblestone_clover_paving\", \"mcwpaths:cobblestone_dumble_paving\", \"mcwpaths:mossy_cobblestone_diamond_paving\", \"mcwpaths:mossy_cobblestone_basket_weave_paving\", \"mcwpaths:mossy_cobblestone_square_paving\", \"mcwpaths:mossy_cobblestone_honeycomb_paving\", \"mcwpaths:mossy_cobblestone_clover_paving\", \"mcwpaths:mossy_cobblestone_dumble_paving\", \"mcwpaths:cobbled_deepslate_diamond_paving\", \"mcwpaths:cobbled_deepslate_basket_weave_paving\", \"mcwpaths:cobbled_deepslate_square_paving\", \"mcwpaths:cobbled_deepslate_honeycomb_paving\", \"mcwpaths:cobbled_deepslate_clover_paving\", \"mcwpaths:cobbled_deepslate_dumble_paving\", \"mcwpaths:deepslate_diamond_paving\", \"mcwpaths:deepslate_basket_weave_paving\", \"mcwpaths:deepslate_square_paving\", \"mcwpaths:deepslate_honeycomb_paving\", \"mcwpaths:deepslate_clover_paving\", \"mcwpaths:deepslate_dumble_paving\", \"mcwpaths:mud_brick_diamond_paving\", \"mcwpaths:mud_brick_basket_weave_paving\", \"mcwpaths:mud_brick_square_paving\", \"mcwpaths:mud_brick_honeycomb_paving\", \"mcwpaths:mud_brick_clover_paving\", \"mcwpaths:mud_brick_dumble_paving\", \"mcwpaths:blackstone_diamond_paving\", \"mcwpaths:blackstone_basket_weave_paving\", \"mcwpaths:blackstone_square_paving\", \"mcwpaths:blackstone_honeycomb_paving\", \"mcwpaths:blackstone_clover_paving\", \"mcwpaths:blackstone_dumble_paving\", \"mcwpaths:dark_prismarine_diamond_paving\", \"mcwpaths:dark_prismarine_basket_weave_paving\", \"mcwpaths:dark_prismarine_square_paving\", \"mcwpaths:dark_prismarine_honeycomb_paving\", \"mcwpaths:dark_prismarine_clover_paving\", \"mcwpaths:dark_prismarine_dumble_paving\", \"mcwpaths:andesite_strewn_rocky_path\", \"mcwpaths:diorite_strewn_rocky_path\", \"mcwpaths:granite_strewn_rocky_path\", \"mcwpaths:sandstone_strewn_rocky_path\", \"mcwpaths:red_sandstone_strewn_rocky_path\", \"mcwpaths:brick_strewn_rocky_path\", \"mcwpaths:stone_strewn_rocky_path\", \"mcwpaths:mossy_stone_strewn_rocky_path\", \"mcwpaths:cobbled_deepslate_strewn_rocky_path\", \"mcwpaths:deepslate_strewn_rocky_path\", \"mcwpaths:mud_brick_strewn_rocky_path\", \"mcwpaths:blackstone_strewn_rocky_path\", \"mcwpaths:dark_prismarine_strewn_rocky_path\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/mcwpaths/tags/block/stone_pavings.json" = "{\"values\": [\"mcwpaths:andesite_diamond_paving\", \"mcwpaths:andesite_basket_weave_paving\", \"mcwpaths:andesite_square_paving\", \"mcwpaths:andesite_honeycomb_paving\", \"mcwpaths:andesite_clover_paving\", \"mcwpaths:andesite_dumble_paving\", \"mcwpaths:diorite_diamond_paving\", \"mcwpaths:diorite_basket_weave_paving\", \"mcwpaths:diorite_square_paving\", \"mcwpaths:diorite_honeycomb_paving\", \"mcwpaths:diorite_clover_paving\", \"mcwpaths:diorite_dumble_paving\", \"mcwpaths:granite_diamond_paving\", \"mcwpaths:granite_basket_weave_paving\", \"mcwpaths:granite_square_paving\", \"mcwpaths:granite_honeycomb_paving\", \"mcwpaths:granite_clover_paving\", \"mcwpaths:granite_dumble_paving\", \"mcwpaths:sandstone_diamond_paving\", \"mcwpaths:sandstone_basket_weave_paving\", \"mcwpaths:sandstone_square_paving\", \"mcwpaths:sandstone_honeycomb_paving\", \"mcwpaths:sandstone_clover_paving\", \"mcwpaths:sandstone_dumble_paving\", \"mcwpaths:red_sandstone_diamond_paving\", \"mcwpaths:red_sandstone_basket_weave_paving\", \"mcwpaths:red_sandstone_square_paving\", \"mcwpaths:red_sandstone_honeycomb_paving\", \"mcwpaths:red_sandstone_clover_paving\", \"mcwpaths:red_sandstone_dumble_paving\", \"mcwpaths:brick_diamond_paving\", \"mcwpaths:brick_basket_weave_paving\", \"mcwpaths:brick_square_paving\", \"mcwpaths:brick_honeycomb_paving\", \"mcwpaths:brick_clover_paving\", \"mcwpaths:brick_dumble_paving\", \"mcwpaths:cobblestone_diamond_paving\", \"mcwpaths:cobblestone_basket_weave_paving\", \"mcwpaths:cobblestone_square_paving\", \"mcwpaths:cobblestone_honeycomb_paving\", \"mcwpaths:cobblestone_clover_paving\", \"mcwpaths:cobblestone_dumble_paving\", \"mcwpaths:mossy_cobblestone_diamond_paving\", \"mcwpaths:mossy_cobblestone_basket_weave_paving\", \"mcwpaths:mossy_cobblestone_square_paving\", \"mcwpaths:mossy_cobblestone_honeycomb_paving\", \"mcwpaths:mossy_cobblestone_clover_paving\", \"mcwpaths:mossy_cobblestone_dumble_paving\", \"mcwpaths:cobbled_deepslate_diamond_paving\", \"mcwpaths:cobbled_deepslate_basket_weave_paving\", \"mcwpaths:cobbled_deepslate_square_paving\", \"mcwpaths:cobbled_deepslate_honeycomb_paving\", \"mcwpaths:cobbled_deepslate_clover_paving\", \"mcwpaths:cobbled_deepslate_dumble_paving\", \"mcwpaths:deepslate_diamond_paving\", \"mcwpaths:deepslate_basket_weave_paving\", \"mcwpaths:deepslate_square_paving\", \"mcwpaths:deepslate_honeycomb_paving\", \"mcwpaths:deepslate_clover_paving\", \"mcwpaths:deepslate_dumble_paving\", \"mcwpaths:mud_brick_diamond_paving\", \"mcwpaths:mud_brick_basket_weave_paving\", \"mcwpaths:mud_brick_square_paving\", \"mcwpaths:mud_brick_honeycomb_paving\", \"mcwpaths:mud_brick_clover_paving\", \"mcwpaths:mud_brick_dumble_paving\", \"mcwpaths:blackstone_diamond_paving\", \"mcwpaths:blackstone_basket_weave_paving\", \"mcwpaths:blackstone_square_paving\", \"mcwpaths:blackstone_honeycomb_paving\", \"mcwpaths:blackstone_clover_paving\", \"mcwpaths:blackstone_dumble_paving\", \"mcwpaths:dark_prismarine_diamond_paving\", \"mcwpaths:dark_prismarine_basket_weave_paving\", \"mcwpaths:dark_prismarine_square_paving\", \"mcwpaths:dark_prismarine_honeycomb_paving\", \"mcwpaths:dark_prismarine_clover_paving\", \"mcwpaths:dark_prismarine_dumble_paving\", \"mcwpaths:andesite_strewn_rocky_path\", \"mcwpaths:diorite_strewn_rocky_path\", \"mcwpaths:granite_strewn_rocky_path\", \"mcwpaths:sandstone_strewn_rocky_path\", \"mcwpaths:red_sandstone_strewn_rocky_path\", \"mcwpaths:brick_strewn_rocky_path\", \"mcwpaths:stone_strewn_rocky_path\", \"mcwpaths:mossy_stone_strewn_rocky_path\", \"mcwpaths:cobbled_deepslate_strewn_rocky_path\", \"mcwpaths:deepslate_strewn_rocky_path\", \"mcwpaths:mud_brick_strewn_rocky_path\", \"mcwpaths:blackstone_strewn_rocky_path\", \"mcwpaths:dark_prismarine_strewn_rocky_path\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^tags/block/stone_pavings\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwpaths$\", \"path\": \"^tags/block/stone_pavings\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwpaths:recipes/diorite=true}]",
+  "command advancement revoke @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwpaths:recipes/diorite=true}]",
+  "command advancement revoke @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwpaths:recipes/diorite=true}]",
+  "command advancement revoke @@Anna@@ only mcwpaths:recipes/diorite",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwpaths:blocks/diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwpaths:blocks/diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwpaths:blocks/diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwpaths:diorite_flagstone",
+  "command recipe give @@Anna@@ mcwpaths:diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwpaths:diorite_flagstone",
+  "command recipe give @@Anna@@ mcwpaths:diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:warped_planks_path",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwpaths:diorite_flagstone",
+  "command recipe give @@Anna@@ mcwpaths:diorite_flagstone",
+  "command execute if block ~2 ~ ~ mcwpaths:warped_planks_path",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwpaths:stone_pavings",
+  "command execute if block ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwpaths:stone_pavings",
+  "command execute if block ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwpaths:acacia_planks_path 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwpaths:acacia_planks_path 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwpaths:stone_pavings",
+  "command execute if block ~2 ~ ~ mcwpaths:andesite_diamond_paving",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]

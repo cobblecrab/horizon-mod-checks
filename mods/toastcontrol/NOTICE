@@ -1,0 +1,13 @@
+Toast Control for Horizon is a port of Toast Control 10.0.0 (Minecraft 26.1.2) to Horizon.
+
+Original author: Brennan Ward (Shadows_of_Fire)
+Original project: https://github.com/Shadows-of-Fire/Toast-Control
+Original licence: MIT, reproduced in LICENSE
+Nothing of the original's art is in here. icon.png was made for this port, and the see-through pictures are made by the game itself, from
+the pictures in the player's own Minecraft.
+
+src/java_config.rs reads and writes a settings file by the rules of night-config 3.8.3 (https://github.com/TheElectronWill/night-config, by
+TheElectronWill, GNU LGPL 3.0) and NeoForge (https://github.com/neoforged/NeoForge, by its authors, LGPL-2.1). It was written anew in Rust
+after reading them, and its source is given with this mod.
+
+The author did not make or support this version. Report its problems to whoever gave you this pack.

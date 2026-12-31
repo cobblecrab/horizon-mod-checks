@@ -1,0 +1,16 @@
+Lithostitched for Horizon is a port of Lithostitched 1.8.1 to Horizon.
+
+Original author: Apollo
+Original project: https://github.com/Apollounknowndev/lithostitched
+Original licence: MIT, reproduced in LICENSE
+The data files, lists and icon.png are the original's.
+
+src/fast_noise.rs and src/fast_noise_tables.rs are written after FastNoiseLite (https://github.com/Auburn/FastNoiseLite), MIT, copyright 2023
+Jordan Peck and contributors. Its text of the MIT licence is the same as in LICENSE.
+
+These files are changed copies of parts of Horizon (https://github.com/horizon-rust/horizon, build 0342a42, by the Horizon Team and its
+contributors), under Horizon's licence, GNU LGPL 3.0 or later. Each file says what was changed:
+src/game/hours_creatures.rs, src/game/kinds.rs, src/game/mansion.rs, src/game/monument.rs and src/game/trees/*.rs (hours_creatures.rs from build fbf1ec3).
+
+The rest was written in Rust in December 2026. None of these authors made or support this version. Report its problems to whoever gave
+you this pack.

@@ -1,0 +1,20 @@
+{
+ "parallel/twin:flat_1": 34,
+ "parallel/twin:flat_2": 107,
+ "parallel/twin:flat_3": 79,
+ "parallel/twin:flat_4": 46,
+ "regions/twin:flat_1": 91,
+ "regions/twin:flat_2": 57,
+ "regions/twin:flat_3": 68,
+ "regions/twin:flat_4": 68,
+ "twin/data:broken": 38,
+ "twin/twin:flat_1": 11,
+ "twin/twin:flat_2": 35,
+ "twin/twin:flat_3": 43,
+ "twin/twin:flat_4": 16,
+ "world/data:broken": 74,
+ "world/twin:flat_1": 25,
+ "world/twin:flat_2": 12,
+ "world/twin:flat_3": 12,
+ "world/twin:flat_4": 13
+}

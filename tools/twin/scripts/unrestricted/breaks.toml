@@ -1,0 +1,115 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. The code a window runs isn't played there, and who is let
+# in neither: tools/unrestricted/server.py does that, and MOD.md says how it was tried with mistakes.
+
+[[break]]
+name = "the server keeps a player's chat key"
+by = ["with and without a key and a signature"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''"minecraft:chat_session_update" => {'''
+put = '''"minecraft:chat_session" => {'''
+
+# A signature that stays on a command changes nothing, because Horizon has no key to look at it with: that can't be a mistake to notice.
+[[break]]
+name = "a signed command doesn't arrive"
+by = ["commands that say something"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''                    *event.body = unsigned;'''
+put = '''                    let _ = unsigned;
+                    event.cancelled = true;
+                    return Flow::Cancel;'''
+
+[[break]]
+name = "a changed line doesn't give its number back"
+by = ["turned off while they play"]
+side = "horizon"
+file = "src/mixins/shared/chat.rs"
+find = '''guest.chat_index -= converted'''
+put = '''guest.chat_index -= converted * 0'''
+
+[[break]]
+name = "every line is written as ordinary chat"
+by = ["commands that say something, as lines of the game", "a team, as lines of the game"]
+side = "horizon"
+file = "src/mixins/shared/chat.rs"
+find = '''write(usize::try_from(*id).ok().and_then(|id| types.1.get(id)?.as_ref()))'''
+put = '''write(usize::try_from(*id).ok().and_then(|_| types.1.first()?.as_ref()))'''
+
+[[break]]
+name = "a changed line comes above the hotbar"
+by = ["the order, as lines of the game"]
+side = "horizon"
+file = "src/mixins/shared/chat.rs"
+find = '''overlay: false'''
+put = '''overlay: true'''
+
+[[break]]
+name = "only the first line of a tick is changed"
+by = ["the order, as lines of the game"]
+side = "horizon"
+file = "src/mixins/shared/chat.rs"
+find = '''converted += i32::from(convert(game, body, ruling));'''
+put = '''converted += i32::from(converted == 0 && convert(game, body, ruling));'''
+
+[[break]]
+name = "chat is always changed"
+by = ["a team", "with and without a key and a signature"]
+side = "horizon"
+file = "src/settings.rs"
+find = '''        convert: is_on(&checked, CONVERT),'''
+put = '''        convert: is_on(&checked, CONVERT) || !is_on(&checked, REQUIRE),'''
+
+[[break]]
+name = "a word in quotes counts as no"
+by = ["true in quotes"]
+side = "horizon"
+file = "src/settings.rs"
+find = '''    value.as_bool().or_else(word)'''
+put = '''    value.as_bool().or_else(|| word().map(|_: bool| false))'''
+
+[[break]]
+name = "a wrong value counts as yes"
+by = ["a wrong value becomes no"]
+side = "horizon"
+file = "src/settings.rs"
+find = '''    value.as_bool().or_else(word)'''
+put = '''    value.as_bool().or_else(word).or(Some(true))'''
+
+[[break]]
+name = "the settings are only read at the start"
+by = ["turned on while they play"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    fn config_reloading(&self, host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        loaded(host, event.config);'''
+put = '''    fn config_reloading(&self, host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        let _ = (host, event);'''
+
+[[break]]
+name = "in Java a changed line doesn't say who wrote it"
+by = ["commands that say something, as lines of the game", "a team, as lines of the game"]
+side = "java"
+file = "src/main/java/cy/jdkdigital/unrestricted/mixin/server/MixinServerCommonPacketListenerImpl.java"
+find = '''chat.chatType().decorate(content)'''
+put = '''content'''
+
+# With several threads
+
+[[break]]
+name = "only the region that hears of the setting changes its chat"
+threads = true
+by = ["with and without a key and a signature, as lines of the game", "a team, as lines of the game", "commands that say something, as lines of the game"]
+side = "horizon"
+file = "src/mixins/as_system_messages.rs"
+find = '''        chat::hold(on);
+    }'''
+put = '''        chat::hold(on);
+        HEARD.set(true);
+    }
+    ::std::thread_local! {
+        static HEARD: ::core::cell::Cell<bool> = const { ::core::cell::Cell::new(false) };
+    }
+    if !HEARD.get() {
+        return ::core::ops::ControlFlow::Continue(());
+    }'''

@@ -1,0 +1,436 @@
+# Why each thing that regions share is safe. `tools/twin/shared.py` says what is asked.
+
+[[shared]]
+file = "src/acts.rs"
+name = "TRAPDOORS"
+why = "Filled in one go when the blocks' tags are known, which is between ticks. The regions only read it"
+
+[[shared]]
+file = "src/applicator.rs"
+name = "OPEN"
+why = "Each entry belongs to one player, and only what that player does touches it. Adding, changing and taking away each hold the lock"
+
+[[shared]]
+file = "src/applicator.rs"
+name = "CHANGES"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/applicator_screen.rs"
+name = "SHOWN"
+why = "The window of the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/banner.rs"
+name = "PICTURES"
+why = "Worked out once from numbers in the code, always the same"
+
+[[shared]]
+file = "src/camo.rs"
+name = "KINDS"
+why = "Other mods add their kinds while the game starts. After that it is only read"
+
+[[shared]]
+file = "src/chest.rs"
+name = "NUMBER"
+why = "Worked out once from the mod's own table, always the same"
+
+[[shared]]
+file = "src/chest.rs"
+name = "CHESTS"
+why = "Each entry names its level and place, and only the region of that place adds or takes it. The tick takes the closing ones out in one step and puts back those that wait, so one that a region adds meanwhile stays"
+
+[[shared]]
+file = "src/chest.rs"
+name = "MOVED"
+why = "How far a lid is drawn in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/chest.rs"
+name = "PICTURES"
+why = "Worked out once from numbers in the code, always the same"
+
+[[shared]]
+file = "src/choose.rs"
+name = "CHOICES"
+why = "Horizon keeps these for each player by their own id, and only that player's own message changes theirs"
+
+[[shared]]
+file = "src/choose.rs"
+name = "ASKS"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/choose.rs"
+name = "MINE"
+why = "What the local player chose, in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/crafting.rs"
+name = "KNOWN"
+why = "Whole and in one go: a crafting grid gets the old one or the new one, never half of one. Only the server's tick reads it anew, and it is the same for everybody"
+
+[[shared]]
+file = "src/draw/exact.rs"
+name = "KEPT"
+why = "What was drawn of a section, in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/draw/game.rs"
+name = "GAME"
+why = "The pictures of the player's own game, swapped whole. No server ever touches it"
+
+[[shared]]
+file = "src/draw/game.rs"
+name = "TAGGED"
+why = "Filled in one go when the player's own game learns the tags. No server ever touches it"
+
+[[shared]]
+file = "src/draw/game.rs"
+name = "SMOOTH"
+why = "One yes or no of the player's own settings, and nothing else hangs on it. No server ever touches it"
+
+[[shared]]
+file = "src/draw/item.rs"
+name = "FENCE"
+why = "Worked out once from numbers in the code, always the same"
+
+[[shared]]
+file = "src/draw/mod.rs"
+name = "MADE"
+why = "The models that were made for the player's own game. Two threads that make the same one make the same thing. No server ever touches it"
+
+[[shared]]
+file = "src/draw/own.rs"
+name = "BORROWED"
+why = "Set once when the player's own game knows its blocks, always the same"
+
+[[shared]]
+file = "src/draw/own.rs"
+name = "LIST"
+why = "Read once from a list in the code, always the same"
+
+[[shared]]
+file = "src/draw/store.rs"
+name = "FRAMES"
+why = "What the player's own game knows of the frames. Put in and taken out under one lock, and who draws keeps a whole section of it. No server ever touches it"
+
+[[shared]]
+file = "src/filling.rs"
+name = "ASKED"
+why = "Each entry belongs to one player: that player's message puts it in, and doing it takes it out in one step, so nothing is done twice"
+
+[[shared]]
+file = "src/fluid.rs"
+name = "ALL"
+why = "Fluids are only ever added, under one lock that also looks whether it is there already. So a fluid keeps its number"
+
+[[shared]]
+file = "src/fluid.rs"
+name = "DONE"
+why = "Two regions that both still see no would both read the same list, and `ALL` takes each fluid once"
+
+[[shared]]
+file = "src/game/chest_slots.rs"
+name = "BOTH"
+why = "Made once: a pattern of an empty chest that nothing is ever put in, always the same"
+
+[[shared]]
+file = "src/game/items.rs"
+name = "MADE"
+why = "What an item looks like in the player's own game. Made and kept under one lock. No server ever touches it"
+
+[[shared]]
+file = "src/game/looks.rs"
+name = "LAST"
+why = "The last light that was worked out for the player's own game, looked up and kept under one lock. No server ever touches it"
+
+[[shared]]
+file = "src/game/turns.rs"
+name = "FROM"
+why = "Set once when the game has its blocks, always the same"
+
+[[shared]]
+file = "src/game/turns.rs"
+name = "TABLES"
+why = "Read once from the game's own file, always the same"
+
+[[shared]]
+file = "src/held.rs"
+name = "MAPS"
+why = "Each entry names its level and place, and only the region of that place adds or takes it, under the lock. What is gone is taken out in one step"
+
+[[shared]]
+file = "src/held.rs"
+name = "SHOWN"
+why = "What hangs on frames in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/insides.rs"
+name = "NUMBERS"
+why = "Worked out once from the mod's own table, always the same"
+
+[[shared]]
+file = "src/insides.rs"
+name = "SEEN"
+why = "Where shelves are in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/lib.rs"
+name = "covered"
+why = "Whether a mod hid the window that is drawn now, in the player's own game. Set and read by the one thread that draws"
+
+[[shared]]
+file = "src/like.rs"
+name = "KEPT"
+why = "Each entry names its level and place, and only the region of that place changes it. The regions beside it get the old frame or the new one whole, just as they would without this list"
+
+[[shared]]
+file = "src/like.rs"
+name = "SHOWS"
+why = "What the local player has in the hand, in the player's own game. Both answers are in one number, so they always go together"
+
+[[shared]]
+file = "src/like.rs"
+name = "GLASS"
+why = "Set once when the game knows its blocks, always the same"
+
+[[shared]]
+file = "src/like.rs"
+name = "KNOWN"
+why = "Worked out from two colours, always the same, whoever is first"
+
+[[shared]]
+file = "src/like.rs"
+name = "ALSO"
+why = "Each entry says where its block is, and only a sound right beside it takes it, in one step. One region never throws away what another put in: only the server's tick does, after the sounds of the tick went out"
+
+[[shared]]
+file = "src/like.rs"
+name = "SOUNDS"
+why = "Filled in one go when the blocks' tags are known, which is between ticks. The regions only read it"
+
+[[shared]]
+file = "src/like.rs"
+name = "CUBE"
+why = "Looked up once, always the same"
+
+[[shared]]
+file = "src/loot.rs"
+name = "ITEMS"
+why = "Filled once by the server's first tick, always the same"
+
+[[shared]]
+file = "src/overlays.rs"
+name = "KNOWN"
+why = "Swapped whole: a region gets the old list or the new one, never half of one. Only read anew between ticks, after the data packs changed"
+
+[[shared]]
+file = "src/overlays.rs"
+name = "COVERS"
+why = "How overlays are drawn in the player's own game, swapped whole. No server ever touches it"
+
+[[shared]]
+file = "src/overlays.rs"
+name = "LAST"
+why = "A counter that gives each number out once, in one step"
+
+[[shared]]
+file = "src/page.rs"
+name = "WORLD"
+why = "Set when a world opens and emptied when it closes, when no region ticks"
+
+[[shared]]
+file = "src/page.rs"
+name = "READ"
+why = "A mark that the settings page has to be filled again, in the player's own game. Taken in one step"
+
+[[shared]]
+file = "src/page.rs"
+name = "TELL"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/pictures.rs"
+name = "KNOWN"
+why = "Pictures of items in the player's own game. A number is only given out under the lock, and never twice. No server ever touches it"
+
+[[shared]]
+file = "src/place.rs"
+name = "SOLID"
+why = "Set once when the game has its blocks. After that it is only read"
+
+[[shared]]
+file = "src/powered_saw.rs"
+name = "RUNS"
+why = "Each entry names its level and place, and only the tick of the saw at that place reads and writes it"
+
+[[shared]]
+file = "src/powered_saw.rs"
+name = "FEET"
+why = "Filled anew at the end of each tick of the server, under the lock. The regions only read it"
+
+[[shared]]
+file = "src/powered_screen.rs"
+name = "SHOWN"
+why = "The window of the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/roller.rs"
+name = "HEARD"
+why = "Each entry names its player. Who clicks adds one, and the tick takes out those of its own side, all under the lock"
+
+[[shared]]
+file = "src/roller.rs"
+name = "OPEN"
+why = "The roller's window in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/saw.rs"
+name = "KNOWN"
+why = "Whole and in one go, and read from what is the same for everybody. It is only thrown away between ticks, after the data packs changed"
+
+[[shared]]
+file = "src/saw_screen.rs"
+name = "OPEN"
+why = "The window of the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/saw_screen.rs"
+name = "TOLD"
+why = "So that one line is written once. In the player's own game"
+
+[[shared]]
+file = "src/saw_window.rs"
+name = "OPEN"
+why = "Each entry belongs to one player, and only what that player does touches it. Each step holds the lock"
+
+[[shared]]
+file = "src/saw_window.rs"
+name = "OPENING"
+why = "Each entry belongs to one player: that player's click puts it in, and the window that opens in the same step takes it out"
+
+[[shared]]
+file = "src/saw_window.rs"
+name = "CHOICES"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/settings.rs"
+name = "VALUES"
+why = "One number for each setting, and each is right by itself. They only change when the file is read again"
+
+[[shared]]
+file = "src/settings.rs"
+name = "UNTOLD"
+why = "A mark that players have to hear of a change. Taken in one step, after the values are in"
+
+[[shared]]
+file = "src/settings.rs"
+name = "MARKS"
+why = "Two marks for how the player's own game draws. Set when it loads its models"
+
+[[shared]]
+file = "src/sign.rs"
+name = "OPENS"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/sign.rs"
+name = "WRITES"
+why = "Set once while the mod registers itself, before any world is there"
+
+[[shared]]
+file = "src/sign.rs"
+name = "EDITORS"
+why = "Each entry names its level and place, and only the region of that place adds it. The tick works on a copy and takes away one place at a time, so what others add meanwhile stays"
+
+[[shared]]
+file = "src/sign.rs"
+name = "DRAWN"
+why = "The letters that were drawn in the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/sign.rs"
+name = "NEAR"
+why = "What the player's own game draws. No server ever fills or reads it"
+
+[[shared]]
+file = "src/sign_screen.rs"
+name = "ASKED"
+why = "The window of the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/sign_screen.rs"
+name = "OPEN"
+why = "The window of the player's own game. No server ever touches it"
+
+[[shared]]
+file = "src/sparks.rs"
+name = "KINDS"
+why = "Set once when the game knows its blocks, always the same"
+
+[[shared]]
+file = "src/states.rs"
+name = "KNOWN"
+why = "Set once when the game knows its blocks, always the same"
+
+[[shared]]
+file = "src/states.rs"
+name = "orders"
+why = "Worked out once for each block from the game's own list, always the same"
+
+[[shared]]
+file = "src/structures.rs"
+name = "TURN"
+why = "Set once when the game has its blocks, always the same"
+
+[[shared]]
+file = "src/tables.rs"
+name = "TABLES"
+why = "Read once from the mod's own table, always the same"
+
+[[shared]]
+file = "src/viewer.rs"
+name = "tables"
+why = "This is not a list of the viewer: the name stands for the module with the mod's own table, which never changes"
+
+[[shared]]
+file = "src/viewer.rs"
+name = "examples"
+why = "Examples for recipes in the player's own game. Shuffled under the lock. No server ever touches it"
+
+[[shared]]
+file = "src/viewer.rs"
+name = "camos"
+why = "What the recipe viewer found in the player's own game, swapped whole. No server ever touches it"
+
+[[shared]]
+file = "src/draw/around.rs"
+name = "FRAMES"
+why = "The player's own game draws with it. No server ever touches it"
+
+[[shared]]
+file = "src/draw/around.rs"
+name = "BRIGHT"
+why = "The player's own game draws with it. No server ever touches it"
+
+[[shared]]
+file = "src/entity.rs"
+name = "UNTOLD"
+why = "Filled in one go when the settings change. Each entry names its level and place: only the region that has the frame tells it and takes it out"
+
+[[shared]]
+file = "src/entity.rs"
+name = "TAGGED"
+why = "Filled in one go when the tags are read, which is between ticks. The regions only read it"
+
+[[shared]]
+file = "src/game/quick.rs"
+name = "ROOT"
+why = "Holds the game's folder, written while the collisions are read and before any world is there. After that it is only read, once, for BOTH"
+
+[[shared]]
+file = "src/game/quick.rs"
+name = "BOTH"
+why = "Made once. Both tables in it never change afterwards, and the second is put in once by a thread of its own: until then a world goes on with the first, which gives the same answers"

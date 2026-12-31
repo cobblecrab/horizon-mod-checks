@@ -1,0 +1,152 @@
+id = "unrestricted"
+name = "Unrestricted-H"
+version = "0.2"
+description = "Stops chat reports, and lets a server require this mod."
+authors = ["JDKDigital (original mod)", "scaileflorida"]
+license = "WTFPL"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "unrestricted", version = "26.1.2-1.0.0", license = "WTFPL", url = "https://www.curseforge.com/minecraft/mc-mods/unrestricted" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# A world can have its own copy of the server settings. Horizon reads it for a mod, and gives no way to write it: this
+# tells where the world is.
+[[native.mixin]]
+id = "which_world"
+target = "horizon_client::game::native_configs::Game::native_configs_load"
+kind = "HEAD"
+helper = "src/mixins/which_world.rs"
+bindings = [{ name = "world", ty = "Option<&Path>", value = "world" }]
+
+# Horizon asks every player for a mod that both sides have. The original lets players without it join, and players with
+# it join servers without it.
+[[native.mixin]]
+id = "not_needed"
+target = "horizon_client::game::mods::register_content"
+kind = "HEAD"
+helper = "src/mixins/not_needed.rs"
+bindings = [{ name = "overlay", ty = "&ContentOverlay", value = "&overlay" }]
+
+# Whatever `enforce-secure-profile` says in server.properties, nobody needs a chat key.
+[[native.mixin]]
+id = "no_chat_keys"
+target = "horizon_client::game::developer_launch::Game::lan_host"
+kind = "MODIFY_ARG"
+selector = "self.start_lan_hub"
+argument = 1
+require = 1
+ordinal = 0
+helper = "src/mixins/no_chat_keys.rs"
+bindings = [{ name = "net", ty = "NetConfig", value = "$value" }]
+
+# "[Not Secure]" would be before every line of chat in the server's log.
+[[native.mixin]]
+id = "log"
+target = "horizon_client::game::dedicated::log"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/log.rs"
+bindings = [
+  { name = "level", ty = "&str", value = "level" },
+  { name = "message", ty = "&str", value = "message" },
+]
+
+# Horizon holds player chat back until the end of the tick only while `convertToGameMessage` is on. The hook for a packet
+# can't make another kind of packet out of it, and one sent instead would come after later lines. So this does what the
+# function does, and changes the chat at its place.
+[[native.mixin]]
+id = "as_system_messages"
+target = "horizon_client::game::native_server_packets::Game::rule_outgoing_packets"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/as_system_messages.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.module]]
+id = "chat"
+file = "crates/horizon-client/src/game/modding/native_server_packets.rs"
+name = "fnr_unrestricted_chat"
+source = "src/mixins/shared/chat.rs"
+
+# `requireUnrestrictedClient`: before the player is in the world, and before other mods hear of them.
+[[native.mixin]]
+id = "require"
+target = "horizon_client::game::native_hooks::base::Game::native_player_login"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/require.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "player", ty = "u128", value = "player" },
+  { name = "cancel", ty = "&mut bool", value = "&mut *cancel" },
+  { name = "reason", ty = "&mut Option<Text>", value = "&mut *reason" },
+]
+
+# The rest is on the player's side. A new connection knows nothing yet about its server.
+[[native.mixin]]
+id = "connects"
+target = "horizon_client::game::insecure_chat::InsecureChatWarning::connect"
+kind = "HEAD"
+helper = "src/mixins/connects.rs"
+bindings = []
+
+# On a server with the mod, the game has no chat key and signs nothing.
+[[native.mixin]]
+id = "no_key_at_login"
+target = "horizon_client::game::remote_chat::Game::remote_chat_login"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/no_key_at_login.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "no_key_later"
+target = "horizon_client::game::remote_chat::Game::tick_chat_session"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/no_key_later.rs"
+bindings = []
+
+[[native.mixin]]
+id = "not_secure"
+target = "horizon_client::game::remote::chat::Game::chat_trust_body"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/not_secure.rs"
+bindings = [
+  { name = "signed", ty = "bool", value = "signed" },
+  { name = "timestamp", ty = "i64", value = "timestamp" },
+]
+
+[[native.mixin]]
+id = "system_bar"
+target = "horizon_client_render::chat::Chat::add"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/system_bar.rs"
+bindings = [
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+  { name = "atlas", ty = "&HudAtlas", value = "atlas" },
+  { name = "content", ty = "&Text", value = "&content" },
+  { name = "indicator", ty = "Option<u32>", value = "indicator" },
+  { name = "source", ty = "ChatSource", value = "source" },
+  { name = "ticks", ty = "u64", value = "ticks" },
+  { name = "focused", ty = "bool", value = "focused" },
+]
+
+# Social Interactions shows no button to report a player, also where reporting is off anyway.
+[[native.mixin]]
+id = "no_report_button"
+target = "horizon_client::game::social::Game::draw_social_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/no_report_button.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
+]

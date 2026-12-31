@@ -1,0 +1,231 @@
+id = "geckolib"
+name = "GeckoLib-H"
+version = "0.2.3"
+description = "Moving 3D models for mobs, machines and armour, for the mods that need them."
+authors = ["Tslat (original mod)", "Zigy, Witixin, Gecko (original credits)"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "geckolib", version = "5.5.3", license = "MIT", url = "https://modrinth.com/mod/geckolib" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# Horizon draws a half transparent pixel half transparent. GeckoLib draws it solid, on nearly everything. And it keeps only a few of a
+# mod's folders in the picture it draws from. So solid copies, and the pictures of the other folders, are added when it reads its files.
+[[native.module]]
+id = "solid_pictures"
+file = "crates/horizon-client/src/game/interface/client_reload/mod.rs"
+name = "fnr_geckolib_pictures"
+source = "src/game/pictures.rs"
+
+[[native.mixin]]
+id = "pictures"
+target = "horizon_client::game::client_reload::runtime_sprites::stage_runtime_sprites"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pictures.rs"
+bindings = [
+  { name = "root", ty = "&ResourceRoot", value = "&root" },
+  { name = "sprites", ty = "&[RuntimeSprite]", value = "sprites" },
+]
+
+# Horizon's own ways to draw a face for a mod always light it as if nothing were stretched, and can't draw it from both sides. So the
+# faces of a model come along with an empty part, and go on the screen as they are.
+# Horizon draws an item from flat pieces with a picture that never change. So the pieces of a moving model take the place of an empty one.
+[[native.module]]
+id = "drawn_items"
+file = "crates/horizon-client/src/game/interface/item_draw.rs"
+name = "fnr_geckolib_items"
+source = "src/game/items.rs"
+
+[[native.mixin]]
+id = "items"
+target = "horizon_client::game::item_draw::Game::resolve_item_uncached_into"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/items.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "stack", ty = "&ItemStack", value = "stack" },
+  { name = "display", ty = "DisplayContext", value = "display" },
+  { name = "owner", ty = "Option<&OwnerState>", value = "owner" },
+  { name = "seed", ty = "i32", value = "seed" },
+  { name = "hand", ty = "CitHand", value = "hand" },
+]
+
+# A mob with another look has the shadow of that look.
+[[native.mixin]]
+id = "shadows"
+target = "horizon_client::game::Game::entity_geometry"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.pack.polytone_colors.entity_shadows()"
+require = 1
+ordinal = 0
+helper = "src/mixins/shadows.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "camera", ty = "glam::DVec3", value = "camera" },
+  { name = "alpha", ty = "f64", value = "alpha" },
+  { name = "out", ty = "&mut Vec<Vertex>", value = "&mut out" },
+  { name = "by_the_pack", ty = "bool", value = "$local:pack_shadows:0" },
+  { name = "shadows", ty = "bool", value = "$value" },
+]
+
+# Horizon shades every piece of an item. Parts that shine aren't shaded, and what can be seen through is drawn from far to near.
+[[native.mixin]]
+id = "lit_items"
+target = "horizon_client::game::item_draw::Game::submit_item_lit_hdr"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/lit_items.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "state", ty = "&ItemRenderState", value = "state" },
+  { name = "tier", ty = "u8", value = "hdr_tier" },
+  { name = "hdr_light", ty = "u8", value = "hdr_light" },
+  { name = "pose", ty = "::glam::Mat4", value = "pose" },
+  { name = "light", ty = "u32", value = "light" },
+  { name = "lights", ty = "(::glam::Vec3, ::glam::Vec3)", value = "lights" },
+  { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+]
+
+[[native.module]]
+id = "drawn_faces"
+file = "crates/horizon-client/src/game/modding/native_block_entity_draw.rs"
+name = "fnr_geckolib_faces"
+source = "src/game/faces.rs"
+
+# What a mob holds knows who holds it: a bow that is being drawn, a compass.
+[[native.module]]
+id = "held"
+file = "crates/horizon-client/src/game/mobs/mob_blocks.rs"
+name = "fnr_geckolib_held"
+source = "src/game/held.rs"
+
+# The name of a mob with a GeckoLib model can be read from 256 blocks away, not from 64. Horizon asks
+# the mob how far, and nothing of that is saved or sent. So each tick of the player's own game tells it to new mobs.
+[[native.mixin]]
+id = "names"
+target = "horizon_client::game::perspective::Game::tick_player_model"
+kind = "HEAD"
+helper = "src/mixins/names.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.module]]
+id = "connection"
+file = "crates/horizon-client/src/game/network/remote/skins.rs"
+name = "fnr_geckolib_remote"
+source = "src/game/remote.rs"
+
+[[native.mixin]]
+id = "faces"
+target = "horizon_client::game::native_block_entity_draw::Game::native_draw_model_part"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/faces.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "draw", ty = "&mut BlockEntityDraw", value = "&mut *draw" },
+]
+
+# What GeckoLib draws of what somebody wears, the game doesn't draw too.
+[[native.module]]
+id = "drawn_armor"
+file = "crates/horizon-client/src/game/entities/armor_stands.rs"
+name = "fnr_geckolib_armor"
+source = "src/game/armor.rs"
+
+[[native.mixin]]
+id = "hide_own_armor"
+target = "horizon_client::game::armor_stands::Game::stack_armor_layers"
+kind = "HEAD"
+helper = "src/mixins/hide_own_armor.rs"
+bindings = [
+  { name = "stacks", ty = "&[Option<ItemStack>; 4]", value = "armor" },
+]
+
+[[native.mixin]]
+id = "show_own_armor"
+target = "horizon_client::game::armor_stands::Game::stack_armor_layers"
+kind = "RETURN"
+helper = "src/mixins/show_own_armor.rs"
+bindings = [
+  { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hide_hatless_armor"
+target = "horizon_client::game::armor_stands::Game::player_armor_layers_without_helmet"
+kind = "HEAD"
+helper = "src/mixins/hide_hatless_armor.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+]
+
+[[native.mixin]]
+id = "show_hatless_armor"
+target = "horizon_client::game::armor_stands::Game::player_armor_layers_without_helmet"
+kind = "RETURN"
+helper = "src/mixins/show_hatless_armor.rs"
+bindings = [
+  { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hide_worn_armor"
+target = "horizon_client::game::armor_stands::Game::worn_armor_layers"
+kind = "HEAD"
+helper = "src/mixins/hide_worn_armor.rs"
+bindings = [
+  { name = "mob", ty = "&Mob", value = "m" },
+]
+
+[[native.mixin]]
+id = "show_worn_armor"
+target = "horizon_client::game::armor_stands::Game::worn_armor_layers"
+kind = "RETURN"
+helper = "src/mixins/show_worn_armor.rs"
+bindings = [
+  { name = "layers", ty = "Vec<(&Part, [f32; 4], u32, u32, bool)>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "leave_out_mob_armor"
+target = "horizon_client::game::armor_stands::Game::mob_armor_layers"
+kind = "HEAD"
+helper = "src/mixins/leave_out_mob_armor.rs"
+bindings = [
+  { name = "mob", ty = "&Mob", value = "m" },
+]
+
+[[native.mixin]]
+id = "left_out_mob_armor"
+target = "horizon_client::game::armor_stands::Game::mob_armor_layers"
+kind = "RETURN"
+helper = "src/mixins/left_out_mob_armor.rs"
+bindings = [
+  { name = "worn", ty = "horizon_client::mobs::render::WornArmor<'_>", value = "$value" },
+]
+
+# Armour stands don't run the layers of mods.
+
+[[native.mixin]]
+id = "stand_armor"
+target = "horizon_client::game::armor_stands::Game::armor_stand_armor"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/stand_armor.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "self" },
+  { name = "stand", ty = "&ArmorStand", value = "a" },
+  { name = "base", ty = "glam::Mat4", value = "base" },
+  { name = "light", ty = "u32", value = "packed" },
+  { name = "skin", ty = "&mut Option<&mut horizon_client::mobs::skin::Skin>", value = "&mut *skin" },
+  { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+]

@@ -1,0 +1,29 @@
+id = "mcwtrpdoors"
+name = "Macaw's Trapdoors-H"
+version = "0.1"
+description = "195 trapdoors in every wood, with glass, bars, bark, paper and more."
+authors = ["sketch_macaw (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "mcwtrpdoors", version = "1.1.5", license = "MIT", url = "https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The original's items are found in the recipe book by everything they show, such as the grey line of a print. Horizon looks only
+# at what the item's own file says.
+[[native.mixin]]
+id = "searching"
+target = "horizon_client::game::recipe_book::Game::build_view"
+kind = "RETURN"
+helper = "src/mixins/searching.rs"
+bindings = [
+  { name = "value", ty = "View", value = "$value" },
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "ui", ty = "&RecipeUi", value = "ui" },
+  { name = "book_type", ty = "BookType", value = "book_type" },
+]

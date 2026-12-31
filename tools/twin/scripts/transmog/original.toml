@@ -1,0 +1,7 @@
+# Transmog for NeoForge 26.1, the version All the Mods 11 uses.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/Th33t82F/versions/XARWL6p2/transmog-neoforge-1.8.0%2B26.1.jar"
+sha512 = "331b7058585a5505845cc348b8f620624eeccbb183f80b0e21933eb8df4a7190e292d53b35e5529eff5c536674053ec1584fbc656fd5cf0ef4c49e1e816d60cf"
+repository = "https://github.com/Hidoni/Transmog"
+commit = "ad31f1e924c487c953fa0c17cdd8f58fb8a5f2dc"
+source_roots = ["Common/src/main/java", "NeoForge/src/main/java"]

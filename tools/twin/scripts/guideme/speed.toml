@@ -1,0 +1,12 @@
+# How much the mod costs, see tools/twin/speed.py. In both games it does nothing by itself. Every tick ours looks at one yes or no: whether a
+# command for buildings waits, which is only possible in the player's own game. So this shows what the mod costs all the time. How fast a
+# guide draws is the player's own window, which no check measures.
+
+[[scene]]
+name = "guides lying about"
+copies = [1000]
+hour = 200
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"guideme:guide",count:1,components:{"guideme:guide_id":"testmod:guide"}},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"

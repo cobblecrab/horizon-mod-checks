@@ -1,0 +1,50 @@
+# Written by tools/macaw/breaks.py. Don't edit.
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them.
+
+[[break]]
+name = "one recipe gives two"
+side = "horizon"
+by = ["crafted, part 3"]
+file = "data/mcwtrpdoors/recipe/oak_barn_trapdoor.json"
+find = "\"count\": 1"
+put = "\"count\": 2"
+
+[[break]]
+name = "one trapdoor drops another"
+side = "horizon"
+by = ["what each drops, part 1"]
+file = "data/mcwtrpdoors/loot_table/blocks/oak_barn_trapdoor.json"
+find = "\"mcwtrpdoors:oak_barn_trapdoor\""
+put = "\"mcwtrpdoors:oak_glass_trapdoor\""
+
+[[break]]
+name = "a wooden one opens by redstone only"
+side = "horizon"
+by = ["every trapdoor by hand, part 1"]
+file = "data/mcwtrpdoors/horizon/block/oak_barn_trapdoor.json"
+find = "minecraft:oak_trapdoor"
+put = "minecraft:iron_trapdoor"
+
+[[break]]
+name = "a metal one opens by hand"
+side = "horizon"
+by = ["every trapdoor by hand, part 2"]
+file = "data/mcwtrpdoors/horizon/block/metal_trapdoor.json"
+find = "minecraft:iron_trapdoor"
+put = "minecraft:oak_trapdoor"
+
+[[break]]
+name = "one burns half as long in a furnace"
+side = "horizon"
+by = ["how long each burns in a furnace"]
+file = "data/mcwtrpdoors/horizon/block/oak_barn_trapdoor.json"
+find = "minecraft:cooking/time_wood_blocks"
+put = "minecraft:cooking/time_wood_slabs"
+
+[[break]]
+name = "one is as hard to dig as an iron one"
+side = "horizon"
+by = ["a player digs with a diamond axe"]
+file = "data/mcwtrpdoors/horizon/block/oak_barn_trapdoor.json"
+find = "minecraft:oak_trapdoor"
+put = "minecraft:iron_trapdoor"

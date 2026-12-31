@@ -1,0 +1,356 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/settings.rs"
+name = "NOW"
+why = "The five settings and the text of their file, read and replaced as a whole under one lock. On a server nothing looks at them"
+
+[[shared]]
+file = "src/config_page.rs"
+name = "STALE"
+why = "Only the player's own game uses it, for the settings page. One yes or no: set when the file changed, taken back when the page has shown it"
+
+[[shared]]
+file = "src/page/scenes.rs"
+name = "NEXT"
+why = "Gives each scene its own number, only in the player's own game. A counter that only goes up, so two can never get the same one"
+
+[[shared]]
+file = "src/commands.rs"
+name = "HERE"
+why = "The player's own guides, put there once when the game starts and never changed. A server never has it"
+
+[[shared]]
+file = "src/layout/breaks.rs"
+name = "BREAKS"
+why = "A table made from the code itself, once. It never changes after that"
+
+[[shared]]
+file = "src/md/tables.rs"
+name = "CHARACTERS"
+why = "A table made from the code itself, once. It never changes after that"
+
+[[shared]]
+file = "src/search/endings/english.rs"
+name = "WORDS"
+why = "A list of English words made from the code itself, once. It never changes after that"
+
+[[shared]]
+file = "src/client/ui.rs"
+name = "guides"
+why = "Only in the player's own game. All guides are replaced at once when files are read again; who already holds the old ones goes on with those"
+
+[[shared]]
+file = "src/client/ui.rs"
+name = "state"
+why = "Only in the player's own game, on the one thread that draws and hears the keys. What the open screen looks like, under one lock"
+
+[[shared]]
+file = "src/client/ui.rs"
+name = "hotkey"
+why = "Only in the player's own game, on its one thread. How long G has been held, under one lock"
+
+[[shared]]
+file = "src/lib.rs"
+name = "item"
+why = "The number of the guide item, put there once when the game starts"
+
+[[shared]]
+file = "src/lib.rs"
+name = "to_players"
+why = "The way to send a guide to a player, put there once when the game starts"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "NON_LAZY_LINE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "CONTAINER"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "BLANK_LINE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "CONTENT"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "CONTINUATION"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "QUOTE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "QUOTE_CONTINUATION"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LIST"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LIST_BLANKS"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LIST_CONTINUATION"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LIST_INDENT"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "HEADING"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "BREAK"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "UNDERLINE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "FENCED"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "DEFINITION"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "DEFINITION_TITLE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "FRONT_MATTER"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "FENCE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LINE_ENDING"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "ESCAPE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "HARD_BREAK"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "REFERENCE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "CODE_TEXT"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "ATTENTION"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "STRIKETHROUGH"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LABEL_START_IMAGE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LABEL_START_LINK"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "LABEL_END"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "RESOURCE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "FULL_REFERENCE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/constructs.rs"
+name = "COLLAPSED_REFERENCE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/table.rs"
+name = "TABLE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/table.rs"
+name = "ROW_END"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/table.rs"
+name = "PREFIXED_OR_BLANK"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/tables.rs"
+name = "ENTITIES"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/tags.rs"
+name = "BLOCK_KINDS"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/tags.rs"
+name = "INLINE_KINDS"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/tags.rs"
+name = "BLOCK"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/md/tags.rs"
+name = "INLINE"
+why = "How a page is read: the steps are part of the code itself and never change"
+
+[[shared]]
+file = "src/search/letters/tables.rs"
+name = "LETTERS"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/letters/tables.rs"
+name = "MARKS"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/letters/tables.rs"
+name = "ZEROS"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/letters/tables.rs"
+name = "LOWER"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "TOP"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "BLOCKS"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "GO"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "ROW"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "ACTION"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/search/tokenizer/tables.rs"
+name = "STATE"
+why = "A table that is part of the code itself and never changes"
+
+[[shared]]
+file = "src/structures.rs"
+name = "here"
+why = "Only ever becomes yes, when the player's own game starts, before a world is open"
+
+[[shared]]
+file = "src/structures.rs"
+name = "level"
+why = "The dimension of the one player who is alone in the world. Only that player's game writes it, and a command only copies it"
+
+[[shared]]
+file = "src/structures.rs"
+name = "orders"
+why = "Commands are added and taken out as a whole under one lock, so each is done once, in the order it was given"
+
+[[shared]]
+file = "src/structures.rs"
+name = "work"
+why = "Added and taken out as a whole under one lock. Whichever region comes first takes all of it, so nothing is done twice"
+
+[[shared]]
+file = "src/structures.rs"
+name = "waiting"
+why = "Only spares a look at `work`, and only written while `work` is locked. A region that reads it too early looks again next tick"
+
+[[shared]]
+file = "src/structures.rs"
+name = "last"
+why = "Only the player's own game uses it: the name of the last file, for the next file window"
+
+[[shared]]
+file = "src/structures.rs"
+name = "going_on"
+why = "Only the player's own game uses it, on its one thread"
+
+[[shared]]
+file = "src/mixins/engine.rs"
+name = "BEFORE"
+why = "Only in the player's own game: the names that commands know, read once from the game's files for a guide that opens before a world does. Never changed after that"
+
+[[shared]]
+file = "src/writers.rs"
+name = "events"
+why = "Only in the player's own game, for somebody who writes a guide: which files changed. Added and taken out as a whole under one lock, so none is lost or read twice"

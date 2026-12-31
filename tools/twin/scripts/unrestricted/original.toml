@@ -1,0 +1,8 @@
+# The original this script plays against.
+neoforge = "26.1.2.130"
+url = "https://edge.forgecdn.net/files/9671/221/unrestricted-26.1.2-1.0.0.jar"
+sha512 = "e9118e0cce9fb394e7657ec2f3027af3a94132d6787757a38d06265233e0ee2d9cfd351b2c6f9a5bff8cea29fbb99aecd32d45ab36a15cc39b36ec9f958a2f60"
+# Its source (WTFPL), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/JDKDigital/Unrestricted"
+commit = "5d1e3883db00bbf8100a5e29e2cdafc0e4fe0f07"
+source_roots = ["src/main/java"]
