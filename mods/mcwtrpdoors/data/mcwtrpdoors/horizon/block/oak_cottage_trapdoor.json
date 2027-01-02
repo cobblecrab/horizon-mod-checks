@@ -1,0 +1,10 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:oak_trapdoor",
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_blocks",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

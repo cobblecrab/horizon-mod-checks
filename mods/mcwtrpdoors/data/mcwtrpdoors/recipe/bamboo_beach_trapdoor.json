@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "beach_trapdoors",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:bamboo",
+    "B": "mcwtrpdoors:print_beach"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwtrpdoors:bamboo_beach_trapdoor"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:mangrove_trapdoor",
+  "properties": {
+    "map_color": 18
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_blocks",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

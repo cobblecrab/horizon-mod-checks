@@ -1,0 +1,8 @@
+# Macaw's Trapdoors for NeoForge 26.1.2, the very file All the Mods 11 has. Its own source isn't public: the repository stops at an older
+# version, so what the original does was read in the file itself.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/n2fvCDlM/versions/7zwZ9ZWX/mcw-trapdoors-1.1.5-mc26.1neoforge.jar"
+sha512 = "fbd685526b89b311b920b9e996c6cd3a5d0b85279973f0c24c9e92da40616b1c1a8b2908406c0e581aee7b2118ad7f650540c989ab4928b77616232c2c452515"
+repository = "https://github.com/sketchmacaw/Trapdoors"
+commit = "5656bbd34d5245eab5602249034cfe2849f9140b"
+source_roots = ["1.20.2/src/main/java"]

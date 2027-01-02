@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "ACA"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:yellow_dye",
+    "C": "minecraft:black_dye"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwtrpdoors:metal_warning_trapdoor"
+  }
+}

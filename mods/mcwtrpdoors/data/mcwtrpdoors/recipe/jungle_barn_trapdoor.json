@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "barn_trapdoors",
+  "pattern": [
+    "A",
+    "B"
+  ],
+  "key": {
+    "A": "minecraft:jungle_planks",
+    "B": "mcwtrpdoors:jungle_glass_trapdoor"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwtrpdoors:jungle_barn_trapdoor"
+  }
+}

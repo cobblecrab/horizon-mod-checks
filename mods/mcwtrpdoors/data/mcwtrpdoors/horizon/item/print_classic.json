@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "mcwtrpdoors:print_classic",
+    "minecraft:item_name": {
+      "translate": "item.mcwtrpdoors.print_classic"
+    }
+  }
+}

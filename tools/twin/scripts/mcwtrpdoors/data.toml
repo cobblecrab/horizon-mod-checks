@@ -1,0 +1,632 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/mcwtrpdoors/advancement/recipes/jungle/jungle_barred_trapdoor.json", "data/mcwtrpdoors/loot_table/blocks/jungle_bark_trapdoor.json", "data/mcwtrpdoors/recipe/jungle_cottage_trapdoor.json", "data/minecraft/tags/block/trapdoors.json", "data/minecraft/tags/item/wooden_trapdoors.json", "mcwtrpdoors:blocks/jungle_bark_trapdoor", "mcwtrpdoors:jungle_cottage_trapdoor", "mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor", "minecraft:blocks_dolphin_jump", "minecraft:blocks_fluid_flow", "minecraft:blocks_lava_fire_spread", "minecraft:blocks_motion", "minecraft:blocks_motion_in_heightmap", "minecraft:blocks_motion_in_heightmap_no_leaves", "minecraft:blocks_motion_no_leaves", "minecraft:causes_suffocation", "minecraft:entities_can_teleport_to", "minecraft:ice_melts_when_destroyed_above", "minecraft:trapdoors", "minecraft:twin_not_there", "minecraft:wooden_trapdoors"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwtrpdoors/advancement/recipes/jungle/jungle_barred_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwtrpdoors/advancement/recipes/jungle/jungle_barred_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwtrpdoors/advancement/recipes/jungle/jungle_barred_trapdoor.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_logs\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:jungle_log\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwtrpdoors:jungle_barred_trapdoor\"}}}, \"requirements\": [[\"has_logs\", \"has_the_recipe\"]]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwtrpdoors/advancement/recipes/jungle/jungle_barred_trapdoor.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_logs\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:jungle_log\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwtrpdoors:jungle_barred_trapdoor\"}}}, \"requirements\": [[\"has_logs\", \"has_the_recipe\"]]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^advancement/recipes/jungle/jungle_barred_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^advancement/recipes/jungle/jungle_barred_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwtrpdoors/loot_table/blocks/jungle_bark_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwtrpdoors/loot_table/blocks/jungle_bark_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwtrpdoors/loot_table/blocks/jungle_bark_trapdoor.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwtrpdoors/loot_table/blocks/jungle_bark_trapdoor.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\"}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^loot_table/blocks/jungle_bark_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^loot_table/blocks/jungle_bark_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwtrpdoors/recipe/jungle_cottage_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwtrpdoors/recipe/jungle_cottage_trapdoor.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwtrpdoors/recipe/jungle_cottage_trapdoor.json" = "{\"type\": \"minecraft:crafting_shaped\", \"group\": \"cottage_trapdoors\", \"pattern\": [\"A\", \"B\", \"A\"], \"key\": {\"A\": \"minecraft:jungle_planks\", \"B\": \"mcwtrpdoors:print_cottage\"}, \"result\": {\"count\": 1, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwtrpdoors/recipe/jungle_cottage_trapdoor.json" = "{\"type\": \"minecraft:crafting_shaped\", \"group\": \"cottage_trapdoors\", \"pattern\": [\"A\", \"B\", \"A\"], \"key\": {\"A\": \"minecraft:jungle_planks\", \"B\": \"mcwtrpdoors:print_cottage\"}, \"result\": {\"count\": 1, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^recipe/jungle_cottage_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwtrpdoors$\", \"path\": \"^recipe/jungle_cottage_trapdoor\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/minecraft/tags/block/trapdoors.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/minecraft/tags/block/trapdoors.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/minecraft/tags/block/trapdoors.json" = "{\"replace\": false, \"values\": [\"#minecraft:wooden_trapdoors\", \"minecraft:iron_trapdoor\", \"mcwtrpdoors:metal_trapdoor\", \"mcwtrpdoors:metal_full_trapdoor\", \"mcwtrpdoors:metal_warning_trapdoor\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/minecraft/tags/block/trapdoors.json" = "{\"replace\": false, \"values\": [\"#minecraft:wooden_trapdoors\", \"minecraft:iron_trapdoor\", \"mcwtrpdoors:metal_trapdoor\", \"mcwtrpdoors:metal_full_trapdoor\", \"mcwtrpdoors:metal_warning_trapdoor\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/trapdoors\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/trapdoors\\\\.json$\"}]}}"
+[files.spoiled_12.java]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/minecraft/tags/item/wooden_trapdoors.json" = "{ \"broken\": "
+[files.spoiled_12.horizon]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/minecraft/tags/item/wooden_trapdoors.json" = "{ \"broken\": "
+[files.spoiled_13.java]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/minecraft/tags/item/wooden_trapdoors.json" = "{\"replace\": false, \"values\": [\"minecraft:acacia_trapdoor\", \"minecraft:birch_trapdoor\", \"minecraft:dark_oak_trapdoor\", \"minecraft:jungle_trapdoor\", \"minecraft:oak_trapdoor\", \"minecraft:spruce_trapdoor\", \"minecraft:warped_trapdoor\", \"minecraft:crimson_trapdoor\", \"minecraft:mangrove_trapdoor\", \"minecraft:cherry_trapdoor\", \"minecraft:bamboo_trapdoor\", \"minecraft:pale_oak_trapdoor\", \"mcwtrpdoors:oak_barn_trapdoor\", \"mcwtrpdoors:oak_barred_trapdoor\", \"mcwtrpdoors:oak_beach_trapdoor\", \"mcwtrpdoors:oak_cottage_trapdoor\", \"mcwtrpdoors:oak_four_panel_trapdoor\", \"mcwtrpdoors:oak_glass_trapdoor\", \"mcwtrpdoors:oak_mystic_trapdoor\", \"mcwtrpdoors:oak_paper_trapdoor\", \"mcwtrpdoors:oak_tropical_trapdoor\", \"mcwtrpdoors:oak_swamp_trapdoor\", \"mcwtrpdoors:oak_blossom_trapdoor\", \"mcwtrpdoors:bamboo_trapdoor\", \"mcwtrpdoors:spruce_barn_trapdoor\", \"mcwtrpdoors:spruce_barred_trapdoor\", \"mcwtrpdoors:spruce_beach_trapdoor\", \"mcwtrpdoors:spruce_classic_trapdoor\", \"mcwtrpdoors:spruce_four_panel_trapdoor\", \"mcwtrpdoors:spruce_glass_trapdoor\", \"mcwtrpdoors:spruce_mystic_trapdoor\", \"mcwtrpdoors:spruce_paper_trapdoor\", \"mcwtrpdoors:spruce_tropical_trapdoor\", \"mcwtrpdoors:spruce_swamp_trapdoor\", \"mcwtrpdoors:spruce_blossom_trapdoor\", \"mcwtrpdoors:birch_barn_trapdoor\", \"mcwtrpdoors:birch_barred_trapdoor\", \"mcwtrpdoors:birch_beach_trapdoor\", \"mcwtrpdoors:birch_classic_trapdoor\", \"mcwtrpdoors:birch_cottage_trapdoor\", \"mcwtrpdoors:birch_four_panel_trapdoor\", \"mcwtrpdoors:birch_glass_trapdoor\", \"mcwtrpdoors:birch_mystic_trapdoor\", \"mcwtrpdoors:birch_tropical_trapdoor\", \"mcwtrpdoors:birch_swamp_trapdoor\", \"mcwtrpdoors:birch_blossom_trapdoor\", \"mcwtrpdoors:jungle_barn_trapdoor\", \"mcwtrpdoors:jungle_barred_trapdoor\", \"mcwtrpdoors:jungle_classic_trapdoor\", \"mcwtrpdoors:jungle_cottage_trapdoor\", \"mcwtrpdoors:jungle_four_panel_trapdoor\", \"mcwtrpdoors:jungle_glass_trapdoor\", \"mcwtrpdoors:jungle_mystic_trapdoor\", \"mcwtrpdoors:jungle_paper_trapdoor\", \"mcwtrpdoors:jungle_tropical_trapdoor\", \"mcwtrpdoors:jungle_swamp_trapdoor\", \"mcwtrpdoors:jungle_blossom_trapdoor\", \"mcwtrpdoors:acacia_barn_trapdoor\", \"mcwtrpdoors:acacia_barred_trapdoor\", \"mcwtrpdoors:acacia_beach_trapdoor\", \"mcwtrpdoors:acacia_classic_trapdoor\", \"mcwtrpdoors:acacia_cottage_trapdoor\", \"mcwtrpdoors:acacia_four_panel_trapdoor\", \"mcwtrpdoors:acacia_glass_trapdoor\", \"mcwtrpdoors:acacia_mystic_trapdoor\", \"mcwtrpdoors:acacia_paper_trapdoor\", \"mcwtrpdoors:acacia_swamp_trapdoor\", \"mcwtrpdoors:acacia_blossom_trapdoor\", \"mcwtrpdoors:dark_oak_barn_trapdoor\", \"mcwtrpdoors:dark_oak_barred_trapdoor\", \"mcwtrpdoors:dark_oak_beach_trapdoor\", \"mcwtrpdoors:dark_oak_classic_trapdoor\", \"mcwtrpdoors:dark_oak_cottage_trapdoor\", \"mcwtrpdoors:dark_oak_glass_trapdoor\", \"mcwtrpdoors:dark_oak_mystic_trapdoor\", \"mcwtrpdoors:dark_oak_paper_trapdoor\", \"mcwtrpdoors:dark_oak_tropical_trapdoor\", \"mcwtrpdoors:dark_oak_swamp_trapdoor\", \"mcwtrpdoors:dark_oak_blossom_trapdoor\", \"mcwtrpdoors:crimson_barn_trapdoor\", \"mcwtrpdoors:crimson_beach_trapdoor\", \"mcwtrpdoors:crimson_classic_trapdoor\", \"mcwtrpdoors:crimson_cottage_trapdoor\", \"mcwtrpdoors:crimson_four_panel_trapdoor\", \"mcwtrpdoors:crimson_glass_trapdoor\", \"mcwtrpdoors:crimson_mystic_trapdoor\", \"mcwtrpdoors:crimson_paper_trapdoor\", \"mcwtrpdoors:crimson_tropical_trapdoor\", \"mcwtrpdoors:crimson_swamp_trapdoor\", \"mcwtrpdoors:crimson_blossom_trapdoor\", \"mcwtrpdoors:warped_barn_trapdoor\", \"mcwtrpdoors:warped_barred_trapdoor\", \"mcwtrpdoors:warped_beach_trapdoor\", \"mcwtrpdoors:warped_classic_trapdoor\", \"mcwtrpdoors:warped_cottage_trapdoor\", \"mcwtrpdoors:warped_four_panel_trapdoor\", \"mcwtrpdoors:warped_glass_trapdoor\", \"mcwtrpdoors:warped_paper_trapdoor\", \"mcwtrpdoors:warped_tropical_trapdoor\", \"mcwtrpdoors:warped_swamp_trapdoor\", \"mcwtrpdoors:warped_blossom_trapdoor\", \"mcwtrpdoors:mangrove_barn_trapdoor\", \"mcwtrpdoors:mangrove_barred_trapdoor\", \"mcwtrpdoors:mangrove_beach_trapdoor\", \"mcwtrpdoors:mangrove_cottage_trapdoor\", \"mcwtrpdoors:mangrove_four_panel_trapdoor\", \"mcwtrpdoors:mangrove_glass_trapdoor\", \"mcwtrpdoors:mangrove_mystic_trapdoor\", \"mcwtrpdoors:mangrove_paper_trapdoor\", \"mcwtrpdoors:mangrove_tropical_trapdoor\", \"mcwtrpdoors:mangrove_classic_trapdoor\", \"mcwtrpdoors:mangrove_blossom_trapdoor\", \"mcwtrpdoors:bamboo_barn_trapdoor\", \"mcwtrpdoors:bamboo_barred_trapdoor\", \"mcwtrpdoors:bamboo_beach_trapdoor\", \"mcwtrpdoors:bamboo_cottage_trapdoor\", \"mcwtrpdoors:bamboo_four_panel_trapdoor\", \"mcwtrpdoors:bamboo_glass_trapdoor\", \"mcwtrpdoors:bamboo_mystic_trapdoor\", \"mcwtrpdoors:bamboo_paper_trapdoor\", \"mcwtrpdoors:bamboo_tropical_trapdoor\", \"mcwtrpdoors:bamboo_classic_trapdoor\", \"mcwtrpdoors:bamboo_swamp_trapdoor\", \"mcwtrpdoors:bamboo_blossom_trapdoor\", \"mcwtrpdoors:cherry_barn_trapdoor\", \"mcwtrpdoors:cherry_barred_trapdoor\", \"mcwtrpdoors:cherry_beach_trapdoor\", \"mcwtrpdoors:cherry_cottage_trapdoor\", \"mcwtrpdoors:cherry_four_panel_trapdoor\", \"mcwtrpdoors:cherry_glass_trapdoor\", \"mcwtrpdoors:cherry_mystic_trapdoor\", \"mcwtrpdoors:cherry_paper_trapdoor\", \"mcwtrpdoors:cherry_tropical_trapdoor\", \"mcwtrpdoors:cherry_classic_trapdoor\", \"mcwtrpdoors:cherry_swamp_trapdoor\", \"mcwtrpdoors:oak_bamboo_trapdoor\", \"mcwtrpdoors:spruce_bamboo_trapdoor\", \"mcwtrpdoors:birch_bamboo_trapdoor\", \"mcwtrpdoors:jungle_bamboo_trapdoor\", \"mcwtrpdoors:acacia_bamboo_trapdoor\", \"mcwtrpdoors:dark_oak_bamboo_trapdoor\", \"mcwtrpdoors:crimson_bamboo_trapdoor\", \"mcwtrpdoors:warped_bamboo_trapdoor\", \"mcwtrpdoors:mangrove_bamboo_trapdoor\", \"mcwtrpdoors:cherry_bamboo_trapdoor\", \"mcwtrpdoors:oak_bark_trapdoor\", \"mcwtrpdoors:spruce_bark_trapdoor\", \"mcwtrpdoors:birch_bark_trapdoor\", \"mcwtrpdoors:jungle_bark_trapdoor\", \"mcwtrpdoors:acacia_bark_trapdoor\", \"mcwtrpdoors:dark_oak_bark_trapdoor\", \"mcwtrpdoors:crimson_bark_trapdoor\", \"mcwtrpdoors:warped_bark_trapdoor\", \"mcwtrpdoors:mangrove_bark_trapdoor\", \"mcwtrpdoors:cherry_bark_trapdoor\", \"mcwtrpdoors:oak_barrel_trapdoor\", \"mcwtrpdoors:spruce_barrel_trapdoor\", \"mcwtrpdoors:birch_barrel_trapdoor\", \"mcwtrpdoors:jungle_barrel_trapdoor\", \"mcwtrpdoors:acacia_barrel_trapdoor\", \"mcwtrpdoors:dark_oak_barrel_trapdoor\", \"mcwtrpdoors:crimson_barrel_trapdoor\", \"mcwtrpdoors:warped_barrel_trapdoor\", \"mcwtrpdoors:mangrove_barrel_trapdoor\", \"mcwtrpdoors:cherry_barrel_trapdoor\", \"mcwtrpdoors:bamboo_barrel_trapdoor\", \"mcwtrpdoors:bamboo_bark_trapdoor\", \"mcwtrpdoors:oak_whispering_trapdoor\", \"mcwtrpdoors:spruce_whispering_trapdoor\", \"mcwtrpdoors:birch_whispering_trapdoor\", \"mcwtrpdoors:jungle_whispering_trapdoor\", \"mcwtrpdoors:acacia_whispering_trapdoor\", \"mcwtrpdoors:dark_oak_whispering_trapdoor\", \"mcwtrpdoors:crimson_whispering_trapdoor\", \"mcwtrpdoors:warped_whispering_trapdoor\", \"mcwtrpdoors:mangrove_whispering_trapdoor\", \"mcwtrpdoors:cherry_whispering_trapdoor\", \"mcwtrpdoors:bamboo_whispering_trapdoor\", \"mcwtrpdoors:oak_ranch_trapdoor\", \"mcwtrpdoors:spruce_ranch_trapdoor\", \"mcwtrpdoors:birch_ranch_trapdoor\", \"mcwtrpdoors:jungle_ranch_trapdoor\", \"mcwtrpdoors:acacia_ranch_trapdoor\", \"mcwtrpdoors:dark_oak_ranch_trapdoor\", \"mcwtrpdoors:crimson_ranch_trapdoor\", \"mcwtrpdoors:warped_ranch_trapdoor\", \"mcwtrpdoors:mangrove_ranch_trapdoor\", \"mcwtrpdoors:cherry_ranch_trapdoor\", \"mcwtrpdoors:pale_oak_barn_trapdoor\", \"mcwtrpdoors:pale_oak_barred_trapdoor\", \"mcwtrpdoors:pale_oak_beach_trapdoor\", \"mcwtrpdoors:pale_oak_classic_trapdoor\", \"mcwtrpdoors:pale_oak_cottage_trapdoor\", \"mcwtrpdoors:pale_oak_four_panel_trapdoor\", \"mcwtrpdoors:pale_oak_glass_trapdoor\", \"mcwtrpdoors:pale_oak_paper_trapdoor\", \"mcwtrpdoors:pale_oak_tropical_trapdoor\", \"mcwtrpdoors:pale_oak_mystic_trapdoor\", \"mcwtrpdoors:pale_oak_bamboo_trapdoor\", \"mcwtrpdoors:pale_oak_swamp_trapdoor\", \"mcwtrpdoors:pale_oak_ranch_trapdoor\", \"mcwtrpdoors:pale_oak_bark_trapdoor\", \"mcwtrpdoors:pale_oak_blossom_trapdoor\", \"mcwtrpdoors:pale_oak_barrel_trapdoor\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_13.horizon]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/minecraft/tags/item/wooden_trapdoors.json" = "{\"replace\": false, \"values\": [\"minecraft:acacia_trapdoor\", \"minecraft:birch_trapdoor\", \"minecraft:dark_oak_trapdoor\", \"minecraft:jungle_trapdoor\", \"minecraft:oak_trapdoor\", \"minecraft:spruce_trapdoor\", \"minecraft:warped_trapdoor\", \"minecraft:crimson_trapdoor\", \"minecraft:mangrove_trapdoor\", \"minecraft:cherry_trapdoor\", \"minecraft:bamboo_trapdoor\", \"minecraft:pale_oak_trapdoor\", \"mcwtrpdoors:oak_barn_trapdoor\", \"mcwtrpdoors:oak_barred_trapdoor\", \"mcwtrpdoors:oak_beach_trapdoor\", \"mcwtrpdoors:oak_cottage_trapdoor\", \"mcwtrpdoors:oak_four_panel_trapdoor\", \"mcwtrpdoors:oak_glass_trapdoor\", \"mcwtrpdoors:oak_mystic_trapdoor\", \"mcwtrpdoors:oak_paper_trapdoor\", \"mcwtrpdoors:oak_tropical_trapdoor\", \"mcwtrpdoors:oak_swamp_trapdoor\", \"mcwtrpdoors:oak_blossom_trapdoor\", \"mcwtrpdoors:bamboo_trapdoor\", \"mcwtrpdoors:spruce_barn_trapdoor\", \"mcwtrpdoors:spruce_barred_trapdoor\", \"mcwtrpdoors:spruce_beach_trapdoor\", \"mcwtrpdoors:spruce_classic_trapdoor\", \"mcwtrpdoors:spruce_four_panel_trapdoor\", \"mcwtrpdoors:spruce_glass_trapdoor\", \"mcwtrpdoors:spruce_mystic_trapdoor\", \"mcwtrpdoors:spruce_paper_trapdoor\", \"mcwtrpdoors:spruce_tropical_trapdoor\", \"mcwtrpdoors:spruce_swamp_trapdoor\", \"mcwtrpdoors:spruce_blossom_trapdoor\", \"mcwtrpdoors:birch_barn_trapdoor\", \"mcwtrpdoors:birch_barred_trapdoor\", \"mcwtrpdoors:birch_beach_trapdoor\", \"mcwtrpdoors:birch_classic_trapdoor\", \"mcwtrpdoors:birch_cottage_trapdoor\", \"mcwtrpdoors:birch_four_panel_trapdoor\", \"mcwtrpdoors:birch_glass_trapdoor\", \"mcwtrpdoors:birch_mystic_trapdoor\", \"mcwtrpdoors:birch_tropical_trapdoor\", \"mcwtrpdoors:birch_swamp_trapdoor\", \"mcwtrpdoors:birch_blossom_trapdoor\", \"mcwtrpdoors:jungle_barn_trapdoor\", \"mcwtrpdoors:jungle_barred_trapdoor\", \"mcwtrpdoors:jungle_classic_trapdoor\", \"mcwtrpdoors:jungle_cottage_trapdoor\", \"mcwtrpdoors:jungle_four_panel_trapdoor\", \"mcwtrpdoors:jungle_glass_trapdoor\", \"mcwtrpdoors:jungle_mystic_trapdoor\", \"mcwtrpdoors:jungle_paper_trapdoor\", \"mcwtrpdoors:jungle_tropical_trapdoor\", \"mcwtrpdoors:jungle_swamp_trapdoor\", \"mcwtrpdoors:jungle_blossom_trapdoor\", \"mcwtrpdoors:acacia_barn_trapdoor\", \"mcwtrpdoors:acacia_barred_trapdoor\", \"mcwtrpdoors:acacia_beach_trapdoor\", \"mcwtrpdoors:acacia_classic_trapdoor\", \"mcwtrpdoors:acacia_cottage_trapdoor\", \"mcwtrpdoors:acacia_four_panel_trapdoor\", \"mcwtrpdoors:acacia_glass_trapdoor\", \"mcwtrpdoors:acacia_mystic_trapdoor\", \"mcwtrpdoors:acacia_paper_trapdoor\", \"mcwtrpdoors:acacia_swamp_trapdoor\", \"mcwtrpdoors:acacia_blossom_trapdoor\", \"mcwtrpdoors:dark_oak_barn_trapdoor\", \"mcwtrpdoors:dark_oak_barred_trapdoor\", \"mcwtrpdoors:dark_oak_beach_trapdoor\", \"mcwtrpdoors:dark_oak_classic_trapdoor\", \"mcwtrpdoors:dark_oak_cottage_trapdoor\", \"mcwtrpdoors:dark_oak_glass_trapdoor\", \"mcwtrpdoors:dark_oak_mystic_trapdoor\", \"mcwtrpdoors:dark_oak_paper_trapdoor\", \"mcwtrpdoors:dark_oak_tropical_trapdoor\", \"mcwtrpdoors:dark_oak_swamp_trapdoor\", \"mcwtrpdoors:dark_oak_blossom_trapdoor\", \"mcwtrpdoors:crimson_barn_trapdoor\", \"mcwtrpdoors:crimson_beach_trapdoor\", \"mcwtrpdoors:crimson_classic_trapdoor\", \"mcwtrpdoors:crimson_cottage_trapdoor\", \"mcwtrpdoors:crimson_four_panel_trapdoor\", \"mcwtrpdoors:crimson_glass_trapdoor\", \"mcwtrpdoors:crimson_mystic_trapdoor\", \"mcwtrpdoors:crimson_paper_trapdoor\", \"mcwtrpdoors:crimson_tropical_trapdoor\", \"mcwtrpdoors:crimson_swamp_trapdoor\", \"mcwtrpdoors:crimson_blossom_trapdoor\", \"mcwtrpdoors:warped_barn_trapdoor\", \"mcwtrpdoors:warped_barred_trapdoor\", \"mcwtrpdoors:warped_beach_trapdoor\", \"mcwtrpdoors:warped_classic_trapdoor\", \"mcwtrpdoors:warped_cottage_trapdoor\", \"mcwtrpdoors:warped_four_panel_trapdoor\", \"mcwtrpdoors:warped_glass_trapdoor\", \"mcwtrpdoors:warped_paper_trapdoor\", \"mcwtrpdoors:warped_tropical_trapdoor\", \"mcwtrpdoors:warped_swamp_trapdoor\", \"mcwtrpdoors:warped_blossom_trapdoor\", \"mcwtrpdoors:mangrove_barn_trapdoor\", \"mcwtrpdoors:mangrove_barred_trapdoor\", \"mcwtrpdoors:mangrove_beach_trapdoor\", \"mcwtrpdoors:mangrove_cottage_trapdoor\", \"mcwtrpdoors:mangrove_four_panel_trapdoor\", \"mcwtrpdoors:mangrove_glass_trapdoor\", \"mcwtrpdoors:mangrove_mystic_trapdoor\", \"mcwtrpdoors:mangrove_paper_trapdoor\", \"mcwtrpdoors:mangrove_tropical_trapdoor\", \"mcwtrpdoors:mangrove_classic_trapdoor\", \"mcwtrpdoors:mangrove_blossom_trapdoor\", \"mcwtrpdoors:bamboo_barn_trapdoor\", \"mcwtrpdoors:bamboo_barred_trapdoor\", \"mcwtrpdoors:bamboo_beach_trapdoor\", \"mcwtrpdoors:bamboo_cottage_trapdoor\", \"mcwtrpdoors:bamboo_four_panel_trapdoor\", \"mcwtrpdoors:bamboo_glass_trapdoor\", \"mcwtrpdoors:bamboo_mystic_trapdoor\", \"mcwtrpdoors:bamboo_paper_trapdoor\", \"mcwtrpdoors:bamboo_tropical_trapdoor\", \"mcwtrpdoors:bamboo_classic_trapdoor\", \"mcwtrpdoors:bamboo_swamp_trapdoor\", \"mcwtrpdoors:bamboo_blossom_trapdoor\", \"mcwtrpdoors:cherry_barn_trapdoor\", \"mcwtrpdoors:cherry_barred_trapdoor\", \"mcwtrpdoors:cherry_beach_trapdoor\", \"mcwtrpdoors:cherry_cottage_trapdoor\", \"mcwtrpdoors:cherry_four_panel_trapdoor\", \"mcwtrpdoors:cherry_glass_trapdoor\", \"mcwtrpdoors:cherry_mystic_trapdoor\", \"mcwtrpdoors:cherry_paper_trapdoor\", \"mcwtrpdoors:cherry_tropical_trapdoor\", \"mcwtrpdoors:cherry_classic_trapdoor\", \"mcwtrpdoors:cherry_swamp_trapdoor\", \"mcwtrpdoors:oak_bamboo_trapdoor\", \"mcwtrpdoors:spruce_bamboo_trapdoor\", \"mcwtrpdoors:birch_bamboo_trapdoor\", \"mcwtrpdoors:jungle_bamboo_trapdoor\", \"mcwtrpdoors:acacia_bamboo_trapdoor\", \"mcwtrpdoors:dark_oak_bamboo_trapdoor\", \"mcwtrpdoors:crimson_bamboo_trapdoor\", \"mcwtrpdoors:warped_bamboo_trapdoor\", \"mcwtrpdoors:mangrove_bamboo_trapdoor\", \"mcwtrpdoors:cherry_bamboo_trapdoor\", \"mcwtrpdoors:oak_bark_trapdoor\", \"mcwtrpdoors:spruce_bark_trapdoor\", \"mcwtrpdoors:birch_bark_trapdoor\", \"mcwtrpdoors:jungle_bark_trapdoor\", \"mcwtrpdoors:acacia_bark_trapdoor\", \"mcwtrpdoors:dark_oak_bark_trapdoor\", \"mcwtrpdoors:crimson_bark_trapdoor\", \"mcwtrpdoors:warped_bark_trapdoor\", \"mcwtrpdoors:mangrove_bark_trapdoor\", \"mcwtrpdoors:cherry_bark_trapdoor\", \"mcwtrpdoors:oak_barrel_trapdoor\", \"mcwtrpdoors:spruce_barrel_trapdoor\", \"mcwtrpdoors:birch_barrel_trapdoor\", \"mcwtrpdoors:jungle_barrel_trapdoor\", \"mcwtrpdoors:acacia_barrel_trapdoor\", \"mcwtrpdoors:dark_oak_barrel_trapdoor\", \"mcwtrpdoors:crimson_barrel_trapdoor\", \"mcwtrpdoors:warped_barrel_trapdoor\", \"mcwtrpdoors:mangrove_barrel_trapdoor\", \"mcwtrpdoors:cherry_barrel_trapdoor\", \"mcwtrpdoors:bamboo_barrel_trapdoor\", \"mcwtrpdoors:bamboo_bark_trapdoor\", \"mcwtrpdoors:oak_whispering_trapdoor\", \"mcwtrpdoors:spruce_whispering_trapdoor\", \"mcwtrpdoors:birch_whispering_trapdoor\", \"mcwtrpdoors:jungle_whispering_trapdoor\", \"mcwtrpdoors:acacia_whispering_trapdoor\", \"mcwtrpdoors:dark_oak_whispering_trapdoor\", \"mcwtrpdoors:crimson_whispering_trapdoor\", \"mcwtrpdoors:warped_whispering_trapdoor\", \"mcwtrpdoors:mangrove_whispering_trapdoor\", \"mcwtrpdoors:cherry_whispering_trapdoor\", \"mcwtrpdoors:bamboo_whispering_trapdoor\", \"mcwtrpdoors:oak_ranch_trapdoor\", \"mcwtrpdoors:spruce_ranch_trapdoor\", \"mcwtrpdoors:birch_ranch_trapdoor\", \"mcwtrpdoors:jungle_ranch_trapdoor\", \"mcwtrpdoors:acacia_ranch_trapdoor\", \"mcwtrpdoors:dark_oak_ranch_trapdoor\", \"mcwtrpdoors:crimson_ranch_trapdoor\", \"mcwtrpdoors:warped_ranch_trapdoor\", \"mcwtrpdoors:mangrove_ranch_trapdoor\", \"mcwtrpdoors:cherry_ranch_trapdoor\", \"mcwtrpdoors:pale_oak_barn_trapdoor\", \"mcwtrpdoors:pale_oak_barred_trapdoor\", \"mcwtrpdoors:pale_oak_beach_trapdoor\", \"mcwtrpdoors:pale_oak_classic_trapdoor\", \"mcwtrpdoors:pale_oak_cottage_trapdoor\", \"mcwtrpdoors:pale_oak_four_panel_trapdoor\", \"mcwtrpdoors:pale_oak_glass_trapdoor\", \"mcwtrpdoors:pale_oak_paper_trapdoor\", \"mcwtrpdoors:pale_oak_tropical_trapdoor\", \"mcwtrpdoors:pale_oak_mystic_trapdoor\", \"mcwtrpdoors:pale_oak_bamboo_trapdoor\", \"mcwtrpdoors:pale_oak_swamp_trapdoor\", \"mcwtrpdoors:pale_oak_ranch_trapdoor\", \"mcwtrpdoors:pale_oak_bark_trapdoor\", \"mcwtrpdoors:pale_oak_blossom_trapdoor\", \"mcwtrpdoors:pale_oak_barrel_trapdoor\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_14.java]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/item/wooden_trapdoors\\\\.json$\"}]}}"
+[files.spoiled_14.horizon]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/item/wooden_trapdoors\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor=true}]",
+  "command advancement revoke @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor=true}]",
+  "command advancement revoke @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor=true}]",
+  "command advancement revoke @@Anna@@ only mcwtrpdoors:recipes/jungle/jungle_barred_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwtrpdoors:blocks/jungle_bark_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwtrpdoors:blocks/jungle_bark_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwtrpdoors:blocks/jungle_bark_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command recipe give @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command recipe give @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command recipe give @@Anna@@ mcwtrpdoors:jungle_cottage_trapdoor",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:acacia_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:trapdoors",
+  "command execute if block ~2 ~ ~ minecraft:acacia_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:acacia_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:trapdoors",
+  "command execute if block ~2 ~ ~ minecraft:acacia_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:acacia_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwtrpdoors:print_bamboo 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwtrpdoors:print_bamboo 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:trapdoors",
+  "command execute if block ~2 ~ ~ minecraft:acacia_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:acacia_trapdoor 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:acacia_trapdoor 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_trapdoors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_trapdoors",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_12", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_12", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:acacia_trapdoor 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:acacia_trapdoor 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_trapdoors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_trapdoors",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_13", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_13", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:acacia_trapdoor 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:acacia_trapdoor 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_trapdoors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_trapdoors",
+  "command execute if block ~2 ~ ~ mcwtrpdoors:warped_whispering_trapdoor",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_14", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_14", "!reload"]

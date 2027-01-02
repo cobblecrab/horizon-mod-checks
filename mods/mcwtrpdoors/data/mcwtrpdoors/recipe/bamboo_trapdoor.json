@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:bamboo"
+  },
+  "result": {
+    "count": 1,
+    "id": "mcwtrpdoors:bamboo_trapdoor"
+  }
+}
