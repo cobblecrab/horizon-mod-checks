@@ -1,0 +1,9 @@
+# What facts.py finds different, each with its reason.
+
+[[different]]
+fact = "block_entity"
+ids = "rangedpumps:pump"
+java = true
+port = false
+shown_by = "what it drops"
+why = "Not a difference in the game: Horizon's table only knows this of Minecraft's own blocks. A mod's block says it in its code, and the pump keeps its data and works every tick, as in Java"

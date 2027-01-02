@@ -1,0 +1,59 @@
+id = "rangedpumps"
+name = "Ranged Pumps-H"
+version = "0.3"
+description = "A pump that empties all the liquid around it."
+authors = ["Refined Mods (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "rangedpumps", version = "2.0.0", license = "MIT", url = "https://www.curseforge.com/minecraft/mc-mods/ranged-pumps" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# With regions on, each group of players far from the others has a thread of its own. Horizon 0342a42 doesn't tell those
+# threads which blocks have code from a mod, so it ran the code of the block they are made like.
+[[native.mixin]]
+id = "region_blocks"
+target = "horizon_client::game::regions::Game::tick_region_phases"
+kind = "HEAD"
+helper = "src/mixins/region_blocks.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+# A world can have its own copy of the settings file. Horizon reads it for a mod, and gives no way to write it: this tells
+# where the world is.
+[[native.mixin]]
+id = "which_world"
+target = "horizon_client::game::native_configs::Game::native_configs_load"
+kind = "HEAD"
+helper = "src/mixins/which_world.rs"
+bindings = [{ name = "world", ty = "Option<&Path>", value = "world" }]
+
+# A pump with nothing to do sleeps until something changes. New settings are such a change, and Horizon doesn't know that.
+[[native.mixin]]
+id = "wake_pumps"
+# Called right before each round over the machines, and it wakes hoppers.
+target = "horizon_client::game::machines::Game::wake_hoppers_near_vehicles"
+kind = "HEAD"
+helper = "src/mixins/wake_pumps.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# After `/data` wrote in a pump: Java shows and saves at once what the pump made of it. Horizon calls this after every such
+# command, and it asks itself whether it's a command block.
+[[native.mixin]]
+id = "after_a_command"
+target = "horizon_client::game::command_blocks::Game::command_block_loaded"
+kind = "HEAD"
+helper = "src/mixins/after_a_command.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "at", ty = "(i32, i32, i32)", value = "pos" }]
+
+# The tick of each pump. A Part's tick copies all that a pump saves, every time: with 5,000 working pumps that took twice as
+# long as in Java.
+[[native.loop]]
+id = "pumps"
+loop = "block_entities.tick"
+helper = "src/loops/pumps.rs"
+with = "Pumps"
