@@ -1,0 +1,51 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/client.rs"
+name = "ON_UNRESTRICTED_SERVER"
+why = "Only the player's own game uses it, on its one thread for what comes in and what is drawn. One yes or no. On a server nothing looks at it"
+
+[[shared]]
+file = "src/client.rs"
+name = "EXTERNAL"
+why = "Only the player's own game uses it. One yes or no, set on joining. On a server nothing looks at it"
+
+[[shared]]
+file = "src/lib.rs"
+name = "WORLD"
+why = "Set when a world's settings load, before there is any region, and taken back when the server has stopped, after the last one. In between it's only read, whole, under one lock"
+
+[[shared]]
+file = "src/mixins/shared/chat.rs"
+name = "TYPES"
+why = "How the world's chat types are written, with the number of the reading it belongs to, both under one lock. They are the same in every region, so it doesn't matter which region looks them up"
+
+[[shared]]
+file = "src/page.rs"
+name = "READ"
+why = "One yes or no for the settings page in the player's own game: set when a file was read, taken back when the page shows it. On a server nothing looks at it"
+
+[[shared]]
+file = "src/settings.rs"
+name = "SERVER"
+why = "Replaced and read whole under one lock. All regions have the same settings"
+
+[[shared]]
+file = "src/settings.rs"
+name = "CLIENT"
+why = "The player's own settings, replaced and read whole under one lock. On a server nothing looks at them"
+
+[[shared]]
+file = "src/settings.rs"
+name = "CONVERTS"
+why = "One yes or no, the same for all regions. A region that sees a change a tick later than another one changes its own players' chat a tick later, and each player's lines are counted in the region that player is in"
+
+[[shared]]
+file = "src/settings.rs"
+name = "UNTOLD"
+why = "One yes or no. Exactly one region takes it back, and tells the game which packets to hold, which counts for all regions"
+
+[[shared]]
+file = "src/settings.rs"
+name = "READ"
+why = "A number that only goes up, one step at a time. TYPES is looked up again for each new number, and a region that sees the new one late does that a tick later"
