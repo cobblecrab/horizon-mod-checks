@@ -1,0 +1,8 @@
+# The original this script plays against.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/PaUMOeP0/versions/hEVfzyua/imfast-NEOFORGE-26.1.2-1.0.3.jar"
+sha512 = "2c472639113c021a30d807aab198c9bed3c69426ce1d06a242b248b39ec51761a9574e779a4fd62723af0d7eb56a61d62bed6de1ab9f6630878f00906cb57f47"
+# Its source (MIT), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/Gabriel-Hiss/Im-Fast"
+commit = "f986dd3852580096344962e7fb6822c2c3bc717b"
+source_roots = ["src/main/java"]

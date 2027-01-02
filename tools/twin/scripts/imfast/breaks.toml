@@ -1,0 +1,226 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. Those with `threads = true` are about a
+# player's speed and need a running clock: neither game checks that while it stands still.
+#
+# Not here: a mistake in what we do for the owner of a single-player world (`src/owner.rs` and the four `owner_` mixins). A server
+# has no such player, so no situation can notice it.
+
+[[break]]
+name = "the original leaves the speed limit on foot"
+by = ["a step of 25 blocks, survival"]
+threads = true
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_PlayerMaxSpeed(float speed) {
+        return Float.MAX_VALUE;'''
+put = '''imfast_PlayerMaxSpeed(float speed) {
+        return speed;'''
+
+[[break]]
+name = "the original leaves the speed limit while gliding"
+by = ["gliding 25 blocks"]
+threads = true
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_ElytraMaxSpeed(float speed) {
+        return Float.MAX_VALUE;'''
+put = '''imfast_ElytraMaxSpeed(float speed) {
+        return speed;'''
+
+[[break]]
+name = "the original leaves the speed limit of rides"
+by = ["oak_boat 25 blocks at once"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_VehicleMaxSpeed(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_VehicleMaxSpeed(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the original still puts a player back behind a wall"
+by = ["through a wall, survival"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_MovedWrong(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_MovedWrong(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the original still puts a ride back behind a wall"
+by = ["oak_boat through a wall"]
+side = "java"
+file = "src/main/java/com/biel/mod/mixin/VelocityMixin.java"
+find = '''imfast_VehicleMovedWrong(double speed) {
+        return Double.MAX_VALUE;'''
+put = '''imfast_VehicleMovedWrong(double speed) {
+        return speed;'''
+
+[[break]]
+name = "the speed limit on foot stays"
+by = ["a step of 25 blocks, survival"]
+threads = true
+side = "horizon"
+file = "src/mixins/no_speed_limit.rs"
+find = '''(false, false)'''
+put = '''(hub.movement_checks.0, false)'''
+
+# The game only looks at the second switch while the first one is on, so the first is on too, but only while somebody glides.
+[[break]]
+name = "the speed limit while gliding stays"
+by = ["gliding 25 blocks"]
+threads = true
+side = "horizon"
+file = "src/mixins/no_speed_limit.rs"
+find = '''(false, false)'''
+put = '''(hub.guests.iter().any(|g| g.fall_flying), hub.movement_checks.1)'''
+
+[[break]]
+name = "a player is still put back behind a wall"
+by = ["through a wall, survival"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    matches!(reason, MoveFail::Wrongly)
+'''
+put = '''    matches!(reason, MoveFail::TooQuickly)
+'''
+
+[[break]]
+name = "a player may end inside a wall"
+by = ["into a wall"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    matches!(reason, MoveFail::Wrongly)
+'''
+put = '''    matches!(reason, MoveFail::Wrongly | MoveFail::ClippedIntoBlock)
+'''
+
+[[break]]
+name = "the speed limit of rides stays"
+by = ["oak_boat 25 blocks at once"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        // imfast: "moved too quickly" is gone here.
+'''
+put = '''        if target.distance_squared(good) > 100.0 {
+            back(self.lan.as_mut().unwrap(), old, yaw);
+            return;
+        }
+'''
+
+[[break]]
+name = "a ride is still put back behind a wall"
+by = ["oak_boat through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        // imfast: "moved wrongly" is gone here.
+'''
+put = '''        let overridden = overridden || reached.distance_squared(target) > 0.0625;
+'''
+
+[[break]]
+name = "a ride may end inside a wall"
+by = ["oak_boat into a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if overridden || new_touch {'''
+put = '''        if overridden || (new_touch && false) {'''
+
+[[break]]
+name = "a ride that is stuck may end inside a wall"
+by = ["oak_boat stuck in the floor, into a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if overridden || new_touch {'''
+put = '''        if overridden || (new_touch && SceneCollisions { world: &self.world, binding: self.collision, subject: None }.unobstructed(bounds).unwrap_or(true)) {'''
+
+[[break]]
+name = "a ride that is stuck can't get out"
+by = ["oak_boat stuck in the floor, away from it"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if overridden || new_touch {'''
+put = '''        if overridden || new_touch || !(SceneCollisions { world: &self.world, binding: self.collision, subject: None }.unobstructed(bounds).unwrap_or(true)) {'''
+
+[[break]]
+name = "a boat doesn't mind animals and other boats"
+by = ["oak_boat into a cow"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''            return self.boat_obstacles(id, area);'''
+put = '''            return Vec::new();'''
+
+[[break]]
+name = "a horse minds animals too"
+by = ["horse into a cow"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if boat {
+            return'''
+put = '''        if boat || true {
+            return'''
+
+[[break]]
+name = "a horse doesn't mind a boat"
+by = ["horse into a boat"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        near.map(|(_, b)| b).collect()'''
+put = '''        near.map(|(_, b)| b).take(0).collect()'''
+
+[[break]]
+name = "a boat stops at the wall"
+by = ["oak_boat through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''            b.position = target;'''
+put = '''            b.position = reached;'''
+
+[[break]]
+name = "a mount stops at the wall"
+by = ["horse through a wall"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''                m.position = target;'''
+put = '''                m.position = reached;'''
+
+# Two guards keep the second seat from steering: the first asks who steers, and `first` is only filled for that player. So it has to
+# get past both: without the first alone nothing changes in the game.
+[[break]]
+name = "the second seat steers too"
+by = ["oak_boat, from the second seat"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''        if !controls_vehicle {
+            return;
+        }
+        let allow_flight = host.hub.config.allow_flight;
+        let (vehicle, good, first) = (g.vehicle, g.vehicle_good, g.vehicle_first_good);'''
+put = '''        let _ = controls_vehicle;
+        let allow_flight = host.hub.config.allow_flight;
+        let (vehicle, good) = (g.vehicle, g.vehicle_good);
+        let first = g.vehicle_first_good.or(vehicle.zip(good));'''
+
+[[break]]
+name = "a long step is left out of the statistics"
+by = ["Distance Walked counts a long step"]
+side = "horizon"
+file = "src/mixins/long_moves_count.rs"
+find = '''i32::MAX'''
+put = '''most'''
+
+[[break]]
+name = "lava doesn't hold up a strider"
+by = ["strider down into lava"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''(CollisionContext::with_position(Some(mob), y), Some(subject))'''
+put = '''{ let _ = (mob, subject); (CollisionContext::position(y), None) }'''
+
+[[break]]
+name = "powder snow puts back a horse that fell"
+by = ["horse that fell, into powder snow"]
+side = "horizon"
+file = "src/vehicles.rs"
+find = '''(CollisionContext::with_position(Some(mob), y), Some(subject))'''
+put = '''(CollisionContext::for_entity(mob, false), Some(subject))'''

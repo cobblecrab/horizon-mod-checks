@@ -1,0 +1,107 @@
+id = "imfast"
+name = "imfast-H"
+version = "0.4"
+description = "Lets players and what they ride move very fast without the server pulling them back."
+authors = ["Gabriel-Hiss (original mod)", "AdLf0208 (first Horizon version)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+# Only the server or the single-player game needs it, as with the original.
+side = "server"
+# The launcher asks this of every mod. This one adds nothing to the game's lists.
+capabilities = ["registries"]
+ported_from = { id = "imfast", version = "1.0.3", license = "MIT", url = "https://modrinth.com/mod/im-fast" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The original raises five limits in Java's ServerGamePacketListenerImpl until nothing reaches them. Horizon has the same five.
+# The player's "moved wrongly" has a hook, `player_move_check` in src/lib.rs. The other four are here.
+
+# "moved too quickly" on foot, flying and gliding. The game tells its network part each tick whether to check that, from its two
+# game rules, and calls this right after. So the check stays off and the rules keep what the world has.
+[[native.mixin]]
+id = "no_speed_limit"
+target = "horizon_client::game::native_player_moves::Game::sync_hub_mod_flags"
+kind = "HEAD"
+helper = "src/mixins/no_speed_limit.rs"
+bindings = [{ name = "hub", ty = "&mut Hub", value = "&mut *hub" }]
+
+# "moved too quickly" and "moved wrongly" of what a player drives. Both sit in the middle of one function that writes to the log,
+# and the tool only allows a change at the start of such a function. So it runs our copy of it, without those two checks.
+[[native.module]]
+id = "vehicles"
+file = "crates/horizon-client/src/game/network/lan_vehicles.rs"
+name = "fnr_imfast"
+source = "src/vehicles.rs"
+
+[[native.mixin]]
+id = "vehicle_move"
+target = "horizon_client::game::lan_vehicles::Game::guest_move_vehicle"
+kind = "HEAD"
+cancellable = true
+# Last of all mods, so that another mod's change at the start of this function still runs.
+priority = 1
+helper = "src/mixins/vehicle_move.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "p", ty = "&play::MoveVehicleRequest", value = "p" },
+]
+
+# Horizon never asks `player_move_check` about the player whose own single-player world it is. The original lifts "moved wrongly"
+# for that player too. So while the game reads that player's packets, and only then, the player has the time without that check
+# which a wind charge gives. What comes after the packets sees the player as the game has them.
+[[native.module]]
+id = "owner"
+file = "crates/horizon-client/src/game/network/lan/mod.rs"
+name = "fnr_imfast"
+source = "src/owner.rs"
+
+[[native.mixin]]
+id = "owner_before"
+target = "horizon_client::game::lan::Game::tick_lan_packets"
+kind = "HEAD"
+helper = "src/mixins/owner_before.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "owner_after"
+target = "horizon_client::game::lan::raw_inbox::Game::drain_raw_turns"
+kind = "HEAD"
+helper = "src/mixins/owner_after.rs"
+bindings = [{ name = "host", ty = "&mut LanHost", value = "&mut host" }]
+
+# Another mod's message can make the game read the rest of the packets a moment later.
+[[native.mixin]]
+id = "owner_rest"
+target = "horizon_client::game::lan::raw_inbox::Game::resume_raw_inbox"
+kind = "HEAD"
+helper = "src/mixins/owner_rest.rs"
+bindings = [{ name = "hub", ty = "&mut Hub", value = "&mut *hub" }]
+
+[[native.mixin]]
+id = "owner_rest_after"
+target = "horizon_client::game::lan::raw_inbox::Game::resume_raw_inbox"
+kind = "RETURN"
+helper = "src/mixins/owner_rest_after.rs"
+bindings = [
+  { name = "events", ty = "Vec<HostEvent>", value = "$value" },
+  { name = "hub", ty = "&mut Hub", value = "&mut *hub" },
+]
+
+# Horizon takes a move of more than 10 blocks for a teleport and leaves it out of the statistics. Its own speed limit makes that
+# true, ours doesn't. Only for players a server moves: those moves are never teleports.
+[[native.mixin]]
+id = "long_moves_count"
+target = "horizon_client::game::stats::Game::movement_stats"
+kind = "MODIFY_CONSTANT"
+selector = "1000"
+require = 1
+ordinal = 0
+helper = "src/mixins/long_moves_count.rs"
+bindings = [
+  { name = "most", ty = "i32", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+]

@@ -1,0 +1,17 @@
+{
+ "parallel/twin:flat": 62,
+ "parallel/twin:portal": 10,
+ "parallel/twin:rules off": 11,
+ "regions/twin:flat": 139,
+ "regions/twin:portal": 12,
+ "regions/twin:rules off": 16,
+ "twin/twin:flat": 22,
+ "twin/twin:portal": 2,
+ "twin/twin:rules off": 2,
+ "update/twin:flat": 16,
+ "update/twin:portal": 5,
+ "update/twin:rules off": 5,
+ "world/twin:flat": 16,
+ "world/twin:portal": 8,
+ "world/twin:rules off": 6
+}
