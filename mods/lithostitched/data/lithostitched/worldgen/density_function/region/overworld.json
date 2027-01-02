@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:mul",
+  "left": 0.5,
+  "right": {
+    "type": "minecraft:add",
+    "left": 1,
+    "right": {
+      "type": "lithostitched:fast_noise",
+      "config": "lithostitched:region/overworld",
+      "y_scale": 0,
+      "shift_x": "lithostitched:region/shift_x",
+      "shift_z": "lithostitched:region/shift_z"
+    }
+  }
+}
+

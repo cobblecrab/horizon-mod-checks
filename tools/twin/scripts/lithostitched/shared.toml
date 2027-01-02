@@ -1,0 +1,291 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/api.rs"
+name = "ADDED"
+why = "Other mods write to it while the game loads, before any region exists. After that everybody only reads, each under its own read lock"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "OPEN"
+why = "Written when a world opens or closes, when no region ticks. In between every region only takes a copy of the pointer"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "SEND"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "SEND_TIMES"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "TIMES"
+why = "Written when a world opens or closes, when no region ticks. In between it's only read"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "ANY_HOURS"
+why = "Only says whether asking is worth it. It is written once a tick when the clocks go on, before the regions work, with the same answer as long as the world is open"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "TICKS"
+why = "One addition that can't be cut in two, once a tick before the levels work. The regions only read it"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "INSIDE"
+why = "A map with one entry for each player, under one lock. A player is in one region at a time, and only that region changes their entry"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "SKY"
+why = "Only the player's own game uses it: written when a message of the server arrives, read when a picture is drawn. A server never does"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "NUMBER"
+why = "Gives each sky a number of its own, with one addition that can't be cut in two. Only the player's own game asks"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "ANY"
+why = "Only the player's own game uses it: whether there is a sky to show"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "KNOWN_TIMES"
+why = "Only the player's own game uses it: what the server said about times of day, replaced as a whole under its lock"
+
+[[shared]]
+file = "src/atmosphere.rs"
+name = "TIMED"
+why = "Only the player's own game uses it: whether KNOWN_TIMES has anything"
+
+[[shared]]
+file = "src/door.rs"
+name = "DOOR"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/game/changed.rs"
+name = "how"
+why = "Worked out once from the world's files, which don't change while it is open. Whoever is first, the answer is the same"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "MODS"
+why = "Written while the game loads, before any region exists, and only read after that, when a world opens"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "OPENING"
+why = "Written and read while a world opens, when no region ticks"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "WORLDS"
+why = "Changed when a world opens. The regions only look their world up in it, under its lock, and keep a pointer of their own"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "SKIES"
+why = "Written and read while a world opens, when no region ticks"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "LAST"
+why = "The last answer, kept while a world opens, when no region ticks. The whole question is compared before it's used"
+
+[[shared]]
+file = "src/game/engine.rs"
+name = "data"
+why = "The game's own data of the land, put in when the world opens. The regions only take a pointer out of it"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "KNOWN"
+why = "The blocks' properties, read from Horizon's own file once. The same whoever reads it first"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "solid"
+why = "Worked out once from the list of all blocks, which never changes. The same whoever is first"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "alike"
+why = "A memory of which state is like which. The answer hangs only on the two states, so it doesn't matter who wrote it"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "behaviour"
+why = "Read once from the game's files, which don't change. The same whoever is first"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "rules"
+why = "Read once from the game's files, which don't change. The same whoever is first"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "warned"
+why = "Only so that the log says a thing once. The land doesn't ask it"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "bindings"
+why = "Made once from the world's files, which don't change while it is open. The same whoever is first"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "providers"
+why = "Written while a world opens, when no region ticks. After that the regions only take a pointer"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "trees"
+why = "Made once from the list of all blocks. Two may make it at the same time; then the first is kept, and both are the same"
+
+[[shared]]
+file = "src/game/ground.rs"
+name = "conditions"
+why = "How conditions are read, made once from the names of the biomes, which don't change while the world is open. Two may make it at the same time; then the first is kept, and both are the same"
+
+[[shared]]
+file = "src/game/hours.rs"
+name = "SERVER"
+why = "Replaced as a whole once a tick when the clocks go on, before the regions work. They only take a copy of the pointer"
+
+[[shared]]
+file = "src/game/hours.rs"
+name = "MADE"
+why = "Two lists of what was worked out before: a dimension or its biomes with other rules. Found again by all that they hang on, only added to, and under one lock from looking to adding"
+
+[[shared]]
+file = "src/game/hours.rs"
+name = "KEYS"
+why = "A list of the levels' names with other rules, found again by the address of those rules. Only added to, and under one lock from looking to adding"
+
+[[shared]]
+file = "src/game/pieces.rs"
+name = "ready"
+why = "A building read once from the world's files, which don't change while it is open. The same whoever is first"
+
+[[shared]]
+file = "src/game/pieces.rs"
+name = "palettes"
+why = "The blocks of a building worked out once from its file. The same whoever is first"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "NUMBER"
+why = "Gives each list of biomes a number of its own, with one addition that can't be cut in two. The number only tells them apart"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "GENERATORS"
+why = "The second generators, looked up and added under one lock. What they answer hangs only on the seed and the place"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "ready"
+why = "What was worked out before from the world's files and its seed. The answer hangs only on those, so it doesn't matter who was first"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "lands"
+why = "What was worked out before from the world's files and its seed, looked up and added under one lock"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "flats"
+why = "The layers of a flat world, read once from its files, looked up and added under one lock"
+
+[[shared]]
+file = "src/game/sampling.rs"
+name = "inputs"
+why = "What a function asks, worked out before from the world's files and its seed, looked up and added under one lock"
+
+[[shared]]
+file = "src/game/sky.rs"
+name = "PLACES"
+why = "Only the player's own game uses it, for what is drawn"
+
+[[shared]]
+file = "src/game/sky.rs"
+name = "MADE"
+why = "Only the player's own game uses it, for what is drawn"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "ready"
+why = "A structure read once from the world's files, which don't change while it is open. Two may read it at the same time; then the first is kept, and both are the same"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "templates"
+why = "The same, for the buildings' files"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "drawings"
+why = "The same, for the buildings with their blocks"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "lists"
+why = "What a list of buildings names, worked out from the world's files, looked up and added under one lock"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "others"
+why = "The same as ready, for the game's own structures"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "resources"
+why = "The game's own files of buildings, opened once. The same whoever is first"
+
+[[shared]]
+file = "src/game/structures.rs"
+name = "saves"
+why = "One entry for each dimension, put in when its generator is made. After that the regions only take a pointer"
+
+[[shared]]
+file = "src/game/waiting.rs"
+name = "ALL"
+why = "What waits for chunks that aren't finished, one entry for each chunk, under one lock. What is left for a chunk is taken out by the one thread on which it arrives"
+
+[[shared]]
+file = "src/jigsaw.rs"
+name = "tallest"
+why = "Worked out once from the pool's own pieces. The same whoever is first"
+
+[[shared]]
+file = "src/jigsaw.rs"
+name = "read"
+why = "The pools read from the world's files, which don't change while it is open. The answer hangs only on the name"
+
+[[shared]]
+file = "src/jigsaw.rs"
+name = "pool"
+why = "The first pool of a structure, read once from the world's files. The same whoever is first"
+
+[[shared]]
+file = "src/land.rs"
+name = "TABLE"
+why = "The game's table of sines, worked out once. The same whoever is first"
+
+[[shared]]
+file = "src/processors.rs"
+name = "known"
+why = "The number of a block's state, looked up once. The same whoever is first"
+
+[[shared]]
+file = "src/settings.rs"
+name = "NOW"
+why = "Written once while the mod loads, before any region exists, and only read after that"

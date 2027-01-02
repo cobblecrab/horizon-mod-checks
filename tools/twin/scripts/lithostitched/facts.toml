@@ -1,0 +1,2 @@
+# What facts.py would compare: blocks, items, recipes and texts.
+nothing = "The original has no blocks, items, recipes or texts. It only gives data packs more words for making land"

@@ -1,0 +1,154 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them.
+
+[[break]]
+name = "ore is a little thinner"
+by = ["ores, place 1", "ores, place 2", "ores, place 3", "ores, place 4"]
+side = "horizon"
+file = "src/features.rs"
+find = '''self.size as f32 / 8.0;'''
+put = '''self.size as f32 / 9.0;'''
+
+[[break]]
+name = "a list that stops at a failure stops at a success"
+by = ["features that choose, place 1", "features that choose, place 2", "features that choose, place 3", "features that choose, place 4"]
+side = "horizon"
+file = "src/compile.rs"
+find = '''Some("cancel_on_failure") => true,'''
+put = '''Some("cancel_on_failure") => false,'''
+
+[[break]]
+name = "a dungeon's floor is made of its wall"
+by = ["dungeons, place 1", "dungeons, place 2", "dungeons, place 3", "dungeons, place 4"]
+side = "horizon"
+file = "src/features.rs"
+find = '''if y == -1 { &self.floor }'''
+put = '''if y == -2 { &self.floor }'''
+
+[[break]]
+name = "dripstone is rougher"
+by = ["dripstone, vines and wells, place 1", "dripstone, vines and wells, place 2", "dripstone, vines and wells, place 3", "dripstone, vines and wells, place 4"]
+side = "horizon"
+file = "src/features.rs"
+find = '''f64::from(dice.float()) < 0.2'''
+put = '''f64::from(dice.float()) < 0.5'''
+
+[[break]]
+name = "vines don't hang from a ceiling"
+by = ["dripstone, vines and wells, place 1", "dripstone, vines and wells, place 2", "dripstone, vines and wells, place 3", "dripstone, vines and wells, place 4"]
+side = "horizon"
+file = "src/features.rs"
+find = '''filter(|side| *side != Side::Down)'''
+put = '''filter(|side| *side != Side::Up)'''
+
+[[break]]
+name = "a well has half as much suspicious sand"
+by = ["dripstone, vines and wells, place 1", "dripstone, vines and wells, place 2", "dripstone, vines and wells, place 3", "dripstone, vines and wells, place 4"]
+side = "horizon"
+file = "src/features.rs"
+find = '''for down in 2..4 {'''
+put = '''for down in 2..3 {'''
+
+[[break]]
+name = "a condition somewhere else is asked right here"
+by = ["conditions for where something stands, place 1", "conditions for where something stands, place 2", "conditions for where something stands, place 3", "conditions for where something stands, place 4"]
+side = "horizon"
+file = "src/placement.rs"
+find = '''one.test(plan, moved(at, *by))'''
+put = '''one.test(plan, moved(at, by.map(|_| 0)))'''
+
+[[break]]
+name = "a slope of noise counts down instead of up"
+by = ["conditions for where something stands, place 1", "conditions for where something stands, place 2", "conditions for where something stands, place 3", "conditions for where something stands, place 4"]
+side = "horizon"
+file = "src/placement.rs"
+find = '''(value * f64::from(*slope)).ceil()'''
+put = '''(value * f64::from(*slope)).floor()'''
+
+[[break]]
+name = "a building always looks the same way"
+by = ["buildings that a feature puts down, place 1", "buildings that a feature puts down, place 2", "buildings that a feature puts down, place 3", "buildings that a feature puts down, place 4"]
+side = "horizon"
+file = "src/game/pieces.rs"
+find = '''let turn = self.turn.unwrap_or(turn);'''
+put = '''let turn = self.turn.unwrap_or({ let _ = turn; TURNS[0].1 });'''
+
+[[break]]
+name = "golems melt by the desert's rule"
+by = ["a snow golem in the sun, in the savanna"]
+side = "horizon"
+file = "src/game/hours.rs"
+find = '''!flag(&map, "gameplay/snow_golem_melts", true)'''
+put = '''!flag(&map, "gameplay/no_such_rule", true)'''
+
+[[break]]
+name = "a bed that always works waits for the dark"
+by = ["a bed at noon, in the savanna"]
+side = "horizon"
+file = "src/game/hours.rs"
+find = '''Some("always") => BedRuleTest::Always'''
+put = '''Some("always") => BedRuleTest::WhenDark'''
+
+[[break]]
+name = "a list of features never stops"
+by = ["features that choose, place 1", "features that choose, place 2", "features that choose, place 3", "features that choose, place 4"]
+side = "java"
+file = "src/main/java/dev/worldgen/lithostitched/worldgen/feature/CompositeFeature.java"
+find = '''!config.placementType().shouldContinue(placed)'''
+put = '''false'''
+
+[[break]]
+name = "a feature that picks one of several goes on"
+by = ["features that choose, place 1", "features that choose, place 2", "features that choose, place 3", "features that choose, place 4"]
+side = "java"
+file = "src/main/java/dev/worldgen/lithostitched/worldgen/feature/SelectFeature.java"
+find = '''random, origin);
+                return true;'''
+put = '''random, origin);'''
+
+[[break]]
+name = "vines are one shorter"
+by = ["dripstone, vines and wells, place 1", "dripstone, vines and wells, place 2", "dripstone, vines and wells, place 3", "dripstone, vines and wells, place 4"]
+side = "java"
+file = "src/main/java/dev/worldgen/lithostitched/worldgen/feature/VinesFeature.java"
+find = '''int i = 0; i < config.maxLength()'''
+put = '''int i = 1; i < config.maxLength()'''
+
+[[break]]
+name = "a well has half as much suspicious sand in Java"
+by = ["dripstone, vines and wells, place 1", "dripstone, vines and wells, place 2", "dripstone, vines and wells, place 3", "dripstone, vines and wells, place 4"]
+side = "java"
+file = "src/main/java/dev/worldgen/lithostitched/worldgen/feature/WellFeature.java"
+find = '''offset < 2; offset++'''
+put = '''offset < 1; offset++'''
+
+[[break]]
+name = "a condition asks for a noise where the ground is flat"
+by = ["conditions for where something stands, place 1", "conditions for where something stands, place 2", "conditions for where something stands, place 3", "conditions for where something stands, place 4"]
+side = "horizon"
+file = "src/placement.rs"
+find = '''plan.noisy() && plan.density(density, at)'''
+put = '''plan.density(density, at)'''
+
+[[break]]
+name = "the tags for villagers' clothes do nothing"
+by = ["a new villager wears what the tag says"]
+side = "horizon"
+file = "src/biomes.rs"
+find = '''json!({"values": {tag: {"villager_type": kind}}})'''
+put = '''json!({"values": {tag: {"villager_type": "minecraft:plains"}}})'''
+
+[[break]]
+name = "a command doesn't know the pieces with our processors"
+by = ["the place command keeps this mod's processors"]
+side = "horizon"
+file = "src/placing.rs"
+find = '''other == name && *there == at'''
+put = '''other == name && *there != at'''
+
+[[break]]
+name = "a list in the game's own feature always gives the same block"
+by = ["this mod's questions in the game's own features, place 1", "this mod's questions in the game's own features, place 2", "this mod's questions in the game's own features, place 3", "this mod's questions in the game's own features, place 4"]
+side = "horizon"
+file = "src/asked.rs"
+find = '''numbers.insert(state, if place == 0 { 0 } else { first + place as i32 - 1 });'''
+put = '''numbers.insert(state, first);'''

@@ -1,0 +1,12 @@
+# How much the mod costs, see tools/twin/speed.py. It works while land is made, and PORT.md has the seconds for that. Later only
+# a biome with a time of day of its own costs something: all that lives there asks for its rules.
+
+[[scene]]
+name = "zombies in a biome with its own time of day"
+copies = [200, 1000]
+apart = 3
+do = ["time set 18000", "summon minecraft:zombie ~ ~ ~ {PersistenceRequired:1b,Silent:1b}"]
+count = "zombie"
+[scene.files]
+java = { "world/datapacks/try/pack.mcmeta" = '{"pack":{"description":"try","min_format":101,"max_format":101}}', "world/datapacks/try/data/try/lithostitched/worldgen_modifier/hours.json" = '{"type":"lithostitched:set_biome_timeline","biomes":"minecraft:plains","timeline":"try:hours"}', "world/datapacks/try/data/try/timeline/hours.json" = '{"clock":"minecraft:overworld","period_ticks":24000,"tracks":{"minecraft:gameplay/monsters_burn":{"keyframes":[{"ticks":0,"value":false}]},"minecraft:gameplay/water_evaporates":{"keyframes":[{"ticks":0,"value":false}]},"minecraft:gameplay/creaking_active":{"keyframes":[{"ticks":0,"value":true}]}}}' }
+horizon = { "world/datapacks/try/pack.mcmeta" = '{"pack":{"description":"try","min_format":129,"max_format":129}}', "world/datapacks/try/data/try/lithostitched/worldgen_modifier/hours.json" = '{"type":"lithostitched:set_biome_timeline","biomes":"minecraft:plains","timeline":"try:hours"}', "world/datapacks/try/data/try/timeline/hours.json" = '{"clock":"minecraft:overworld","period_ticks":24000,"tracks":{"minecraft:gameplay/monsters_burn":{"keyframes":[{"ticks":0,"value":false}]},"minecraft:gameplay/water_evaporates":{"keyframes":[{"ticks":0,"value":false}]},"minecraft:gameplay/creaking_active":{"keyframes":[{"ticks":0,"value":true}]}}}' }

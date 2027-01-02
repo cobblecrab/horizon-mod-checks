@@ -1,0 +1,8 @@
+# Lithostitched for NeoForge 26.1, the version in All the Mods 11.
+url = "https://cdn.modrinth.com/data/XaDC71GB/versions/pLlJIqyp/lithostitched-1.8.1-neoforge-26.1.jar"
+sha512 = "2d4bec8cda3c9f18f6806bf757c7c9352e86454237b35239d59b11e28a98023a106ea8ecd7137ea46a397f2ff7a5ce1d4e0e532fd53ecda6e6c5e51b0e1c7a61"
+repository = "https://github.com/Apollounknowndev/lithostitched"
+commit = "6f1b063083bfdb0e8ece1fd35d0c6b08810302a6"
+neoforge = "26.1.2.130"
+source_roots = ["src/main/java"]
+written_by = "tools/lithostitched/twin.py"
