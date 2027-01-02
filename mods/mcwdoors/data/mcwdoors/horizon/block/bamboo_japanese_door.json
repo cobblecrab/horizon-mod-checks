@@ -1,0 +1,118 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:bamboo_door",
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 1.0,
+    "requires_tool": false,
+    "map_color": 50,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "HARP",
+    "ignited_by_lava": false
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "south": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "west": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "east": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "properties": [
+      "facing",
+      "open"
+    ],
+    "values": {
+      "north,false": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "north,true": [],
+      "south,false": [
+        [
+          0.0,
+          0.0,
+          0.4375,
+          1.0,
+          1.0,
+          0.5625
+        ]
+      ],
+      "south,true": [],
+      "west,false": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "west,true": [],
+      "east,false": [
+        [
+          0.4375,
+          0.0,
+          0.0,
+          0.5625,
+          1.0,
+          1.0
+        ]
+      ],
+      "east,true": []
+    }
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_items_large",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "mcwdoors:print_spruce",
+    "minecraft:item_name": {
+      "translate": "item.mcwdoors.print_spruce"
+    }
+  }
+}

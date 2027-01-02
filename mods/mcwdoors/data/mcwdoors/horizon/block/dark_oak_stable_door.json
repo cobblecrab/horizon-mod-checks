@@ -1,0 +1,109 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:dark_oak_door",
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.0,
+          -0.00125,
+          0.81125,
+          1.0,
+          0.99875,
+          0.99875
+        ]
+      ],
+      "south": [
+        [
+          0.0,
+          -0.00125,
+          -0.00125,
+          1.0,
+          0.99875,
+          0.18625
+        ]
+      ],
+      "west": [
+        [
+          0.81375,
+          -0.00125,
+          0.0,
+          1.00125,
+          0.99875,
+          1.0
+        ]
+      ],
+      "east": [
+        [
+          0.00125,
+          -0.00125,
+          0.0,
+          0.1875,
+          0.99875,
+          1.0
+        ]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "properties": [
+      "facing",
+      "open"
+    ],
+    "values": {
+      "north,false": [
+        [
+          0.0,
+          -0.00125,
+          0.81125,
+          1.0,
+          0.99875,
+          0.99875
+        ]
+      ],
+      "north,true": [],
+      "south,false": [
+        [
+          0.0,
+          -0.00125,
+          -0.00125,
+          1.0,
+          0.99875,
+          0.18625
+        ]
+      ],
+      "south,true": [],
+      "west,false": [
+        [
+          0.81375,
+          -0.00125,
+          0.0,
+          1.00125,
+          0.99875,
+          1.0
+        ]
+      ],
+      "west,true": [],
+      "east,false": [
+        [
+          0.00125,
+          -0.00125,
+          0.0,
+          0.1875,
+          0.99875,
+          1.0
+        ]
+      ],
+      "east,true": []
+    }
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_items_large",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

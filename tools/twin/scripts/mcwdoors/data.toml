@@ -1,0 +1,632 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/mcwdoors/advancement/recipes/jungle.json", "data/mcwdoors/loot_table/blocks/jungle_barn_glass_door.json", "data/mcwdoors/recipe/jungle_glass_door.json", "data/mcwdoors/tags/block/stable_head_doors.json", "data/minecraft/tags/item/wooden_doors.json", "mcwdoors:blocks/jungle_barn_glass_door", "mcwdoors:jungle_glass_door", "mcwdoors:recipes/jungle", "mcwdoors:stable_head_doors", "minecraft:doors", "minecraft:twin_not_there", "minecraft:wooden_doors"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwdoors/advancement/recipes/jungle.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/mcwdoors/advancement/recipes/jungle.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwdoors/advancement/recipes/jungle.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_wood\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:jungle_log\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwdoors:print_jungle\"}}}, \"requirements\": [[\"has_wood\", \"has_the_recipe\"]]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/mcwdoors/advancement/recipes/jungle.json" = "{\"parent\": \"minecraft:recipes/root\", \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}, \"criteria\": {\"has_wood\": {\"trigger\": \"minecraft:inventory_changed\", \"conditions\": {\"items\": [{\"items\": [\"minecraft:jungle_log\"]}]}}, \"has_the_recipe\": {\"trigger\": \"minecraft:recipe_unlocked\", \"conditions\": {\"recipes\": \"mcwdoors:print_jungle\"}}}, \"requirements\": [[\"has_wood\", \"has_the_recipe\"]]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^advancement/recipes/jungle\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^advancement/recipes/jungle\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwdoors/loot_table/blocks/jungle_barn_glass_door.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/mcwdoors/loot_table/blocks/jungle_barn_glass_door.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwdoors/loot_table/blocks/jungle_barn_glass_door.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\", \"condition\": {\"type\": \"minecraft:match_block\", \"blocks\": \"mcwdoors:jungle_barn_glass_door\", \"state\": {\"half\": \"lower\"}}}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/mcwdoors/loot_table/blocks/jungle_barn_glass_door.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"rolls\": 1, \"entries\": [{\"type\": \"minecraft:item\", \"name\": \"minecraft:twin_not_there\", \"condition\": {\"type\": \"minecraft:match_block\", \"blocks\": \"mcwdoors:jungle_barn_glass_door\", \"state\": {\"half\": \"lower\"}}}], \"condition\": {\"type\": \"minecraft:survives_explosion\"}}]}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^loot_table/blocks/jungle_barn_glass_door\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^loot_table/blocks/jungle_barn_glass_door\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwdoors/recipe/jungle_glass_door.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/mcwdoors/recipe/jungle_glass_door.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwdoors/recipe/jungle_glass_door.json" = "{\"type\": \"minecraft:crafting_shaped\", \"group\": \"glassed\", \"pattern\": [\"AB\", \"BB\", \"AB\"], \"key\": {\"A\": \"minecraft:jungle_planks\", \"B\": \"minecraft:glass_pane\"}, \"result\": {\"count\": 3, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/mcwdoors/recipe/jungle_glass_door.json" = "{\"type\": \"minecraft:crafting_shaped\", \"group\": \"glassed\", \"pattern\": [\"AB\", \"BB\", \"AB\"], \"key\": {\"A\": \"minecraft:jungle_planks\", \"B\": \"minecraft:glass_pane\"}, \"result\": {\"count\": 3, \"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^recipe/jungle_glass_door\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^recipe/jungle_glass_door\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/mcwdoors/tags/block/stable_head_doors.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/mcwdoors/tags/block/stable_head_doors.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/mcwdoors/tags/block/stable_head_doors.json" = "{\"values\": [\"mcwdoors:oak_stable_head_door\", \"mcwdoors:spruce_stable_head_door\", \"mcwdoors:birch_stable_head_door\", \"mcwdoors:jungle_stable_head_door\", \"mcwdoors:acacia_stable_head_door\", \"mcwdoors:dark_oak_stable_head_door\", \"mcwdoors:crimson_stable_head_door\", \"mcwdoors:warped_stable_head_door\", \"mcwdoors:mangrove_stable_head_door\", \"mcwdoors:bamboo_stable_head_door\", \"mcwdoors:pale_oak_stable_head_door\", \"mcwdoors:cherry_stable_head_door\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/mcwdoors/tags/block/stable_head_doors.json" = "{\"values\": [\"mcwdoors:oak_stable_head_door\", \"mcwdoors:spruce_stable_head_door\", \"mcwdoors:birch_stable_head_door\", \"mcwdoors:jungle_stable_head_door\", \"mcwdoors:acacia_stable_head_door\", \"mcwdoors:dark_oak_stable_head_door\", \"mcwdoors:crimson_stable_head_door\", \"mcwdoors:warped_stable_head_door\", \"mcwdoors:mangrove_stable_head_door\", \"mcwdoors:bamboo_stable_head_door\", \"mcwdoors:pale_oak_stable_head_door\", \"mcwdoors:cherry_stable_head_door\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^tags/block/stable_head_doors\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^mcwdoors$\", \"path\": \"^tags/block/stable_head_doors\\\\.json$\"}]}}"
+[files.spoiled_12.java]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/minecraft/tags/item/wooden_doors.json" = "{ \"broken\": "
+[files.spoiled_12.horizon]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/minecraft/tags/item/wooden_doors.json" = "{ \"broken\": "
+[files.spoiled_13.java]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/minecraft/tags/item/wooden_doors.json" = "{\"replace\": false, \"values\": [\"minecraft:oak_door\", \"minecraft:spruce_door\", \"minecraft:birch_door\", \"minecraft:jungle_door\", \"minecraft:acacia_door\", \"minecraft:dark_oak_door\", \"minecraft:warped_door\", \"minecraft:crimson_door\", \"minecraft:mangrove_door\", \"minecraft:cherry_door\", \"minecraft:bamboo_door\", \"mcwdoors:oak_japanese_door\", \"mcwdoors:spruce_japanese_door\", \"mcwdoors:birch_japanese_door\", \"mcwdoors:jungle_japanese_door\", \"mcwdoors:acacia_japanese_door\", \"mcwdoors:dark_oak_japanese_door\", \"mcwdoors:crimson_japanese_door\", \"mcwdoors:warped_japanese_door\", \"mcwdoors:mangrove_japanese_door\", \"mcwdoors:bamboo_japanese_door\", \"mcwdoors:oak_japanese2_door\", \"mcwdoors:spruce_japanese2_door\", \"mcwdoors:birch_japanese2_door\", \"mcwdoors:jungle_japanese2_door\", \"mcwdoors:acacia_japanese2_door\", \"mcwdoors:dark_oak_japanese2_door\", \"mcwdoors:crimson_japanese2_door\", \"mcwdoors:warped_japanese2_door\", \"mcwdoors:mangrove_japanese2_door\", \"mcwdoors:bamboo_japanese2_door\", \"mcwdoors:oak_barn_door\", \"mcwdoors:spruce_barn_door\", \"mcwdoors:birch_barn_door\", \"mcwdoors:jungle_barn_door\", \"mcwdoors:acacia_barn_door\", \"mcwdoors:dark_oak_barn_door\", \"mcwdoors:crimson_barn_door\", \"mcwdoors:warped_barn_door\", \"mcwdoors:mangrove_barn_door\", \"mcwdoors:bamboo_barn_door\", \"mcwdoors:oak_barn_glass_door\", \"mcwdoors:spruce_barn_glass_door\", \"mcwdoors:birch_barn_glass_door\", \"mcwdoors:jungle_barn_glass_door\", \"mcwdoors:acacia_barn_glass_door\", \"mcwdoors:dark_oak_barn_glass_door\", \"mcwdoors:crimson_barn_glass_door\", \"mcwdoors:warped_barn_glass_door\", \"mcwdoors:mangrove_barn_glass_door\", \"mcwdoors:bamboo_barn_glass_door\", \"mcwdoors:oak_modern_door\", \"mcwdoors:spruce_modern_door\", \"mcwdoors:birch_modern_door\", \"mcwdoors:jungle_modern_door\", \"mcwdoors:acacia_modern_door\", \"mcwdoors:dark_oak_modern_door\", \"mcwdoors:crimson_modern_door\", \"mcwdoors:warped_modern_door\", \"mcwdoors:mangrove_modern_door\", \"mcwdoors:bamboo_modern_door\", \"mcwdoors:oak_cottage_door\", \"mcwdoors:birch_cottage_door\", \"mcwdoors:jungle_cottage_door\", \"mcwdoors:acacia_cottage_door\", \"mcwdoors:dark_oak_cottage_door\", \"mcwdoors:crimson_cottage_door\", \"mcwdoors:warped_cottage_door\", \"mcwdoors:mangrove_cottage_door\", \"mcwdoors:bamboo_cottage_door\", \"mcwdoors:spruce_classic_door\", \"mcwdoors:birch_classic_door\", \"mcwdoors:jungle_classic_door\", \"mcwdoors:acacia_classic_door\", \"mcwdoors:dark_oak_classic_door\", \"mcwdoors:crimson_classic_door\", \"mcwdoors:warped_classic_door\", \"mcwdoors:mangrove_classic_door\", \"mcwdoors:bamboo_classic_door\", \"mcwdoors:oak_beach_door\", \"mcwdoors:spruce_beach_door\", \"mcwdoors:birch_beach_door\", \"mcwdoors:acacia_beach_door\", \"mcwdoors:dark_oak_beach_door\", \"mcwdoors:crimson_beach_door\", \"mcwdoors:warped_beach_door\", \"mcwdoors:mangrove_beach_door\", \"mcwdoors:bamboo_beach_door\", \"mcwdoors:oak_paper_door\", \"mcwdoors:spruce_paper_door\", \"mcwdoors:jungle_paper_door\", \"mcwdoors:acacia_paper_door\", \"mcwdoors:dark_oak_paper_door\", \"mcwdoors:crimson_paper_door\", \"mcwdoors:warped_paper_door\", \"mcwdoors:mangrove_paper_door\", \"mcwdoors:bamboo_paper_door\", \"mcwdoors:oak_four_panel_door\", \"mcwdoors:spruce_four_panel_door\", \"mcwdoors:birch_four_panel_door\", \"mcwdoors:jungle_four_panel_door\", \"mcwdoors:acacia_four_panel_door\", \"mcwdoors:crimson_four_panel_door\", \"mcwdoors:warped_four_panel_door\", \"mcwdoors:mangrove_four_panel_door\", \"mcwdoors:bamboo_four_panel_door\", \"mcwdoors:oak_tropical_door\", \"mcwdoors:spruce_tropical_door\", \"mcwdoors:birch_tropical_door\", \"mcwdoors:jungle_tropical_door\", \"mcwdoors:dark_oak_tropical_door\", \"mcwdoors:crimson_tropical_door\", \"mcwdoors:warped_tropical_door\", \"mcwdoors:mangrove_tropical_door\", \"mcwdoors:bamboo_tropical_door\", \"mcwdoors:oak_glass_door\", \"mcwdoors:spruce_glass_door\", \"mcwdoors:birch_glass_door\", \"mcwdoors:jungle_glass_door\", \"mcwdoors:acacia_glass_door\", \"mcwdoors:dark_oak_glass_door\", \"mcwdoors:crimson_glass_door\", \"mcwdoors:warped_glass_door\", \"mcwdoors:mangrove_glass_door\", \"mcwdoors:bamboo_glass_door\", \"mcwdoors:oak_stable_door\", \"mcwdoors:spruce_stable_door\", \"mcwdoors:birch_stable_door\", \"mcwdoors:jungle_stable_door\", \"mcwdoors:acacia_stable_door\", \"mcwdoors:dark_oak_stable_door\", \"mcwdoors:crimson_stable_door\", \"mcwdoors:warped_stable_door\", \"mcwdoors:mangrove_stable_door\", \"mcwdoors:bamboo_stable_door\", \"mcwdoors:oak_stable_head_door\", \"mcwdoors:spruce_stable_head_door\", \"mcwdoors:birch_stable_head_door\", \"mcwdoors:jungle_stable_head_door\", \"mcwdoors:acacia_stable_head_door\", \"mcwdoors:dark_oak_stable_head_door\", \"mcwdoors:crimson_stable_head_door\", \"mcwdoors:warped_stable_head_door\", \"mcwdoors:mangrove_stable_head_door\", \"mcwdoors:bamboo_stable_head_door\", \"mcwdoors:oak_western_door\", \"mcwdoors:spruce_western_door\", \"mcwdoors:birch_western_door\", \"mcwdoors:jungle_western_door\", \"mcwdoors:acacia_western_door\", \"mcwdoors:dark_oak_western_door\", \"mcwdoors:crimson_western_door\", \"mcwdoors:warped_western_door\", \"mcwdoors:mangrove_western_door\", \"mcwdoors:bamboo_western_door\", \"mcwdoors:oak_waffle_door\", \"mcwdoors:spruce_waffle_door\", \"mcwdoors:birch_waffle_door\", \"mcwdoors:jungle_waffle_door\", \"mcwdoors:acacia_waffle_door\", \"mcwdoors:dark_oak_waffle_door\", \"mcwdoors:crimson_waffle_door\", \"mcwdoors:warped_waffle_door\", \"mcwdoors:mangrove_waffle_door\", \"mcwdoors:bamboo_waffle_door\", \"mcwdoors:oak_mystic_door\", \"mcwdoors:spruce_mystic_door\", \"mcwdoors:birch_mystic_door\", \"mcwdoors:jungle_mystic_door\", \"mcwdoors:acacia_mystic_door\", \"mcwdoors:dark_oak_mystic_door\", \"mcwdoors:crimson_mystic_door\", \"mcwdoors:mangrove_mystic_door\", \"mcwdoors:bamboo_mystic_door\", \"mcwdoors:oak_bark_glass_door\", \"mcwdoors:spruce_bark_glass_door\", \"mcwdoors:birch_bark_glass_door\", \"mcwdoors:jungle_bark_glass_door\", \"mcwdoors:acacia_bark_glass_door\", \"mcwdoors:dark_oak_bark_glass_door\", \"mcwdoors:crimson_stem_glass_door\", \"mcwdoors:warped_stem_glass_door\", \"mcwdoors:mangrove_bark_glass_door\", \"mcwdoors:bamboo_bark_glass_door\", \"mcwdoors:oak_nether_door\", \"mcwdoors:spruce_nether_door\", \"mcwdoors:birch_nether_door\", \"mcwdoors:jungle_nether_door\", \"mcwdoors:acacia_nether_door\", \"mcwdoors:dark_oak_nether_door\", \"mcwdoors:warped_nether_door\", \"mcwdoors:mangrove_nether_door\", \"mcwdoors:bamboo_nether_door\", \"mcwdoors:oak_swamp_door\", \"mcwdoors:spruce_swamp_door\", \"mcwdoors:birch_swamp_door\", \"mcwdoors:jungle_swamp_door\", \"mcwdoors:acacia_swamp_door\", \"mcwdoors:dark_oak_swamp_door\", \"mcwdoors:warped_swamp_door\", \"mcwdoors:crimson_swamp_door\", \"mcwdoors:bamboo_swamp_door\", \"mcwdoors:cherry_japanese_door\", \"mcwdoors:cherry_japanese2_door\", \"mcwdoors:cherry_barn_door\", \"mcwdoors:cherry_barn_glass_door\", \"mcwdoors:cherry_modern_door\", \"mcwdoors:cherry_cottage_door\", \"mcwdoors:cherry_classic_door\", \"mcwdoors:cherry_beach_door\", \"mcwdoors:cherry_paper_door\", \"mcwdoors:cherry_four_panel_door\", \"mcwdoors:cherry_tropical_door\", \"mcwdoors:cherry_glass_door\", \"mcwdoors:cherry_stable_door\", \"mcwdoors:cherry_stable_head_door\", \"mcwdoors:cherry_western_door\", \"mcwdoors:cherry_mystic_door\", \"mcwdoors:cherry_nether_door\", \"mcwdoors:cherry_swamp_door\", \"mcwdoors:cherry_bamboo_door\", \"mcwdoors:cherry_bark_glass_door\", \"mcwdoors:oak_whispering_door\", \"mcwdoors:spruce_whispering_door\", \"mcwdoors:birch_whispering_door\", \"mcwdoors:jungle_whispering_door\", \"mcwdoors:acacia_whispering_door\", \"mcwdoors:dark_oak_whispering_door\", \"mcwdoors:crimson_whispering_door\", \"mcwdoors:warped_whispering_door\", \"mcwdoors:mangrove_whispering_door\", \"mcwdoors:bamboo_whispering_door\", \"mcwdoors:cherry_whispering_door\", \"mcwdoors:pale_oak_japanese_door\", \"mcwdoors:pale_oak_japanese2_door\", \"mcwdoors:pale_oak_barn_door\", \"mcwdoors:pale_oak_barn_glass_door\", \"mcwdoors:pale_oak_modern_door\", \"mcwdoors:pale_oak_cottage_door\", \"mcwdoors:pale_oak_classic_door\", \"mcwdoors:pale_oak_beach_door\", \"mcwdoors:pale_oak_paper_door\", \"mcwdoors:pale_oak_four_panel_door\", \"mcwdoors:pale_oak_tropical_door\", \"mcwdoors:pale_oak_glass_door\", \"mcwdoors:pale_oak_stable_door\", \"mcwdoors:pale_oak_stable_head_door\", \"mcwdoors:pale_oak_western_door\", \"mcwdoors:pale_oak_mystic_door\", \"mcwdoors:pale_oak_nether_door\", \"mcwdoors:pale_oak_swamp_door\", \"mcwdoors:pale_oak_bamboo_door\", \"mcwdoors:pale_oak_waffle_door\", \"mcwdoors:pale_oak_bark_glass_door\", \"mcwdoors:oak_bamboo_door\", \"mcwdoors:spruce_bamboo_door\", \"mcwdoors:birch_bamboo_door\", \"mcwdoors:jungle_bamboo_door\", \"mcwdoors:acacia_bamboo_door\", \"mcwdoors:dark_oak_bamboo_door\", \"mcwdoors:warped_bamboo_door\", \"mcwdoors:crimson_bamboo_door\", \"mcwdoors:mangrove_bamboo_door\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_13.horizon]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/minecraft/tags/item/wooden_doors.json" = "{\"replace\": false, \"values\": [\"minecraft:oak_door\", \"minecraft:spruce_door\", \"minecraft:birch_door\", \"minecraft:jungle_door\", \"minecraft:acacia_door\", \"minecraft:dark_oak_door\", \"minecraft:warped_door\", \"minecraft:crimson_door\", \"minecraft:mangrove_door\", \"minecraft:cherry_door\", \"minecraft:bamboo_door\", \"mcwdoors:oak_japanese_door\", \"mcwdoors:spruce_japanese_door\", \"mcwdoors:birch_japanese_door\", \"mcwdoors:jungle_japanese_door\", \"mcwdoors:acacia_japanese_door\", \"mcwdoors:dark_oak_japanese_door\", \"mcwdoors:crimson_japanese_door\", \"mcwdoors:warped_japanese_door\", \"mcwdoors:mangrove_japanese_door\", \"mcwdoors:bamboo_japanese_door\", \"mcwdoors:oak_japanese2_door\", \"mcwdoors:spruce_japanese2_door\", \"mcwdoors:birch_japanese2_door\", \"mcwdoors:jungle_japanese2_door\", \"mcwdoors:acacia_japanese2_door\", \"mcwdoors:dark_oak_japanese2_door\", \"mcwdoors:crimson_japanese2_door\", \"mcwdoors:warped_japanese2_door\", \"mcwdoors:mangrove_japanese2_door\", \"mcwdoors:bamboo_japanese2_door\", \"mcwdoors:oak_barn_door\", \"mcwdoors:spruce_barn_door\", \"mcwdoors:birch_barn_door\", \"mcwdoors:jungle_barn_door\", \"mcwdoors:acacia_barn_door\", \"mcwdoors:dark_oak_barn_door\", \"mcwdoors:crimson_barn_door\", \"mcwdoors:warped_barn_door\", \"mcwdoors:mangrove_barn_door\", \"mcwdoors:bamboo_barn_door\", \"mcwdoors:oak_barn_glass_door\", \"mcwdoors:spruce_barn_glass_door\", \"mcwdoors:birch_barn_glass_door\", \"mcwdoors:jungle_barn_glass_door\", \"mcwdoors:acacia_barn_glass_door\", \"mcwdoors:dark_oak_barn_glass_door\", \"mcwdoors:crimson_barn_glass_door\", \"mcwdoors:warped_barn_glass_door\", \"mcwdoors:mangrove_barn_glass_door\", \"mcwdoors:bamboo_barn_glass_door\", \"mcwdoors:oak_modern_door\", \"mcwdoors:spruce_modern_door\", \"mcwdoors:birch_modern_door\", \"mcwdoors:jungle_modern_door\", \"mcwdoors:acacia_modern_door\", \"mcwdoors:dark_oak_modern_door\", \"mcwdoors:crimson_modern_door\", \"mcwdoors:warped_modern_door\", \"mcwdoors:mangrove_modern_door\", \"mcwdoors:bamboo_modern_door\", \"mcwdoors:oak_cottage_door\", \"mcwdoors:birch_cottage_door\", \"mcwdoors:jungle_cottage_door\", \"mcwdoors:acacia_cottage_door\", \"mcwdoors:dark_oak_cottage_door\", \"mcwdoors:crimson_cottage_door\", \"mcwdoors:warped_cottage_door\", \"mcwdoors:mangrove_cottage_door\", \"mcwdoors:bamboo_cottage_door\", \"mcwdoors:spruce_classic_door\", \"mcwdoors:birch_classic_door\", \"mcwdoors:jungle_classic_door\", \"mcwdoors:acacia_classic_door\", \"mcwdoors:dark_oak_classic_door\", \"mcwdoors:crimson_classic_door\", \"mcwdoors:warped_classic_door\", \"mcwdoors:mangrove_classic_door\", \"mcwdoors:bamboo_classic_door\", \"mcwdoors:oak_beach_door\", \"mcwdoors:spruce_beach_door\", \"mcwdoors:birch_beach_door\", \"mcwdoors:acacia_beach_door\", \"mcwdoors:dark_oak_beach_door\", \"mcwdoors:crimson_beach_door\", \"mcwdoors:warped_beach_door\", \"mcwdoors:mangrove_beach_door\", \"mcwdoors:bamboo_beach_door\", \"mcwdoors:oak_paper_door\", \"mcwdoors:spruce_paper_door\", \"mcwdoors:jungle_paper_door\", \"mcwdoors:acacia_paper_door\", \"mcwdoors:dark_oak_paper_door\", \"mcwdoors:crimson_paper_door\", \"mcwdoors:warped_paper_door\", \"mcwdoors:mangrove_paper_door\", \"mcwdoors:bamboo_paper_door\", \"mcwdoors:oak_four_panel_door\", \"mcwdoors:spruce_four_panel_door\", \"mcwdoors:birch_four_panel_door\", \"mcwdoors:jungle_four_panel_door\", \"mcwdoors:acacia_four_panel_door\", \"mcwdoors:crimson_four_panel_door\", \"mcwdoors:warped_four_panel_door\", \"mcwdoors:mangrove_four_panel_door\", \"mcwdoors:bamboo_four_panel_door\", \"mcwdoors:oak_tropical_door\", \"mcwdoors:spruce_tropical_door\", \"mcwdoors:birch_tropical_door\", \"mcwdoors:jungle_tropical_door\", \"mcwdoors:dark_oak_tropical_door\", \"mcwdoors:crimson_tropical_door\", \"mcwdoors:warped_tropical_door\", \"mcwdoors:mangrove_tropical_door\", \"mcwdoors:bamboo_tropical_door\", \"mcwdoors:oak_glass_door\", \"mcwdoors:spruce_glass_door\", \"mcwdoors:birch_glass_door\", \"mcwdoors:jungle_glass_door\", \"mcwdoors:acacia_glass_door\", \"mcwdoors:dark_oak_glass_door\", \"mcwdoors:crimson_glass_door\", \"mcwdoors:warped_glass_door\", \"mcwdoors:mangrove_glass_door\", \"mcwdoors:bamboo_glass_door\", \"mcwdoors:oak_stable_door\", \"mcwdoors:spruce_stable_door\", \"mcwdoors:birch_stable_door\", \"mcwdoors:jungle_stable_door\", \"mcwdoors:acacia_stable_door\", \"mcwdoors:dark_oak_stable_door\", \"mcwdoors:crimson_stable_door\", \"mcwdoors:warped_stable_door\", \"mcwdoors:mangrove_stable_door\", \"mcwdoors:bamboo_stable_door\", \"mcwdoors:oak_stable_head_door\", \"mcwdoors:spruce_stable_head_door\", \"mcwdoors:birch_stable_head_door\", \"mcwdoors:jungle_stable_head_door\", \"mcwdoors:acacia_stable_head_door\", \"mcwdoors:dark_oak_stable_head_door\", \"mcwdoors:crimson_stable_head_door\", \"mcwdoors:warped_stable_head_door\", \"mcwdoors:mangrove_stable_head_door\", \"mcwdoors:bamboo_stable_head_door\", \"mcwdoors:oak_western_door\", \"mcwdoors:spruce_western_door\", \"mcwdoors:birch_western_door\", \"mcwdoors:jungle_western_door\", \"mcwdoors:acacia_western_door\", \"mcwdoors:dark_oak_western_door\", \"mcwdoors:crimson_western_door\", \"mcwdoors:warped_western_door\", \"mcwdoors:mangrove_western_door\", \"mcwdoors:bamboo_western_door\", \"mcwdoors:oak_waffle_door\", \"mcwdoors:spruce_waffle_door\", \"mcwdoors:birch_waffle_door\", \"mcwdoors:jungle_waffle_door\", \"mcwdoors:acacia_waffle_door\", \"mcwdoors:dark_oak_waffle_door\", \"mcwdoors:crimson_waffle_door\", \"mcwdoors:warped_waffle_door\", \"mcwdoors:mangrove_waffle_door\", \"mcwdoors:bamboo_waffle_door\", \"mcwdoors:oak_mystic_door\", \"mcwdoors:spruce_mystic_door\", \"mcwdoors:birch_mystic_door\", \"mcwdoors:jungle_mystic_door\", \"mcwdoors:acacia_mystic_door\", \"mcwdoors:dark_oak_mystic_door\", \"mcwdoors:crimson_mystic_door\", \"mcwdoors:mangrove_mystic_door\", \"mcwdoors:bamboo_mystic_door\", \"mcwdoors:oak_bark_glass_door\", \"mcwdoors:spruce_bark_glass_door\", \"mcwdoors:birch_bark_glass_door\", \"mcwdoors:jungle_bark_glass_door\", \"mcwdoors:acacia_bark_glass_door\", \"mcwdoors:dark_oak_bark_glass_door\", \"mcwdoors:crimson_stem_glass_door\", \"mcwdoors:warped_stem_glass_door\", \"mcwdoors:mangrove_bark_glass_door\", \"mcwdoors:bamboo_bark_glass_door\", \"mcwdoors:oak_nether_door\", \"mcwdoors:spruce_nether_door\", \"mcwdoors:birch_nether_door\", \"mcwdoors:jungle_nether_door\", \"mcwdoors:acacia_nether_door\", \"mcwdoors:dark_oak_nether_door\", \"mcwdoors:warped_nether_door\", \"mcwdoors:mangrove_nether_door\", \"mcwdoors:bamboo_nether_door\", \"mcwdoors:oak_swamp_door\", \"mcwdoors:spruce_swamp_door\", \"mcwdoors:birch_swamp_door\", \"mcwdoors:jungle_swamp_door\", \"mcwdoors:acacia_swamp_door\", \"mcwdoors:dark_oak_swamp_door\", \"mcwdoors:warped_swamp_door\", \"mcwdoors:crimson_swamp_door\", \"mcwdoors:bamboo_swamp_door\", \"mcwdoors:cherry_japanese_door\", \"mcwdoors:cherry_japanese2_door\", \"mcwdoors:cherry_barn_door\", \"mcwdoors:cherry_barn_glass_door\", \"mcwdoors:cherry_modern_door\", \"mcwdoors:cherry_cottage_door\", \"mcwdoors:cherry_classic_door\", \"mcwdoors:cherry_beach_door\", \"mcwdoors:cherry_paper_door\", \"mcwdoors:cherry_four_panel_door\", \"mcwdoors:cherry_tropical_door\", \"mcwdoors:cherry_glass_door\", \"mcwdoors:cherry_stable_door\", \"mcwdoors:cherry_stable_head_door\", \"mcwdoors:cherry_western_door\", \"mcwdoors:cherry_mystic_door\", \"mcwdoors:cherry_nether_door\", \"mcwdoors:cherry_swamp_door\", \"mcwdoors:cherry_bamboo_door\", \"mcwdoors:cherry_bark_glass_door\", \"mcwdoors:oak_whispering_door\", \"mcwdoors:spruce_whispering_door\", \"mcwdoors:birch_whispering_door\", \"mcwdoors:jungle_whispering_door\", \"mcwdoors:acacia_whispering_door\", \"mcwdoors:dark_oak_whispering_door\", \"mcwdoors:crimson_whispering_door\", \"mcwdoors:warped_whispering_door\", \"mcwdoors:mangrove_whispering_door\", \"mcwdoors:bamboo_whispering_door\", \"mcwdoors:cherry_whispering_door\", \"mcwdoors:pale_oak_japanese_door\", \"mcwdoors:pale_oak_japanese2_door\", \"mcwdoors:pale_oak_barn_door\", \"mcwdoors:pale_oak_barn_glass_door\", \"mcwdoors:pale_oak_modern_door\", \"mcwdoors:pale_oak_cottage_door\", \"mcwdoors:pale_oak_classic_door\", \"mcwdoors:pale_oak_beach_door\", \"mcwdoors:pale_oak_paper_door\", \"mcwdoors:pale_oak_four_panel_door\", \"mcwdoors:pale_oak_tropical_door\", \"mcwdoors:pale_oak_glass_door\", \"mcwdoors:pale_oak_stable_door\", \"mcwdoors:pale_oak_stable_head_door\", \"mcwdoors:pale_oak_western_door\", \"mcwdoors:pale_oak_mystic_door\", \"mcwdoors:pale_oak_nether_door\", \"mcwdoors:pale_oak_swamp_door\", \"mcwdoors:pale_oak_bamboo_door\", \"mcwdoors:pale_oak_waffle_door\", \"mcwdoors:pale_oak_bark_glass_door\", \"mcwdoors:oak_bamboo_door\", \"mcwdoors:spruce_bamboo_door\", \"mcwdoors:birch_bamboo_door\", \"mcwdoors:jungle_bamboo_door\", \"mcwdoors:acacia_bamboo_door\", \"mcwdoors:dark_oak_bamboo_door\", \"mcwdoors:warped_bamboo_door\", \"mcwdoors:crimson_bamboo_door\", \"mcwdoors:mangrove_bamboo_door\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_14.java]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/item/wooden_doors\\\\.json$\"}]}}"
+[files.spoiled_14.horizon]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/item/wooden_doors\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwdoors:recipes/jungle=true}]",
+  "command advancement revoke @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwdoors:recipes/jungle=true}]",
+  "command advancement revoke @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if entity @a[name=@@Anna@@,advancements={mcwdoors:recipes/jungle=true}]",
+  "command advancement revoke @@Anna@@ only mcwdoors:recipes/jungle",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwdoors:blocks/jungle_barn_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwdoors:blocks/jungle_barn_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 loot mcwdoors:blocks/jungle_barn_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwdoors:jungle_glass_door",
+  "command recipe give @@Anna@@ mcwdoors:jungle_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwdoors:jungle_glass_door",
+  "command recipe give @@Anna@@ mcwdoors:jungle_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command recipe take @@Anna@@ mcwdoors:jungle_glass_door",
+  "command recipe give @@Anna@@ mcwdoors:jungle_glass_door",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwdoors:stable_head_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwdoors:stable_head_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with mcwdoors:print_acacia 5",
+  "item replace entity @@Anna@@ weapon.mainhand with mcwdoors:print_acacia 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #mcwdoors:stable_head_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:oak_stable_head_door",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:oak_door 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:oak_door 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_doors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_12", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_12", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:oak_door 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:oak_door 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_doors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_13", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_13", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:oak_door 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:oak_door 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #minecraft:wooden_doors",
+  "command execute if items block ~3 ~ ~3 container.* #minecraft:wooden_doors",
+  "command execute if block ~2 ~ ~ mcwdoors:wooden_portcullis",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_14", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_14", "!reload"]

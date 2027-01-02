@@ -1,0 +1,97 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 3.0,
+    "requires_tool": false,
+    "map_color": 13,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "HARP",
+    "ignited_by_lava": false,
+    "occludes": false,
+    "redstone_conductor": false,
+    "friction": 0.6,
+    "random_ticks": false,
+    "replaceable": false,
+    "skip_same_block_faces": false,
+    "sounds": "minecraft:oak_planks"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.375,
+          0.0,
+          0.0,
+          0.625,
+          1.0,
+          1.0
+        ]
+      ],
+      "south": [
+        [
+          0.375,
+          0.0,
+          0.0,
+          0.625,
+          1.0,
+          1.0
+        ]
+      ],
+      "west": [
+        [
+          0.0,
+          0.0,
+          0.375,
+          1.0,
+          1.0,
+          0.625
+        ]
+      ],
+      "east": [
+        [
+          0.0,
+          0.0,
+          0.375,
+          1.0,
+          1.0,
+          0.625
+        ]
+      ]
+    }
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "powered": {
+      "type": "boolean"
+    },
+    "part": {
+      "type": "enum",
+      "values": [
+        "top",
+        "middle"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "open": "true",
+    "powered": "false",
+    "part": "top"
+  }
+}

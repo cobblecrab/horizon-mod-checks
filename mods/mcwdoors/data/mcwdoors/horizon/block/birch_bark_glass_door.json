@@ -1,0 +1,10 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:birch_door",
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_items_large",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

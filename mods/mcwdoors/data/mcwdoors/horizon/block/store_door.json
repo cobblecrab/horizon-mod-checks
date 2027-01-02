@@ -1,0 +1,16 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:oak_door",
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 3.0,
+    "requires_tool": false,
+    "map_color": 6,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "HARP",
+    "ignited_by_lava": false
+  },
+  "components": {
+    "!minecraft:cooking_fuel": {}
+  }
+}
