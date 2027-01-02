@@ -18,7 +18,7 @@ from servers import ENTITY
 KEPT = ('Inventory', 'equipment', 'EnderItems', 'Health', 'XpLevel', 'XpTotal', 'Dimension', 'Pos', 'playerGameType')
 MODES = ('survival', 'creative', 'adventure', 'spectator')
 ACTIONS = {'use', 'use_on', 'dig', 'hold', 'click', 'button', 'rename', 'close', 'drop', 'say', 'walk', 'step', 'drive', 'glide', 'respawn',
-           'message', 'sneak', 'look', 'pick', 'join', 'leave'}
+           'message', 'sneak', 'look', 'pick', 'join', 'leave', 'chat', 'signed', 'key'}
 REGION_ECHO = re.compile(r'\[\["chat\.type\.admin", \{[^}]*\}, \[\[\["Player", ')
 
 
@@ -28,7 +28,7 @@ def parse(step, labels):
     action, _, rest = rest.partition(' ')
     if name not in labels or action not in ACTIONS:
         raise ValueError(f'no player or no action: {step!r}')
-    return name, action, [rest] if action in ('say', 'rename', 'message') else rest.split()
+    return name, action, [rest] if action in ('say', 'rename', 'message', 'chat', 'signed') else rest.split()
 
 
 class Players:
@@ -52,7 +52,7 @@ class Players:
         self.packets = json.loads((folder / 'packets.json').read_text())
         self.reports = {
             kind: {v['protocol_id']: k for k, v in names[f'minecraft:{kind}']['entries'].items()}
-            for kind in ('item', 'menu', 'data_component_type')}
+            for kind in ('item', 'menu', 'data_component_type', 'entity_type')}
 
     def join(self, slot, label, middle, mode='survival'):
         self.know_names()
@@ -87,6 +87,16 @@ class Players:
         for bot in self.bots.values():
             bot.heard.clear()
             bot.above.clear()
+            bot.chat.clear()
+
+    def say_where(self):
+        """Everybody says where they stand, as a real game does every second, also when it stands still. In Java nobody sees
+        a mob or another player before that: someone who came in with land that wasn't sent yet heard nothing about them."""
+        here = [bot for bot in self.bots.values() if bot.open]
+        self.settle(here)
+        for bot in here:
+            bot.stand(ground=bot.on_ground)
+        self.settle(here)
 
     def settle(self, bots):
         """Waits until the server did what these players sent, and told them what came of it."""
@@ -129,6 +139,17 @@ class Players:
                 bot.drop(args == ['all'])
             elif action == 'say':
                 bot.command(args[0])
+            elif action in ('chat', 'signed'):
+                words = args[0]
+                for name in labels:
+                    words = words.replace(f'@@{name}@@', self.name(slot, name))
+                if action == 'chat':
+                    bot.talk(words.removeprefix('signed: '), words.startswith('signed: '))
+                else:
+                    parts, _, words = words.partition(' ')
+                    bot.signed_command(words, *(part for part in parts.split(',') if part != '-'))
+            elif action == 'key':
+                bot.tell_key()
             elif action == 'message':
                 channel, _, words = args[0].partition(' ')
                 for name in labels:
@@ -219,7 +240,7 @@ class Players:
         own = re.compile(rf'\b({"|".join(map(re.escape, others))})\b') if others else None
         # With regions on, Horizon tells operators what the console did in a region, as if a "Player"
         # had done it, also when they shouldn't be told. That is Horizon itself: `tp` and `setblock` do it too.
-        return [said for said in list(bot.heard)
+        return [said for said in list(bot.chat if kind == 'chat' else bot.heard)
                 if not (own and own.search(json.dumps(said))) and not REGION_ECHO.match(json.dumps(said))]
 
     def leave(self, slots):
@@ -247,5 +268,5 @@ def check(case, known=None):
                     messages.send(known, channel, words, ours, collections.defaultdict(int))  # any item: which ones there are only a game knows
     for watch in case['watch']:
         kind, _, label = watch.partition(' ')
-        if kind in ('player', 'menu', 'numbers', 'heard', 'above') and label not in labels:
+        if kind in ('player', 'menu', 'numbers', 'heard', 'chat', 'above') and label not in labels:
             raise ValueError(f'nobody called {label!r}')

@@ -1,0 +1,212 @@
+{
+ "a book on a lectern opens for nobody": {
+  "key": "1257909300d027ff078fcd20b813babae4c4b89724bd6a84c139ce14e558ee65",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:34 UTC, version 0.5"
+ },
+ "a book on a lectern stays in the hand too": {
+  "key": "bfbbce26a21ea61878875fdaa0ea3d573a18f190357b99a50fa47b3194eca751",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:34 UTC, version 0.5"
+ },
+ "a book taken off a lectern stays there too": {
+  "key": "e60f9bddda6f0e92ed45faefd962baf0dca2f52ef176aa883f24cec46e3e5473",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a button of a row works again and again": {
+  "key": "e5affa20603a803ec5ff2f93593e366966e2c4940a99de7334af83780d64ad02",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a closed book still looks open": {
+  "key": "40a77676fb9b40ae1084141ed94ba48712b3643b7f4909c8d1ac7c708c314d14",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:34 UTC, version 0.5"
+ },
+ "a closed chest counts what the player took out once more": {
+  "key": "0476ca5440101ee9f0487767400b3e301891abf594a43e1e3b03acc8b00c076c",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a link's command runs as often as you like": {
+  "key": "93d175df848c9c27cb6ade79f1726a35b51a6fb196aea22b4dcebb9d9aeb7e42",
+  "noticed": 2,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a link's command runs from any entry": {
+  "key": "b69d106c45d039286020a279d35f5956df1edc4e4ad1b74aff71f7f516c8d2aa",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a reload keeps the old research": {
+  "key": "6f696dcc2be386efcbd0b630c12f2e19e5324fa2ec19585f950a3b2025870c85",
+  "noticed": 2,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a reward for a full bag is lost": {
+  "key": "103f38cdca744113b0682d5f5054617412faf4234abe40defadb627fe0a0b84d",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a reward is given while the thing is there": {
+  "key": "7f9927dc09ad6314b73c9fc0c1da75c8847fa0e1d1c48077300e1b6a36f2a900",
+  "noticed": 2,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a stage gives its things each time": {
+  "key": "d04b385b7157d56389fa5d2f2b5c4a1cd9ca9f86038e591551dee578351311ff",
+  "noticed": 3,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a stage is free": {
+  "key": "fbf1c203748c80e3f73cf2d781b080bc1908205994f32d1c29649b4edb9eaa8e",
+  "noticed": 3,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a stage opens with one too few": {
+  "key": "29b18381ffce9cbd8d561df1bc9bc9064ddfef9e491be75f34cb15ec25734459",
+  "noticed": 24,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:38 UTC, version 0.5"
+ },
+ "a thing that is used is never taken": {
+  "key": "96c9187aa87317bd71ff80a764cf7366a0315cd56f811e80fa07c7fe686cec02",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "a wrong file doesn't stop a reload": {
+  "key": "f34ca3f9c406560712ee968b083171e744c2c9422663f48a2fe2382e6ff00e92",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "an advancement without a picture counts at once": {
+  "key": "0b7705022987ebfdc3330e877642bdceb8ea14c1fc55808845b8c5272ddf8bdd",
+  "noticed": 3,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "an open chest doesn't count the inventory again": {
+  "key": "5f75402e1acd798c25c30a043329575afcc80586f5e9bdbb7f49db403657ec0e",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "everybody may use the commands": {
+  "key": "7441783f38b0aaa92e6ca1c7bed457e4e1b5575dbdde4ef218a57ec776735f20",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "no pop-up when something is found out": {
+  "key": "9b3f181187f2103809934e70ac76b23eab79127ccf6e5c946bd46f64f0a9c2cf",
+  "noticed": 19,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:35 UTC, version 0.5"
+ },
+ "one level too few is taken": {
+  "key": "5347ee345dd0b2e3919cecdab9757371e1049eaa532034fb54a6e761a6fc956e",
+  "noticed": 5,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:35 UTC, version 0.5"
+ },
+ "one of the same thing more doesn't count": {
+  "key": "12b5c6959208203492bed800ffb4a64a3fbe198a6ce58f31c78677f6702e3842",
+  "noticed": 6,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:35 UTC, version 0.5"
+ },
+ "only the first stage that is ready opens": {
+  "key": "d5b671b79d57e40023a89efea7217575b38987fe76c68a043db3532a667f5da6",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:35 UTC, version 0.5"
+ },
+ "resetting a graph leaves its facts": {
+  "key": "6ad110db45397d7f6996e42d62538db50c57045584aee6a88f9f2f9760a0221e",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:35 UTC, version 0.5"
+ },
+ "the button that reads all also reads what is hidden": {
+  "key": "563929dd7900320033bea5439a16b6391caabc8adc84c769b5924651e8793fc2",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "tools don't wear": {
+  "key": "eee01af49d4a3cc4c9254152c8aace0efd5c8baf23f0e47296f0ba9dffac3e04",
+  "noticed": 4,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "two costs take the same planks": {
+  "key": "579f7a3efa139984bdc3e6411f2107fb301c3698d5b9b1f08832273f73ac55b0",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "using a thing with too few of it counts": {
+  "key": "7588e25bfef086c1f6d181b94a294dc6a5eae0f62d7c5038f9a2c78d8b34fd73",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "what was done before joining isn't looked at": {
+  "key": "b6954563e690eb1f95f4c69e21cf63a3f32a9e45407c0262fcfcda9b97a8d79d",
+  "noticed": 1,
+  "plays": 0,
+  "situations": 0,
+  "run": "2026-12-30 05:37 UTC, version 0.5"
+ },
+ "with regions on, a command for a player far away is forgotten": {
+  "key": "c85af40492ce8bf6822f082344d70759866c346026be59da85b39c8558b8802b",
+  "noticed": 1,
+  "plays": 1,
+  "situations": 1,
+  "run": "2026-12-30 05:36 UTC, version 0.5"
+ }
+}

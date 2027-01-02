@@ -44,11 +44,20 @@ def build(item, setup, folder):
 def notes_only(source, folder):
     """Notes such as @Nullable come from libraries that a game doesn't have. They do nothing, so empty ones let the source compile."""
     folder.mkdir(parents=True)
-    wanted = r'\b(javax\.annotation|org\.jetbrains\.annotations)\.(Nullable|Nonnull|NotNull|ParametersAreNonnullByDefault)\b'
+    wanted = r'\b(javax\.annotation|org\.jetbrains\.annotations)\.(Nullable|Nonnull|NotNull|ParametersAreNonnullByDefault|UnknownNullability)\b'
     for package, name in {found for file in source.rglob('*.java') for found in re.findall(wanted, file.read_text(errors='replace'))}:
         file = folder / package.replace('.', '/') / f'{name}.java'
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(f'package {package};\npublic @interface {name} {{}}\n')
+    # These two hold more than a name
+    more = {'org.jetbrains.annotations.ApiStatus': 'public class ApiStatus {{ {} }}'.format(' '.join(
+                f'public @interface {name} {{}}' for name in ('Internal', 'Experimental', 'NonExtendable', 'OverrideOnly', 'Obsolete'))),
+            'org.intellij.lang.annotations.MagicConstant': 'public @interface MagicConstant { long[] intValues() default {}; long[] flags() default {}; }'}
+    for name, text in more.items():
+        if any(name in file.read_text(errors='replace') for file in source.rglob('*.java')):
+            file = folder / (name.replace('.', '/') + '.java')
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(f'package {name.rpartition(".")[0]};\n{text}\n')
     return folder
 
 
@@ -60,10 +69,17 @@ def java(item, setup, folder):
     change(source, item)
     home, classes = Path(own['home']), folder / 'classes'
     jars = sorted(str(p) for p in [*home.glob('libraries/**/*.jar'), *home.glob('versions/**/*.jar')])
-    roots = [*(source / r for r in own['source_roots']), notes_only(source, folder / 'notes only')]
-    command([Path(own['java']).with_name('javac'), '-proc:none', '-nowarn', '-d', classes,
-             '-cp', ':'.join([*own['mods'], *jars]), '-sourcepath', ':'.join(map(str, roots)),
-             source / item['file']])
+    notes = notes_only(source, folder / 'notes only')
+
+    def compile(*roots):
+        command([Path(own['java']).with_name('javac'), '-proc:none', '-nowarn', '-d', classes,
+                 '-cp', ':'.join([*own['mods'], *jars]), '-sourcepath', ':'.join(map(str, roots)),
+                 source / item['file']])
+    try:
+        compile(*(source / r for r in own['source_roots']), notes)
+    except BuildError:  # other files of the mod need what only its own build opens up, such as private fields. Its finished classes do as well
+        shutil.rmtree(classes, ignore_errors=True)
+        compile(notes)
     jar = folder / 'broken.jar'
     fresh = {str(p.relative_to(classes)): p.read_bytes() for p in classes.rglob('*.class')}
     with zipfile.ZipFile(own['mods'][0]) as old, zipfile.ZipFile(jar, 'w') as new:
