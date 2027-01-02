@@ -1,0 +1,3 @@
+[[no_land]]
+names = ["geore:allthemodium_geode", "geore:aluminum_geode", "geore:black_quartz_geode", "geore:lead_geode", "geore:monazite_geode", "geore:nickel_geode", "geore:osmium_geode", "geore:platinum_geode", "geore:ruby_geode", "geore:sapphire_geode", "geore:silver_geode", "geore:tin_geode", "geore:topaz_geode", "geore:tungsten_geode", "geore:unobtainium_geode", "geore:uraninite_geode", "geore:uranium_geode", "geore:vibranium_geode", "geore:zinc_geode"]
+why = "switched off as players get the mod. Its own program, tools/geore/geodes.py, switches every ore on"
