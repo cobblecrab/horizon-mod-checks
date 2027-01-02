@@ -1,0 +1,316 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/armor.rs"
+name = "KNOWN"
+why = "Which items GeckoLib draws when they are worn. Filled while the mods load, before any region exists, and only read after that. A server doesn't fill it at all"
+
+[[shared]]
+file = "src/armor.rs"
+name = "ANY"
+why = "One yes or no: whether that list has anything in it. Set while the mods load"
+
+[[shared]]
+file = "src/armor.rs"
+name = "WORN"
+why = "What the player's own game was just about to draw on whom. On a server nothing touches it"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ITEM_ON_USE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "IDLE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "IDLE_FLYING"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "LIVING"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "SPAWN"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "DIE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "INTERACT"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "DEPLOY"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "REST"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "SIT"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "WALK"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "SWIM"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "RUN"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "DRIVE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "FLY"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "CRAWL"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "JUMP"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "SNEAK"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "DIVE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_CAST"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_SWING"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_THROW"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_PUNCH"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_BITE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_SLAM"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_STOMP"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_STRIKE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_FLYING_ATTACK"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_SHOOT"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_BLOCK"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_CHARGE"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_CHARGE_END"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/default_animations.rs"
+name = "ATTACK_POWERUP"
+why = "The name of a movement that many mods have. Made once at the first use and never changed"
+
+[[shared]]
+file = "src/easing.rs"
+name = "CUSTOM"
+why = "Ways of moving that a mod adds. Filled while the mods load, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/entity.rs"
+name = "GLOWING"
+why = "The colours of the mobs that glow in this frame. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/entity.rs"
+name = "seen"
+why = "What a mob looked like in the last frame. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/game/armor.rs"
+name = "FAILED"
+why = "One yes or no, so that a mistake while drawing is said once. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/in_view.rs"
+name = "WANTED"
+why = "One yes or no: whether a formula ever asked how many things are in view. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/in_view.rs"
+name = "LIST"
+why = "The things in view in this frame. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/in_view.rs"
+name = "ORDER"
+why = "The order in which they came. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/instances.rs"
+name = "ANIMATABLES"
+why = "Everything that can move, by name, so that a message finds it. Filled while the mods load, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/instances.rs"
+name = "KEPT"
+why = "How far each movement is. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/item.rs"
+name = "ITEMS"
+why = "The items that GeckoLib draws. Filled while the mods load, before any region exists, and only read after that. Only the drawing looks up an item's number in it, in the player's own game"
+
+[[shared]]
+file = "src/item.rs"
+name = "ASKED"
+why = "The stacks that the game drew not long ago. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/lib.rs"
+name = "ticks"
+why = "Counts the ticks of the player's own game, to forget old movements now and then. On a server nothing touches it"
+
+[[shared]]
+file = "src/manager.rs"
+name = "stateless"
+why = "What one thing plays now, in its own list of movements. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/math/mod.rs"
+name = "SINES"
+why = "A table that is made once and never changes"
+
+[[shared]]
+file = "src/math/parser.rs"
+name = "CUSTOM"
+why = "Functions that a mod adds to formulas. Filled while the mods load, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/math/value.rs"
+name = "OWN"
+why = "Where the row of chance numbers is. It's read and moved on under one lock, and any number is as good as another"
+
+[[shared]]
+file = "src/math/value.rs"
+name = "VARIABLES"
+why = "The names in formulas. Formulas are only read and worked out in the player's own game"
+
+[[shared]]
+file = "src/math/value.rs"
+name = "value"
+why = "What a name in a formula means now. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/network.rs"
+name = "PARTIAL"
+why = "How much of a tick had passed in the last frame. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/network.rs"
+name = "WAYS"
+why = "The 12 kinds of messages. Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/raw_animation.rs"
+name = "CUSTOM"
+why = "Endings of movements that a mod adds. Filled while the mods load, before any region exists, and only read after that. A server reads their names when it sends one"
+
+[[shared]]
+file = "src/resources.rs"
+name = "SAID"
+why = "What was said about broken files, so that it's said once. Only the player's own game uses it, while it draws. On a server nothing touches it"
+
+[[shared]]
+file = "src/resources.rs"
+name = "CURRENT"
+why = "The models and movements that are loaded. Swapped as a whole when the player's own game reads its files again"
+
+[[shared]]
+file = "src/shadow.rs"
+name = "LOOKS"
+why = "The shadows of mobs that have another look. Filled while the mods load, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/stack_ids.rs"
+name = "LAST"
+why = "The last number that a stack got. Counting up and taking the number is one step that no other region can come between, so none is given twice"
+
+[[shared]]
+file = "src/stack_ids.rs"
+name = "GIVEN"
+why = "One yes or no: whether any number was given since the world was opened. It only goes from no to yes while regions run, and every part looks at the number itself, so a late one saves it a tick later"
+
+[[shared]]
+file = "src/stack_ids.rs"
+name = "SAVED"
+why = "Only says how the last number is saved. It never changes"

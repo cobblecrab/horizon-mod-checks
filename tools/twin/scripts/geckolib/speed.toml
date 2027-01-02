@@ -1,0 +1,23 @@
+# How much the mod costs on a server, see tools/twin/speed.py. It only works there when a mod asks it to start a movement, so a command block
+# asks for one in every tick, for the block above it. How long drawing takes is not measured by any check.
+
+[[scene]]
+name = "blocks that start to move in every tick"
+copies = [400]
+apart = 2
+do = [
+  'setblock ~ ~1 ~ testmodels:model',
+  'setblock ~ ~ ~ minecraft:repeating_command_block{auto:1b,TrackOutput:0b,Command:"execute positioned ~ ~1 ~ run testmodels block start"}',
+]
+plain_do = [
+  'setblock ~ ~1 ~ minecraft:chest',
+  'setblock ~ ~ ~ minecraft:repeating_command_block{auto:1b,TrackOutput:0b,Command:"execute positioned ~ ~1 ~ run time query gametime"}',
+]
+
+[[scene]]
+name = "mobs that GeckoLib moves"
+copies = [200]
+apart = 2
+do = ['summon testmodels:mob ~ ~ ~ {Silent:1b,PersistenceRequired:1b}']
+plain_do = ['summon husk ~ ~ ~ {Silent:1b,PersistenceRequired:1b}']
+count = "!player"  # the game without the mods has husks in their place, and both have to keep all of theirs

@@ -1,0 +1,567 @@
+GEO	tests/java/all.geo.json
+ANIM	tests/java/all.animation.json
+MATH	0.75	
+MATH	0.75	return 5;
+MATH	0.75	return 5; 6
+MATH	0.75	3; return 4; 5
+MATH	0.75	v.q = 3; v.q * 2
+MATH	0.75	v.q = 3
+MATH	0.75	1;2;3
+MATH	0.75	1;;3
+MATH	0.75	;
+MATH	0.75	;;
+MATH	0.75	(1
+MATH	0.75	1)
+MATH	0.75	a b
+MATH	0.75	1 2
+MATH	0.75	$
+MATH	0.75	1 + 
+MATH	0.75	+ 1
+MATH	0.75	- 1
+MATH	0.75	--1
+MATH	0.75	1--1
+MATH	0.75	1 - -1
+MATH	0.75	2*-3
+MATH	0.75	!0
+MATH	0.75	!5
+MATH	0.75	!!5
+MATH	0.75	1 ? 2
+MATH	0.75	1 ? 2 : 3
+MATH	0.75	0 ? 1 : 1 ? 5 : 6
+MATH	0.75	1 ? 0 ? 7 : 8 : 9
+MATH	0.75	1 + 2 * 3
+MATH	0.75	2 ^ 3 ^ 2
+MATH	0.75	1 + 2 > 2
+MATH	0.75	7 % 3
+MATH	0.75	5 / 0
+MATH	0.75	5 % 0
+MATH	0.75	math.sin(90)
+MATH	0.75	math.cos(90)
+MATH	0.75	math.cos(45)
+MATH	0.75	math.asin(1)
+MATH	0.75	math.acos(0.5)
+MATH	0.75	math.atan(45)
+MATH	0.75	math.lerprotate(350, 10, 0.5)
+MATH	0.75	math.lerprotate(10, 350, 0.5)
+MATH	0.75	math.sin
+MATH	0.75	math.sin()
+MATH	0.75	math.clamp(5,1,3)
+MATH	0.75	math.clamp(1,5,3)
+MATH	0.75	math.nothing(1)
+MATH	0.75	nothing(1)
+MATH	0.75	MATH.SIN(30)
+MATH	0.75	math.min(1,2,3)
+MATH	0.75	math.random(1, 5, 42)
+MATH	0.75	math.random_integer(1,5,42)
+MATH	0.75	math.random_integer(5,1,43)
+MATH	0.75	math.die_roll(3,1,6,1)
+MATH	0.75	math.die_roll_integer(3,1,6,1)
+MATH	0.75	math.round(2.5)
+MATH	0.75	math.round(-2.5)
+MATH	0.75	math.trunc(-2.7)
+MATH	0.75	math.ln(0)
+MATH	0.75	math.sqrt(-1)
+MATH	0.75	math.exp(2)
+MATH	0.75	math.abs(-0)
+MATH	0.75	q.anim_time
+MATH	0.75	query.anim_time*2
+MATH	0.75	query.nothing
+MATH	0.75	temp.x
+MATH	0.75	1e5
+MATH	0.75	1.
+MATH	0.75	1,2
+MATH	0.75	(1,2)
+MATH	0.75	()
+MATH	0.75	math.pi
+MATH	0.75	-math.sin(30)
+MATH	0.75	-query.anim_time
+MATH	0.75	!query.anim_time
+MATH	0.75	math.sin(-(3))
+MATH	0.75	return
+MATH	0.75	return 
+MATH	0.75	5=5
+MATH	0.75	(v.a)=5
+MATH	0.75	math.pi(3)
+MATH	0.75	math.hermite_blend(0.25)
+MATH	0.75	v.z = 2; v.z = v.z + 1; v.z
+MATH	0.75	1 == 1.000001
+MATH	0.75	1 != 1.000001
+MATH	0.75	((((2))))
+MATH	0.75	((1)+(2))*3
+MATH	0.75	2(3)
+MATH	0.75	math.max(-0, 0)
+MATH	0.75	a\tb
+MATH	12.25	!math.clamp((math.pi)-PI<=2.5, 0.001, -math.pow(0.001> 2.5, math.pi()>= 360)) +-3 &&math.trunc(1)
+MATH	12.25	math.hermite_blend(-math.pi - math.sqrt(-3)+ math.pi() ? query.health : .5)
+MATH	12.25	variable.a
+MATH	0.3	math.pi/-3
+MATH	0	-math.pi
+MATH	0	math.hermite_blend(360)
+MATH	0	!math.ln()!= .5 /math.pi() ? v.a : -math.pow(-3, -math.pi)
+MATH	0.3	math.pow(math.asin(2.5) /variable.a ? 1 : math.pi, q.anim_time|| query.health<=math.ln(0))||!math.asin(1)== 2.5 ==0 ? -(2.5-variable.a) : PI ||query.health ? 2.5 : -3 == 0
+MATH	1.7	0.001
+MATH	0.3	-(v.a / math.sqrt(query.anim_time))
+MATH	0.3	q.anim_time
+MATH	0	math.die_roll(3,2,20,8)
+MATH	1.7	!math.hermite_blend(PI -1)
+MATH	1.7	.5 ? -math.pi==-3 : q.anim_time>e *360 == query.health ? 10 !=v.a : PI
+MATH	0.3	query.health || 0.001
+MATH	0	v.a
+MATH	0	0 <query.anim_time ? e/1 : query.anim_time||-math.sin(math.ln(PI))
+MATH	1.7	math.min(0.001, .5) <= math.pi()
+MATH	0	(1)
+MATH	12.25	2.5 && e
+MATH	12.25	math.ln(variable.a)%1 ? 360 : math.pi
+MATH	1.7	e
+MATH	0	query.health ? !(query.health) : -math.abs(!math.pow(math.pi(), !(math.pi())))
+MATH	0.3	math.random(6,3,6)
+MATH	1.7	2.5
+MATH	1.7	math.min(-math.pi, math.lerp(q.anim_time ||query.anim_time, math.pi(), -math.trunc(math.pi)))
+MATH	12.25	math.random(8,5,2)
+MATH	0.3	.5 ? -math.pi : math.pi || query.anim_time ? 2.5 : 1
+MATH	1.7	-3 ^ -math.pi== variable.a
+MATH	1.7	-(math.pow(e))
+MATH	0.3	10 &&math.die_roll_integer(9,9,20,5)
+MATH	12.25	1 !=.5 ? query.health : math.pi() ? math.pi() : !math.abs(math.pi())
+MATH	1.7	e--3
+MATH	1.7	e
+MATH	0	math.sin(!math.atan())^-math.ceil(-math.atan2(-3, -3))
+MATH	0.3	math.die_roll(5,8,20,4) *query.health <2.5- PI %10==math.ceil(!(-3))
+MATH	0	!math.round(.5)
+MATH	12.25	-math.pi&& -math.ln(math.pi< 2.5== math.pi() >-3)
+MATH	1.7	-(math.atan(math.atan(10)))
+MATH	0.3	math.pi ? 0.001 : -3
+MATH	0.3	-(math.acos(-3))
+MATH	12.25	!math.atan(v.a) ? 360 - query.health : 0.001 /query.health!=e/0
+MATH	0.3	0
+MATH	12.25	PI || math.sqrt(2.5+0.001==-3)
+MATH	0.3	math.trunc(-math.pi &&10) % math.die_roll_integer(2,1,20,3)
+MATH	0	-math.sin(0.001) ? 2.5 && v.a : -math.abs(10)
+MATH	12.25	math.die_roll_integer(5,7,20,9)
+MATH	12.25	PI/e
+MATH	0.3	math.max(math.pi() * PI, math.pi>=360) / (math.ln(q.anim_time))
+MATH	0	-3<=2.5
+MATH	0	(-(-(q.anim_time>=query.anim_time)))
+MATH	0.3	(-(-math.atan2(-(10), math.ln(-math.pi))))
+MATH	0	!math.atan(360) - .5 || PI ? 360 : PI
+MATH	12.25	1<=q.anim_time- variable.a <.5
+MATH	0	math.pow(-math.pi< query.anim_time<= 1, (!(query.anim_time)))
+MATH	12.25	PI ^0.001
+MATH	1.7	!math.atan(2.5) ? 360 : math.random_integer(7,1,9)+1> !math.lerp(0.001 || 1, !math.abs(), e <v.a)!= -3
+MATH	1.7	e >=0.001
+MATH	0.3	math.die_roll(7,5,20,4) == .5*v.a ? math.pi() ? q.anim_time : 1 : v.a %2.5 ||0 -!(10) - e<=v.a ? 1 ==-3 : 360&&.5
+MATH	0.3	.5 != math.pi()
+MATH	1.7	query.anim_time
+MATH	0.3	math.to_rad(-math.ln(0<=v.a)) < -math.floor(query.anim_time% 10+10 -q.anim_time)
+MATH	12.25	v.a
+MATH	1.7	-(!math.lerp(v.a, variable.a)) ? -math.pi<=query.health ^-3^query.health : math.pi
+MATH	12.25	(query.health)
+MATH	12.25	10 - 0
+MATH	1.7	1 ? e : 0
+MATH	12.25	PI!=!(1)
+MATH	0.3	-math.pi
+MATH	1.7	.5* q.anim_time*e
+MATH	1.7	math.pi
+MATH	12.25	math.acos(query.health ? query.health : .5 %math.pi)^e
+MATH	12.25	PI ? math.hermite_blend() : -math.pi %2.5 &&2.5 ? query.anim_time : variable.a ? query.anim_time : e ? math.pi != e : (-math.pi== -(.5))
+MATH	12.25	math.pi() || 360
+MATH	0.3	math.sqrt(.5)
+MATH	0	variable.a
+MATH	0	v.a||360>= -math.to_deg(math.pi()) >=math.atan(math.die_roll(7,8,20,8)) %q.anim_time
+MATH	0.3	math.trunc(PI)
+MATH	0.3	0.001 ? query.health : -math.pi
+MATH	0	-math.trunc(math.die_roll_integer(6,3,20,6))== !(math.abs((query.health)))
+MATH	0	-3
+MATH	0.3	math.pi()
+MATH	1.7	variable.a
+MATH	0.3	!math.trunc(-math.pi) ? -3&& -math.pi : 2.5 &&query.health
+MATH	12.25	PI
+MATH	12.25	query.health
+MATH	1.7	math.max(1, (query.anim_time ==PI&&math.clamp(0, PI, variable.a)))
+MATH	12.25	(query.anim_time% variable.a)
+MATH	12.25	0
+MATH	12.25	0.001^ 10
+MATH	12.25	-math.pi <=(1^1)
+MATH	0	-math.to_rad(query.anim_time) <= 0== query.health ? math.die_roll(6,9,20,6) : e % (-(math.pi()))
+MATH	1.7	!(variable.a< q.anim_time +-3<= math.pi)
+MATH	1.7	-math.mod(math.random(5,3,6) ^ -math.pi, query.health)
+MATH	0	.5
+MATH	12.25	v.a <query.health >= -math.pi
+MATH	0.3	10 -0
+MATH	0.3	PI
+MATH	12.25	query.health||10
+MATH	12.25	-(math.pi)&& math.pi()> e
+MATH	0	360>= q.anim_time / -3 ? q.anim_time : q.anim_time
+MATH	0.3	variable.a!= -3^-3 >=0.001
+MATH	12.25	-math.pi- .5+ variable.a
+MATH	0	math.trunc(math.pow(math.exp(10)+variable.a, 360%PI &&math.pi()))
+MATH	12.25	-math.pi
+MATH	0	(360 % math.pi -1)
+MATH	12.25	0.001
+MATH	0.3	-((0 -0)/math.die_roll_integer(2,8,20,5))
+MATH	1.7	math.sin(math.pi % 0.001)
+MATH	12.25	query.health
+MATH	1.7	.5
+MATH	12.25	-((-3)/ -3 ^e)
+MATH	12.25	-math.floor() % -3
+MATH	0.3	-(v.a)
+MATH	1.7	.5 <= math.floor(e)^!(-math.pi)
+MATH	1.7	-math.sin(q.anim_time) == math.random_integer(6,2,4) == math.sqrt(2.5<PI)
+MATH	1.7	!math.ln(variable.a) ? math.pi() % v.a : -3
+MATH	12.25	math.max(10 ? math.round(e) : PI ? q.anim_time : 0, variable.a)
+MATH	12.25	(2.5<0.001 || 0.001> PI)
+MATH	12.25	(q.anim_time)
+MATH	1.7	math.ceil(PI) > v.a ? math.pi==v.a ? math.pi() : 2.5 : -(v.a ? 2.5 : 0)
+MATH	0	360 / PI
+MATH	0	-math.sin((v.a> .5)) *!math.lerprotate(.5, 0.001, 1 ? v.a : q.anim_time- math.random_integer(9,2,5))
+MATH	12.25	!math.min(0% math.pi()!=v.a ? 2.5 : 0.001 ? -math.atan(e <360) : -3, 0.001 %.5 > .5 - query.health)
+MATH	0.3	0 ? math.pi() : 360
+MATH	1.7	(query.anim_time)
+MATH	0.3	10 ? math.pi() : query.health&& -3
+MATH	12.25	query.health/0.001
+MATH	1.7	-(0 ? variable.a : math.pi== 1)
+MATH	0.3	!math.sin(query.anim_time)
+MATH	0	math.atan2((360), math.random(8,6,5))>= math.round(-(10)) +math.sin()
+MATH	0.3	10^ e-query.anim_time
+MATH	1.7	0
+MATH	1.7	!(query.anim_time)
+MATH	0.3	-(!math.ceil(variable.a %math.pi) ? math.pi ? 0.001 ? 1 : query.anim_time : e : e)
+MATH	0	0.001
+MATH	0	math.pow(-math.clamp(math.pi ? 2.5 ? .5 : 1 : -math.pi <= variable.a, !math.atan(-math.pi), math.random_integer(2,8,7)), 0)
+MATH	0	360
+MATH	0	math.pi
+MATH	1.7	math.pi()
+MATH	12.25	2.5
+MATH	1.7	PI ? -3 : query.anim_time ? query.health : e ? v.a : .5
+MATH	0.3	0.001>PI
+MATH	0.3	10 / query.anim_time >(math.pi())
+MATH	0	math.round(!(2.5))
+MATH	1.7	-math.pi * q.anim_time ? query.health : query.health== query.anim_time %e>=PI ? math.hermite_blend(math.pi()) : 360
+MATH	1.7	.5 ? PI : variable.a
+MATH	1.7	10
+MATH	12.25	math.to_deg(math.pi >=.5)
+MATH	12.25	2.5 ? .5 : math.atan2(2.5+ query.health, !(-3))!=PI
+MATH	1.7	math.sqrt(1)^ !math.abs(360)
+MATH	0	math.random(1,8,7) ? -(query.anim_time) > .5% -math.pi : v.a ? query.health&& 2.5 ? math.pi != 0.001 : -(.5) : !(10 ? e : 360)
+MATH	1.7	PI * 360
+MATH	0	PI /q.anim_time+ math.random_integer(4,3,6)/0.001*v.a
+MATH	0	q.anim_time*math.hermite_blend(math.atan(PI))
+MATH	0	e% math.pi
+MATH	12.25	10
+MATH	12.25	(-3) - !math.lerp(0.001, math.ceil(query.anim_time), math.pi())
+MATH	1.7	1 / e*math.pi()<-(PI)>1
+MATH	0	(math.floor(.5-math.pi()))
+MATH	12.25	(0.001-math.trunc(-math.pi ? 0.001 : -math.pi))
+MATH	0.3	math.pi()
+MATH	0	-(!math.lerp(0, variable.a, -math.pi))
+MATH	1.7	360+ -math.pi
+MATH	12.25	variable.a
+MATH	0.3	!math.floor(!(e))
+MATH	1.7	-3
+MATH	0.3	(q.anim_time)* 360+ -math.lerprotate(query.health% e, .5, 0.001 && .5)
+MATH	0	-(360) - e ? 10 : 1 ? PI *2.5 ? math.atan(PI) : PI ||query.anim_time : math.die_roll(8,6,20,5) <=PI
+MATH	1.7	PI
+MATH	12.25	2.5 ? 360 : e ? 10 ? 0.001 : .5>=10 ||variable.a : math.exp() <q.anim_time
+MATH	1.7	math.pow(-math.pi, e) < 0
+MATH	0.3	.5 ? 0 : e == 1
+MATH	0	!((360) ||q.anim_time ? -3 : PI) - 0.001&&PI ? 0||0.001 : 0 ? variable.a : q.anim_time >= 2.5
+MATH	12.25	variable.a ? 360 : q.anim_time ? (math.pi) : (PI) ? query.anim_time ? q.anim_time + -3 : -math.abs(360) : math.abs() ? query.health - 0.001 ? .5 != -3 : e <= .5 *variable.a< 2.5<= q.anim_time^ 2.5 : q.anim_time
+MATH	0	math.lerprotate(10 ^ q.anim_time, 360 < 2.5, math.min(0, math.pi)) ||0.001&& math.round(0!= query.anim_time <math.round(PI))
+MATH	0.3	math.lerprotate(!(0), q.anim_time, math.trunc(variable.a)<1 <360!= .5<10!= v.a)
+MATH	12.25	e / q.anim_time &&math.cos() ? variable.a : 2.5
+MATH	1.7	v.a / .5
+MATH	12.25	variable.a
+MATH	1.7	.5
+MATH	0	-math.pi
+MATH	0	0.001
+MATH	1.7	(2.5)
+MATH	12.25	0!=.5
+MATH	12.25	v.a == !(1)
+MATH	12.25	query.health &&.5^query.health ? query.anim_time : query.health
+MATH	1.7	.5
+MATH	0.3	.5 ? 0 : math.pi
+MATH	0.3	-math.atan(360 ? math.pi : e) <(0&& variable.a)
+MATH	0.3	(-(PI)) * q.anim_time+ query.anim_time ? 10 -query.health : math.ln(v.a)
+MATH	12.25	0<=q.anim_time
+MATH	1.7	2.5
+MATH	0.3	math.round(((10))) +math.pi+q.anim_time == 2.5 && -math.lerp(-3, -math.floor(-3), math.pi> e)
+MATH	12.25	!math.abs(-3)
+MATH	12.25	0.001
+MATH	1.7	query.health *0.001==0.001>=1
+MATH	1.7	-math.max(0, v.a>0.001 >= 0.001 >=!math.floor(-math.pi))
+MATH	1.7	query.anim_time
+MATH	1.7	!math.to_deg(query.health) ? query.anim_time ||-3 : PI
+MATH	0.3	v.a / math.pi()* query.health
+MATH	1.7	math.pi()|| 1
+MATH	0.3	query.health
+MATH	12.25	math.pi
+MATH	12.25	2.5
+MATH	12.25	v.a ==!(0.001 % v.a)< math.pow(math.pi^0.001, math.max(0, 0.001)) ? e ? query.anim_time!= -3 : 360< query.anim_time : (math.abs(q.anim_time))
+MATH	0.3	10 ? v.a : 1
+MATH	1.7	0.001 > PI
+MATH	0.3	!(math.pi)
+MATH	0	1
+MATH	12.25	query.anim_time/ -3 <math.pi || query.anim_time
+MATH	0	math.round(-3)
+MATH	1.7	10
+MATH	12.25	.5
+MATH	0	0<= e
+MATH	0.3	!(0 ^10!=math.to_deg(query.health))
+MATH	0.3	(v.a > v.a - 10)
+MATH	1.7	.5 >e
+MATH	12.25	v.a ? q.anim_time : query.health
+MATH	0	query.health
+MATH	0	-math.pi
+MATH	0.3	!(q.anim_time ||2.5)
+MATH	1.7	math.pi()
+MATH	0	(0.001)
+MATH	1.7	PI
+MATH	12.25	math.pi % (10%math.pi) ||!math.clamp(PI, 0.001 !=0.001, (v.a))
+MATH	1.7	query.health >= 0.001
+MATH	12.25	360
+MATH	12.25	math.trunc(query.anim_time)
+MATH	0.3	1
+MATH	0.3	-3 || math.pi
+MATH	1.7	math.asin()
+MATH	1.7	1 ? !math.clamp(e, math.pi(), math.pi) ? query.health*PI : .5 : math.pi()
+MATH	0	.5 ^ 1
+MATH	1.7	10
+MATH	0.3	q.anim_time ? e : query.anim_time
+MATH	1.7	math.cos(2.5)
+MATH	0	-math.pi==0+query.health
+MATH	0.3	math.to_rad(-math.pi)
+MATH	1.7	1
+MATH	0.3	math.pi >=.5
+MATH	0.3	query.anim_time
+MATH	0.3	!math.sin()
+MATH	0.3	-(query.anim_time) > !(math.max(math.abs(), -math.pi&& PI))
+MATH	0	query.anim_time
+MATH	1.7	-(math.min(!math.floor(-3/.5), e))
+MATH	12.25	-3
+MATH	0	v.a
+MATH	0	-((360 ? 0.001 : 10))
+MATH	0.3	0.001
+MATH	12.25	math.die_roll_integer(5,4,20,3)
+MATH	1.7	10
+MATH	12.25	!math.clamp(math.random(1,1,6) ? math.mod(math.pi(), variable.a)^ 1^ v.a : math.pi(), !(math.atan((query.health))), !(PI)%PI||10 ? -math.max(e<= 0, math.to_rad()) : q.anim_time ? 0.001 : -math.pi || 1 ? query.anim_time : PI)
+MATH	1.7	!(0) ? -(math.pi) : variable.a ? 0 : e||-math.pi % 1 >=.5
+MATH	0	math.min(v.a, 0>=v.a)&&math.to_rad(query.anim_time)
+MATH	12.25	-(-3 <= 0.001 % math.pi() ? .5 : e <=0 <=e ? math.pi() : math.pi())
+MATH	12.25	-3>v.a!= 360*query.anim_time <.5
+MATH	0	-(v.a)>= math.min(e ||math.pi())*1 -1 !=q.anim_time
+MATH	0.3	variable.a ? -3 : .5
+MATH	0	(math.pi % -math.round(q.anim_time))
+MATH	1.7	v.a!= e <= 360%q.anim_time ? -math.pi< -math.pi : variable.a&& query.anim_time
+MATH	12.25	!math.mod(0, (PI||q.anim_time^query.health))
+MATH	0	(PI)== 0
+MATH	0.3	-math.pi^ 360 ? !(variable.a) : 0 ? query.health : .5
+MATH	0	math.pi() > q.anim_time
+MATH	12.25	math.mod(q.anim_time-v.a>= v.a)
+MATH	12.25	.5
+MATH	0	variable.a
+MATH	0	-math.lerprotate(math.trunc(-3), -(0), query.anim_time ? -math.pi : query.health)
+MATH	1.7	0.001 / -math.pi
+MATH	1.7	0 >query.anim_time
+MATH	0	query.health
+MATH	0.3	-(math.pi !=PI ? PI< v.a : query.health)
+MATH	0	e
+MATH	0.3	!math.exp(-(query.anim_time)^-math.mod(PI, e))
+MATH	0.3	.5 ? 360 : 1
+MATH	0.3	PI !=query.anim_time
+MATH	0.3	-(query.anim_time)
+MATH	0.3	-math.lerprotate(.5, v.a, 0)/ v.a<= query.health
+MATH	0.3	math.ln()==1
+MATH	1.7	query.anim_time -math.random_integer(4,6,5)
+MATH	12.25	math.hermite_blend(math.sin(math.random(1,4,9)) ? q.anim_time : math.pow(PI> v.a))
+MATH	0	10
+MATH	0.3	e
+MATH	1.7	-3<v.a +math.pi()< 0.001
+MATH	0.3	e- query.anim_time
+MATH	0.3	!(1) && 1||PI
+MATH	0.3	variable.a <= variable.a
+MATH	0	(query.health)
+MATH	0	math.pi()!= .5 ^query.health ? q.anim_time : math.pi
+MATH	12.25	-math.pi
+MATH	1.7	query.health
+MATH	1.7	math.floor(!(PI))
+MATH	0	math.lerprotate(.5, math.pi, q.anim_time)+ query.health
+MATH	0.3	0.001
+MATH	0.3	query.anim_time
+MATH	12.25	math.lerprotate(0.001, math.pow(.5 ? query.anim_time : -3 >= -math.pi < 360, math.max(q.anim_time, v.a) ==v.a ? 10 : PI), math.die_roll_integer(1,4,20,1))
+MATH	1.7	(e)
+MATH	12.25	math.pow(e ==PI, -(math.pi()))
+MATH	0	math.random(6,9,7)
+MATH	0.3	-math.ln(PI) ? e ? 10 : 0.001 : 1 ^ query.health
+MATH	12.25	math.pi() ? 2.5 : .5
+MATH	12.25	(0.001) %0||2.5
+MATH	0.3	math.to_deg()
+MATH	0.3	10 ? !math.cos(query.health ? PI : 10)> (0 < 1) : 1!=query.health%-math.floor(2.5) + !math.trunc(variable.a)== -math.asin(variable.a)
+MATH	12.25	query.health ? math.pi : 1 /!(.5)
+MATH	0.3	2.5 ? .5 : math.pi
+MATH	1.7	-3
+MATH	0	math.floor(math.pi())
+MATH	0	math.pow(math.pi, query.anim_time) + 1/ 10
+MATH	12.25	.5
+MATH	1.7	math.sin(math.to_rad(PI)) ? (variable.a) + v.a >= query.anim_time : 0.001
+MATH	1.7	1 ? 0.001 : query.anim_time
+MATH	12.25	math.pow((2.5), 10)
+MATH	1.7	math.hermite_blend()
+MATH	0	math.random_integer(8,7,2)
+MATH	0	!(query.anim_time)
+MATH	1.7	(PI) >!(v.a) ? !math.atan2(1, 2.5) : PI!=math.min((1) >math.ceil(PI), 0)
+MATH	12.25	math.die_roll_integer(2,5,20,2)
+MATH	1.7	.5/ 360
+MATH	1.7	!(math.pi() /math.pi()<=math.pi)>-(math.ceil(query.anim_time)) ^ 0
+MATH	0.3	query.anim_time
+MATH	0.3	math.random(3,3,8)
+MATH	0.3	.5
+MATH	0.3	-(0)
+MATH	0.3	math.to_deg(v.a -0 && -3)
+MATH	0	PI
+MATH	0	(math.to_deg(0.001))
+MATH	1.7	1
+MATH	1.7	0.001
+MATH	0.3	360/ -math.pi
+MATH	0	query.health
+MATH	0.3	(math.pi /2.5) && math.min(2.5) !=PI/ v.a ^ math.abs(-(0) ? math.to_rad(-math.pi) : query.anim_time)
+MATH	12.25	math.pi()
+MATH	1.7	math.sqrt(math.pi())
+MATH	1.7	!(variable.a)
+MATH	0.3	10+ 10 !=v.a <= variable.a
+MATH	0.3	(PI)
+MATH	0.3	math.atan(0.001)
+MATH	1.7	-(math.exp(q.anim_time)) % variable.a ? 0/ math.pi() : math.pi()
+MATH	0.3	variable.a+-3
+MATH	1.7	(query.health * math.pi() <=-(0))
+MATH	0.3	-math.to_rad(-math.pi)
+MATH	1.7	math.asin(-math.pi)
+MATH	1.7	math.abs(1) > 0.001 + variable.a
+MATH	0	math.atan2(variable.a/ 0, q.anim_time)
+MATH	1.7	(!math.to_rad(v.a)) ? query.health : math.cos(.5!=e)
+MATH	12.25	!(-3 ? -3 : 0)
+MATH	0	math.sqrt(.5) ? q.anim_time : 0.001
+MATH	1.7	PI ? math.pi>=math.pi ? q.anim_time : query.health<=math.ceil(2.5) : query.health<math.pi
+MATH	0.3	v.a<= e
+MATH	12.25	2.5||10
+MATH	12.25	-math.clamp(math.pi() <-math.pi, 360 <=0)
+MATH	12.25	v.a %2.5 >query.anim_time ? -3 ^e : math.pi()
+MATH	12.25	q.anim_time* PI >10 ? 10 <-3 : variable.a+PI + PI
+MATH	12.25	-math.lerp(e +2.5, math.clamp(.5, -3), math.pi!=.5)
+MATH	1.7	variable.a +-3 *math.max(query.health, -3)
+MATH	12.25	10
+MATH	0	q.anim_time||0.001 ? math.pi() : math.mod(0, 1)&& math.mod(query.anim_time)
+MATH	1.7	query.health
+MATH	0	!(-(2.5))
+MATH	0	-math.mod((q.anim_time)>360>=query.anim_time -!math.floor(-math.pi) ? math.to_rad(.5) : 2.5==-math.pi)
+MATH	0.3	0/ math.pi() -PI/0.001+ 10 - v.a != -math.sqrt(.5)|| 0.001 ? e : .5 <= math.to_rad(math.pi())>query.health+ PI% 0
+MATH	0	v.a
+MATH	0.3	-(math.pi)
+MATH	1.7	v.a>2.5
+MATH	0.3	(math.floor(!(e))< math.pi >= PI)
+MATH	0.3	2.5<360||!(-math.pi)*-(query.anim_time)
+MATH	12.25	-math.ceil(-math.acos(0.001)) ? math.acos(10) *2.5 : math.hermite_blend(10<=10)
+MATH	1.7	math.pi() >=math.to_rad(360) ? q.anim_time : .5 <=math.ln()&& -math.lerprotate(math.trunc(1), math.acos(1), variable.a< query.anim_time)
+MATH	0.3	math.die_roll(6,7,20,9)
+MATH	0.3	-(e)
+MATH	0.3	v.a
+MATH	1.7	2.5< variable.a
+MATH	0	.5
+MATH	0.3	v.a %-math.pi
+MATH	12.25	!(variable.a)-e
+MATH	0	2.5!=!math.sin(0.001)
+MATH	0	math.pi()
+MATH	0.3	variable.a
+MATH	0.3	-(query.health* 0)^ math.pi
+MATH	1.7	-math.ceil(10 ? (e) : !math.cos(e)) ? math.cos(0.001) : math.sqrt(query.anim_time)&& v.a >10 ||10
+MATH	0	2.5
+MATH	1.7	math.pi()<= q.anim_time
+MATH	12.25	math.random_integer(7,2,7)
+MATH	12.25	PI%(math.pi() +v.a)
+MATH	0	.5 <math.exp(-3)
+MATH	0.3	1
+MATH	12.25	!math.to_deg(.5)
+MATH	12.25	(0)
+MATH	0.3	-3
+MATH	12.25	.5< math.pi() *-math.pi+ -3 <-3/-(-3 ^10)==-(v.a)!= 2.5-1
+MATH	0.3	v.a >=2.5
+MATH	0.3	!math.clamp(2.5, 2.5, !math.ceil(360)- math.clamp(v.a, math.pi(), 360))
+MATH	0	-(math.sin((math.pi()>=-3)))
+MATH	0	query.anim_time
+MATH	0.3	math.lerp(PI, -3, math.pi) || -math.abs(PI)
+MATH	12.25	!(-math.pi - variable.a)
+MATH	0.3	360% 1 ? !math.asin(v.a) : 1
+MATH	0.3	0.001- query.anim_time
+MATH	1.7	math.acos((10/query.anim_time))
+MATH	12.25	math.atan2(PI, PI)
+MATH	1.7	q.anim_time
+MATH	0.3	-math.cos(.5>= e)
+MATH	0.3	math.floor(0 ? e : 2.5)
+MATH	12.25	2.5
+MATH	0	math.acos(-3)
+MATH	1.7	2.5 ==2.5
+MATH	0.3	query.health==math.pi()
+MATH	1.7	10 ? q.anim_time : q.anim_time
+MATH	0.3	math.lerp(variable.a/math.pi<= query.health/.5-!(-(10)), -3, (!(-3)) <=-math.pi+360)
+MATH	0	math.ceil()> 1 ? q.anim_time : query.anim_time ? .5== .5 : -(0) ? -3 /query.anim_time / -(.5) : (360) ? math.floor(e) : -3 >2.5
+MATH	0.3	10
+MATH	1.7	math.pow(.5, query.health)
+MATH	0.3	!math.mod(0)
+MATH	12.25	-math.pi
+MATH	12.25	math.to_deg(1+ PI+ q.anim_time/ q.anim_time / -math.asin(10) ? PI<= 2.5 : e)
+MATH	12.25	-((math.pi)!= math.to_deg(1))
+MATH	1.7	(v.a >= 10 &&math.random(3,2,1))
+MATH	0	1<= 360&&variable.a
+MATH	1.7	PI ? variable.a : variable.a
+MATH	1.7	!(e)
+MATH	1.7	-(!(e)) !=-(10<=2.5)
+MATH	0.3	PI / .5
+PLAY	57	tests/java/all.geo.json	tests/java/all.animation.json	3,1,0,linear,0,~0;3,1,0,-,0,ease_catmullrom/hold_on_last_frame>ease_easeoutsine/default>ease_easeoutcirc/default	1000.9,0.9,1002.9,1~p:ease_easeinquint/hold_on_last_frame~p:ease_easeoutquint/default;1001.8,0.8,1003.8,1~p:ease_easeinquint/hold_on_last_frame~p:ease_easeoutquint/default;1007.8,0.8,1009.8,0~s~p:ease_easeoutquint/default;1007.93,0.93,1009.93,1~s~p:ease_easeoutquint/default;1008.83,1.0,1010.83,1~s~p:ease_easeoutquint/default;1009.23,0.23,1011.23,1~s~p:ease_easeoutquint/default;1010.93,0.93,1012.93,0~s~p:ease_easeoutquint/default;1011.83,0.83,1013.83,1~s~t,p:ease_easeoutquint/default;1013.53,0.53,1015.53,0~s~p:ease_easeoutquint/default;1019.53,0.53,1021.53,0~s~p:ease_easeoutquint/default;1025.53,0.53,1027.53,0~s~p:ease_easeoutquint/default;1027.23,0.23,1029.23,0~s~p:ease_easeoutquint/default;1027.36,0.36,1029.36,0~s~p:ease_easeoutquint/default;1027.76,0.76,1029.76,0~s~p:ease_easeoutquint/default;1029.46,0.46,1031.46,0~s~p:ease_easeoutquint/default;1029.59,0.59,1031.59,1~s~p:ease_easeoutquint/default;1031.29,0.29,1033.29,0~s~p:ease_easeoutquint/default;1031.69,0.69,1033.69,0~s~p:ease_easeoutquint/default;1032.09,0.09,1034.09,1~v:2,s~p:ease_easeoutquint/default;1032.99,0.99,1034.99,1~s~p:ease_easeoutquint/default;1034.69,0.69,1036.69,0~s~p:ease_easeoutquint/default;1035.09,0.09,1037.09,1~s~p:ease_easeoutquint/default;1036.79,0.79,1038.79,0~s~p:ease_easeoutquint/default;1037.69,0.69,1039.69,0~s~p:ease_easeoutquint/default;1038.09,0.09,1040.09,1~a:0.3,s~z:ease_easeoutquint/default;1038.49,0.49,1040.49,1~s~z:ease_easeoutquint/default
+PLAY	35	tests/java/all.geo.json	tests/java/all.animation.json	5,2,0,-,0,ease_easeInOutBack/play_once>ease_easeinoutsine/default;3,1,0,catmullrom,0,disorder/hold_on_last_frame>ease_easeinquint/play_once;5,1,0,-,1,ease_easeinquint/default	1001.4,0.4,1003.4,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1002.3,0.3,1004.3,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1002.7,0.7,1004.7,1~p:disorder_long/loop>~0~a:0,p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~z:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1008.7,0.7,1010.7,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~z:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1009.1,0.1,1011.1,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1009.5,1.0,1011.5,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1010.4,0.4,1012.4,0~a:1,p:disorder_long/loop>~0~x,p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1010.8,0.8,1012.8,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1012.5,0.5,1014.5,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1012.63,0.63,1014.63,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1018.63,0.63,1020.63,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1019.03,0.03,1021.03,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1019.43,0.43,1021.43,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1020.33,0.33,1022.33,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1021.23,0.23,1023.23,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1021.63,0.63,1023.63,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1021.63,0.63,1023.63,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1021.76,1.0,1023.76,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1022.16,0.16,1024.16,1~p:disorder_long/loop>~0~n:7,p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~t,p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1023.86,0.86,1025.86,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1024.26,0.26,1026.26,0~x,p:disorder_long/loop>~0~v:2,p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1030.26,0.26,1032.26,0~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1031.16,0.16,1033.16,1~p:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1031.29,0.29,1033.29,1~z:disorder_long/loop>~0~v:0.5,p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1031.29,0.29,1033.29,0~z:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default;1028.29,0.29,1030.29,1~z:disorder_long/loop>~0~p:ease_easeoutbounce/default>ease_step/play_once>ease_easeinelastic/default~p:ease_easeinoutquad/hold_on_last_frame>disorder_long/loop>ease_easeoutexpo/default
+PLAY	50	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,0,ease_easeoutquad/default>ease_easeinback/hold_on_last_frame	1.7,0.7,3.7,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;2.1,0.1,4.1,1~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;2.5,0.5,4.5,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;3.4,0.4,5.4,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;3.53,0.53,5.53,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;5.23,0.23,7.23,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;5.63,0.63,7.63,0~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;11.63,0.63,13.63,1~p:ease_easeinquart/play_once>ease_easeoutcubic/loop;12.53,0.53,14.53,0~n:0,p:ease_easeinquart/play_once>ease_easeoutcubic/loop;12.93,0.93,14.93,0~a:1,p:ease_easeinquart/play_once>ease_easeoutcubic/loop;18.93,0.93,20.93,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;19.06,0.06,21.06,1~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;19.19,0.19,21.19,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;19.32,0.32,21.32,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;20.22,0.22,22.22,1~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;21.92,0.92,23.92,0~t,z:ease_easeinquart/play_once>ease_easeoutcubic/loop;22.32,0.32,24.32,1~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;23.22,0.22,25.22,1~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;24.92,0.92,26.92,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;25.05,0.05,27.05,0~x,z:ease_easeinquart/play_once>ease_easeoutcubic/loop;26.75,0.75,28.75,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;26.75,0.75,28.75,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;27.65,0.65,29.65,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;28.05,0.05,30.05,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;28.18,0.18,30.18,1~z:ease_easeinquart/play_once>ease_easeoutcubic/loop;28.31,0.31,30.31,0~z:ease_easeinquart/play_once>ease_easeoutcubic/loop
+PLAY	55	tests/java/all.geo.json	tests/java/all.animation.json	5,0.5,0,step,0,idle/hold_on_last_frame>ease_easeinelastic/default>ease_easeoutback/play_once;5,0.5,1,-,0,ease_easeoutexpo/hold_on_last_frame>disorder_long/play_once	0.13,0.13,2.13,1~p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;1.83,0.83,3.83,1~p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;2.73,0.73,4.73,0~p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;8.73,0.73,10.73,0~p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;9.63,0.63,11.63,1~p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;10.03,0.03,12.03,0~n:7,p:one/hold_on_last_frame>forever/default~p:~1>ease_easeoutquad/loop;10.43,0.43,12.43,1~p:one/hold_on_last_frame>forever/default~p:ease_easeinoutelastic/loop;10.56,0.56,12.56,1~p:one/hold_on_last_frame>forever/default~p:ease_easeinoutelastic/loop;16.56,0.56,18.56,0~p:one/hold_on_last_frame>forever/default~p:ease_easeinoutelastic/loop;17.46,0.46,19.46,0~p:one/hold_on_last_frame>forever/default~p:ease_easeinoutelastic/loop;17.86,0.86,19.86,0~p:one/hold_on_last_frame>forever/default~p:ease_easeinoutelastic/loop;18.26,0.26,20.26,0~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;24.26,0.26,26.26,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;25.16,0.16,27.16,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;26.86,0.86,28.86,0~a:1,p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;27.76,0.76,29.76,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;28.16,0.16,30.16,0~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;29.06,0.06,31.06,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;29.46,0.46,31.46,0~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;31.16,0.16,33.16,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;32.86,0.86,34.86,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;32.99,0.99,34.99,0~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;29.99,0.99,31.99,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;35.99,0.99,37.99,1~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;36.12,0.12,38.12,0~p:one/hold_on_last_frame>forever/default~z:ease_easeinoutelastic/loop;36.52,0.52,38.52,1~p:ease_easeinoutcubic/default>ease_easeinoutsine/loop~z:ease_easeinoutelastic/loop
+PLAY	16	tests/java/all.geo.json	tests/java/all.animation.json	1,2,0,-,0,ease_easeinsine/default;0,0.5,1,-,1,idle/loop;1,1,1,-,0,~0	3.65,0.65,5.65,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~t,p:ease_easeinoutexpo/hold_on_last_frame~x,p:ease_easeinoutcirc/play_once;4.55,0.55,6.55,1~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~n:7,p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;4.95,0.95,6.95,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;5.08,0.08,7.08,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;11.08,0.08,13.08,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;12.78,0.78,14.78,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~v:0.5,p:ease_easeinoutcirc/play_once;14.48,0.48,16.48,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~t,p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;20.48,0.48,22.48,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;22.18,0.18,24.18,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;23.88,0.88,25.88,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;24.28,0.28,26.28,1~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~t,n:7,p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;24.68,0.68,26.68,1~v:2,z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;25.58,0.58,27.58,1~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;26.48,0.48,28.48,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;27.38,0.38,29.38,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;33.38,0.38,35.38,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~v:2,p:ease_easeinoutcirc/play_once;34.28,0.28,36.28,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;40.28,0.28,42.28,1~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;41.98,0.98,43.98,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;47.98,0.98,49.98,1~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;48.11,0.11,50.11,1~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;48.24,0.24,50.24,0~z:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;48.64,0.64,50.64,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;49.04,0.04,51.04,0~p:ease_easeinoutcubic/play_once>missingbone/hold_on_last_frame~t,p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;49.44,0.44,51.44,0~s~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once;51.14,0.14,53.14,1~s~p:ease_easeinoutexpo/hold_on_last_frame~p:ease_easeinoutcirc/play_once
+PLAY	7	tests/java/all.geo.json	tests/java/all.animation.json	5,-1,0,catmullrom,0,empty/play_once;1,1,0,linear,1,ease_easeoutcirc/loop	0.4,0.4,2.4,0~p:ease_easeinoutquad/play_once~p:dup/play_once;2.1,0.1,4.1,0~p:ease_easeinoutquad/play_once~p:dup/play_once;2.23,0.23,4.23,1~v:2,z:ease_easeinoutquad/play_once~p:dup/play_once;2.36,0.36,4.36,0~z:ease_easeinoutquad/play_once~p:dup/play_once;2.49,0.49,4.49,0~z:ease_easeinoutquad/play_once~p:dup/play_once;2.89,0.89,4.89,1~p:ease_easeinoutquad/play_once~p:dup/play_once;3.79,0.79,5.79,1~n:4,p:ease_easeinoutquad/play_once~p:dup/play_once;3.92,0.92,5.92,0~p:ease_easeinoutquad/play_once~p:dup/play_once;4.32,0.32,6.32,0~x,p:ease_easeinoutquad/play_once~p:dup/play_once;10.32,0.32,12.32,1~p:ease_easeinoutquad/play_once~p:dup/play_once;12.02,0.02,14.02,1~p:ease_easeinoutquad/play_once~p:dup/play_once;12.42,0.42,14.42,0~t,p:ease_easeinoutquad/play_once~p:dup/play_once;18.42,0.42,20.42,0~p:ease_easeinsine/default~p:dup/play_once;20.12,0.12,22.12,1~p:ease_easeinsine/default~p:dup/play_once;20.52,0.52,22.52,0~p:ease_easeinsine/default~x,v:-1,p:dup/play_once;22.22,0.22,24.22,1~p:ease_easeinsine/default~p:dup/play_once;22.62,0.62,24.62,0~p:ease_easeinsine/default~p:dup/play_once;22.75,0.75,24.75,1~p:ease_easeinsine/default~p:dup/play_once;24.45,0.45,26.45,1~p:ease_easeinsine/default~x,p:dup/play_once;24.85,0.85,26.85,1~p:ease_easeinsine/default~p:dup/play_once;25.25,0.25,27.25,0~p:ease_easeinsine/default~p:dup/play_once;25.25,0.25,27.25,1~p:ease_easeinoutquad/play_once~p:dup/play_once;25.65,0.65,27.65,1~t,p:ease_easeinoutquad/play_once~p:dup/play_once;26.05,0.05,28.05,1~p:ease_easeinoutquad/play_once~p:dup/play_once;26.95,0.95,28.95,0~p:ease_easeinoutquad/play_once~p:dup/play_once;28.65,0.65,30.65,1~p:ease_easeinoutquad/play_once~p:dup/play_once
+PLAY	29	tests/java/all.geo.json	tests/java/all.animation.json	3,1,0,-,0,open/play_once;5,1,1,-,0,ease_easeoutbounce/default>ease_easeinoutquart/default;1,1,1,-,0,badfunction/default>ease_easeoutquart/default>dup/hold_on_last_frame	1.7,0.7,3.7,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_none/play_once;2.1,1.0,4.1,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~z:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_none/play_once;3.8,0.8,5.8,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~t,z:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_none/play_once;3.93,0.93,5.93,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~z:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_none/play_once;4.33,0.33,6.33,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~a:0.3,z:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;4.73,0.73,6.73,0~x,p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;5.13,0.13,7.13,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;6.83,0.83,8.83,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~x,p:ease_easeinexpo/hold_on_last_frame;8.53,0.53,10.53,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;8.93,0.93,10.93,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;9.33,0.33,11.33,1~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;11.03,0.03,13.03,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutexpo/hold_on_last_frame>ease_easeinoutquad/loop~p:ease_easeinexpo/hold_on_last_frame;11.93,0.93,13.93,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~p:ease_easeinexpo/hold_on_last_frame;12.33,0.33,14.33,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;18.33,0.33,20.33,0~p:idle/loop>dup/default>ease_easeinelastic/play_once~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;18.73,0.73,20.73,1~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;24.73,0.73,26.73,0~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;24.86,0.86,26.86,1~s~v:0.5,p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;25.76,0.76,27.76,1~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;26.16,0.16,28.16,0~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~n:0,z:ease_easeinexpo/hold_on_last_frame;26.56,0.56,28.56,1~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;26.96,0.96,28.96,0~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;27.09,0.09,29.09,1~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;27.49,0.49,29.49,0~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;33.49,0.49,35.49,1~t,s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame;33.89,0.89,35.89,1~s~p:ease_easeoutquint/hold_on_last_frame>ease_catmullrom/play_once~z:ease_easeinexpo/hold_on_last_frame
+PLAY	44	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,catmullrom,1,ease_easeinquint/loop	1000.9,0.9,1002.9,1~p:ease_easeinoutcubic/default;1001.3,0.3,1003.3,1~p:ease_easeinoutcubic/default;1003.0,0.0,1005.0,1~p:ease_easeinoutcubic/default;1003.4,0.4,1005.4,1~p:ease_easeinoutcubic/default;1003.8,0.8,1005.8,1~p:ease_easeinoutcubic/default;1003.93,0.93,1005.93,1~p:ease_easeinoutcubic/default;1009.93,0.93,1011.93,1~p:ease_easeinoutcubic/default;1010.83,0.83,1012.83,0~p:ease_easeinoutcubic/default;1011.73,0.73,1013.73,0~p:ease_easeinoutcubic/default;1012.63,0.63,1014.63,0~p:ease_easeinoutcubic/default;1012.76,0.76,1014.76,0~p:ease_easeinoutcubic/default;1013.16,0.16,1015.16,0~p:ease_easeinoutcubic/default;1013.29,0.29,1015.29,0~p:ease_easeinoutcubic/default;1019.29,0.29,1021.29,1~p:ease_easeinoutcubic/default;1025.29,0.29,1027.29,1~p:ease_easeinoutcubic/default;1031.29,0.29,1033.29,0~p:ease_easeinoutcubic/default;1037.29,0.29,1039.29,0~p:ease_easeinoutcubic/default;1043.29,0.29,1045.29,0~p:ease_easeinoutcubic/default;1043.69,0.69,1045.69,0~p:ease_easeinoutcubic/default;1049.69,0.69,1051.69,0~x,p:ease_easeinoutcubic/default;1055.69,0.69,1057.69,0~p:ease_easeinoutcubic/default;1056.59,0.59,1058.59,1~p:ease_easeinoutcubic/default;1057.49,0.49,1059.49,1~p:ease_easeinoutcubic/default;1057.19,0.19,1059.19,1~p:ease_easeinoutcubic/default;1058.89,0.89,1060.89,0~p:ease_easeinoutcubic/default;1059.02,0.02,1061.02,1~t,p:ease_easeinoutcubic/default
+PLAY	54	tests/java/all.geo.json	tests/java/all.animation.json	1,1,0,-,0,ease_easeinoutelastic/default;5,-1,1,-,0,ease_easeoutback/default>ease_easeoutbounce/hold_on_last_frame	1001.4,0.4,1003.4,1~p:~0>ease_easeincirc/play_once~p:forever/default;1007.4,0.4,1009.4,0~p:~0>ease_easeincirc/play_once~p:forever/default;1007.8,0.8,1009.8,0~p:~0>ease_easeincirc/play_once~p:forever/default;1008.2,0.2,1010.2,0~p:~0>ease_easeincirc/play_once~v:0.5,p:forever/default;1008.6,0.6,1010.6,0~p:~0>ease_easeincirc/play_once~n:0,p:ease_easeinoutsine/default;1014.6,0.6,1016.6,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1015.0,1.0,1017.0,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1021.0,0.0,1023.0,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1022.7,0.7,1024.7,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1023.6,0.6,1025.6,0~x,p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1024.5,0.5,1026.5,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1024.63,0.63,1026.63,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1021.63,0.63,1023.63,1~x,p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1023.33,0.33,1025.33,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1024.23,0.23,1026.23,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1030.23,0.23,1032.23,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1030.63,0.63,1032.63,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.03,0.03,1033.03,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.16,0.16,1033.16,1~p:~0>ease_easeincirc/play_once~x,p:ease_easeinoutsine/default;1032.86,1.0,1034.86,0~p:~0>ease_easeincirc/play_once~n:0,p:ease_easeinoutsine/default;1033.76,0.76,1035.76,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1030.76,0.76,1032.76,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.16,0.16,1033.16,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.29,0.29,1033.29,1~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.42,0.42,1033.42,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default;1031.82,0.82,1033.82,0~p:~0>ease_easeincirc/play_once~p:ease_easeinoutsine/default
+PLAY	46	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,0,ease_easeoutcubic/loop>one/default	4.95,0.95,6.95,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;10.95,0.95,12.95,1~n:7,p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;11.08,0.08,13.08,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;12.78,0.78,14.78,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;18.78,0.78,20.78,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;24.78,0.78,26.78,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;25.18,0.18,27.18,0~v:2,p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;25.58,0.58,27.58,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;27.28,0.28,29.28,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;27.41,0.41,29.41,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;28.31,0.31,30.31,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;34.31,0.31,36.31,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;34.44,0.44,36.44,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;36.14,0.14,38.14,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;36.27,0.27,38.27,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;36.67,0.67,38.67,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;38.37,0.37,40.37,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;44.37,0.37,46.37,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;46.07,0.07,48.07,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;47.77,0.77,49.77,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;47.47,1.0,49.47,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;53.47,0.47,55.47,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;55.17,0.17,57.17,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;55.57,0.57,57.57,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;55.7,0.7,57.7,1~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2;55.7,0.7,57.7,0~p:ease_easeinexpo/default>ease_easeinoutquint/default>~2
+PLAY	42	tests/java/all.geo.json	tests/java/all.animation.json	0,0.5,0,-,1,ease_easeinoutsine/hold_on_last_frame	1002.2,0.2,1004.2,1~p:ease_easeincubic/default;1003.1,0.1,1005.1,1~p:ease_easeincubic/default;1009.1,0.1,1011.1,0~p:ease_easeincubic/default;1015.1,0.1,1017.1,0~z:ease_easeincubic/default;1021.1,0.1,1023.1,0~z:missingbone/default>ease_easeoutcirc/play_once;1021.5,1.0,1023.5,0~z:missingbone/default>ease_easeoutcirc/play_once;1021.9,1.0,1023.9,1~z:missingbone/default>ease_easeoutcirc/play_once;1027.9,0.9,1029.9,1~z:missingbone/default>ease_easeoutcirc/play_once;1028.3,0.3,1030.3,1~z:missingbone/default>ease_easeoutcirc/play_once;1028.7,0.7,1030.7,1~z:missingbone/default>ease_easeoutcirc/play_once;1028.83,0.83,1030.83,1~z:missingbone/default>ease_easeoutcirc/play_once;1029.73,1.0,1031.73,1~t,v:2,s;1029.86,0.86,1031.86,1~s;1031.56,0.56,1033.56,1~s;1031.69,0.69,1033.69,1~s;1033.39,0.39,1035.39,0~s;1033.79,0.79,1035.79,0~s;1034.69,0.69,1036.69,1~s;1034.39,0.39,1036.39,1~x,s;1034.52,0.52,1036.52,0~s;1035.42,0.42,1037.42,0~s;1035.55,0.55,1037.55,0~n:0,s;1041.55,0.55,1043.55,1~n:0,s;1042.45,0.45,1044.45,0~s;1048.45,0.45,1050.45,0~s;1050.15,0.15,1052.15,1~s
+PLAY	33	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,catmullrom,0,~0	4.95,0.95,6.95,0~p:missingbone/loop;5.85,0.85,7.85,1~p:missingbone/loop;6.25,0.25,8.25,1~p:missingbone/loop;12.25,0.25,14.25,0~s;12.38,0.38,14.38,1~s;12.78,0.78,14.78,0~s;13.18,0.18,15.18,0~t,s;13.58,0.58,15.58,0~s;13.71,0.71,15.71,0~t,s;14.11,0.11,16.11,1~s;15.01,0.01,17.01,0~s;15.01,0.01,17.01,1~n:0,s;15.14,0.14,17.14,0~s;15.27,0.27,17.27,0~s;15.67,0.67,17.67,1~s;15.8,0.8,17.8,0~s;15.93,0.93,17.93,0~s;17.63,0.63,19.63,0~s;18.53,0.53,20.53,1~s;24.53,0.53,26.53,1~s;25.43,0.43,27.43,1~s;25.83,0.83,27.83,0~s;26.23,0.23,28.23,0~s;26.63,0.63,28.63,1~s;26.76,0.76,28.76,1~s;28.46,0.46,30.46,1~s
+PLAY	24	tests/java/all.geo.json	tests/java/all.animation.json	0,2,0,-,1,ease_easeinoutelastic/default;0,1,1,-,1,~0>ease_easeinoutquad/hold_on_last_frame>ease_easeoutquad/default;1,1,0,-,1,~2	6.0,1.0,8.0,0~p:zero/default~p:ease_easeoutcirc/loop~p:ease_easeoutcubic/default;6.13,0.13,8.13,1~p:zero/default~p:ease_easeoutcirc/loop~p:ease_easeoutcubic/default;7.03,0.03,9.03,1~v:0.5,p:zero/default~p:ease_easeoutcirc/loop~p:ease_easeoutcubic/default;7.93,0.93,9.93,1~p:zero/default~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;4.93,0.93,6.93,0~p:zero/default~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;6.63,0.63,8.63,1~p:zero/default~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;7.03,0.03,9.03,0~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;7.16,0.16,9.16,0~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;8.86,0.86,10.86,0~v:2,z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;14.86,0.86,16.86,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;15.76,0.76,17.76,1~a:0,z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;16.16,0.16,18.16,0~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;17.06,0.06,19.06,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;17.46,0.46,19.46,0~x,z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.16,0.16,21.16,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.29,0.29,21.29,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.69,0.69,21.69,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.82,0.82,21.82,0~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.82,0.82,21.82,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;19.95,0.95,21.95,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;20.35,0.35,22.35,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;26.35,0.35,28.35,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;32.35,0.35,34.35,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;34.05,0.05,36.05,0~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeoutcirc/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;40.05,1.0,42.05,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeinexpo/default>ease_easeInOutBack/loop~p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default;40.18,0.18,42.18,1~z:one/default>ease_easeinexpo/hold_on_last_frame~p:ease_easeinexpo/default>ease_easeInOutBack/loop~n:0,p:open/hold_on_last_frame>ease_easeinoutback/loop>ease_easeoutelastic/default
+PLAY	49	tests/java/all.geo.json	tests/java/all.animation.json	3,1,0,-,0,ease_easeincirc/default>ease_easeinoutcirc/default>ease_easeoutcubic/loop	0.9,0.9,2.9,1~p:ease_step/default>~2;1.3,0.3,3.3,1~p:ease_step/default>~2;7.3,0.3,9.3,1~p:ease_step/default>~2;9.0,0.0,11.0,0~p:ease_step/default>~2;9.9,0.9,11.9,0~s;15.9,0.9,17.9,1~s;15.6,0.6,17.6,0~s;21.6,0.6,23.6,1~s;23.3,0.3,25.3,1~s;23.43,0.43,25.43,0~s;23.56,0.56,25.56,0~s;25.26,0.26,27.26,0~s;25.66,0.66,27.66,1~z:ease_step/default>~2;26.06,0.06,28.06,0~z:ease_step/default>~2;25.76,0.76,27.76,1~z:ease_step/default>~2;25.89,0.89,27.89,0~z:ease_step/default>~2;26.79,0.79,28.79,1~z:ease_step/default>~2;27.19,0.19,29.19,1~z:ease_step/default>~2;27.19,0.19,29.19,1~z:ease_step/default>~2;27.59,0.59,29.59,1~z:ease_step/default>~2;27.99,0.99,29.99,0~z:ease_step/default>~2;28.12,0.12,30.12,1~z:ease_step/default>~2;28.52,0.52,30.52,1~z:ease_step/default>~2;29.42,0.42,31.42,0~z:ease_step/default>~2;29.82,0.82,31.82,1~z:ease_step/default>~2;30.22,0.22,32.22,0~p:ease_step/default>~2
+PLAY	900	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_linear/loop	10,0.0,12,0~p:ease_linear/loop;11.5,0.0,13.5,0~p:ease_linear/loop;14,0.0,16,0~p:ease_linear/loop;17.25,0.0,19.25,0~p:ease_linear/loop;21,0.0,23,0~p:ease_linear/loop;26.5,0.0,28.5,0~p:ease_linear/loop
+PLAY	901	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_step/loop	10,0.0,12,0~p:ease_step/loop;11.5,0.0,13.5,0~p:ease_step/loop;14,0.0,16,0~p:ease_step/loop;17.25,0.0,19.25,0~p:ease_step/loop;21,0.0,23,0~p:ease_step/loop;26.5,0.0,28.5,0~p:ease_step/loop
+PLAY	902	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinsine/loop	10,0.0,12,0~p:ease_easeinsine/loop;11.5,0.0,13.5,0~p:ease_easeinsine/loop;14,0.0,16,0~p:ease_easeinsine/loop;17.25,0.0,19.25,0~p:ease_easeinsine/loop;21,0.0,23,0~p:ease_easeinsine/loop;26.5,0.0,28.5,0~p:ease_easeinsine/loop
+PLAY	903	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutsine/loop	10,0.0,12,0~p:ease_easeoutsine/loop;11.5,0.0,13.5,0~p:ease_easeoutsine/loop;14,0.0,16,0~p:ease_easeoutsine/loop;17.25,0.0,19.25,0~p:ease_easeoutsine/loop;21,0.0,23,0~p:ease_easeoutsine/loop;26.5,0.0,28.5,0~p:ease_easeoutsine/loop
+PLAY	904	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutsine/loop	10,0.0,12,0~p:ease_easeinoutsine/loop;11.5,0.0,13.5,0~p:ease_easeinoutsine/loop;14,0.0,16,0~p:ease_easeinoutsine/loop;17.25,0.0,19.25,0~p:ease_easeinoutsine/loop;21,0.0,23,0~p:ease_easeinoutsine/loop;26.5,0.0,28.5,0~p:ease_easeinoutsine/loop
+PLAY	905	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinquad/loop	10,0.0,12,0~p:ease_easeinquad/loop;11.5,0.0,13.5,0~p:ease_easeinquad/loop;14,0.0,16,0~p:ease_easeinquad/loop;17.25,0.0,19.25,0~p:ease_easeinquad/loop;21,0.0,23,0~p:ease_easeinquad/loop;26.5,0.0,28.5,0~p:ease_easeinquad/loop
+PLAY	906	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutquad/loop	10,0.0,12,0~p:ease_easeoutquad/loop;11.5,0.0,13.5,0~p:ease_easeoutquad/loop;14,0.0,16,0~p:ease_easeoutquad/loop;17.25,0.0,19.25,0~p:ease_easeoutquad/loop;21,0.0,23,0~p:ease_easeoutquad/loop;26.5,0.0,28.5,0~p:ease_easeoutquad/loop
+PLAY	907	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutquad/loop	10,0.0,12,0~p:ease_easeinoutquad/loop;11.5,0.0,13.5,0~p:ease_easeinoutquad/loop;14,0.0,16,0~p:ease_easeinoutquad/loop;17.25,0.0,19.25,0~p:ease_easeinoutquad/loop;21,0.0,23,0~p:ease_easeinoutquad/loop;26.5,0.0,28.5,0~p:ease_easeinoutquad/loop
+PLAY	908	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeincubic/loop	10,0.0,12,0~p:ease_easeincubic/loop;11.5,0.0,13.5,0~p:ease_easeincubic/loop;14,0.0,16,0~p:ease_easeincubic/loop;17.25,0.0,19.25,0~p:ease_easeincubic/loop;21,0.0,23,0~p:ease_easeincubic/loop;26.5,0.0,28.5,0~p:ease_easeincubic/loop
+PLAY	909	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutcubic/loop	10,0.0,12,0~p:ease_easeoutcubic/loop;11.5,0.0,13.5,0~p:ease_easeoutcubic/loop;14,0.0,16,0~p:ease_easeoutcubic/loop;17.25,0.0,19.25,0~p:ease_easeoutcubic/loop;21,0.0,23,0~p:ease_easeoutcubic/loop;26.5,0.0,28.5,0~p:ease_easeoutcubic/loop
+PLAY	910	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutcubic/loop	10,0.0,12,0~p:ease_easeinoutcubic/loop;11.5,0.0,13.5,0~p:ease_easeinoutcubic/loop;14,0.0,16,0~p:ease_easeinoutcubic/loop;17.25,0.0,19.25,0~p:ease_easeinoutcubic/loop;21,0.0,23,0~p:ease_easeinoutcubic/loop;26.5,0.0,28.5,0~p:ease_easeinoutcubic/loop
+PLAY	911	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinquart/loop	10,0.0,12,0~p:ease_easeinquart/loop;11.5,0.0,13.5,0~p:ease_easeinquart/loop;14,0.0,16,0~p:ease_easeinquart/loop;17.25,0.0,19.25,0~p:ease_easeinquart/loop;21,0.0,23,0~p:ease_easeinquart/loop;26.5,0.0,28.5,0~p:ease_easeinquart/loop
+PLAY	912	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutquart/loop	10,0.0,12,0~p:ease_easeoutquart/loop;11.5,0.0,13.5,0~p:ease_easeoutquart/loop;14,0.0,16,0~p:ease_easeoutquart/loop;17.25,0.0,19.25,0~p:ease_easeoutquart/loop;21,0.0,23,0~p:ease_easeoutquart/loop;26.5,0.0,28.5,0~p:ease_easeoutquart/loop
+PLAY	913	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutquart/loop	10,0.0,12,0~p:ease_easeinoutquart/loop;11.5,0.0,13.5,0~p:ease_easeinoutquart/loop;14,0.0,16,0~p:ease_easeinoutquart/loop;17.25,0.0,19.25,0~p:ease_easeinoutquart/loop;21,0.0,23,0~p:ease_easeinoutquart/loop;26.5,0.0,28.5,0~p:ease_easeinoutquart/loop
+PLAY	914	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinquint/loop	10,0.0,12,0~p:ease_easeinquint/loop;11.5,0.0,13.5,0~p:ease_easeinquint/loop;14,0.0,16,0~p:ease_easeinquint/loop;17.25,0.0,19.25,0~p:ease_easeinquint/loop;21,0.0,23,0~p:ease_easeinquint/loop;26.5,0.0,28.5,0~p:ease_easeinquint/loop
+PLAY	915	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutquint/loop	10,0.0,12,0~p:ease_easeoutquint/loop;11.5,0.0,13.5,0~p:ease_easeoutquint/loop;14,0.0,16,0~p:ease_easeoutquint/loop;17.25,0.0,19.25,0~p:ease_easeoutquint/loop;21,0.0,23,0~p:ease_easeoutquint/loop;26.5,0.0,28.5,0~p:ease_easeoutquint/loop
+PLAY	916	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutquint/loop	10,0.0,12,0~p:ease_easeinoutquint/loop;11.5,0.0,13.5,0~p:ease_easeinoutquint/loop;14,0.0,16,0~p:ease_easeinoutquint/loop;17.25,0.0,19.25,0~p:ease_easeinoutquint/loop;21,0.0,23,0~p:ease_easeinoutquint/loop;26.5,0.0,28.5,0~p:ease_easeinoutquint/loop
+PLAY	917	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinexpo/loop	10,0.0,12,0~p:ease_easeinexpo/loop;11.5,0.0,13.5,0~p:ease_easeinexpo/loop;14,0.0,16,0~p:ease_easeinexpo/loop;17.25,0.0,19.25,0~p:ease_easeinexpo/loop;21,0.0,23,0~p:ease_easeinexpo/loop;26.5,0.0,28.5,0~p:ease_easeinexpo/loop
+PLAY	918	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutexpo/loop	10,0.0,12,0~p:ease_easeoutexpo/loop;11.5,0.0,13.5,0~p:ease_easeoutexpo/loop;14,0.0,16,0~p:ease_easeoutexpo/loop;17.25,0.0,19.25,0~p:ease_easeoutexpo/loop;21,0.0,23,0~p:ease_easeoutexpo/loop;26.5,0.0,28.5,0~p:ease_easeoutexpo/loop
+PLAY	919	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutexpo/loop	10,0.0,12,0~p:ease_easeinoutexpo/loop;11.5,0.0,13.5,0~p:ease_easeinoutexpo/loop;14,0.0,16,0~p:ease_easeinoutexpo/loop;17.25,0.0,19.25,0~p:ease_easeinoutexpo/loop;21,0.0,23,0~p:ease_easeinoutexpo/loop;26.5,0.0,28.5,0~p:ease_easeinoutexpo/loop
+PLAY	920	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeincirc/loop	10,0.0,12,0~p:ease_easeincirc/loop;11.5,0.0,13.5,0~p:ease_easeincirc/loop;14,0.0,16,0~p:ease_easeincirc/loop;17.25,0.0,19.25,0~p:ease_easeincirc/loop;21,0.0,23,0~p:ease_easeincirc/loop;26.5,0.0,28.5,0~p:ease_easeincirc/loop
+PLAY	921	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutcirc/loop	10,0.0,12,0~p:ease_easeoutcirc/loop;11.5,0.0,13.5,0~p:ease_easeoutcirc/loop;14,0.0,16,0~p:ease_easeoutcirc/loop;17.25,0.0,19.25,0~p:ease_easeoutcirc/loop;21,0.0,23,0~p:ease_easeoutcirc/loop;26.5,0.0,28.5,0~p:ease_easeoutcirc/loop
+PLAY	922	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutcirc/loop	10,0.0,12,0~p:ease_easeinoutcirc/loop;11.5,0.0,13.5,0~p:ease_easeinoutcirc/loop;14,0.0,16,0~p:ease_easeinoutcirc/loop;17.25,0.0,19.25,0~p:ease_easeinoutcirc/loop;21,0.0,23,0~p:ease_easeinoutcirc/loop;26.5,0.0,28.5,0~p:ease_easeinoutcirc/loop
+PLAY	923	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinback/loop	10,0.0,12,0~p:ease_easeinback/loop;11.5,0.0,13.5,0~p:ease_easeinback/loop;14,0.0,16,0~p:ease_easeinback/loop;17.25,0.0,19.25,0~p:ease_easeinback/loop;21,0.0,23,0~p:ease_easeinback/loop;26.5,0.0,28.5,0~p:ease_easeinback/loop
+PLAY	924	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutback/loop	10,0.0,12,0~p:ease_easeoutback/loop;11.5,0.0,13.5,0~p:ease_easeoutback/loop;14,0.0,16,0~p:ease_easeoutback/loop;17.25,0.0,19.25,0~p:ease_easeoutback/loop;21,0.0,23,0~p:ease_easeoutback/loop;26.5,0.0,28.5,0~p:ease_easeoutback/loop
+PLAY	925	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutback/loop	10,0.0,12,0~p:ease_easeinoutback/loop;11.5,0.0,13.5,0~p:ease_easeinoutback/loop;14,0.0,16,0~p:ease_easeinoutback/loop;17.25,0.0,19.25,0~p:ease_easeinoutback/loop;21,0.0,23,0~p:ease_easeinoutback/loop;26.5,0.0,28.5,0~p:ease_easeinoutback/loop
+PLAY	926	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinelastic/loop	10,0.0,12,0~p:ease_easeinelastic/loop;11.5,0.0,13.5,0~p:ease_easeinelastic/loop;14,0.0,16,0~p:ease_easeinelastic/loop;17.25,0.0,19.25,0~p:ease_easeinelastic/loop;21,0.0,23,0~p:ease_easeinelastic/loop;26.5,0.0,28.5,0~p:ease_easeinelastic/loop
+PLAY	927	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutelastic/loop	10,0.0,12,0~p:ease_easeoutelastic/loop;11.5,0.0,13.5,0~p:ease_easeoutelastic/loop;14,0.0,16,0~p:ease_easeoutelastic/loop;17.25,0.0,19.25,0~p:ease_easeoutelastic/loop;21,0.0,23,0~p:ease_easeoutelastic/loop;26.5,0.0,28.5,0~p:ease_easeoutelastic/loop
+PLAY	928	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutelastic/loop	10,0.0,12,0~p:ease_easeinoutelastic/loop;11.5,0.0,13.5,0~p:ease_easeinoutelastic/loop;14,0.0,16,0~p:ease_easeinoutelastic/loop;17.25,0.0,19.25,0~p:ease_easeinoutelastic/loop;21,0.0,23,0~p:ease_easeinoutelastic/loop;26.5,0.0,28.5,0~p:ease_easeinoutelastic/loop
+PLAY	929	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinbounce/loop	10,0.0,12,0~p:ease_easeinbounce/loop;11.5,0.0,13.5,0~p:ease_easeinbounce/loop;14,0.0,16,0~p:ease_easeinbounce/loop;17.25,0.0,19.25,0~p:ease_easeinbounce/loop;21,0.0,23,0~p:ease_easeinbounce/loop;26.5,0.0,28.5,0~p:ease_easeinbounce/loop
+PLAY	930	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeoutbounce/loop	10,0.0,12,0~p:ease_easeoutbounce/loop;11.5,0.0,13.5,0~p:ease_easeoutbounce/loop;14,0.0,16,0~p:ease_easeoutbounce/loop;17.25,0.0,19.25,0~p:ease_easeoutbounce/loop;21,0.0,23,0~p:ease_easeoutbounce/loop;26.5,0.0,28.5,0~p:ease_easeoutbounce/loop
+PLAY	931	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeinoutbounce/loop	10,0.0,12,0~p:ease_easeinoutbounce/loop;11.5,0.0,13.5,0~p:ease_easeinoutbounce/loop;14,0.0,16,0~p:ease_easeinoutbounce/loop;17.25,0.0,19.25,0~p:ease_easeinoutbounce/loop;21,0.0,23,0~p:ease_easeinoutbounce/loop;26.5,0.0,28.5,0~p:ease_easeinoutbounce/loop
+PLAY	932	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_catmullrom/loop	10,0.0,12,0~p:ease_catmullrom/loop;11.5,0.0,13.5,0~p:ease_catmullrom/loop;14,0.0,16,0~p:ease_catmullrom/loop;17.25,0.0,19.25,0~p:ease_catmullrom/loop;21,0.0,23,0~p:ease_catmullrom/loop;26.5,0.0,28.5,0~p:ease_catmullrom/loop
+PLAY	933	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_none/loop	10,0.0,12,0~p:ease_none/loop;11.5,0.0,13.5,0~p:ease_none/loop;14,0.0,16,0~p:ease_none/loop;17.25,0.0,19.25,0~p:ease_none/loop;21,0.0,23,0~p:ease_none/loop;26.5,0.0,28.5,0~p:ease_none/loop
+PLAY	934	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_Unknown/loop	10,0.0,12,0~p:ease_Unknown/loop;11.5,0.0,13.5,0~p:ease_Unknown/loop;14,0.0,16,0~p:ease_Unknown/loop;17.25,0.0,19.25,0~p:ease_Unknown/loop;21,0.0,23,0~p:ease_Unknown/loop;26.5,0.0,28.5,0~p:ease_Unknown/loop
+PLAY	935	tests/java/all.geo.json	tests/java/all.animation.json	0,1,0,-,1,ease_easeInOutBack/loop	10,0.0,12,0~p:ease_easeInOutBack/loop;11.5,0.0,13.5,0~p:ease_easeInOutBack/loop;14,0.0,16,0~p:ease_easeInOutBack/loop;17.25,0.0,19.25,0~p:ease_easeInOutBack/loop;21,0.0,23,0~p:ease_easeInOutBack/loop;26.5,0.0,28.5,0~p:ease_easeInOutBack/loop

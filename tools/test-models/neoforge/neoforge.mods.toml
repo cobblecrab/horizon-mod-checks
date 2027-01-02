@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "testmodels"
+version = "1"
+displayName = "Test models"
+
+[[dependencies.testmodels]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5,)"
+ordering = "AFTER"
+side = "BOTH"
