@@ -125,7 +125,7 @@ pub fn asked_about(folder: &Path, chunk: (i32, i32), reach: i32, since: i64, bac
             writeln!(file, "{} {} {reach}", chunk.0, chunk.1)
         };
         if let Err(error) = write() {
-            eprintln!("[wits] couldn't write {}: {error}", file.display());
+            say!("[wits] couldn't write {}: {error}", file.display());
         }
     });
 }

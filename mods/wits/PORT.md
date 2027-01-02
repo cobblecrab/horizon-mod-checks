@@ -2,7 +2,7 @@
 
 - Original: WITS 1.4.3+26.1, NeoForge, Minecraft 26.1, https://modrinth.com/mod/wits
 - Licence: MIT / MIT -> publishable (this pack stays private)
-- Horizon pin: 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
+- Horizon pin: fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6
 - Shape: native route (three mixins)
 - Scope of this version: everything the original does.
 

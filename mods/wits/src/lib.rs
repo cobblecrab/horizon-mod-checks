@@ -8,6 +8,8 @@ use mod_api::{
     RegisterCommandsEvent, RunModCommandEvent, ServerHost, Text, TextHover, WorldLifecycleEvent,
 };
 
+#[macro_use]
+mod say;
 pub mod kept;
 pub mod search;
 

@@ -68,7 +68,7 @@ pub(in crate::game) fn elsewhere(game: &Game<'_>, dim: Dim, pos: [i32; 3]) -> Op
         None => match game.open_level(dim) {
             Ok(level) => (level.save, level.locator),
             Err(error) => {
-                eprintln!("[wits] couldn't open {}: {error}", dim.id());
+                { use std::io::Write as _; let _ = writeln!(std::io::stderr(), "[wits] couldn't open {}: {error}", dim.id()); }
                 return None;
             }
         },

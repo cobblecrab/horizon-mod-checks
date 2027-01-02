@@ -12,6 +12,6 @@ fn open_dimension(game: &mut Game<'_>, context: &Context) {
     if let Some(back) = game.enter_command_level(Dim::from_id(id))
         && let Err(error) = game.enter_level(back)
     {
-        eprintln!("[wits] couldn't go back to {}: {error}", back.id());
+        { use std::io::Write as _; let _ = writeln!(std::io::stderr(), "[wits] couldn't go back to {}: {error}", back.id()); }
     }
 }

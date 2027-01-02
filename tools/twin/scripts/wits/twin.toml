@@ -27,6 +27,11 @@ properties = { level-type = "minecraft:normal", generate-structures = "true" }
 name = "edge"
 properties = { level-type = "minecraft:normal", generate-structures = "true" }
 
+# By itself: the pauses at shared things make "land" take an hour, and a planted mistake only needs this one situation
+[[world]]
+name = "from afar"
+properties = { level-type = "minecraft:normal", generate-structures = "true" }
+
 # Has to be the first of its world, which stands in the middle: with regions on, the ground around it is a region's,
 # and new ground right beside that can't be finished. The answer mustn't need it.
 [[case]]
@@ -72,6 +77,17 @@ command = '/witsop minecraft:overworld {x} {y} {z}'
 x = [-80, -56, -32, -8, 16, 40, 64, 88, 112, 136]
 y = [-20, 10, 40]
 z = [-100, -76, -52, -28, -4, 20, 44, 68, 92]
+
+[[case]]
+world = "land"
+name = "two mineshafts in one place are told twice"
+ticks = 1
+expect_text = [" -[minecraft:mineshaft]\\n -[minecraft:mineshaft]"]
+[[case.grid]]
+command = '/witsop minecraft:overworld {x} {y} {z}'
+x = [-120, -108]
+y = [-10]
+z = [-252, -228, -204, -180, -156]
 
 [[case]]
 world = "land"
@@ -206,7 +222,7 @@ expect_text = ["Test passed", "at your location"]
 
 # With regions on nobody has the other dimension here, and the answer has to come at once all the same.
 [[case]]
-world = "land"
+world = "from afar"
 name = "what a question about another dimension gives back"
 ticks = 12
 read = [12]
