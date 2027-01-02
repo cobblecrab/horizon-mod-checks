@@ -1,0 +1,16 @@
+# The original this mod is compared with.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/CnOG2wlS/versions/V1YU5Xyx/ToastControl-26.1.2-10.0.0.jar"
+sha512 = "db47b292d1279dbb115af055ba70e893bbeb0ac2f2636b90eec59eaaba6d434dd8aa78ec3b36c79999130de3c4db5a349ce27937deb8e1f40ba4ca423590f5af"
+# Its source (MIT), only used to make the deliberate mistakes in breaks.toml.
+repository = "https://github.com/Shadows-of-Fire/Toast-Control"
+commit = "7ff041c7bb4a5bb113f3bea0568f9e986b800af9"
+source_roots = ["src/main/java"]
+# Our small test mod for Placebo is beside it, because it can say which files are in the config folder.
+helper = "tools/test-placebo"
+
+# It can't start without it.
+[[beside]]
+mod = "placebo"
+url = "https://cdn.modrinth.com/data/tCkE8p2N/versions/c4uzJQYp/Placebo-26.1.2-10.0.2.jar"
+sha512 = "a55e8d5833c8260aab27ef90b0f2db40b02d10cb49c3a32f66ac85f75cb1357d5519e69e5bcb61e277ebe724dd3852d769fd32806182910d88b11f7c53ca1dab"

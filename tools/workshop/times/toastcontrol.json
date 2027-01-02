@@ -1,0 +1,22 @@
+{
+ "delivered": 0,
+ "facts": 46,
+ "hour/quiet": 35,
+ "launcher": 67,
+ "lint": 17,
+ "mistakes/it runs on a server and stops what tells everybody about an advancement": 41,
+ "mistakes/the mod brings an advancement that is told in other words": 46,
+ "mistakes/the settings are the server's too": 44,
+ "own": 0,
+ "package": 5,
+ "parallel/twin:told": 76,
+ "regions/twin:told": 34,
+ "rules": 0,
+ "source": 121,
+ "speed": 0,
+ "starts": 27,
+ "tests": 43,
+ "twin/twin:told": 24,
+ "update/twin:told": 42,
+ "world/twin:told": 135
+}

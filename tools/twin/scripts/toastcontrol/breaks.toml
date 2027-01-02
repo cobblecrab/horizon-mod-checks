@@ -1,0 +1,42 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. Nothing here sees the player's window, so a mistake in
+# how a pop-up looks isn't noticed: the play test looks at that. On a server Horizon doesn't even attach the changes of a mod that is only
+# for the player's own game. Mistakes in only those changes were played, and nothing noticed them, and neither when it runs there but does
+# nothing wrong. So this one lets the mod run on a server too, and stop a function that it has
+# nothing to do with. The same with what starts a song wasn't noticed: only its sound is gone, and nothing here hears.
+
+[[break]]
+name = "it runs on a server and stops what tells everybody about an advancement"
+by = ["an advancement"]
+side = "horizon"
+file = "horizon-mod.toml"
+find = '''side = "client"
+# The launcher asks this of every mod. This one adds nothing to the game's lists.
+capabilities = ["registries"]
+ported_from = { id = "toastcontrol", version = "10.0.0", license = "MIT", url = "https://modrinth.com/mod/toast-control" }
+
+[dependencies]
+placebo = "^0.1"
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"'''
+put = '''side = "both"
+# The launcher asks this of every mod. This one adds nothing to the game's lists.
+capabilities = ["registries"]
+ported_from = { id = "toastcontrol", version = "10.0.0", license = "MIT", url = "https://modrinth.com/mod/toast-control" }
+
+[dependencies]
+placebo = "^0.1"
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.mixin]]
+id = "wrong"
+target = "horizon_client::game::lan_actions::sleep::Game::announce_guest_advancements"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/narrator.rs"'''
