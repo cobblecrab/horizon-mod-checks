@@ -46,8 +46,8 @@ def at(x, y, z):
 
 def case(name, do, watch, text, ticks=1, read=None, **more):
     # Each command waits for a tick, so the situations are shared out over servers that run side by side.
-    world = min(WORLDS, key=WORLDS.get)
-    WORLDS[world] += len(do) + sum(len(s["do"]) for s in more.get("step", [])) + len(watch) * (1 + len(read or range(ticks)))
+    world = more.get("world") or min(WORLDS, key=WORLDS.get)
+    WORLDS[world] = WORLDS.get(world, 0) + len(do) + sum(len(s["do"]) for s in more.get("step", [])) + len(watch) * (1 + len(read or range(ticks)))
     lines = ["[[case]]", f'world = "{world}"', f"name = {json.dumps(name)}", f"ticks = {ticks}", "alone = true"]
     if read:
         lines.append(f"read = {read}")
@@ -252,11 +252,33 @@ for part in range(0, len(LYING), 8):
 case("turned and mirrored with a structure", text=["Test passed"],
      **turning(ID, [(f"{ID}:{name}", axis) for name in LYING for axis in "xyz"], lambda block, axis: f"{block}[axis={axis}]"))
 
+# How brightly each shines, in a dark box. No command says it, so command blocks ask a small data pack, over the box.
+LEVELS = 0, 2, 13, 14
+glowing = spots([f"{n}_{t}x" for n in ("glowstone", "magma_block") for t in range(1, 10)] + ["stone_1x", "glass_1x", "soul_sand_1x", *OWN], 6)
+case("how brightly each shines", [c for b, (x, z) in glowing for c in (
+         f"fill {at(x - 1, 0, z - 1)} {at(x + 1, 3, z + 1)} minecraft:stone", f"setblock {at(x, 2, z)} minecraft:air", f"setblock {at(x, 1, z)} {ID}:{b}")]
+     + [f"setblock {at(x + dx, 5, z)} minecraft:repeating_command_block{{auto:1b,Command:\"execute positioned {at(-dx, -3, 0)} if predicate twin:light_{level}\"}}"
+        for _, (x, z) in glowing for dx, level in zip((-1, 0, 1, 2), LEVELS)],
+     [f"command data get block {at(x + dx, 5, z)} SuccessCount" for _, (x, z) in glowing for dx in (-1, 0, 1, 2)],
+     ['block data: 1"', 'block data: 0"'], ticks=20, read=[20], world="lights")
+
+
+def asking(game):
+    """The data pack's files. Minecraft 26.4 calls the kind of a condition its type."""
+    asks = {f"data/twin/predicate/light_{n}.json": json.dumps(
+        {"condition" if game == "java" else "type": "minecraft:location_check", "predicate": {"light": {"light": n}}}) for n in LEVELS}
+    return {"pack.mcmeta": '{"pack":{"description":"twin","min_format":1,"max_format":9999}}', **asks}
+
+
 print(f'''# Written by tools/compressed-blocks/twin.py. Don't edit.
 mod = "{ID}"
 # Without the mod its blocks can't be placed at all.
 plain = false
 tolerance = 0.00001
 ''')
-print("\n\n".join(f'[[world]]\nname = "{world}"' for world in WORLDS) + "\n")
+print("\n\n".join(f'[[world]]\nname = "{world}"' for world in WORLDS))
+for game in ("java", "horizon"):
+    print(f"[world.files.{game}]")
+    print("\n".join(f"{json.dumps('world/datapacks/asks/' + name)} = {json.dumps(text)}" for name, text in asking(game).items()))
+print()
 print("\n\n".join(cases))

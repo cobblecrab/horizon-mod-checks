@@ -23,8 +23,9 @@ The codes match the rows in `PORT.md`.
 - (B21) When a resource pack uses the `allthecompressed:stacking` picture maker and one of its entries is written wrong, only
   that entry is left out. In the original it is the whole file.
 - (B22) The original also compresses blocks of eleven other mods (AllTheModium, AllTheOres, AllTheTweaks, Applied
-  Energistics 2, Applied Flux, ExtendedAE, Ender IO, Forbidden Arcanus, Powah, Productive Bees and XyCraft). None of them
-  is in this pack yet, so those blocks are plain and can't be made, as in the original without these mods. Their recipes and
+  Energistics 2, Applied Flux, ExtendedAE, Ender IO, Forbidden Arcanus, Powah, Productive Bees and XyCraft). Applied
+  Energistics 2 and Powah are in the pack, ready-made, but their compressed blocks aren't added yet. So all of those blocks
+  are plain and can't be made, as in the original without these mods. Their recipes and
   looks are added with each mod, and Powah's way to make blaze and flint blocks with it.
 - Armour stands slide over compressed soul sand and honey as if they were plain ground. Horizon's own soul sand does the
   same.

@@ -9,3 +9,8 @@ why = "Written once while the mod loads, before any region exists, and only read
 file = "src/stacking.rs"
 name = "UNSAID"
 why = "Lines for the log. Taking them empties the list under the same lock, so each is written once, whoever does it"
+
+[[shared]]
+file = "src/stacking.rs"
+name = "KEPT"
+why = "Only the player's own window writes and reads it, while it loads its pictures, and no region ticks a picture. Each look and each change holds the lock"

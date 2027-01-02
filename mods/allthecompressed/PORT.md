@@ -2,8 +2,8 @@
 
 - Original: AllTheCompressed 5.0.1, NeoForge, https://www.curseforge.com/minecraft/mc-mods/allthecompressed
 - Licence: MIT / MIT -> publishable (this pack stays private)
-- Horizon pin: 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
-- Shape: native, with four mixins
+- Horizon pin: fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6
+- Shape: native, with six mixins
 - Scope of this version: everything. The blocks made of other mods' blocks are there as in the original without those mods.
   Their recipes and looks come with each of those mods.
 
@@ -53,13 +53,14 @@ rows without `played:` are delivered as never seen in the game.
 | B13 | Each drops itself | data: the original's files in 26.4.1's format | `data/*/loot_table` | played:0342a42 twin run, the same as Java: every block | done |
 | B14 | Coal burns 144,000 ticks and blaze rods 24,000, nine times more each step while the number fits, up to five steps. No other compressed block burns | data: the original's fuel list | `cooking_fuel`, `context_int_provider` | played:0342a42 twin run, the same as Java: burned in a furnace, blast furnace and smoker | done |
 | B15 | 720 blocks made of eleven other mods' blocks exist without those mods too: plain metal-like blocks, in no tab and no recipe. With the mod they take after its block | observed: original source; played in the original | `names.rs` (`WAITING`), `horizon/block` | rule:every_block_has_every_file played:0342a42 twin run of 0.4, the same as Java: every block, other mods' parts 1 to 4, and 12 more situations with them | done |
-| B22 | The recipes, looks and properties those blocks get from their mods, and Powah's energizing recipes | observed: original source | none until those mods are in the pack | | blocked |
+| B22 | The recipes, looks and properties those blocks get from their mods, and Powah's energizing recipes | observed: original source | none yet: Applied Energistics 2 and Powah are in the pack ready-made, but these blocks wait (map, D147). The other nine mods aren't in it | | blocked |
 | B16 | Obsidian can't be pushed, no mob spawns on honey and blue ice sounds like the 26.4.1 one, as the plain blocks do in 26.4.1. Allowed by the pack owner (map, D106) | vanilla: `tools/block-facts` in both versions | `horizon/block` |  | adapted |
 | B17 | The tooltip's number is written the way the computer's own language and country do it, not the game's: 6.561 in Germany | observed: original source (`NumberFormat.getInstance`) | `computer.rs`, `numbers.rs` | rule:counts_as_java_writes_them_there played:0342a42 the real game with 0.4, December 27: 387,420,489 and, on a computer set to German with the game in English, 387.420.489 | done |
 | B18 | Every fireproof mob comes to magma, also those of other mods | vanilla: `fireImmune` | mixin `who` | rule:only_fireproof_mobs_spawn_on_magma played:0342a42 `tools/compressed-blocks/fireproof.py`: a made-up fireproof mob comes and a made-up normal one doesn't | done |
-| B19 | A picture maker that lays one texture over another, for resource packs. The original's own pictures don't use it | observed: original source | `stacking.rs`, mixin `said` | rule:stacks_pictures_as_the_original_does played:0342a42 the real game with 0.4, December 27: a resource pack with a trapdoor over a diamond block and glass over gold showed both; one with a missing picture gave the original's warning in the log | done |
+| B19 | A picture maker that lays one texture over another, for resource packs. It hands on what the base's `.mcmeta` says about getting smaller and see-through. The original's own pictures don't use it | observed: original source | `stacking.rs`, mixins `said`, `beside` | rule:stacks_pictures_as_the_original_does played:fbf1ec3 nine pictures of our own resource pack near and far, the same as Java in both real windows; played:0342a42 the real game with 0.4, December 27: a resource pack with a trapdoor over a diamond block and glass over gold showed both; one with a missing picture gave the original's warning in the log | done |
+| B23 | Compressed honey's frame lies under the honey: in the world, in a hand, in the bag and on the ground | observed: both real windows | the nine honey models, `tools/compressed-blocks/generate.py` | played:fbf1ec3 both real windows, `tools/beside/steps/allthecompressed.py` | done |
 | B21 | A resource pack's entry for it that is written wrong, such as one without `base`: only that entry is left out. In Java the pack's whole list of pictures is. Allowed by the pack owner (map, D106) | observed: original source (a `MapCodec` inside the atlas file); Horizon puts all packs' lists together first and hands each entry over by itself (`horizon-client-render/src/packs.rs`), and a mod can't change that part (E_MIXIN_NOT_REPLACEABLE) | `register_sprite_sources` | | adapted |
-| B20 | Looks and translations | data: files identical to the original's, but for the magma's glow and 26.4.1's new word for sides as bright as the top (45 models of xychorium storage) | `assets` | played:0342a42 steps 2, 4, 5 and 8 of TESTING.md, in 5.0.1-horizon.1 | done |
+| B20 | Looks and translations | data: files identical to the original's, but for the magma's glow 26.4.1's new word for sides as bright as the top, and the color of the 45 xychorium storage blocks: written with a # and given by the item as a tint too, because Horizon skips it otherwise | `assets` | played:0342a42 steps 2, 4, 5 and 8 of TESTING.md, in 5.0.1-horizon.1 | done |
 
 ## Known in Horizon itself
 
@@ -80,7 +81,8 @@ light stays when the block beside it changes, where Java's pops off.
 | Rows | What is missing | Counterpart in NeoForge or Fabric | Request |
 |---|---|---|---|
 | B8, B18 | A spawn rule a block brings itself, and whether an entity type is fireproof: two mixins do it. Traders, cats and raids look for a place without asking any mod | `isValidSpawn`, `EntityType.fireImmune` | not asked |
-| B19 | A mod can't write in the game's log | `LogUtils` | not asked |
+| B19 | A mod can't write in the game's log, and a picture it makes has no place for a `.mcmeta` (`SpriteSourceOutput::Pixels`) | `LogUtils`, `SpriteContents` | not asked |
+| B23 | An item's see-through dots are drawn in the order of the file, not after the others. So honey's models name the frame first | `ItemStackRenderState` | not asked |
 
 ## Speed and threads
 

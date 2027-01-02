@@ -2,6 +2,8 @@
 //! "sprite": … }` in an atlas file lays one picture over another. The mod's own pictures don't use it.
 use mod_api::Tag;
 use mod_api::{Identifier, ResourceReader, SpriteSourceOutput};
+use serde_json::Value;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Mutex;
 
 pub const SOURCE: &str = "allthecompressed:stacking";
@@ -38,12 +40,33 @@ fn picture(bytes: &[u8]) -> Result<Picture, String> {
     Ok(Picture { width: info.width, height: info.height, rgba })
 }
 
-/// Whether the `.mcmeta` beside a picture says it moves.
-fn moves(resources: &dyn ResourceReader, file: &str) -> bool {
-    let about = read(resources, &format!("{file}.mcmeta"));
-    about.is_some_and(|about| {
-        serde_json::from_slice::<serde_json::Value>(&about).is_ok_and(|about| about.get("animation").is_some())
-    })
+/// What the `.mcmeta` beside a picture says. Nothing when there is none, and an error when it can't be read.
+fn about(resources: &dyn ResourceReader, file: &str) -> Result<Value, String> {
+    match read(resources, &format!("{file}.mcmeta")) {
+        None => Ok(Value::Null),
+        Some(text) => match serde_json::from_slice(&text) {
+            Ok(about @ Value::Object(_)) => Ok(about),
+            Ok(_) => Err(format!("{file}.mcmeta isn't an object")),
+            Err(error) => Err(format!("{file}.mcmeta: {error}")),
+        },
+    }
+}
+
+/// The part that says how a picture gets smaller far away and where see-through begins (`TextureMetadataSection`).
+fn texture(about: &Value) -> Result<Option<Value>, String> {
+    let Some(texture) = about.get("texture") else {
+        return Ok(None);
+    };
+    let known = ["auto", "mean", "cutout", "strict_cutout", "dark_cutout"];
+    let right = texture.as_object().is_some_and(|texture| {
+        texture.iter().all(|(key, value)| match key.as_str() {
+            "blur" | "clamp" => value.is_boolean(),
+            "mipmap_strategy" => value.as_str().is_some_and(|value| known.contains(&value)),
+            "alpha_cutoff_bias" => value.is_number(),
+            _ => true,
+        })
+    });
+    if right { Ok(Some(texture.clone())) } else { Err(format!("Not a valid texture section: {texture}")) }
 }
 
 /// One pixel over another, with the game's own rounding (`ARGB.alphaBlend`).
@@ -60,9 +83,14 @@ fn over(below: [u8; 4], above: [u8; 4]) -> [u8; 4] {
     [mix(0), mix(1), mix(2), alpha].map(|value| value.min(255) as u8)
 }
 
-fn stack(resources: &dyn ResourceReader, files: [(&str, Vec<u8>); 2]) -> Result<Picture, String> {
-    for ((file, _), what) in files.iter().zip(["Base", "Overlay"]) {
-        if moves(resources, file) {
+/// The two pictures as one, and the base's part about textures.
+fn stack(
+    resources: &dyn ResourceReader,
+    files: [(&str, Vec<u8>); 2],
+) -> Result<(Picture, Option<Value>), String> {
+    let [below, above] = [about(resources, files[0].0)?, about(resources, files[1].0)?];
+    for (about, what) in [(&below, "Base"), (&above, "Overlay")] {
+        if about.get("animation").is_some() {
             return Err(format!("{what} texture may not be animated"));
         }
     }
@@ -73,7 +101,49 @@ fn stack(resources: &dyn ResourceReader, files: [(&str, Vec<u8>); 2]) -> Result<
     for (below, above) in base.rgba.as_chunks_mut::<4>().0.iter_mut().zip(overlay.rgba.as_chunks::<4>().0) {
         *below = over(*below, *above);
     }
-    Ok(base)
+    Ok((base, texture(&below)?))
+}
+
+/// A picture made here and what the game has to know about it: the sprite, its size, its pixels as one number, and the text for
+/// a `.mcmeta`.
+type Kept = (Identifier, (u32, u32), u64, String);
+
+/// `SpriteSourceOutput::Pixels` has no place for the base's part about textures. It waits here until the game puts the picture
+/// among its files: the mixin `beside` lays it down there.
+static KEPT: Mutex<Vec<Kept>> = Mutex::new(Vec::new());
+
+fn number(rgba: &[u8]) -> u64 {
+    let mut number = DefaultHasher::new();
+    rgba.hash(&mut number);
+    number.finish()
+}
+
+fn keep(sprite: &Identifier, made: &Picture, texture: Option<Value>) {
+    let mut kept = KEPT.lock().unwrap_or_else(|broken| broken.into_inner());
+    let size = (made.width, made.height);
+    // Without one there is nothing to look for, so nearly every game never makes the number.
+    if texture.is_none() && !kept.iter().any(|(other, ..)| other == sprite) {
+        return;
+    }
+    let pixels = number(&made.rgba);
+    kept.retain(|(other, was, before, _)| (other, *was, *before) != (sprite, size, pixels));
+    if let Some(texture) = texture {
+        kept.push((sprite.clone(), size, pixels, serde_json::json!({ "texture": texture }).to_string()));
+    }
+}
+
+/// The `.mcmeta` for a picture that the game lays down as the file `path`, if one was made here with something to say.
+pub fn beside(path: &str, (width, height, rgba): (u32, u32, &[u8])) -> Option<String> {
+    let kept = KEPT.lock().unwrap_or_else(|broken| broken.into_inner());
+    let named = |sprite: &Identifier| path.ends_with(&format!("/{}.png", sprite.path()));
+    if !kept.iter().any(|(sprite, size, ..)| *size == (width, height) && named(sprite)) {
+        return None;
+    }
+    let pixels = number(rgba);
+    let found = kept.iter().find(|(sprite, size, was, _)| {
+        *size == (width, height) && *was == pixels && named(sprite)
+    });
+    found.map(|(.., text)| text.clone())
 }
 
 /// Why an entry adds nothing, as loud as the original says it.
@@ -110,5 +180,7 @@ pub fn sprite(config: &Tag, resources: &dyn ResourceReader) -> Result<SpriteSour
     let made = stack(resources, [(&base, below), (&overlay, above)]);
     let made = made
         .map_err(|error| Trouble::Error(format!("Failed to create stacked texture '{sprite}': {error}")))?;
+    let (made, texture) = made;
+    keep(&sprite, &made, texture);
     Ok(SpriteSourceOutput::Pixels { sprite, width: made.width, height: made.height, rgba: made.rgba })
 }

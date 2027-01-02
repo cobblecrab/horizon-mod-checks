@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "allthecompressed:block/xychorium_storage_dark_8x"
+    "model": "allthecompressed:block/xychorium_storage_dark_8x",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -14803426
+      }
+    ]
   }
 }

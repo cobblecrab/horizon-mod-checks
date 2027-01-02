@@ -123,6 +123,28 @@ fn stacks_pictures_as_the_original_does() {
         Trouble::Warning("Missing overlay source texture: a:textures/block/none.png".into())
     );
     assert!(matches!(says(&pack, "a:block/below", "a:block/small"), Trouble::Error(why) if why.contains("mismatched")));
+    // What the base says about textures goes along, and only for this picture. What it says wrong makes no picture.
+    let path = "assets/a/textures/block/made.png";
+    let about = |pack: &mut Pack, file: &str, text: &str| {
+        pack.0.insert(format!("a:textures/block/{file}.png.mcmeta"), text.as_bytes().to_vec());
+    };
+    assert_eq!(stacking::beside(path, (4, 1, &rgba)), None);
+    let texture = r#""texture":{"alpha_cutoff_bias":0.25,"mipmap_strategy":"cutout"}"#;
+    about(&mut pack, "above", &format!("{{{texture}}}"));
+    sprite(&entry("a:block/below", "a:block/above"), &pack).unwrap();
+    assert_eq!(stacking::beside(path, (4, 1, &rgba)), None);
+    about(&mut pack, "below", &format!("{{{texture}}}"));
+    sprite(&entry("a:block/below", "a:block/above"), &pack).unwrap();
+    assert_eq!(stacking::beside(path, (4, 1, &rgba)), Some(format!("{{{texture}}}")));
+    assert_eq!(stacking::beside(path, (4, 1, &below)), None);
+    assert_eq!(stacking::beside("assets/a/textures/block/other.png", (4, 1, &rgba)), None);
+    for wrong in [r#"{"texture":{"mipmap_strategy":"none"}}"#, r#"{"texture":{"blur":1}}"#, r#"{"texture":3}"#, "{", "[]"] {
+        about(&mut pack, "below", wrong);
+        assert!(matches!(says(&pack, "a:block/below", "a:block/above"), Trouble::Error(_)), "{wrong}");
+    }
+    pack.0.remove("a:textures/block/below.png.mcmeta");
+    sprite(&entry("a:block/below", "a:block/above"), &pack).unwrap();
+    assert_eq!(stacking::beside(path, (4, 1, &rgba)), None);
     pack.0.insert("a:textures/block/above.png.mcmeta".into(), br#"{"animation":{}}"#.to_vec());
     assert!(matches!(says(&pack, "a:block/below", "a:block/above"), Trouble::Error(why) if why.contains("animated")));
 }
@@ -178,6 +200,41 @@ fn every_block_has_every_file() {
 }
 
 /// Minecraft 26.4.1 asks tags whether a block is solid: water runs through one they leave out.
+/// Horizon skips a color without a sign before it, and in a hand or a bag it only takes the item's own tint.
+#[test]
+fn every_color_in_a_model_is_read() {
+    let mut colors = 0;
+    for name in ids("assets/allthecompressed/models/block") {
+        let file = format!("assets/allthecompressed/models/block/{name}.json");
+        let model: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(root().join(file)).unwrap()).unwrap();
+        for element in model["elements"].as_array().into_iter().flatten() {
+            if let Some(color) = element["neoforge_data"]["color"].as_str() {
+                assert!(
+                    color.starts_with("#ff") && color.len() == 9,
+                    "{name}: {color}"
+                );
+                let file = format!("assets/allthecompressed/items/{name}.json");
+                let item: serde_json::Value =
+                    serde_json::from_str(&std::fs::read_to_string(root().join(file)).unwrap())
+                        .unwrap();
+                let tint = i64::from_str_radix(&color[1..], 16).unwrap() - (1 << 32);
+                assert_eq!(item["model"]["tints"][0]["value"], tint, "{name}");
+                assert!(
+                    element["faces"]
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .all(|face| face["tintindex"] == 0),
+                    "{name}"
+                );
+                colors += 1;
+            }
+        }
+    }
+    assert_eq!(colors, 45);
+}
+
 #[test]
 fn every_block_is_solid() {
     let all = blocks();

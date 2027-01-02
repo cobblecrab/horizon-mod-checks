@@ -5,27 +5,33 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         },
         "east": {
           "cullface": "east",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         },
         "north": {
           "cullface": "north",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         },
         "south": {
           "cullface": "south",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         },
         "up": {
           "cullface": "up",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         },
         "west": {
           "cullface": "west",
-          "texture": "#cloud"
+          "texture": "#cloud",
+          "tintindex": 0
         }
       },
       "from": [
@@ -36,7 +42,7 @@
       "light_emission": 15,
       "neoforge_data": {
         "ambient_occlusion": false,
-        "color": "ff1164ff"
+        "color": "#ff1164ff"
       },
       "to": [
         16,
