@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "transmog:void_fragment",
+    "Y": "minecraft:glass",
+    "Z": "minecraft:amethyst_block"
+  },
+  "pattern": [
+    " X ",
+    "YZY",
+    "ZZZ"
+  ],
+  "result": {
+    "id": "transmog:transmogrification_table"
+  }
+}

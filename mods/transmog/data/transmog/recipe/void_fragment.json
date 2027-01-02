@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": "minecraft:obsidian",
+    "Y": "minecraft:amethyst_shard",
+    "Z": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    " Z ",
+    "XYX",
+    " X "
+  ],
+  "result": {
+    "id": "transmog:void_fragment"
+  }
+}

@@ -1,0 +1,7 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = "Couldn't parse data file loot_table/twin:broken: a look in it can't be read"
+why = "The script has a loot table with a look that can't be. Java says it too, in other words, each time it reads the files"
+most = 6
+situation = "looks in a data pack right after a start"

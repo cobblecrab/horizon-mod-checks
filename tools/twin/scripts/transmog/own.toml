@@ -1,0 +1,13 @@
+# See tools/twin/README.md and docs/checks.md. All three are only read by a player's own game. The table works the same with odd values.
+
+[[setting]]
+name = "renderOption"
+why = "where looks are drawn, on the player's own computer: looked at in the real game (B15 to B17, B19, B20)"
+
+[[setting]]
+name = "tooltipDetailLevel"
+why = "how much of a look the words under an item show, on the player's own screen: a test of ours has every level (B21, B22)"
+
+[[setting]]
+name = "pvpDisableDuration"
+why = "how long the player's own game shows no looks after a fight: a test of ours has the times (B23)"

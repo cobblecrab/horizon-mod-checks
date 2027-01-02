@@ -1,0 +1,1218 @@
+# Twin run of Transmog 1.8.0 and our port. Anna and Bert are players who really are on the server.
+# In the table's menu slot 0 is the item, 1 the look, 2 the fuel, 3 what comes out, 4 to 30 the inventory (container.9 to 35)
+# and 31 to 39 the hotbar (container.0 to 8). In a menu the robot sees which item a look is, and `player` reads all of it.
+# Most situations close the menu before their middle, because Java loses by chance what lies in an open one when it stops.
+tolerance = 0.0
+plain = false  # everything here has the mod's own table or items in it
+own_data = ["transmog:appearance_item", "itemStack"]
+
+[[ignore]]
+path = "block *.components"
+why = "Minecraft 26.1.2 shows an empty list of parts for every block with data, also a barrel's. 26.4.1 leaves an empty one out"
+
+[[world]]
+name = "table"
+
+[[world]]
+name = "clicks"
+
+[[world]]
+name = "around"
+dimensions = ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"]
+properties = { allow-flight = "true" }
+
+# Settings only the player's own window looks at, written in odd ways that Java can read. The table has to work the same.
+[[world]]
+name = "odd settings"
+[world.files]
+java = { "config/transmog.json" = "{renderOption: 'OFF', tooltipDetailLevel: \"nothing\", pvpDisableDuration: \"5.0\", other: [1]} " }
+horizon = { "config/transmog.json" = "{renderOption: 'OFF', tooltipDetailLevel: \"nothing\", pvpDisableDuration: \"5.0\", other: [1]} " }
+
+# A data pack with two loot tables: one gives a look without a number, and one a look that can't be.
+[[world]]
+name = "treasure"
+[world.files]
+java = { "world/datapacks/looks/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}', "world/datapacks/looks/data/twin/loot_table/look.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}]}]}]}', "world/datapacks/looks/data/twin/loot_table/broken.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}]}]}]}', "world/datapacks/looks/data/twin/recipe/look.json" = '{"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:dirt"], "result": {"id": "minecraft:stick", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}}', "world/datapacks/looks/data/twin/item_modifier/look.json" = '{"function": "minecraft:set_components", "type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}' }
+horizon = { "world/datapacks/looks/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}', "world/datapacks/looks/data/twin/loot_table/look.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}]}]}]}', "world/datapacks/looks/data/twin/loot_table/broken.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}]}]}]}', "world/datapacks/looks/data/twin/recipe/look.json" = '{"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:dirt"], "result": {"id": "minecraft:stick", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}}', "world/datapacks/looks/data/twin/item_modifier/look.json" = '{"function": "minecraft:set_components", "type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}' }
+
+# The same once more, for what is different after /reload.
+[[world]]
+name = "treasure again"
+[world.files]
+java = { "world/datapacks/looks/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}', "world/datapacks/looks/data/twin/loot_table/look.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}]}]}]}', "world/datapacks/looks/data/twin/loot_table/broken.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}]}]}]}', "world/datapacks/looks/data/twin/recipe/look.json" = '{"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:dirt"], "result": {"id": "minecraft:stick", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}}', "world/datapacks/looks/data/twin/item_modifier/look.json" = '{"function": "minecraft:set_components", "type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}' }
+horizon = { "world/datapacks/looks/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}', "world/datapacks/looks/data/twin/loot_table/look.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}]}]}]}', "world/datapacks/looks/data/twin/loot_table/broken.json" = '{"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick", "functions": [{"function": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}], "modifier": [{"type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:nothing_like_it"}}}}]}]}]}', "world/datapacks/looks/data/twin/recipe/look.json" = '{"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:dirt"], "result": {"id": "minecraft:stick", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}}', "world/datapacks/looks/data/twin/item_modifier/look.json" = '{"function": "minecraft:set_components", "type": "minecraft:set_components", "components": {"transmog:appearance_item": {"itemStack": {"id": "minecraft:bone"}}}}' }
+
+[[world]]
+name = "broken settings"
+stops_because = { java = "JsonSyntaxException", ours = "config/transmog.json can't be read", why = "The original stops at the start when its settings can't be read, and says which line. Decided for all mods (map, D107)" }
+[world.files]
+java = { "config/transmog.json" = "{\"pvpDisableDuration\": \"long\"}" }
+horizon = { "config/transmog.json" = "{\"pvpDisableDuration\": \"long\"}" }
+
+[[case]]
+world = "broken settings"
+name = "a settings file that can't be read stops the start"
+not_with = { reopen = "the server refuses to start, so there is no world to save and open again" }
+ticks = 1
+watch = ['command execute if block ~ ~-1 ~ minecraft:stone']
+expect_text = ["passed"]
+
+# ---- What the table makes ----
+
+[[case]]
+world = "table"
+name = "a look is put on, changed and taken off"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks", regions = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks" }
+players = ["Anna"]
+ticks = 32
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:diamond_sword[damage=12,enchantments={"minecraft:sharpness":3},custom_name="Sting"]',
+  'item replace entity @@Anna@@ container.1 with minecraft:iron_sword[damage=5]',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 2',
+  'item replace entity @@Anna@@ container.3 with minecraft:apple 3',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["transmog:appearance_item", "transmog.transmog_container", "Sting", "2b", "0b"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 2, do = ['!Anna click 33', '!Anna click 2'] },
+  { at = 3, do = ['!Anna click 31', '!Anna click 0'] },
+  { at = 4, do = ['!Anna click 32', '!Anna click 1'] },
+  { at = 5, do = ['!Anna click 3'] },
+  { at = 6, do = ['!Anna click 31'] },
+  { at = 7, do = ['!Anna click 1', '!Anna click 32'] },
+  { at = 8, do = ['!Anna click 34', '!Anna click 1 1', '!Anna click 34'] },
+  { at = 9, do = ['!Anna click 31', '!Anna click 0'] },
+  { at = 10, do = ['!Anna click 3', '!Anna click 31'] },
+  { at = 11, do = ['!Anna click 1', '!Anna click 34'] },
+  { at = 12, do = ['!Anna click 31', '!Anna click 0'] },
+  { at = 13, do = ['!Anna click 3', '!Anna click 31'] },
+  { at = 14, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "table"
+name = "the look of a changed item, nothing at all, and the same look again"
+players = ["Anna"]
+ticks = 32
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:bow[transmog:appearance_item={itemStack:{id:"minecraft:trident",count:1,components:{"minecraft:damage":7}}}]',
+  'item replace entity @@Anna@@ container.2 with transmog:void_fragment 2',
+  'item replace entity @@Anna@@ container.3 with minecraft:golden_helmet[tooltip_display={hidden_components:["minecraft:enchantments","minecraft:damage"]},enchantments={"minecraft:mending":1}]',
+  'item replace entity @@Anna@@ container.4 with minecraft:shield[tooltip_display={hide_tooltip:true}]',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:trident", "transmog:void_fragment", "minecraft:enchantments", "hide_tooltip"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 0'] },
+  { at = 2, do = ['!Anna click 32', '!Anna click 1'] },
+  { at = 3, do = ['!Anna click 3', '!Anna click 36'] },
+  { at = 4, do = ['!Anna click 1', '!Anna click 32', '!Anna click 33', '!Anna click 1', '!Anna click 33'] },
+  { at = 5, do = ['!Anna click 3', '!Anna click 37'] },
+  { at = 6, do = ['!Anna click 1', '!Anna click 33', '!Anna click 34', '!Anna click 1'] },
+  { at = 7, do = ['!Anna click 3', '!Anna click 38'] },
+  { at = 8, do = ['!Anna click 1', '!Anna click 34', '!Anna click 35', '!Anna click 1'] },
+  { at = 9, do = ['!Anna click 3', '!Anna click 39'] },
+  { at = 10, do = ['!Anna click 0', '!Anna click 31', '!Anna click 39', '!Anna click 0'] },
+  { at = 11, do = ['!Anna click 3'] },
+  { at = 12, do = ['!Anna click 1', '!Anna click 38', '!Anna click 1'] },
+  { at = 13, do = ['!Anna click 3', '!Anna click 30'] },
+  { at = 14, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "table"
+name = "a shard is enough for three, and then the next one burns"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks", regions = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks" }
+players = ["Anna"]
+ticks = 26
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 8',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 2',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:blaze_rod", "3b", "2b", "1b", "0b"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 0', '!Anna click 32', '!Anna click 1'] },
+  { at = 2, do = ['!Anna click 33', '!Anna click 2'] },
+  { at = 3, do = ['!Anna click 3', '!Anna click 34'] },
+  { at = 4, do = ['!Anna click 3'] },
+  { at = 5, do = ['!Anna click 3'] },
+  { at = 6, do = ['!Anna click 34', '!Anna click 3'] },
+  { at = 7, do = ['!Anna click 3 0 shift'] },
+  { at = 8, do = ['!Anna click 34'] },
+  { at = 10, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "table"
+name = "odd fuel in saved data"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks", regions = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks" }
+players = ["Anna"]
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:-1b}',
+  'setblock ~2 ~ ~1 transmog:transmogrification_table{Fuel:300}',
+  'setblock ~2 ~ ~-1 transmog:transmogrification_table{Fuel:"3"}',
+  'setblock ~2 ~1 ~ transmog:transmogrification_table{Fuel:-1.5d}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 3',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 2',
+]
+watch = ['menu Anna', 'numbers Anna', 'items all', 'player Anna']
+expect_text = ["44", "-1", "-2"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 33 0 shift', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 3, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna use_on 2 0 1 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 6, do = ['!Anna use_on 2 0 -1 4'] },
+  { at = 7, do = ['!Anna close'] },
+  { at = 8, do = ['!Anna use_on 2 1 0 4'] },
+  { at = 9, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "table"
+name = "what is in a table's saved data"
+ticks = 4
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'setblock ~2 ~ ~1 transmog:transmogrification_table{Fuel:300}',
+  'setblock ~2 ~ ~2 transmog:transmogrification_table{Fuel:2b,CustomName:"Mirror"}',
+  'setblock ~2 ~ ~3 transmog:transmogrification_table{Fuel:"3",CustomName:{nope:1}}',
+  'setblock ~2 ~ ~4 transmog:transmogrification_table{Other:1b}',
+  'setblock ~2 ~ ~5 transmog:transmogrification_table{Fuel:1b}',
+]
+watch = ['block ~2 ~ ~', 'block ~2 ~ ~1', 'block ~2 ~ ~2', 'block ~2 ~ ~3', 'block ~2 ~ ~4', 'block ~2 ~ ~5']
+expect_text = ["Mirror", "44"]
+step = [{ at = 2, do = ['data modify block ~2 ~ ~5 Fuel set value 2.9d', 'data modify block ~2 ~ ~ CustomName set value {text:"Mine",color:"red"}'] }]
+
+# ---- Clicks ----
+
+[[case]]
+world = "clicks"
+name = "shift-clicks fill the table in its own order and empty it"
+players = ["Anna"]
+ticks = 32
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:amethyst_shard 64',
+  'item replace entity @@Anna@@ container.1 with minecraft:amethyst_shard 64',
+  'item replace entity @@Anna@@ container.2 with minecraft:stick 40',
+  'item replace entity @@Anna@@ container.3 with minecraft:stick 40',
+  'item replace entity @@Anna@@ container.4 with minecraft:dirt 10',
+  'item replace entity @@Anna@@ container.9 with minecraft:stone 20',
+  'item replace entity @@Anna@@ container.10 with minecraft:amethyst_shard 5',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:amethyst_shard", "of a mod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift'] },
+  { at = 2, do = ['!Anna click 32 0 shift'] },
+  { at = 3, do = ['!Anna click 5 0 shift'] },
+  { at = 4, do = ['!Anna click 0 0 shift'] },
+  { at = 5, do = ['!Anna click 1 0 shift'] },
+  { at = 6, do = ['!Anna click 33 0 shift'] },
+  { at = 7, do = ['!Anna click 34 0 shift'] },
+  { at = 8, do = ['!Anna click 35 0 shift', '!Anna click 4 0 shift'] },
+  { at = 9, do = ['!Anna click 1 1 shift'] },
+  { at = 10, do = ['!Anna click 35 0 shift'] },
+  { at = 11, do = ['!Anna click 3 0 shift'] },
+  { at = 12, do = ['!Anna click 2 0 shift', '!Anna click 0 0 shift', '!Anna click 3 0 shift'] },
+  { at = 14, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "shift-clicking what comes out goes on until something runs out"
+players = ["Anna"]
+ticks = 26
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'setblock ~2 ~ ~1 transmog:transmogrification_table{Fuel:2b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 12',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 3',
+  'item replace entity @@Anna@@ container.3 with minecraft:bow',
+  'item replace entity @@Anna@@ container.4 with minecraft:trident',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:blaze_rod", "minecraft:trident"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift'] },
+  { at = 3, do = ['!Anna click 3 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 6, do = ['!Anna use_on 2 0 1 4', '!Anna click 34 0 shift', '!Anna click 35 0 shift'] },
+  { at = 7, do = ['!Anna click 3 0 shift'] },
+  { at = 8, do = ['!Anna click 3 0 shift'] },
+  { at = 9, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "shift-clicking what comes out with a full inventory"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks", regions = "what it has to show is only there halfway, and while the clock runs only the end is read. The situations with a crowd play the same clicks" }
+players = ["Anna"]
+ticks = 20
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:dirt", "transmog:appearance_item"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 2, do = ['give @@Anna@@ minecraft:dirt 2240'] },
+  { at = 3, do = ['!Anna click 3 0 shift'] },
+  { at = 4, do = ['give @@Anna@@ minecraft:dirt 128'] },
+  { at = 5, do = ['clear @@Anna@@ minecraft:stick', 'give @@Anna@@ minecraft:dirt 128'] },
+  { at = 6, do = ['!Anna click 3 0 shift'] },
+  { at = 8, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "throwing out of the table"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna"]
+ticks = 26
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:5b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 12',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 3',
+]
+# How many lie there, and not `items all`: that counts what is in a look too, once for each pile, and when piles merge is by chance
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift'] },
+  { at = 2, do = ['!Anna click 3 0 throw'] },
+  { at = 3, do = ['!Anna click 2 0 throw'] },
+  { at = 4, do = ['!Anna click 0 0 throw'] },
+  { at = 5, do = ['!Anna click 3 1 throw'] },
+  { at = 7, do = ['!Anna click 1 1 throw'] },
+  { at = 9, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "number keys and the other hand"
+players = ["Anna"]
+ticks = 30
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:5b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 6',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod 3',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 3',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 4',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 0 0 swap'] },
+  { at = 2, do = ['!Anna click 1 1 swap'] },
+  { at = 3, do = ['!Anna click 2 3 swap'] },
+  { at = 4, do = ['!Anna click 2 2 swap'] },
+  { at = 5, do = ['!Anna click 3 3 swap'] },
+  { at = 6, do = ['!Anna click 3 5 swap'] },
+  { at = 7, do = ['!Anna click 3 40 swap'] },
+  { at = 8, do = ['!Anna click 3 40 swap'] },
+  { at = 9, do = ['!Anna click 0 3 swap'] },
+  { at = 10, do = ['!Anna click 1 1 swap'] },
+  { at = 12, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "double clicks and drags"
+players = ["Anna"]
+ticks = 40
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 9',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod 3',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 9',
+  'item replace entity @@Anna@@ container.9 with minecraft:stick 4',
+  'item replace entity @@Anna@@ container.3 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:blaze_rod",count:1,components:{"minecraft:tooltip_display":{hidden_components:["minecraft:unbreakable","minecraft:attribute_modifiers","minecraft:can_place_on","minecraft:can_break","minecraft:damage"]}}}}] 2',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31'] },
+  { at = 2, do = ['!Anna click -999 0 drag', '!Anna click 0 1 drag', '!Anna click 1 1 drag', '!Anna click 2 1 drag', '!Anna click 3 1 drag', '!Anna click 38 1 drag', '!Anna click -999 2 drag'] },
+  { at = 3, do = ['!Anna click 31', '!Anna click 4', '!Anna click 4', '!Anna click 4 0 gather'] },
+  { at = 4, do = ['!Anna click -999 4 drag', '!Anna click 0 5 drag', '!Anna click -999 6 drag'] },
+  { at = 5, do = ['!Anna click 31', '!Anna click 32', '!Anna click -999 4 drag', '!Anna click 1 5 drag', '!Anna click 3 5 drag', '!Anna click -999 6 drag'] },
+  { at = 6, do = ['!Anna click 32'] },
+  { at = 7, do = ['!Anna click 0'] },
+  { at = 8, do = ['!Anna click 0 1'] },
+  { at = 9, do = ['!Anna click 31'] },
+  { at = 10, do = ['!Anna click 0', '!Anna click 31', '!Anna click 31', '!Anna click 0'] },
+  { at = 11, do = ['!Anna click 34', '!Anna click 34 0 gather'] },
+  { at = 12, do = ['!Anna click 35'] },
+  { at = 13, do = ['!Anna click 35', '!Anna click 35 1 gather'] },
+  { at = 14, do = ['!Anna click 36'] },
+  { at = 16, do = ['!Anna click -999', '!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "a double click also gathers what comes out"
+players = ["Anna"]
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 3',
+  'item replace entity @@Anna@@ container.1 with minecraft:apple 3',
+  'item replace entity @@Anna@@ container.3 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:1,components:{"minecraft:tooltip_display":{hidden_components:["minecraft:unbreakable","minecraft:attribute_modifiers","minecraft:can_place_on","minecraft:can_break","minecraft:damage"]}}}}] 2',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 0', '!Anna click 32', '!Anna click 1', '!Anna click 32'] },
+  { at = 3, do = ['!Anna click 34', '!Anna click 34 0 gather'] },
+  { at = 5, do = ['!Anna click 34'] },
+  { at = 7, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "a look that is taken from an item that has five of it"
+players = ["Anna"]
+ticks = 10
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:5}}]',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 0', '!Anna click 32', '!Anna click 1'] },
+  { at = 3, do = ['!Anna click 3', '!Anna click 34'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "the same look with its hidden parts in another order"
+players = ["Anna"]
+ticks = 10
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:9b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:1,components:{"minecraft:tooltip_display":{hidden_components:["minecraft:damage","minecraft:can_break","minecraft:can_place_on","minecraft:attribute_modifiers","minecraft:unbreakable"]}}}}]',
+  'item replace entity @@Anna@@ container.1 with minecraft:apple',
+]
+# Not `player Anna`: Java saves those parts in an order of its own, Horizon as they were given, also on a thing without a look (B31)
+watch = ['menu Anna', 'numbers Anna', 'command data get entity @@Anna@@ Inventory[{Slot:0b}].id', 'command data get entity @@Anna@@ Inventory[{Slot:1b}].id']
+expect_text = ["minecraft:apple"]
+step = [{ at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 0', '!Anna click 32', '!Anna click 1'] }, { at = 8, do = ['!Anna close'] }]
+
+[[case]]
+world = "clicks"
+name = "what may not go in or come out"
+players = ["Anna"]
+ticks = 28
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod 3',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 2',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31', '!Anna click 2'] },
+  { at = 2, do = ['!Anna click 3'] },
+  { at = 3, do = ['!Anna click 0', '!Anna click 32', '!Anna click 1'] },
+  { at = 4, do = ['!Anna click 3'] },
+  { at = 5, do = ['!Anna click 32'] },
+  { at = 6, do = ['!Anna click 33 1', '!Anna click 2 1'] },
+  { at = 7, do = ['!Anna click 3 1'] },
+  { at = 8, do = ['!Anna click 3', '!Anna click 34'] },
+  { at = 9, do = ['!Anna click 99', '!Anna click -5', '!Anna click 0 3 shift'] },
+  { at = 10, do = ['!Anna click -999 1'] },
+  { at = 12, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "clicks"
+name = "copies in creative"
+not_survival = "Only in creative the middle button copies"
+players = ["Anna"]
+mode = "creative"
+ticks = 20
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod 3',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 2, do = ['!Anna click 3 2 clone'] },
+  { at = 3, do = ['!Anna click 35'] },
+  { at = 4, do = ['!Anna click 0 2 clone', '!Anna click 36'] },
+  { at = 5, do = ['!Anna click 3', '!Anna click 37'] },
+  { at = 7, do = ['!Anna close'] },
+]
+
+# ---- Several players, and how it ends ----
+
+[[case]]
+world = "around"
+name = "two players share the fuel and not the slots"
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 30
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:1b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Bert@@ container.0 with minecraft:bow',
+  'item replace entity @@Bert@@ container.1 with minecraft:trident',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 2',
+]
+watch = ['menu Anna', 'menu Bert', 'numbers Anna', 'numbers Bert', 'player Anna', 'player Bert', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:trident", "minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Bert use_on 2 0 0 5'] },
+  { at = 2, do = ['!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 4, do = ['!Anna click 3 0 shift'] },
+  { at = 6, do = ['!Bert click 3 0 shift'] },
+  { at = 8, do = ['!Bert click 33 0 shift'] },
+  { at = 10, do = ['!Anna click 3 0 shift'] },
+  { at = 12, do = ['!Anna close'] },
+  { at = 14, do = ['!Bert close'] },
+]
+
+[[case]]
+world = "around"
+name = "closing gives it back, also with a full inventory"
+players = ["Anna"]
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 7',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift'] },
+  { at = 2, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3'] },
+  { at = 6, do = ['give @@Anna@@ minecraft:dirt 2304'] },
+  { at = 8, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "around"
+name = "opened again while it is open"
+players = ["Anna"]
+ticks = 20
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'setblock ~2 ~ ~1 minecraft:barrel',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod", "container.barrel"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 3, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 5, do = ['!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 6, do = ['!Anna use_on 2 0 1 4'] },
+  { at = 8, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "around"
+name = "left open while the server stops"
+stop_loses = { items = { "minecraft:stick" = 5, "minecraft:blaze_rod" = 1, "minecraft:amethyst_shard" = 6 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
+players = ["Anna"]
+ticks = 8
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 7',
+]
+watch = ['menu Anna', 'player Anna', 'items all', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:blaze_rod"]
+step = [{ at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift'] }]
+
+[[case]]
+world = "around"
+name = "the table goes away while it is open"
+players = ["Anna", "Bert"]
+ticks = 20
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'setblock ~2 ~ ~1 transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Bert@@ container.0 with minecraft:bow',
+  'item replace entity @@Bert@@ container.1 with minecraft:trident',
+]
+watch = ['menu Anna', 'menu Bert', 'player Anna', 'player Bert', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 2, do = ['!Bert use_on 2 0 1 4', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 4, do = ['setblock ~2 ~ ~ minecraft:air'] },
+  { at = 6, do = ['setblock ~2 ~ ~1 minecraft:barrel'] },
+]
+
+[[case]]
+world = "around"
+name = "going too far away, and to the Nether"
+not_survival = "Both games throw a player out who hangs in the air"
+players = ["Anna", "Bert"]
+mode = "creative"
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Bert@@ container.0 with minecraft:bow',
+  'item replace entity @@Bert@@ container.1 with minecraft:trident',
+]
+watch = ['menu Anna', 'menu Bert', 'player Anna', 'player Bert', 'items all']
+expect_text = ["minecraft:blaze_rod", "the_nether"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Bert use_on 2 0 0 4', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 3, do = ['tp @@Anna@@ ~ ~ ~7'] },
+  { at = 5, do = ['tp @@Anna@@ ~ ~ ~14'] },
+  { at = 7, do = ['execute in minecraft:the_nether run tp @@Bert@@ @@x+0@@ 200 @@z+0@@'] },
+]
+
+[[case]]
+world = "around"
+name = "through an End portal with a table open"
+not_survival = "The dragon could get somebody who can be hurt"
+players = ["Anna"]
+mode = "creative"
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod", "the_end"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 3, do = ['setblock ~ ~ ~ minecraft:end_portal'] },
+]
+
+[[case]]
+world = "around"
+name = "leaving with a table open and coming back"
+players = ["Anna"]
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 6',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "around"
+name = "dying with a table open"
+players = ["Anna"]
+ticks = 60
+# Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
+read = [2, 20, 30, 60]
+do = [
+  'op @@Anna@@', '!Anna say spawnpoint',
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
+]
+watch = ['items all']
+expect_text = ["minecraft:emerald", "minecraft:blaze_rod"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift'] },
+  { at = 4, do = ['!Anna say execute unless items entity @s container.* minecraft:stick run give @s minecraft:emerald'] },
+  { at = 6, do = ['kill @@Anna@@'] },
+  { at = 16, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "around"
+name = "somebody who only watches looks into a table"
+not_survival = "This is about a spectator"
+players = ["Anna"]
+mode = "spectator"
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b,CustomName:"Mirror"}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["Mirror"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 3, do = ['!Anna click 31 0 shift', '!Anna click 31'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "around"
+name = "sneaking, with a block in the hand, and without"
+players = ["Anna"]
+ticks = 20
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:cobblestone 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all', 'command execute if block ~1 ~ ~ minecraft:cobblestone']
+expect_text = ["transmog.transmog_container", "passed"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 2, do = ['!Anna close', '!Anna sneak on'] },
+  { at = 4, do = ['!Anna hold 5', '!Anna use_on 2 0 0 4'] },
+  { at = 5, do = ['!Anna close', '!Anna hold 0'] },
+  { at = 6, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 7, do = ['!Anna sneak off'] },
+]
+
+# ---- The table in the world ----
+
+[[case]]
+world = "around"
+name = "a name from the anvil is its title and stays"
+not_survival = "She plays in survival, and is a spectator only at the very end, so that she never picks the broken table up"
+not_with = { parallel = "on a running clock it is chance whether she picks the broken table up again before she is taken away: two tables each time, in Java and in ours", regions = "on a running clock it is chance whether she picks the broken table up again before she is taken away: two tables each time, in Java and in ours" }
+players = ["Anna"]
+ticks = 20  # after that Java picks the broken table up by chance
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'setblock ~2 ~ ~2 minecraft:anvil',
+  'setblock ~2 ~ ~ minecraft:stone',
+  'item replace entity @@Anna@@ container.0 with transmog:transmogrification_table 2',
+  'item replace entity @@Anna@@ container.1 with minecraft:diamond_pickaxe[enchantments={"minecraft:efficiency":5}]',
+]
+watch = ['menu Anna', 'player Anna', 'items all', 'block ~2 ~1 ~']
+expect_text = ["Mirror"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 2 4', '!Anna click 30 0 shift', '!Anna rename Mirror'] },
+  { at = 3, do = ['!Anna click 2 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 6, do = ['!Anna hold 8', '!Anna use_on 2 0 0 1'] },
+  { at = 8, do = ['!Anna hold 1', '!Anna use_on 2 1 0 4'] },
+  { at = 10, do = ['!Anna close'] },
+  { at = 12, do = ['!Anna dig 2 1 0 4 4'] },
+  { at = 18, do = ['gamemode spectator @@Anna@@'] },  # so that she never picks it up
+]
+
+[[case]]
+world = "around"
+name = "placed with data of its own, and picked in creative"
+not_survival = "Only in creative the middle button gives a block"
+players = ["Anna"]
+mode = "creative"
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ minecraft:stone', 'setblock ~2 ~ ~1 minecraft:stone', 'setblock ~2 ~ ~2 minecraft:stone',
+  'item replace entity @@Anna@@ container.0 with transmog:transmogrification_table[custom_name={text:"Red",color:"red"},lore=["Old"],block_entity_data={id:"transmog:transmog_station",Fuel:2b}]',
+  'item replace entity @@Anna@@ container.1 with transmog:transmogrification_table[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:1}}]',
+  'item replace entity @@Anna@@ container.2 with transmog:transmogrification_table[block_entity_data={id:"transmog:transmog_station",Fuel:1b,CustomName:"Inside"}]',
+]
+watch = ['player Anna', 'block ~2 ~1 ~', 'block ~2 ~1 ~1', 'block ~2 ~1 ~2']
+expect_text = ["Red", "Inside"]
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use_on 2 0 0 1'] },
+  { at = 3, do = ['!Anna hold 1', '!Anna use_on 2 0 1 1'] },
+  { at = 5, do = ['!Anna hold 2', '!Anna use_on 2 0 2 1'] },
+  { at = 7, do = ['!Anna hold 5', '!Anna pick 2 1 0'] },
+  { at = 9, do = ['!Anna hold 6', '!Anna pick 2 1 0 whole'] },
+]
+
+[[case]]
+world = "around"
+name = "how fast it breaks, and with what it drops"
+not_with = { regions = "the pauses this check puts in make every tick longer, and here the ticks of digging are counted" }
+players = ["Anna", "Bert"]
+where = { Bert = ["~", "~", "~-5"] }
+ticks = 40
+read = [40]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table', 'setblock ~2 ~ ~2 transmog:transmogrification_table{CustomName:"Mirror"}',
+  'item replace entity @@Anna@@ container.0 with minecraft:wooden_pickaxe',
+]
+watch = ['heard Anna', 'heard Bert', 'items all', 'command execute if block ~2 ~ ~ minecraft:air']
+expect_text = ["dug", "transmog:transmogrification_table", "passed"]
+step = [
+  { at = 1, do = ['!Anna hold 5', '!Anna dig 2 0 0 4 150'] },
+  { at = 3, do = ['!Anna hold 0', '!Anna dig 2 0 2 4 23'] },
+]
+
+[[case]]
+world = "around"
+name = "water, lava, pistons and explosions"
+ticks = 60
+read = [10, 60]
+do = [
+  'setblock ~ ~ ~ transmog:transmogrification_table{CustomName:"Wet"}', 'setblock ~1 ~ ~ minecraft:water',
+  'setblock ~ ~ ~10 transmog:transmogrification_table', 'setblock ~1 ~ ~10 minecraft:lava',
+  'setblock ~10 ~ ~ transmog:transmogrification_table', 'setblock ~9 ~ ~ minecraft:piston[facing=east]', 'setblock ~8 ~ ~ minecraft:redstone_block',
+  'setblock ~10 ~ ~10 transmog:transmogrification_table', 'setblock ~9 ~ ~10 minecraft:sticky_piston[facing=east]', 'setblock ~8 ~ ~10 minecraft:redstone_block',
+  'fill ~-20 ~-1 ~-9 ~-2 ~-1 ~9 minecraft:obsidian', 'setblock ~-10 ~ ~ transmog:transmogrification_table', 'summon tnt ~-10 ~1 ~ {fuse:1s}',
+]
+watch = [
+  'command execute if block ~ ~ ~ minecraft:water', 'command execute if block ~ ~ ~10 minecraft:lava',
+  'command execute if block ~10 ~ ~ transmog:transmogrification_table', 'command execute if block ~9 ~ ~ minecraft:piston[extended=false]',
+  'command execute if block ~10 ~ ~10 transmog:transmogrification_table', 'command execute if block ~-10 ~ ~ minecraft:air', 'items all',
+]
+expect_text = ["passed"]
+
+[[case]]
+world = "around"
+name = "what stands on it, beside it and under it"
+ticks = 50
+read = [1, 25, 50]
+do = [
+  'setblock ~ ~ ~ transmog:transmogrification_table', 'setblock ~ ~1 ~ minecraft:torch', 'setblock ~1 ~ ~ minecraft:wall_torch[facing=east]',
+  'setblock ~4 ~2 ~ transmog:transmogrification_table', 'setblock ~4 ~1 ~ minecraft:hanging_roots',
+  'setblock ~8 ~ ~ transmog:transmogrification_table{Fuel:0b}', 'setblock ~8 ~1 ~ minecraft:hopper{Items:[{Slot:0b,id:"minecraft:amethyst_shard",count:4}]}',
+  'setblock ~8 ~ ~4 minecraft:hopper', 'setblock ~8 ~1 ~4 transmog:transmogrification_table{Fuel:3b}',
+  'setblock ~ ~ ~6 transmog:transmogrification_table{Fuel:3b}', 'setblock ~1 ~ ~6 minecraft:comparator[facing=west]', 'setblock ~2 ~ ~6 minecraft:redstone_wire',
+  'setblock ~4 ~ ~6 minecraft:redstone_block', 'setblock ~5 ~ ~6 transmog:transmogrification_table', 'setblock ~6 ~ ~6 minecraft:redstone_lamp',
+  'setblock ~-6 ~ ~ transmog:transmogrification_table', 'summon falling_block ~-6 ~3 ~ {BlockState:{Name:"minecraft:sand"},Time:1}',
+  'setblock ~-6 ~ ~6 transmog:transmogrification_table', 'summon armor_stand ~-6 ~2 ~6 {UUID:@@stand@@}',
+]
+watch = [
+  'command execute if block ~ ~1 ~ minecraft:torch', 'command execute if block ~1 ~ ~ minecraft:wall_torch', 'command execute if block ~4 ~1 ~ minecraft:hanging_roots',
+  'command execute if block ~6 ~ ~6 minecraft:redstone_lamp[lit=true]', 'command execute if block ~2 ~ ~6 minecraft:redstone_wire[power=0]',
+  'command execute if block ~-6 ~1 ~ minecraft:sand', 'block ~8 ~1 ~', 'command data get block ~8 ~ ~ Fuel', 'command data get entity @e[type=armor_stand,distance=..15,limit=1] Pos', 'items all',
+]
+expect_text = ["passed", "-59.25d"]
+never = [
+  { says = "redstone_lamp[lit=true]", why = "a table lets no power through, unlike a whole block" },
+  { says = "minecraft:sand", why = "sand that falls on a table breaks, as on every block that isn't whole on top" },
+]
+step = [{ at = 10, do = ['setblock ~ ~ ~-1 minecraft:stone', 'setblock ~4 ~3 ~ minecraft:stone', 'setblock ~ ~1 ~1 minecraft:stone', 'setblock ~1 ~ ~1 minecraft:stone'] }]
+
+[[case]]
+world = "around"
+name = "blocks that only a solid block holds up"
+ticks = 40
+read = [1, 40]
+do = [
+  'setblock ~ ~ ~ minecraft:stone', 'setblock ~ ~1 ~ minecraft:oak_sign', 'setblock ~3 ~ ~ minecraft:stone', 'setblock ~3 ~1 ~ minecraft:white_banner',
+  'setblock ~6 ~ ~ minecraft:stone', 'setblock ~6 ~1 ~ minecraft:cake', 'setblock ~9 ~ ~ minecraft:stone', 'setblock ~10 ~ ~ minecraft:oak_wall_sign[facing=east]',
+  'setblock ~ ~-1 ~5 minecraft:sand', 'setblock ~ ~ ~5 minecraft:cactus', 'setblock ~3 ~-1 ~5 minecraft:farmland', 'setblock ~6 ~-1 ~5 minecraft:dirt_path',
+]
+watch = [
+  'command execute if block ~ ~1 ~ minecraft:oak_sign', 'command execute if block ~3 ~1 ~ minecraft:white_banner', 'command execute if block ~6 ~1 ~ minecraft:cake',
+  'command execute if block ~10 ~ ~ minecraft:oak_wall_sign', 'command execute if block ~ ~ ~5 minecraft:cactus',
+  'command execute if block ~3 ~-1 ~5 minecraft:farmland', 'command execute if block ~6 ~-1 ~5 minecraft:dirt_path', 'items all',
+]
+expect_text = ["passed", "failed"]
+step = [{ at = 10, do = [
+  'setblock ~ ~ ~ transmog:transmogrification_table', 'setblock ~3 ~ ~ transmog:transmogrification_table', 'setblock ~6 ~ ~ transmog:transmogrification_table',
+  'setblock ~9 ~ ~ transmog:transmogrification_table', 'setblock ~1 ~ ~5 transmog:transmogrification_table',
+  'setblock ~3 ~ ~5 transmog:transmogrification_table', 'setblock ~6 ~ ~5 transmog:transmogrification_table',
+] }]
+
+# ---- Items, recipes and looks elsewhere ----
+
+[[case]]
+world = "odd settings"
+name = "making the fragment and the table"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read", regions = "what it has to show is only there halfway, and while the clock runs only the end is read" }
+players = ["Anna"]
+ticks = 30
+do = [
+  'setblock ~2 ~ ~ minecraft:crafting_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:obsidian 3',
+  'item replace entity @@Anna@@ container.1 with minecraft:amethyst_shard',
+  'item replace entity @@Anna@@ container.3 with minecraft:glass 2',
+  'item replace entity @@Anna@@ container.4 with minecraft:amethyst_block 4',
+]
+# The hotbar of a crafting table's menu is 37 to 45
+watch = [
+  'menu Anna', 'player Anna', 'items all',
+  'command execute if entity @a[name=@@Anna@@,advancements={transmog:recipes/misc/void_fragment=true}]',
+  'command execute if entity @a[name=@@Anna@@,advancements={transmog:recipes/misc/transmogrification_table=true}]',
+]
+expect_text = ["transmog:transmogrification_table", "passed", "failed"]
+step = [
+  { at = 2, do = ['item replace entity @@Anna@@ container.2 with minecraft:ender_pearl'] },
+  { at = 4, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 2', '!Anna click 38', '!Anna click 5', '!Anna click 37', '!Anna click 4 1', '!Anna click 6 1', '!Anna click 8 1'] },
+  { at = 6, do = ['!Anna click 0', '!Anna click 2'] },
+  { at = 8, do = ['!Anna click 40', '!Anna click 4 1', '!Anna click 6 1', '!Anna click 41', '!Anna click 5 1', '!Anna click 7 1', '!Anna click 8 1', '!Anna click 9 1'] },
+  { at = 10, do = ['!Anna click 0 0 shift'] },
+  { at = 12, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "odd settings"
+name = "the table does the same with every setting"
+players = ["Anna"]
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 5',
+  'item replace entity @@Anna@@ container.1 with transmog:void_fragment',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 7',
+]
+watch = ['menu Anna', 'numbers Anna', 'player Anna', 'items all']
+expect_text = ["transmog:void_fragment", "transmog:appearance_item"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift'] },
+  { at = 3, do = ['!Anna click 3 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "odd settings"
+name = "a look stays on at other tables"
+players = ["Anna"]
+ticks = 24
+do = [
+  'setblock ~2 ~ ~ minecraft:smithing_table', 'setblock ~2 ~ ~1 minecraft:grindstone',
+  'item replace entity @@Anna@@ container.0 with minecraft:diamond_sword[transmog:appearance_item={itemStack:{id:"minecraft:stick",count:1}},enchantments={"minecraft:sharpness":2}]',
+  'item replace entity @@Anna@@ container.1 with minecraft:netherite_upgrade_smithing_template',
+  'item replace entity @@Anna@@ container.2 with minecraft:netherite_ingot',
+]
+# Not `player`: how much experience the grindstone gives is by chance
+watch = ['menu Anna', 'items all']
+expect_text = ["minecraft:netherite_sword", "transmog:appearance_item"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 32 0 shift', '!Anna click 31 0 shift', '!Anna click 33 0 shift'] },
+  { at = 3, do = ['!Anna click 3 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 1 4', '!Anna click 38 0 shift'] },
+  { at = 9, do = ['!Anna click 2 0 shift'] },
+  { at = 11, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "odd settings"
+name = "looks that differ only in their number"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna"]
+ticks = 6
+do = [
+  'give @@Anna@@ minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:1}}]',
+  'give @@Anna@@ minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:1}}]',
+  'give @@Anna@@ minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:1}}]',
+  'give @@Anna@@ minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:apple",count:5}}]',
+]
+watch = [
+  'command execute if data entity @p Inventory[{Slot:0b,count:2}]',
+  'command execute if data entity @p Inventory[{Slot:1b,count:2}]',
+  'command execute if items entity @@Anna@@ container.* *[transmog:appearance_item]',
+]
+expect_text = ["passed"]
+on_purpose = [
+  { watch = 'command execute if data entity @p Inventory[{Slot:1b,count:2}]', port = "Test failed", row = "B28", why = "the number inside a look counts as a part of it here, so these two don't stack" },
+]
+
+[[case]]
+world = "odd settings"
+name = "odd looks from commands"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna"]
+ticks = 10
+do = [
+  'setblock ~2 ~ ~ minecraft:chest',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone"}}]',
+  'item replace entity @@Anna@@ container.1 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:3,components:{"minecraft:custom_name":"Bony"}}}] 4',
+  'item replace entity @@Anna@@ container.2 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:stick",components:{"transmog:appearance_item":{itemStack:{id:"minecraft:apple"}}}}}]',
+  'item replace block ~2 ~ ~ container.3 with minecraft:stone[transmog:appearance_item={itemStack:{id:"minecraft:elytra"}}] 64',
+]
+watch = [
+  'player Anna', 'items all', 'block ~2 ~ ~',
+  'command execute if items entity @@Anna@@ container.* *[transmog:appearance_item]',
+  'command execute if items entity @@Anna@@ container.* minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:1}}]',
+]
+expect_text = ["Bony", "minecraft:elytra", "passed"]
+
+# What Java can't read as an item gives nothing, and a number that can't be becomes 1. Anna types it herself, so that it's an answer
+# and not a broken script.
+[[case]]
+world = "odd settings"
+name = "looks that can't be"
+players = ["Anna"]
+ticks = 8
+do = ['op @@Anna@@', 'give @@Anna@@ minecraft:dirt']
+watch = ['items all']
+expect_text = ["minecraft:bone"]
+step = [
+  { at = 1, do = ['!Anna say give @s minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:nothing_like_it"}}]'] },
+  { at = 2, do = ['!Anna say give @s minecraft:stick[transmog:appearance_item={other:1}]'] },
+  { at = 3, do = ['!Anna say give @s minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:0}}]'] },
+  { at = 4, do = ['!Anna say give @s minecraft:stick[transmog:appearance_item=5]'] },
+  { at = 5, do = ['!Anna say give @s minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:100}}]'] },
+  { at = 6, do = ['!Anna say give @s minecraft:bone'] },
+]
+
+# What a command or a data pack writes straight into something lying around, a chest or a hand has the same rules, and stacks with the rest.
+[[case]]
+world = "odd settings"
+name = "looks written straight into the world"
+not_with = { parallel = "what it has to show is only there halfway, and while the clock runs only the end is read", regions = "what it has to show is only there halfway, and while the clock runs only the end is read" }
+players = ["Anna"]
+ticks = 20
+do = [
+  'item replace entity @@Anna@@ container.0 with minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone"}}]',
+  'summon minecraft:item ~4 ~ ~4 {Tags:["raw"],PickupDelay:32767s,Item:{id:"minecraft:stick",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone"}}}}}',
+  'summon minecraft:item ~4 ~ ~-4 {PickupDelay:32767s,Item:{id:"minecraft:clock",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:nothing_like_it"}}}}}',
+  'setblock ~2 ~ ~ minecraft:chest{Items:[{Slot:0b,id:"minecraft:stick",count:2,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone"}}}},{Slot:1b,id:"minecraft:stick",count:3,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone",count:0}}}},{Slot:2b,id:"minecraft:clock",count:4,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:nothing_like_it"}}}},{Slot:3b,id:"minecraft:clock",count:5,components:{"transmog:appearance_item":{}}}]}',
+  'setblock ~-3 ~ ~ minecraft:barrel',
+  'loot insert ~-3 ~ ~ loot {pools:[{rolls:1,entries:[{type:"minecraft:item",name:"minecraft:stick",functions:[{function:"minecraft:set_components",components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone"}}}}],modifier:[{type:"minecraft:set_components",components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone"}}}}]}]}]}',
+]
+watch = [
+  'player Anna', 'items all', 'block ~2 ~ ~', 'block ~-3 ~ ~',
+  'command data get entity @e[tag=raw,distance=..15,limit=1] Item',
+  'command data get block ~2 ~ ~ Items',
+  'command data get block ~-3 ~ ~ Items',
+  'command execute if items entity @e[tag=raw,distance=..15] contents minecraft:stick[transmog:appearance_item={itemStack:{id:"minecraft:bone",count:1}}]',
+]
+expect_text = ["minecraft:bone", "passed"]
+step = [
+  { at = 3, do = ['data merge entity @e[tag=raw,distance=..15,limit=1] {Item:{id:"minecraft:stick",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:apple"}}}}}'] },
+  { at = 4, do = ['data merge block ~-3 ~ ~ {Items:[{Slot:5b,id:"minecraft:stick",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:apple"}}}}]}'] },
+  { at = 5, do = ['execute at @@Anna@@ run summon minecraft:item ~ ~ ~ {Item:{id:"minecraft:stick",count:1,components:{"transmog:appearance_item":{itemStack:{id:"minecraft:bone"}}}}}'] },
+]
+
+# Java can't read a look in a data pack while it starts, because its items aren't ready then: "does not have components yet". So its
+# loot table, item modifier and recipe aren't there, until somebody uses /reload. In ours they always are (B29).
+[[case]]
+world = "treasure"
+name = "looks in a data pack right after a start"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna"]
+ticks = 20
+do = [
+  'op @@Anna@@', 'item replace entity @@Anna@@ container.0 with minecraft:clock',
+  'setblock ~2 ~ ~ minecraft:barrel', 'setblock ~ ~ ~2 minecraft:hopper', 'setblock ~4 ~ ~2 minecraft:barrel',
+]
+watch = [
+  'command execute if items block ~2 ~ ~ container.* minecraft:stick',
+  'command execute if items block ~ ~ ~2 container.* minecraft:stick',
+  'command execute if items block ~4 ~ ~2 container.* minecraft:stick',
+  'command execute if items entity @p container.0 minecraft:clock[transmog:appearance_item]',
+]
+expect_text = ["failed"]
+nothing_left = "in Java the data pack gives nothing right after a start: that is what this shows"
+on_purpose = [
+  { watch = 'command execute if items block ~2 ~ ~ container.* minecraft:stick', port = "Test passed. Count: 1", row = "B29", why = "Java can't read a look in a data pack while it starts. The pack owner wanted it repaired" },
+  { watch = 'command execute if items block ~ ~ ~2 container.* minecraft:stick', port = "Test passed. Count: 1", row = "B29", why = "Java can't read a look in a data pack while it starts. The pack owner wanted it repaired" },
+  { watch = 'command execute if items block ~4 ~ ~2 container.* minecraft:stick', port = "Test passed. Count: 1", row = "B29", why = "Java can't read a look in a data pack while it starts. The pack owner wanted it repaired" },
+  { watch = 'command execute if items entity @p container.0 minecraft:clock[transmog:appearance_item]', port = "Test passed. Count: 1", row = "B29", why = "Java can't read a look in a data pack while it starts. The pack owner wanted it repaired" },
+]
+step = [
+  { at = 2, do = [
+    '!Anna say loot insert ~2 ~ ~ loot twin:look', '!Anna say loot insert ~2 ~ ~ loot twin:broken',
+    'setblock ~ ~1 ~2 minecraft:chest{LootTable:"twin:look",LootTableSeed:5L}', '!Anna say item modify entity @s container.0 twin:look',
+    'setblock ~4 ~1 ~2 minecraft:crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}', 'setblock ~5 ~1 ~2 minecraft:redstone_block',
+  ] },
+]
+
+[[case]]
+world = "treasure again"
+name = "looks in a data pack after /reload"
+players = ["Anna"]
+ticks = 20
+before = ['!reload']
+do = [
+  'op @@Anna@@', 'item replace entity @@Anna@@ container.0 with minecraft:clock',
+  'setblock ~2 ~ ~ minecraft:barrel', 'setblock ~ ~ ~2 minecraft:hopper', 'setblock ~4 ~ ~2 minecraft:barrel',
+]
+watch = ['block ~2 ~ ~', 'block ~ ~ ~2', 'block ~4 ~ ~2', 'player Anna', 'items all']
+expect_text = ["minecraft:bone"]
+step = [
+  { at = 2, do = [
+    '!Anna say loot insert ~2 ~ ~ loot twin:look', '!Anna say loot insert ~2 ~ ~ loot twin:broken',
+    'setblock ~ ~1 ~2 minecraft:chest{LootTable:"twin:look",LootTableSeed:5L}', '!Anna say item modify entity @s container.0 twin:look',
+    'setblock ~4 ~1 ~2 minecraft:crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}', 'setblock ~5 ~1 ~2 minecraft:redstone_block',
+  ] },
+]
+
+# ---- Many at once: with regions on, each of these is a region of its own that is busy all the time ----
+
+[[world]]
+name = "crowds"
+
+[[case]]
+world = "crowds"
+name = "busy at a table: stick"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 26
+read = [11, 26]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:1b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:stick 1',
+  'item replace entity @@Anna@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 2',
+  'item replace entity @@Bert@@ container.0 with minecraft:stick 1',
+  'item replace entity @@Bert@@ container.1 with minecraft:blaze_rod',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 2',
+]
+watch = ['player Anna', 'player Bert', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:stick"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 2, do = ['!Bert close', '!Anna close', '!Anna say item modify entity @s container.0 twin:look', 'setblock ~4 ~1 ~2 minecraft:crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}', 'setblock ~5 ~1 ~2 minecraft:redstone_block'] },
+  { at = 3, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 4, do = ['!Bert close', '!Anna close'] },
+  { at = 5, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 6, do = ['!Bert close', '!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 8, do = ['!Bert close', '!Anna close'] },
+  { at = 9, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 10, do = ['!Bert close', '!Anna close'] },
+]
+
+[[case]]
+world = "crowds"
+name = "busy at a table: bow"
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 36
+read = [16, 36]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:2b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:bow 1',
+  'item replace entity @@Anna@@ container.1 with minecraft:trident',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 3',
+  'item replace entity @@Bert@@ container.0 with minecraft:bow 1',
+  'item replace entity @@Bert@@ container.1 with minecraft:trident',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 3',
+]
+watch = ['player Anna', 'player Bert', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:bow"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 3, do = ['!Bert close', '!Anna close'] },
+  { at = 4, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 6, do = ['!Bert close', '!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 9, do = ['!Bert close', '!Anna close'] },
+  { at = 10, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 12, do = ['!Bert close', '!Anna close'] },
+  { at = 13, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 15, do = ['!Bert close', '!Anna close'] },
+]
+
+[[case]]
+world = "crowds"
+name = "busy at a table: apple"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 26
+read = [11, 26]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:3b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:apple 64',
+  'item replace entity @@Anna@@ container.1 with minecraft:bone',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 4',
+  'item replace entity @@Bert@@ container.0 with minecraft:apple 64',
+  'item replace entity @@Bert@@ container.1 with minecraft:bone',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 4',
+]
+watch = ['player Anna', 'player Bert', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift', '!Bert click 3 0 shift'] },
+  { at = 2, do = ['!Bert close', '!Anna close', '!Anna say item modify entity @s container.0 twin:look', 'setblock ~4 ~1 ~2 minecraft:crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}', 'setblock ~5 ~1 ~2 minecraft:redstone_block'] },
+  { at = 3, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift', '!Bert click 3 0 shift'] },
+  { at = 4, do = ['!Bert close', '!Anna close'] },
+  { at = 5, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift', '!Bert click 3 0 shift'] },
+  { at = 6, do = ['!Bert close', '!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift', '!Bert click 3 0 shift'] },
+  { at = 8, do = ['!Bert close', '!Anna close'] },
+  { at = 9, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift', '!Bert click 3 0 shift'] },
+  { at = 10, do = ['!Bert close', '!Anna close'] },
+]
+
+[[case]]
+world = "crowds"
+name = "busy at a table: diamond_sword"
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 36
+read = [16, 36]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:4b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:diamond_sword 1',
+  'item replace entity @@Anna@@ container.1 with transmog:void_fragment',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 5',
+  'item replace entity @@Bert@@ container.0 with minecraft:diamond_sword 1',
+  'item replace entity @@Bert@@ container.1 with transmog:void_fragment',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 5',
+]
+watch = ['player Anna', 'player Bert', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:diamond_sword"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 3, do = ['!Bert close', '!Anna close'] },
+  { at = 4, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 6, do = ['!Bert close', '!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 9, do = ['!Bert close', '!Anna close'] },
+  { at = 10, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 12, do = ['!Bert close', '!Anna close'] },
+  { at = 13, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 1 shift', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift'] },
+  { at = 15, do = ['!Bert close', '!Anna close'] },
+]
+
+[[case]]
+world = "crowds"
+name = "busy at a table: dirt"
+not_with = { regions = "Horizon's console finds no things or players in another region, also without a mod, and that is what this one asks" }
+players = ["Anna", "Bert"]
+where = { Bert = ["~4", "~", "~"] }
+ticks = 26
+read = [11, 26]
+do = [
+  'setblock ~2 ~ ~ transmog:transmogrification_table{Fuel:5b}',
+  'item replace entity @@Anna@@ container.0 with minecraft:dirt 32',
+  'item replace entity @@Anna@@ container.1 with minecraft:stone',
+  'item replace entity @@Anna@@ container.2 with minecraft:amethyst_shard 6',
+  'item replace entity @@Bert@@ container.0 with minecraft:dirt 32',
+  'item replace entity @@Bert@@ container.1 with minecraft:stone',
+  'item replace entity @@Bert@@ container.2 with minecraft:amethyst_shard 6',
+]
+watch = ['player Anna', 'player Bert', 'command execute if items entity @e[type=item,distance=..15] contents *', 'command execute if items entity @e[type=item,distance=..15] contents *[transmog:appearance_item]', 'command data get block ~2 ~ ~ Fuel']
+expect_text = ["minecraft:dirt"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 2, do = ['!Bert close', '!Anna close', '!Anna say item modify entity @s container.0 twin:look', 'setblock ~4 ~1 ~2 minecraft:crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}', 'setblock ~5 ~1 ~2 minecraft:redstone_block'] },
+  { at = 3, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 4, do = ['!Bert close', '!Anna close'] },
+  { at = 5, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 6, do = ['!Bert close', '!Anna close'] },
+  { at = 7, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 8, do = ['!Bert close', '!Anna close'] },
+  { at = 9, do = ['!Anna use_on 2 0 0 4', '!Anna click 31 0 shift', '!Anna click 32 0 shift', '!Anna click 33 0 shift', '!Anna click 3 0 throw', '!Bert use_on 2 0 0 5', '!Bert click 31 0 shift', '!Bert click 32 0 shift', '!Bert click 3 0 shift'] },
+  { at = 10, do = ['!Bert close', '!Anna close'] },
+]

@@ -1,0 +1,636 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/minecraft/tags/block/mineable/pickaxe.json", "data/transmog/advancement/recipes/misc/void_fragment.json", "data/transmog/loot_table/blocks/transmogrification_table.json", "data/transmog/recipe/void_fragment.json", "data/transmog/tags/item/transmog_fuels.json", "minecraft:mineable/pickaxe", "minecraft:twin_not_there", "transmog:blocks/transmogrification_table", "transmog:recipes/misc/void_fragment", "transmog:transmog_fuels", "transmog:void_fragment"]
+[[ignore]]
+path = "block *.components"
+why = "Minecraft 26.1.2 shows an empty list of parts for every block with data, also a barrel's. 26.4.1 leaves an empty one out"
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/mineable/pickaxe.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/mineable/pickaxe.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/mineable/pickaxe.json" = "{\"values\": [\"transmog:transmogrification_table\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/mineable/pickaxe.json" = "{\"values\": [\"transmog:transmogrification_table\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/mineable/pickaxe\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/mineable/pickaxe\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/transmog/advancement/recipes/misc/void_fragment.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/transmog/advancement/recipes/misc/void_fragment.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/transmog/advancement/recipes/misc/void_fragment.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_item\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:ender_pearl\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"transmog:void_fragment\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"has_item\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/transmog/advancement/recipes/misc/void_fragment.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_item\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:ender_pearl\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"transmog:void_fragment\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"has_item\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^advancement/recipes/misc/void_fragment\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^advancement/recipes/misc/void_fragment\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/transmog/loot_table/blocks/transmogrification_table.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/transmog/loot_table/blocks/transmogrification_table.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/transmog/loot_table/blocks/transmogrification_table.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"condition\": {\"type\": \"minecraft:survives_explosion\"}, \"entries\": [{\"type\": \"minecraft:item\", \"modifier\": {\"type\": \"minecraft:copy_components\", \"include\": [\"minecraft:custom_name\"], \"source\": \"block_entity\"}, \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1.0}], \"random_sequence\": \"transmog:blocks/transmogrification_table\"}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/transmog/loot_table/blocks/transmogrification_table.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"condition\": {\"type\": \"minecraft:survives_explosion\"}, \"entries\": [{\"type\": \"minecraft:item\", \"modifier\": {\"type\": \"minecraft:copy_components\", \"include\": [\"minecraft:custom_name\"], \"source\": \"block_entity\"}, \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1.0}], \"random_sequence\": \"transmog:blocks/transmogrification_table\"}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^loot_table/blocks/transmogrification_table\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^loot_table/blocks/transmogrification_table\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/transmog/recipe/void_fragment.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/transmog/recipe/void_fragment.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/transmog/recipe/void_fragment.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"misc\", \"key\": {\"X\": \"minecraft:obsidian\", \"Y\": \"minecraft:amethyst_shard\", \"Z\": \"minecraft:ender_pearl\"}, \"pattern\": [\" Z \", \"XYX\", \" X \"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/transmog/recipe/void_fragment.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"misc\", \"key\": {\"X\": \"minecraft:obsidian\", \"Y\": \"minecraft:amethyst_shard\", \"Z\": \"minecraft:ender_pearl\"}, \"pattern\": [\" Z \", \"XYX\", \" X \"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^recipe/void_fragment\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^recipe/void_fragment\\\\.json$\"}]}}"
+[files.spoiled_12.java]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/transmog/tags/item/transmog_fuels.json" = "{ \"broken\": "
+[files.spoiled_12.horizon]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/transmog/tags/item/transmog_fuels.json" = "{ \"broken\": "
+[files.spoiled_13.java]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/transmog/tags/item/transmog_fuels.json" = "{\"values\": [\"minecraft:amethyst_shard\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_13.horizon]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/transmog/tags/item/transmog_fuels.json" = "{\"values\": [\"minecraft:amethyst_shard\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_14.java]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^tags/item/transmog_fuels\\\\.json$\"}]}}"
+[files.spoiled_14.horizon]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^transmog$\", \"path\": \"^tags/item/transmog_fuels\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:mineable/pickaxe",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if entity @a[name=@@Anna@@,advancements={transmog:recipes/misc/void_fragment=true}]",
+  "command advancement revoke @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if entity @a[name=@@Anna@@,advancements={transmog:recipes/misc/void_fragment=true}]",
+  "command advancement revoke @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if entity @a[name=@@Anna@@,advancements={transmog:recipes/misc/void_fragment=true}]",
+  "command advancement revoke @@Anna@@ only transmog:recipes/misc/void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+ignore = [{ path = "command loot replace*", why = "without its file, Horizon says that the block has none, and Java that it gave nothing" }]
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command recipe take @@Anna@@ transmog:void_fragment",
+  "command recipe give @@Anna@@ transmog:void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command recipe take @@Anna@@ transmog:void_fragment",
+  "command recipe give @@Anna@@ transmog:void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with transmog:void_fragment 5",
+  "item replace entity @@Anna@@ weapon.mainhand with transmog:void_fragment 3",
+]
+watch = [
+  "command recipe take @@Anna@@ transmog:void_fragment",
+  "command recipe give @@Anna@@ transmog:void_fragment",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:amethyst_shard 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:amethyst_shard 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #transmog:transmog_fuels",
+  "command execute if items block ~3 ~ ~3 container.* #transmog:transmog_fuels",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_12", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_12", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:amethyst_shard 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:amethyst_shard 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #transmog:transmog_fuels",
+  "command execute if items block ~3 ~ ~3 container.* #transmog:transmog_fuels",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_13", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_13", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ transmog:transmogrification_table",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:amethyst_shard 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:amethyst_shard 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #transmog:transmog_fuels",
+  "command execute if items block ~3 ~ ~3 container.* #transmog:transmog_fuels",
+  "command execute if block ~2 ~ ~ transmog:transmogrification_table",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_14", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_14", "!reload"]

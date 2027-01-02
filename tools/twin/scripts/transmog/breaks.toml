@@ -1,0 +1,255 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. What only the player's window shows can't be here.
+
+[[break]]
+name = "a shard is enough for four"
+by = ["a shard is enough for three, and then the next one burns"]
+try = ["table"]
+side = "horizon"
+file = "src/table.rs"
+find = '''pub const PER_SHARD: i32 = 3;'''
+put = '''pub const PER_SHARD: i32 = 4;'''
+
+[[break]]
+name = "a change costs no fuel"
+by = ["a shard is enough for three, and then the next one burns"]
+try = ["table"]
+side = "horizon"
+file = "src/table.rs"
+find = '''        slots.set_fuel(slots.fuel() - 1);'''
+put = '''        slots.set_fuel(slots.fuel());'''
+
+[[break]]
+name = "the item stays in the table when the changed one is taken, so there are two"
+by = ["a look is put on, changed and taken off"]
+try = ["table"]
+side = "horizon"
+file = "src/table.rs"
+find = '''    remove_one(slots, ITEM);
+    settle(slots);'''
+put = '''    settle(slots);'''
+
+[[break]]
+name = "without fuel it works too"
+by = ["a shard is enough for three, and then the next one burns"]
+try = ["table"]
+side = "horizon"
+file = "src/table.rs"
+find = '''    let item = slots.get(ITEM).filter(|_| slots.fuel() > 0);'''
+put = '''    let item = slots.get(ITEM);'''
+
+[[break]]
+name = "shift-clicking what comes out stops after one"
+by = ["shift-clicking what comes out goes on until something runs out"]
+try = ["clicks"]
+side = "horizon"
+file = "src/table.rs"
+find = '''        taken(slots);
+        return true;'''
+put = '''        taken(slots);
+        return false;'''
+
+[[break]]
+name = "shift-clicking what comes out begins at the front of the bag"
+by = ["shift-clicking what comes out goes on until something runs out"]
+try = ["clicks"]
+side = "horizon"
+file = "src/table.rs"
+find = '''    let to: Vec<usize> = (BAG..END).rev().collect();'''
+put = '''    let to: Vec<usize> = (BAG..END).collect();'''
+
+[[break]]
+name = "shards go into the item's slot first"
+by = ["shift-clicks fill the table in its own order and empty it"]
+try = ["clicks"]
+side = "horizon"
+file = "src/table.rs"
+find = '''        let into_table = !slots.is_fuel(&before) || move_into(slots, slot, FUEL..FUEL + 1, false);'''
+put = '''        let into_table = !slots.is_fuel(&before) || !move_into(slots, slot, FUEL..FUEL + 1, false);'''
+
+[[break]]
+name = "throwing with Ctrl throws one"
+by = ["throwing out of the table"]
+try = ["clicks"]
+side = "horizon"
+file = "src/table.rs"
+find = '''let again = all && '''
+put = '''let again = all && false && '''
+
+[[break]]
+name = "a double click doesn't gather what comes out"
+by = ["a double click also gathers what comes out"]
+try = ["clicks"]
+side = "horizon"
+file = "src/table.rs"
+find = '''        for at in 0..END {
+'''
+put = '''        for at in (0..END).filter(|&at| at != OUTPUT) {
+'''
+
+[[break]]
+name = "the look of a changed item isn't followed"
+by = ["the look of a changed item, nothing at all, and the same look again"]
+try = ["table"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    let mut new = look(look_like).unwrap_or_else(|| look_like.clone());'''
+put = '''    let mut new = look_like.clone();'''
+
+[[break]]
+name = "the same look again can be bought twice"
+by = ["the look of a changed item, nothing at all, and the same look again"]
+try = ["table"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    if old.is_some_and(|old| old.same_item_same_components(&new) || in_order(old).same_item_same_components(&in_order(new.clone()))) {'''
+put = '''    if old.is_some_and(|old| old.count != new.count) {'''
+
+[[break]]
+name = "a look keeps how many there were"
+by = ["a look that is taken from an item that has five of it"]
+try = ["clicks"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    new.count = 1;
+'''
+put = ''''''
+
+[[break]]
+name = "the tooltip of the look isn't told what to leave out"
+by = ["a look is put on, changed and taken off"]
+try = ["table"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''        if !hidden.contains(&id) {'''
+put = '''        if hidden.contains(&id) {'''
+
+[[break]]
+name = "closing the window eats what was in the table"
+by = ["closing gives it back, also with a full inventory"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''        game.lan_place_back(gi, inputs.into_iter().flatten().collect());'''
+put = '''        inputs.clear();'''
+
+[[break]]
+name = "what comes out is given back too, for nothing"
+by = ["closing gives it back, also with a full inventory"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    inputs.truncate(table::OUTPUT);'''
+put = '''    inputs.truncate(table::OUTPUT + 1);'''
+
+[[break]]
+name = "the others at a table don't hear that the fuel changed"
+by = ["two players share the fuel and not the slots"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''        if told == Some(true) {'''
+put = '''        if told == Some(false) && fuel < 0 {'''
+
+[[break]]
+name = "a table can be used from far away"
+by = ["going too far away, and to the Nether"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''[pos.0, pos.1, pos.2], 4.0))'''
+put = '''[pos.0, pos.1, pos.2], 400.0))'''
+
+[[break]]
+name = "the window stays when the table is gone"
+by = ["the table goes away while it is open"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    Some(there && guest.within'''
+put = '''    Some((there || !there) && guest.within'''
+
+[[break]]
+name = "somebody who only watches can take things"
+by = ["somebody who only watches looks into a table"]
+try = ["around"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    if guest.spectator() {'''
+put = '''    if guest.spectator() && window < 0 {'''
+
+[[break]]
+name = "a placed table loses its name"
+by = ["a name from the anvil is its title and stays"]
+try = ["around"]
+side = "horizon"
+file = "src/block.rs"
+find = '''            Some(name) => saved.insert(NAME.into(), name),'''
+put = '''            Some(_) => saved.remove(&NAME.into()),'''
+
+[[break]]
+name = "odd fuel isn't cut to one byte"
+by = ["odd fuel in saved data"]
+try = ["table"]
+side = "horizon"
+file = "src/block.rs"
+find = '''        Some(&Tag::Int(fuel)) => i32::from(fuel as i8),'''
+put = '''        Some(&Tag::Int(fuel)) => fuel.clamp(-128, 127),'''
+
+[[break]]
+name = "whatever a command writes in a table stays there"
+by = ["what is in a table's saved data"]
+try = ["table"]
+side = "horizon"
+file = "src/block.rs"
+find = '''    saved.retain(|key, _|'''
+put = '''    saved.retain(|key, _| *key == "Other".into() ||'''
+
+[[break]]
+name = "all players have the same three slots"
+by = ["two players share the fuel and not the slots"]
+try = ["around"]
+side = "horizon"
+file = "src/open.rs"
+find = '''    OPEN.lock().unwrap().insert(player, table);'''
+put = '''    OPEN.lock().unwrap().retain(|_, _| false);
+    OPEN.lock().unwrap().insert(player, table);'''
+
+# Two tables that are used at the same moment, each by somebody in a region of their own.
+[[break]]
+name = "the fuel of a click is kept in one place for all tables"
+threads = true
+never_seen = "The test players send a click only after the answer to the one before, so two tables are never clicked at the same moment (measured December 30, 2026, also with a pause of 0.7 s). In ours a click keeps its fuel to itself, and what is shared is kept for each player."
+try = ["crowds"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''    let mut fuel = before;'''
+put = '''    ::mod_transmog::open::predict(Some(before));
+    std::thread::sleep(std::time::Duration::from_millis(5));
+    let mut fuel = ::mod_transmog::open::predicted().unwrap_or(before);'''
+
+[[break]]
+name = "a look in a data pack keeps no number of its own"
+by = ["looks in a data pack after /reload"]
+try = ["treasure again"]
+side = "horizon"
+file = "src/packs.rs"
+find = """    item.insert("count".into(), json!(count.filter(|count| (1..=99).contains(count)).unwrap_or(1)));"""
+put = """    let _ = count;"""
+
+[[break]]
+name = "other blocks take the table for a solid one"
+by = ["blocks that only a solid block holds up"]
+try = ["around"]
+side = "horizon"
+file = "src/solid.rs"
+find = '''*last -= u8::from(solid);'''
+put = '''let _ = u8::from(solid);'''
+
+[[break]]
+name = "the order of a look's hidden parts counts"
+by = ["the same look with its hidden parts in another order"]
+try = ["clicks"]
+side = "horizon"
+file = "src/game/menu.rs"
+find = '''        hidden.sort_by_cached_key(|part| format!("{part:?}"));'''
+put = '''        let _ = hidden;'''

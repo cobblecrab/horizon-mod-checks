@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "transmog:gui/container/transmogrification_table",
+      "sprite": "transmog:container/transmogrification_table"
+    }
+  ]
+}
