@@ -1,0 +1,19 @@
+# Just Enough Professions for NeoForge 26.1.2, the version All the Mods 11 uses.
+neoforge = "26.1.2.130"
+url = "https://edge.forgecdn.net/files/7966/706/JustEnoughProfessions-neoforge-26.1.2-11.0.2.jar"
+sha512 = "7f433e2d6e46350df69b889f4e1aaa4c4f3e066384448102f045602387827389ee47341fdc032916c7ca9e79912b40ea93f12f6dd2d6cb6d4276a7ffe35201c5"
+repository = "https://github.com/Mrbysco/JustEnoughProfessions"
+commit = "8f1203c5f1ec2d5dcd8c9bbd525cc043210c884f"
+source_roots = ["common/src/main/java", "neoforge/src/main/java"]
+
+# It is a page in JEI, and asks for JEI.
+[[beside]]
+mod = "jei"
+url = "https://cdn.modrinth.com/data/u6dRKJwZ/versions/dptdI3yM/jei-26.1.2-neoforge-29.54.0.123.jar"
+sha512 = "9ce3a996bbf87d167a3d718dd45eef6ba17bbb632a4cfad158c73877c87e93e78bd3bc94e632d259dfe158714c3ec181482f9b91f98a6e79f2c048fade1cdea8"
+
+# JEI doesn't start without it.
+[[beside]]
+mod = "mezz_config"
+url = "https://cdn.modrinth.com/data/7tEfOcA7/versions/lAPeodig/mezz_config-26.1.2-neoforge-0.7.6-standalone.jar"
+sha512 = "d2c409dccdcb98ced8fe5aec0bf9230653f7c4ae957d88bcedab4f39623506b669800a346dfa0f162dafdc2fc00ea8435bc0134f1313956e7d4d744711e9a11d"

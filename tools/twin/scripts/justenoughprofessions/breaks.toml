@@ -1,0 +1,26 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. Nothing here sees the player's window, so a mistake in
+# the page itself isn't noticed. On a server the mod has to do nothing, so each of these makes it do something there.
+
+[[break]]
+name = "villagers in the world are touched too"
+by = ["composter makes a farmer"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    /// `onLevelUnload`: also'''
+put = '''    fn entity_join_level(&self, _: &mut dyn ServerHost, event: &mut EntityJoinLevelEvent<'_>) -> Flow {
+        if event.kind == "minecraft:villager" { Flow::Cancel } else { Flow::Continue }
+    }
+    /// `onLevelUnload`: also'''
+
+[[break]]
+name = "the mod brings a list that takes the jobs away"
+by = ["composter makes a farmer"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''    /// `onLevelUnload`: also'''
+put = '''    fn data_pack_files(&self, _: &mut dyn ServerHost, event: &mut DataPackFilesEvent<'_>) {
+        event.files.push(("tags/minecraft:point_of_interest_type/acquirable_job_site".into(), br#"{"replace": true, "values": ["minecraft:mason"]}"#.to_vec()));
+    }
+    /// `onLevelUnload`: also'''
+
+# A mistake that stops the server while it starts can't be played here. The check "starts" is for that.

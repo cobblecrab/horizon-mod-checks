@@ -1,0 +1,2 @@
+# See tools/twin/speed.py. How long it takes to draw the page is not measured by any check.
+nothing = "On a server it does nothing. It only adds a page to JEI, in the player's own game"

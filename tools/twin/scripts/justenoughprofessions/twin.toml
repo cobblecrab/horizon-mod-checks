@@ -1,0 +1,283 @@
+# Twin run of Just Enough Professions 11.0.2 and our port. The mod is a page in JEI, in the player's own window, and nothing here sees that:
+# tools/tries/justenoughprofessions-beside-java plays both real windows. On a server the mod does nothing at all. So this checks that it
+# leaves the villagers alone, and that what the page says is true in both games: this block gives this job.
+tolerance = 0.0
+
+# A villager looks for work at moments that chance decides, but it's done with it long before the last tick. Only its job is read.
+
+[[world]]
+name = "jobs"
+
+[[world]]
+name = "no job"
+
+# B3
+[[case]]
+world = "jobs"
+name = "blast_furnace makes an armorer"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:blast_furnace',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:armorer']
+
+# B3
+[[case]]
+world = "jobs"
+name = "smoker makes a butcher"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:smoker',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:butcher']
+
+# B3
+[[case]]
+world = "jobs"
+name = "cartography_table makes a cartographer"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:cartography_table',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:cartographer']
+
+# B3
+[[case]]
+world = "jobs"
+name = "brewing_stand makes a cleric"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:brewing_stand',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:cleric']
+
+# B3
+[[case]]
+world = "jobs"
+name = "composter makes a farmer"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:composter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:farmer']
+
+# B3
+[[case]]
+world = "jobs"
+name = "barrel makes a fisherman"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:barrel',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:fisherman']
+
+# B3
+[[case]]
+world = "jobs"
+name = "fletching_table makes a fletcher"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:fletching_table',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:fletcher']
+
+# B3
+[[case]]
+world = "jobs"
+name = "cauldron makes a leatherworker"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:cauldron',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:leatherworker']
+
+# B3
+[[case]]
+world = "jobs"
+name = "lectern makes a librarian"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:lectern',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:librarian']
+
+# B3
+[[case]]
+world = "jobs"
+name = "stonecutter makes a mason"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:stonecutter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:mason']
+
+# B3
+[[case]]
+world = "jobs"
+name = "loom makes a shepherd"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:loom',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:shepherd']
+
+# B3
+[[case]]
+world = "jobs"
+name = "smithing_table makes a toolsmith"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:smithing_table',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:toolsmith']
+
+# B3
+[[case]]
+world = "jobs"
+name = "grindstone makes a weaponsmith"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:grindstone',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:weaponsmith']
+
+# B3
+[[case]]
+world = "jobs"
+name = "lava in a cauldron makes a leatherworker too"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:lava_cauldron',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:leatherworker']
+
+# B3 and B12. She has the mod too, or she could not join
+[[case]]
+world = "jobs"
+name = "a player stands beside it"
+players = ["Anna"]
+where = { Anna = ["~6", "~", "~6"] }
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:composter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:farmer']
+
+# B3
+[[case]]
+world = "no job"
+name = "a crafting table gives no job"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:crafting_table',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:none']
+
+# B3
+[[case]]
+world = "no job"
+name = "a nitwit takes no job"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:composter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:nitwit",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:nitwit']
+
+# B3
+[[case]]
+world = "no job"
+name = "a child takes no job"
+ticks = 300
+read = [300]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:composter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:-24000,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:none']
+
+# B3
+[[case]]
+world = "no job"
+name = "the job is gone with its block"
+ticks = 500
+read = [500]
+do = [
+  'fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:glass hollow',
+  'setblock ~ ~1 ~ minecraft:composter',
+  'summon villager ~1 ~1 ~1 {UUID:@@worker@@,Age:0,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}}',
+]
+watch = ['command data get entity @e[type=villager,distance=..24,limit=1] VillagerData.profession']
+expect_text = ['minecraft:none']
+[[case.step]]
+at = 300
+do = ['setblock ~ ~1 ~ minecraft:air']
