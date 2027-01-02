@@ -1,0 +1,1019 @@
+# Twin run of GuideME 26.1.17-beta and our port. The guides themselves, their pages and all windows are the player's own game, which this can't see:
+# MOD.md, Checks, says who looks at those. A server only knows the item, the commands and the message that opens a guide. It has no
+# guides at all, so any name will do: `testmod:guide` here is only a name.
+# Everybody here is a player who really is on the server.
+tolerance = 0.0
+plain = false  # the item and the commands are the mod's own
+channels = [[1, "guideme:open_guide", "1.0", 1]]
+# The page comes only when there is one, and the place on it only with a page. So a message without a page can't be read to its end, and
+# is then compared by its bytes, in full.
+messages = { "guideme:open_guide" = "string ?string ?string" }
+
+[[world]]
+name = "given"
+
+[[world]]
+name = "opened"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+properties = { allow-flight = "true" }
+
+[[world]]
+name = "far"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+properties = { allow-flight = "true" }
+
+[[world]]
+name = "typed"
+
+[[world]]
+name = "used"
+
+[[world]]
+name = "packs"
+[world.packs.guides]
+"pack.mcmeta" = '{"pack":{"description":"twin","min_format":1,"max_format":9999}}'
+"data/twin/function/hand_out.mcfunction" = '''
+guideme give @s testmod:guide
+guideme open @s testmod:guide testmod:index.md#start
+loot give @s loot twin:guide
+'''
+# Minecraft 26.4 calls `functions` a `modifier`. Each game reads its own.
+"data/twin/loot_table/guide.json" = '{"type":"minecraft:generic","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"guideme:guide","functions":[{"function":"minecraft:set_components","components":{"guideme:guide_id":"testmod:from_loot"}}],"modifier":{"type":"minecraft:set_components","components":{"guideme:guide_id":"testmod:from_loot"}}}]}]}'
+"data/twin/recipe/guide.json" = '{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":["minecraft:book","minecraft:stick"],"result":{"id":"guideme:guide","components":{"guideme:guide_id":"testmod:crafted"}}}'
+"data/twin/recipe/copy.json" = '{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":["guideme:guide","minecraft:paper"],"result":{"id":"minecraft:writable_book"}}'
+
+# B72, B75
+[[case]]
+world = "given"
+name = "one at a time, and the same goes on the same pile"
+players = ["Anna"]
+ticks = 6
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+]
+expect_text = ['guideme:guide_id', 'testmod:guide', 'testmod:other', 'minecraft:bare']
+[[case.step]]
+at = 1
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 2
+do = [
+  'guideme give @@Anna@@ testmod:other',
+  'guideme give @@Anna@@ bare',
+]
+[[case.step]]
+at = 3
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+
+# B75
+[[case]]
+world = "given"
+name = "the held pile comes first, then the other hand, then the first with room"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with guideme:guide[guideme:guide_id="testmod:guide"] 64',
+  'item replace entity @@Anna@@ container.2 with guideme:guide[guideme:guide_id="testmod:guide"] 5',
+  'item replace entity @@Anna@@ container.4 with guideme:guide[guideme:guide_id="testmod:guide"] 62',
+  'item replace entity @@Anna@@ weapon.offhand with guideme:guide[guideme:guide_id="testmod:guide"] 62',
+  'item replace entity @@Anna@@ container.20 with guideme:guide[guideme:guide_id="testmod:other"] 3',
+  '!Anna hold 4',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+]
+expect_text = ['testmod:guide']
+[[case.step]]
+at = 1
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 2
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 3
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 4
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 5
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 6
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+
+# B75
+[[case]]
+world = "given"
+name = "a full bag: it lands on the ground"
+players = ["Anna"]
+ticks = 6
+mode = "survival"
+do = [
+  'item replace entity @@Anna@@ container.0 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.1 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.2 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.4 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.5 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.6 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.7 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.9 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.10 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.11 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.12 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.13 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.14 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.15 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.16 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.17 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.18 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.19 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.20 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.21 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.22 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.23 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.24 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.25 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.26 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.27 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.28 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.29 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.30 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.31 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.32 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.33 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.34 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.35 with minecraft:dirt',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'command data get entity @e[type=item,distance=..6,limit=1] Item',
+]
+expect_text = ['testmod:guide', 'entity data']
+[[case.step]]
+at = 2
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+
+# B75
+[[case]]
+world = "given"
+name = "a full bag with room on a pile, and one that is full of other guides"
+players = ["Anna"]
+ticks = 7
+do = [
+  'item replace entity @@Anna@@ container.0 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.1 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.2 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.4 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.5 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.6 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.7 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.9 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.10 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.11 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.12 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.13 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.14 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.15 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.16 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.17 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.18 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.19 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.20 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.21 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.22 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.23 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.24 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.25 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.26 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.27 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.28 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.29 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.30 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.31 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.32 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.33 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.34 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.35 with minecraft:dirt',
+  'item replace entity @@Anna@@ container.30 with guideme:guide[guideme:guide_id="testmod:guide"] 63',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'command data get entity @e[type=item,distance=..6,limit=1] Item',
+]
+expect_text = ['testmod:guide', 'entity data']
+[[case.step]]
+at = 2
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+[[case.step]]
+at = 4
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+
+# B72, B75
+[[case]]
+world = "given"
+name = "a pile with a name of its own is another item"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with guideme:guide[guideme:guide_id="testmod:guide",custom_name="Mine"] 3',
+  'item replace entity @@Anna@@ container.1 with guideme:guide 2',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+]
+expect_text = ['Mine', 'testmod:guide']
+[[case.step]]
+at = 2
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+
+# B75, B79
+[[case]]
+world = "given"
+name = "how many a command counts"
+players = ["Anna", "Bert"]
+ticks = 6
+may_fail = "The last one names a player who is not there"
+do = [
+  'scoreboard objectives add guides dummy',
+]
+watch = [
+  'command scoreboard players get one guides',
+  'command scoreboard players get two guides',
+  'command scoreboard players get opened guides',
+  'command scoreboard players get went guides',
+  'command scoreboard players get gave guides',
+  'command scoreboard players get nobody guides',
+]
+expect_text = ['has 1', 'has 2', 'has 0']
+[[case.step]]
+at = 2
+do = [
+  'execute store result score one guides run guideme give @@Anna@@ testmod:guide',
+  'execute store result score two guides run guideme give @a[distance=..20] testmod:guide',
+  'execute store result score opened guides run guideme open @@Anna@@ testmod:guide',
+  'execute store success score went guides run guideme open @@Anna@@ testmod:guide',
+  'execute store success score gave guides run guideme give @@Anna@@ testmod:guide',
+  'execute store success score nobody guides run guideme give @a[distance=..1,limit=1,name=nobody_here] testmod:guide',
+]
+
+# B79
+[[case]]
+world = "given"
+name = "from a command block"
+players = ["Anna"]
+ticks = 8
+do = [
+  'setblock ~2 ~ ~2 minecraft:command_block{auto:1b,Command:"guideme give @a[distance=..20] testmod:guide"}',
+  'setblock ~4 ~ ~2 minecraft:command_block{auto:1b,Command:"guideme open @a[distance=..20] testmod:guide index.md"}',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+  'command data get block ~2 ~ ~2 SuccessCount',
+  'command data get block ~4 ~ ~2 SuccessCount',
+]
+expect_text = ['testmod:guide', 'open_guide']
+
+# B76, B79. Bert hears nothing
+[[case]]
+world = "opened"
+name = "with and without a page, and a place on it"
+players = ["Anna", "Bert"]
+ticks = 9
+do = [
+  'guideme open @@Anna@@ testmod:guide',
+]
+watch = [
+  'heard Anna',
+  'heard Bert',
+]
+expect_text = ['open_guide', 'testmod:sub/page.md', 'minecraft:index.md', 'one two']
+[[case.step]]
+at = 1
+do = [
+  'guideme open @@Anna@@ testmod:guide testmod:sub/page.md',
+]
+[[case.step]]
+at = 2
+do = [
+  'guideme open @@Anna@@ testmod:guide index.md#start',
+]
+[[case.step]]
+at = 3
+do = [
+  'guideme open @@Anna@@ testmod:guide index.md#"one two"',
+]
+[[case.step]]
+at = 4
+do = [
+  '''guideme open @@Anna@@ testmod:guide index.md#'a "b" c'''',
+]
+[[case.step]]
+at = 5
+do = [
+  'guideme open @@Anna@@ bare index.md#',
+]
+[[case.step]]
+at = 6
+do = [
+  'guideme open @@Anna@@ testmod:guide index.md#"say \"hi\" \\ there"',
+]
+[[case.step]]
+at = 7
+do = [
+  'guideme open @@Anna@@ testmod:guide index.md#A-b_c.d+e',
+]
+
+# B76
+[[case]]
+world = "opened"
+name = "for several, also one in the Nether"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 7
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games. The mod never looks at the mode"
+do = [
+  'execute in minecraft:the_nether run tp @@Bert@@ ~ 128 ~',
+]
+watch = [
+  'heard Anna',
+  'heard Bert',
+  'heard Cleo',
+]
+nothing_left = "Only with a restart halfway: what the players heard before is gone, and the mod saves nothing about it"
+expect_text = ['open_guide']
+[[case.step]]
+at = 3
+do = [
+  'guideme open @a[distance=..20] testmod:guide testmod:index.md',
+  'guideme open @@Bert@@ testmod:guide testmod:far.md',
+]
+
+# B72, B75, B79
+[[case]]
+world = "typed"
+name = "an operator gives one, and all operators are told"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 7
+do = [
+  'op @@Anna@@',
+  'op @@Bert@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'heard Bert',
+  'heard Cleo',
+  'player Anna',
+  'player Cleo',
+]
+expect_text = ['commands.give.success.single', 'chat.type.admin']
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme give @@Cleo@@ testmod:guide',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna say guideme give @s testmod:guide',
+]
+
+# B107
+[[case]]
+world = "typed"
+name = "an operator gives one to several"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 6
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+  'player Bert',
+  'player Cleo',
+]
+on_purpose = [{ watch = "heard Anna", port = [[["commands.give.success.multiple", {}, [[["1", {}]], [["chat.square_brackets", {"color" = "white", "hover_event" = {"action" = "show_item", "components" = {"guideme:guide_id" = "testmod:guide"}, "id" = "guideme:guide"}}, [[["item.guideme.guide", {"color" = "white", "hover_event" = {"action" = "show_item", "components" = {"guideme:guide_id" = "testmod:guide"}, "id" = "guideme:guide"}}, []]]]]], [["3", {}]]]]]], row = "B107", why = "The original uses the words for one player for several too" }]
+expect_text = ['commands.give.success.single']
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme give @a[distance=..20] testmod:guide',
+]
+
+# B76, B79
+[[case]]
+world = "typed"
+name = "an operator opens them"
+players = ["Anna", "Bert"]
+ticks = 6
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'heard Bert',
+]
+nothing_left = "Only with a restart halfway: what the players heard before is gone, and the mod saves nothing about it"
+expect_text = ['open_guide']
+[[case.step]]
+at = 1
+do = [
+  '!Anna say guideme open @s testmod:guide',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#here',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say guideme open @a[distance=..20] testmod:guide index.md',
+]
+
+# B79
+[[case]]
+world = "typed"
+name = "what is typed wrong"
+players = ["Anna"]
+ticks = 13
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+]
+expect_text = ['command.unknown']
+[[case.step]]
+at = 1
+do = [
+  '!Anna say guideme',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme open',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say guideme open @s',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna say guideme open @s Not:Good',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna say guideme open @s a:b:c',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say guideme give @s',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna say guideme give @s testmod:guide index.md',
+]
+[[case.step]]
+at = 8
+do = [
+  '!Anna say guideme give @e testmod:guide',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna say guideme give nobody_here testmod:guide',
+]
+[[case.step]]
+at = 10
+do = [
+  '!Anna say guideme give @s UPPER',
+]
+
+# B79, B106
+[[case]]
+world = "typed"
+name = "a page that is typed wrong"
+players = ["Anna"]
+ticks = 12
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+]
+expect_text = ['argument']
+[[case.step]]
+at = 1
+do = [
+  '!Anna say guideme open @s testmod:guide a:b:c',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#here!',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say guideme open @s testmod:guide index.md!',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna say guideme open @s testmod:guide index.md more',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#here more',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#"open',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#"a\b"',
+]
+[[case.step]]
+at = 8
+do = [
+  '!Anna say guideme open @s testmod:guide INDEX.md',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna say guideme open @s testmod:guide index.md#"a"b',
+]
+
+# B79
+[[case]]
+world = "typed"
+name = "who is no operator has none of these"
+players = ["Anna"]
+ticks = 6
+do = [
+  'say hello',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+]
+expect_text = ['command.unknown']
+[[case.step]]
+at = 1
+do = [
+  '!Anna say guideme open @s testmod:guide',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme give @s testmod:guide',
+]
+
+# B72. Only what makes the item: the answers of the game's own commands about one that it has made are Horizon's.
+[[case]]
+world = "typed"
+name = "an item with a guide that can't be"
+players = ["Anna"]
+ticks = 7
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+]
+expect_text = ['arguments.item.component.malformed']
+step = [
+  { at = 1, do = ['!Anna say give @s guideme:guide[guideme:guide_id="Not Good"]'] },
+  { at = 2, do = ['!Anna say give @s guideme:guide[guideme:guide_id=5]'] },
+  { at = 3, do = ['!Anna say give @s guideme:guide[guideme:guide_id = "a:b:c"] 3'] },
+  { at = 4, do = ['!Anna say item replace entity @s hotbar.3 with minecraft:apple[guideme:guide_id="A:b"]'] },
+]
+
+# B80, B82, B83, B84
+[[case]]
+world = "typed"
+name = "the commands for buildings are not on a server"
+players = ["Anna"]
+ticks = 8
+never = [{ says = "execute if block", why = "Nothing may be built" }]
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+]
+watch = [
+  'heard Anna',
+  'command execute if block ~5 ~ ~5 minecraft:stone',
+]
+expect_text = ['command.unknown']
+[[case.step]]
+at = 1
+do = [
+  '!Anna say guideme placeallstructures ~ ~ ~',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say guideme placeallstructures ~ ~ ~ testmod:guide',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say guideme importstructure ~ ~ ~',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna say guideme exportstructure ~ ~ ~ 1 1 1',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna say guidemec testmod:guide open',
+]
+
+# B74
+[[case]]
+world = "used"
+name = "without a guide it says so, with one it says nothing"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with guideme:guide 2',
+  'item replace entity @@Anna@@ container.1 with guideme:guide[guideme:guide_id="testmod:guide"]',
+  'item replace entity @@Anna@@ weapon.offhand with guideme:guide',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+  'menu Anna',
+]
+expect_text = ['ItemNoGuideId']
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna use',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna hold 1',
+  '!Anna use',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna use offhand',
+]
+
+# B74
+[[case]]
+world = "used"
+name = "on a block"
+players = ["Anna"]
+ticks = 10
+do = [
+  'item replace entity @@Anna@@ container.0 with guideme:guide',
+  'item replace entity @@Anna@@ container.1 with guideme:guide[guideme:guide_id="testmod:guide"]',
+  'setblock ~2 ~ ~ minecraft:stone',
+  'setblock ~2 ~ ~1 minecraft:barrel',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+  'menu Anna',
+]
+expect_text = ['ItemNoGuideId', 'container.barrel']
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna use_on 2 0 0 4',
+  '!Anna use',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna use_on 2 0 1 4',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna close',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna hold 1',
+  '!Anna use_on 2 0 1 4',
+]
+[[case.step]]
+at = 8
+do = [
+  '!Anna close',
+]
+
+# B74
+[[case]]
+world = "used"
+name = "counts as used"
+players = ["Anna"]
+ticks = 6
+do = [
+  'scoreboard objectives add used_guides minecraft.used:guideme.guide',
+  'item replace entity @@Anna@@ container.0 with guideme:guide',
+  'item replace entity @@Anna@@ container.1 with guideme:guide[guideme:guide_id="testmod:guide"]',
+  'scoreboard players set @@Anna@@ used_guides 5',
+]
+watch = [
+  'command scoreboard players get @@Anna@@ used_guides',
+  'player Anna',
+]
+expect_text = ['has 5']
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna use',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna hold 1',
+  '!Anna use',
+]
+
+# B72
+[[case]]
+world = "used"
+name = "in chests, on the ground and back"
+players = ["Anna"]
+ticks = 60
+do = [
+  'item replace entity @@Anna@@ container.0 with guideme:guide[guideme:guide_id="testmod:guide"] 40',
+  'item replace entity @@Anna@@ container.1 with guideme:guide[guideme:guide_id="testmod:other"] 40',
+  'item replace entity @@Anna@@ container.2 with guideme:guide 40',
+  'setblock ~2 ~ ~1 minecraft:barrel',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'menu Anna',
+  'command data get block ~2 ~ ~1 Items',
+]
+expect_text = ['testmod:guide', 'testmod:other']
+[[case.step]]
+at = 1
+do = [
+  '!Anna use_on 2 0 1 4',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna click 54 0 shift',
+  '!Anna click 55 0 shift',
+  '!Anna click 56 0 shift',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna close',
+  'item replace entity @@Anna@@ container.0 with guideme:guide[guideme:guide_id="testmod:guide"] 40',
+  'item replace entity @@Anna@@ container.1 with guideme:guide[guideme:guide_id="testmod:guide"] 40',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna hold 0',
+  '!Anna drop all',
+]
+
+# B72
+[[case]]
+world = "used"
+# Anna asks it all herself: with regions on, Horizon's console says "That position is not loaded". And a command that is refused only gives
+# her red text, so the mistake with those commands can be played.
+name = "what commands know of a guide in an item"
+players = ["Anna"]
+ticks = 12
+do = [
+  'op @@Anna@@',
+  '!wait 3',
+  'give @@Anna@@ guideme:guide[guideme:guide_id="testmod:guide"] 3',
+  'give @@Anna@@ guideme:guide[guideme:guide_id="bare"] 2',
+  'give @@Anna@@ guideme:guide 4',
+  'setblock ~2 ~ ~1 minecraft:barrel',
+  'item replace block ~2 ~ ~1 container.0 with guideme:guide[guideme:guide_id="testmod:guide"] 7',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+]
+expect_text = ['testmod:guide', 'minecraft:bare', 'commands.execute.conditional.pass_count', 'commands.execute.conditional.fail']
+[[case.step]]
+at = 3
+do = [
+  '!Anna say clear @s guideme:guide[guideme:guide_id="minecraft:bare"] 1',
+  '!Anna say clear @s guideme:guide[guideme:guide_id="testmod:guide"] 2',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna say clear @s guideme:guide[!guideme:guide_id] 1',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna say execute if items block ~2 ~ ~1 container.* guideme:guide[guideme:guide_id="testmod:guide"]',
+  '!Anna say execute if items block ~2 ~ ~1 container.* guideme:guide[guideme:guide_id="testmod:other"]',
+]
+[[case.step]]
+at = 8
+do = [
+  '!Anna say execute if items block ~2 ~ ~1 container.* *[guideme:guide_id]',
+  '!Anna say execute if items block ~2 ~ ~1 container.* *[!guideme:guide_id]',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna say execute if items block ~2 ~ ~1 container.* guideme:guide',
+]
+
+# B72
+[[case]]
+world = "used"
+name = "a guide on another item"
+players = ["Anna"]
+ticks = 6
+do = [
+  'give @@Anna@@ minecraft:apple[guideme:guide_id="testmod:apple"] 3',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+  'items all',
+]
+expect_text = ['testmod:apple']
+[[case.step]]
+at = 2
+do = [
+  '!Anna use',
+]
+
+# B72, B79
+[[case]]
+world = "packs"
+name = "from a function, a chest of loot and a recipe"
+players = ["Anna"]
+ticks = 12
+do = [
+  'execute as @@Anna@@ at @s run function twin:hand_out',
+  'setblock ~2 ~ ~2 minecraft:crafter[orientation=up_north]',
+  'setblock ~2 ~1 ~2 minecraft:barrel',
+  'item replace block ~2 ~ ~2 container.0 with minecraft:book',
+  'item replace block ~2 ~ ~2 container.1 with minecraft:stick',
+  'setblock ~5 ~ ~2 minecraft:crafter[orientation=up_north]',
+  'setblock ~5 ~1 ~2 minecraft:barrel',
+  'item replace block ~5 ~ ~2 container.0 with guideme:guide[guideme:guide_id="testmod:guide"]',
+  'item replace block ~5 ~ ~2 container.1 with minecraft:paper',
+]
+watch = [
+  'player Anna',
+  'heard Anna',
+  'items all',
+  'command data get block ~2 ~1 ~2 Items',
+  'command data get block ~5 ~1 ~2 Items',
+]
+expect_text = ['testmod:from_loot', 'testmod:crafted', 'minecraft:writable_book', 'open_guide']
+[[case.step]]
+at = 2
+do = [
+  'setblock ~3 ~ ~2 minecraft:redstone_block',
+  'setblock ~6 ~ ~2 minecraft:redstone_block',
+]
+
+# B79, B87
+[[case]]
+world = "packs"
+name = "after all files are read again"
+players = ["Anna"]
+ticks = 8
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+]
+watch = [
+  'player Anna',
+  'items all',
+  'heard Anna',
+]
+expect_text = ['open_guide', 'testmod:guide']
+[[case.step]]
+at = 2
+do = [
+  '!reload',
+]
+[[case.step]]
+at = 4
+do = [
+  'guideme give @@Anna@@ testmod:guide',
+  'guideme open @@Anna@@ testmod:guide index.md',
+  'execute as @@Anna@@ at @s run function twin:hand_out',
+]
+
+# B79, B122, B126. In the Nether nobody is in the same region. What Anna is told about it depends on the regions, see B126
+[[case]]
+world = "far"
+name = "for everybody, wherever they are"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 10
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games. The mod never looks at the mode"
+do = [
+  'op @@Anna@@',
+  'scoreboard objectives add guides dummy',
+  'execute in minecraft:the_nether run tp @@Bert@@ ~ 128 ~',
+  'tp @@Cleo@@ ~2000 200 ~',
+  '!wait 3',
+]
+watch = [
+  'player Bert',
+  'player Cleo',
+  'items all',
+  'heard Bert',
+  'heard Cleo',
+  'command scoreboard players get given guides',
+]
+expect_text = ['testmod:guide', 'open_guide', 'given has']
+[[case.step]]
+at = 3
+do = [
+  '!Anna say guideme give @a testmod:guide',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna say guideme open @a testmod:guide index.md',
+  'execute store result score given guides run guideme give @a testmod:other',
+]

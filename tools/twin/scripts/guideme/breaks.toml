@@ -1,0 +1,202 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. What a window draws isn't played there: the tests in the
+# code have those.
+
+[[break]]
+name = "the pile in the hand isn't filled first"
+try = ["given"]
+by = ["the held pile comes first, then the other hand, then the first with room"]
+side = "horizon"
+file = "src/item.rs"
+find = '''    let held = player.selected_slot(host).map(|slot| slot as u32);'''
+put = '''    let held = player.selected_slot(host).map(|slot| slot as u32).filter(|slot| *slot > PLACES);'''
+
+[[break]]
+name = "the other hand is forgotten"
+try = ["given"]
+by = ["the held pile comes first, then the other hand, then the first with room"]
+side = "horizon"
+file = "src/item.rs"
+find = '''        .chain([OTHER_HAND])'''
+put = '''        .chain([OTHER_HAND].into_iter().filter(|_| PLACES == 0))'''
+
+[[break]]
+name = "a pile can get one too many"
+try = ["given"]
+by = ["the held pile comes first, then the other hand, then the first with room"]
+side = "horizon"
+file = "src/item.rs"
+find = '''old.count() < most'''
+put = '''old.count() <= most'''
+
+[[break]]
+name = "with a full bag a guide is lost"
+try = ["given"]
+by = ["a full bag: it lands on the ground"]
+side = "horizon"
+file = "src/item.rs"
+find = '''    if let Err(error) = player.drop_stack(host, stack, false) {'''
+put = '''    if PLACES > 0 {
+        return;
+    }
+    if let Err(error) = player.drop_stack(host, stack, false) {'''
+
+[[break]]
+name = "an item without a guide says nothing"
+try = ["used"]
+by = ["without a guide it says so, with one it says nothing"]
+side = "horizon"
+file = "src/item.rs"
+find = '''                && let Err(error) = player.tell(host, words("ItemNoGuideId"))'''
+put = '''                && self.0.guides().all.len() > 9_999
+                && let Err(error) = player.tell(host, words("ItemNoGuideId"))'''
+
+[[break]]
+name = "a guide without a mod's name stays as it was typed"
+try = ["used"]
+by = ["what commands know of a guide in an item"]
+side = "horizon"
+file = "src/item.rs"
+find = '''        Ok(guide) => Ok(Tag::String(guide.as_str().into())),'''
+put = '''        Ok(_) => Ok(Tag::String(guide.as_str().into())),'''
+
+[[break]]
+name = "a name that no guide can have is taken"
+try = ["typed"]
+by = ["an item with a guide that can't be"]
+side = "horizon"
+file = "src/item.rs"
+find = '''        return Err("Not a string".to_owned());'''
+put = '''        return Ok(guide.clone());'''
+
+[[break]]
+name = "giving always counts as one"
+try = ["given"]
+by = ["how many a command counts"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''            COUNTED.set(i32::try_from(players.len()).ok());'''
+put = '''            COUNTED.set(Some(1));'''
+
+[[break]]
+name = "opening counts as one"
+try = ["given"]
+by = ["how many a command counts"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''            COUNTED.set(Some(0));'''
+put = '''            COUNTED.set(Some(1));'''
+
+[[break]]
+name = "only the first player gets a guide"
+try = ["typed"]
+by = ["an operator gives one to several"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''            for player in players {
+                item::give('''
+put = '''            for player in players.iter().take(1) {
+                item::give('''
+
+[[break]]
+name = "a guide opens only for the first player"
+try = ["opened"]
+by = ["for several, also one in the Nether"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''            for player in players {
+                network::open('''
+put = '''            for player in players.iter().take(1) {
+                network::open('''
+
+[[break]]
+name = "the place on a page is left out"
+try = ["opened"]
+by = ["with and without a page, and a place on it"]
+side = "horizon"
+file = "src/network.rs"
+find = '''        place: anchor.place.clone(),'''
+put = '''        place: None,'''
+
+[[break]]
+name = "everybody may use the commands"
+try = ["typed"]
+by = ["who is no operator has none of these"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''    const GAME_MASTERS: u8 = 2;'''
+put = '''    const GAME_MASTERS: u8 = 0;'''
+
+[[break]]
+name = "a server has the commands for buildings"
+try = ["typed"]
+by = ["the commands for buildings are not on a server"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''    let count = if own { all.len() } else { 2 };'''
+put = '''    let count = if own { 2 } else { all.len() };'''
+
+[[break]]
+name = "something behind the place on a page is taken"
+try = ["typed"]
+by = ["a page that is typed wrong"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''        _ => Err(Wrong::new(INVALID, 0)),'''
+put = '''        _ => Ok(()),'''
+
+[[break]]
+name = "the red text begins at the page"
+try = ["typed"]
+by = ["a page that is typed wrong"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''    Some(page + read_page(typed).err()?.at)'''
+put = '''    Some(page + read_page(typed).err()?.at.min(0))'''
+
+[[break]]
+name = "a quote inside quotes ends the place"
+try = ["opened"]
+by = ["with and without a page, and a place on it"]
+side = "horizon"
+file = "src/commands.rs"
+find = '''            Some((_, sign)) if sign == quote || sign == '\\' => read.push(sign),'''
+put = '''            Some((_, sign)) if sign == quote || sign == '\\' => return Ok((read, "")),'''
+
+[[break]]
+name = "commands can't find an item by its guide"
+try = ["used"]
+by = ["what commands know of a guide in an item"]
+side = "horizon"
+file = "src/mixins/named.rs"
+find = '''    if !known.iter().any(|id| id == GUIDE) {'''
+put = '''    if known.is_empty() {'''
+
+[[break]]
+name = "the line in the chat doesn't know which guide it was"
+try = ["typed"]
+by = ["an operator gives one, and all operators are told"]
+side = "horizon"
+file = "src/mixins/engine.rs"
+find = '''"id": ITEM, "components": { "guideme:guide_id": guide } });'''
+put = '''"id": ITEM, "components": { "guideme:guide_id": ITEM } });'''
+
+# Mistakes with several threads. They only show with `--threads regions`.
+[[break]]
+name = "a command stays in the region where it was typed"
+try = ["far"]
+by = ["for everybody, wherever they are"]
+threads = true
+side = "horizon"
+file = "src/commands.rs"
+find = '''    ABOUT_PLAYERS.set(is_about_players(words));'''
+put = '''    ABOUT_PLAYERS.set(is_about_players(words) && words.is_empty());'''
+
+[[break]]
+name = "a guide opens twice for who is far away"
+try = ["far"]
+by = ["for everybody, wherever they are"]
+threads = true
+side = "horizon"
+file = "src/mixins/only_here.rs"
+find = '''    match ::mod_guideme::commands::about_players() {'''
+put = '''    match ::mod_guideme::commands::about_players() && false {'''

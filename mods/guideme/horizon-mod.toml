@@ -1,0 +1,288 @@
+id = "guideme"
+name = "GuideME-H"
+version = "0.3"
+description = "Guide books in the game, with 3D scenes."
+authors = ["Applied Energistics (original mod)", "scaileflorida"]
+license = "LGPL-3.0-only"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "guideme", version = "26.1.17-beta", license = "LGPL-3.0-only", url = "https://github.com/AppliedEnergistics/GuideME" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# How blocks in a 3D scene change beside each other, saved structures, and data written as in a command: the game's own
+# rules, which its mod API has no question for.
+[[native.module]]
+id = "engine"
+file = "crates/horizon-client/src/game/modding/native_give_stack.rs"
+name = "guideme"
+source = "src/mixins/engine.rs"
+
+# The question itself comes in place of a read that the mod API has. Every other read is left alone.
+[[native.mixin]]
+id = "asked"
+target = "horizon_client::game::native_hooks::client_text::Game::language_right_to_left"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/asked.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+# A scene seen by a camera that is turned to its side, which Horizon's own scenes can't be. Only our scenes are touched.
+[[native.mixin]]
+id = "rolled"
+target = "horizon_client::game::native_scene::scene_matrix"
+kind = "RETURN"
+helper = "src/mixins/rolled.rs"
+bindings = [
+    { name = "matrix", ty = "Mat4", value = "$value" },
+    { name = "rect", ty = "[f32; 4]", value = "rect" },
+]
+
+# The blocks of a scene with the water and the shadows in corners that a world has, and coloured frames and lines, also
+# where a block stands before them. Horizon's own scenes have no water and no such shadows.
+[[native.mixin]]
+id = "staged"
+target = "horizon_client::game::native_scene::Game<'_>::finish_scene"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/staged.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+    { name = "start", ty = "usize", value = "start" },
+    { name = "rect", ty = "[f32; 4]", value = "rect" },
+]
+
+# An armor stand in a scene: its parts are worked out by the game itself instead of by the graphics card, only for that.
+[[native.mixin]]
+id = "plain"
+target = "horizon_client::game::creatures::Game::skinning"
+kind = "RETURN"
+helper = "src/mixins/plain.rs"
+bindings = [{ name = "skins", ty = "bool", value = "$value" }]
+
+# A single-player game stands still behind a guide, as it does behind any screen in Java. Horizon never does that for a
+# mod's own screen.
+[[native.mixin]]
+id = "pausing"
+target = "horizon_client::game::pointer_capture::Game::pauses_game"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pausing.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+# Behind that guide water, fire and portals keep moving, as they do in Java while the game stands still. Horizon stops them.
+[[native.mixin]]
+id = "moving"
+target = "horizon_client::game::win::Game::tick_win_screen"
+kind = "HEAD"
+helper = "src/mixins/moving.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The patterns on the armour in scenes. Horizon only makes the pictures of those that somebody in the world wears.
+[[native.mixin]]
+id = "trims"
+target = "horizon_client::game::armor_stands::Game::prepare_trims"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "Vec::new()"
+require = 2
+ordinal = 0
+helper = "src/mixins/trims.rs"
+bindings = [
+    { name = "wanted", ty = "Vec<TrimTexture>", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+# The narrator reads a guide's buttons aloud as in Java. Horizon tells it about a mod's text boxes only.
+[[native.mixin]]
+id = "narrated"
+target = "horizon_client::game::native_hooks::base::Game::native_screen_render_post"
+kind = "HEAD"
+helper = "src/mixins/narrated.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "narrating"
+target = "horizon_client::game::native_hooks::base::Game::native_screen_render_post"
+kind = "RETURN"
+helper = "src/mixins/narrating.rs"
+bindings = [
+    { name = "value", ty = "()", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "self" },
+]
+
+# Before a guide opens a website the game asks whether to, in the words for links that can be trusted. Horizon has only the
+# words for links in the chat. The layout is asked for by clicks too.
+[[native.mixin]]
+id = "linked"
+target = "horizon_client::game::chat::Game::link_prompt_layout"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/linked.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "url", ty = "&str", value = "url" },
+    { name = "size", ty = "(f32, f32)", value = "size" },
+]
+
+[[native.mixin]]
+id = "link_drawn"
+target = "horizon_client::game::chat::Game::draw_link_prompt"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/link_drawn.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+]
+
+# The same as `asked`, for what a command needs of the server: it comes in place of a gift that this mod pretends to make.
+# Real gifts, of this mod too, are left alone.
+[[native.mixin]]
+id = "served"
+target = "horizon_client::game::native_give_stack::Game<'_>::player_give_stack"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/served.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# A guide says in its own file how its item looks. Horizon wants every look of an item named in the item's file, so they are
+# added there when the game reads its files.
+[[native.mixin]]
+id = "looks"
+target = "horizon_client::game::resource_tables::PackResources::assemble"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "Arc::new(item_renderer)"
+require = 1
+ordinal = 0
+helper = "src/mixins/looks.rs"
+bindings = [
+    { name = "shared", ty = "Arc<horizon_client::item_render::ItemRenderer>", value = "$value" },
+    { name = "root", ty = "&horizon_assets::resource_source::ResourceRoot", value = "root" },
+]
+
+# A guide opened over the player's own inventory goes back there, and what lies in its crafting squares stays, as in Java.
+# Horizon does that for chests and machines. Here it takes the inventory for one, only while a guide stands over it.
+[[native.mixin]]
+id = "over_own"
+target = "horizon_client::game::native_hooks::base::Game::open_menu_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/over_own.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+# While a command is typed on somebody else's server, the player's own game knows the guides, as in Java. Horizon asks the
+# server, which has none. Only the names of guides and pages of our own commands are answered here.
+[[native.mixin]]
+id = "offered"
+target = "horizon_client::game::remote::polling::Game::send_suggestion_request_body"
+kind = "BEFORE_CALL"
+selector = "self.send"
+require = 1
+ordinal = 0
+cancellable = true
+helper = "src/mixins/offered.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "sent", ty = "&horizon_protocol::buf::Writer", value = "$local_ref:w:0" },
+]
+
+# What `execute store result` and a command block get from our commands.
+[[native.mixin]]
+id = "counted"
+target = "horizon_client::game::commands::execute::Game::run_leaf"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.execute_command(id, ctx)"
+require = 1
+ordinal = 0
+helper = "src/mixins/counted.rs"
+bindings = [{ name = "result", ty = "R<i32>", value = "$value" }]
+
+# Where the red text begins below a command with a page that can't be.
+[[native.mixin]]
+id = "pointed"
+target = "horizon_client::game::commands::Game::syntax_failure"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/pointed.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "e", ty = "&CommandError", value = "e" },
+    { name = "command", ty = "&str", value = "command" },
+]
+
+# Finding items by their guide in a command.
+[[native.mixin]]
+id = "named"
+target = "horizon_client::game::chat::Game::build_registries"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/named.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# An item with a guide that a command makes.
+[[native.mixin]]
+id = "given"
+target = "horizon_client::game::commands::items::Game::command_item_stack"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/given.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "id", ty = "&String", value = "id" },
+    { name = "components", ty = "&Option<String>", value = "components" },
+    { name = "count", ty = "u32", value = "count" },
+]
+
+# With regions on, a command that opens or gives a guide goes to the region of each player it is about. Horizon sends only the
+# commands on a list of its own.
+[[native.mixin]]
+id = "about_whom"
+target = "horizon_client::game::commands::execute::Game::run_chain_regioned"
+kind = "HEAD"
+helper = "src/mixins/about_whom.rs"
+bindings = [{ name = "root", ty = "&Context", value = "root" }]
+
+[[native.mixin]]
+id = "sent_along"
+target = "horizon_client::game::commands::region_scatter::effect_on_targets"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/sent_along.rs"
+bindings = [{ name = "id", ty = "&str", value = "id" }]
+
+# And each region does it only for the players it holds. Horizon names those of other regions too, which would open a guide twice.
+[[native.mixin]]
+id = "only_here"
+target = "horizon_client::game::native_server::Game::resolve_native_far_players"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/only_here.rs"
+
+# Marked words in the search box. A mod can't ask for the way that the game draws those.
+[[native.mixin]]
+id = "marked"
+target = "horizon_client::game::native_hooks::base::Game::native_sprite_quad"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/marked.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+    { name = "name", ty = "&str", value = "name" },
+    { name = "corners", ty = "[[f32; 2]; 4]", value = "corners" },
+    { name = "translation", ty = "[f32; 2]", value = "translation" },
+]
+
+# A book, a sign, the advancements or any other screen that a guide opens over comes back when the guide closes.
+[[native.mixin]]
+id = "aside"
+target = "horizon_client::game::native_hooks::base::Game::mod_screen_open"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/aside.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]

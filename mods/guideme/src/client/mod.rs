@@ -1,0 +1,21 @@
+//! GuideME in the game: everything here only runs in a player's own game.
+pub mod aside;
+mod brush;
+mod field;
+mod found;
+mod frame;
+pub mod game;
+mod history;
+pub mod hotkey;
+mod letters;
+pub mod load;
+mod nav;
+mod paint;
+mod properties;
+pub mod recipes;
+mod screen;
+mod scroll;
+mod show;
+mod stage;
+mod tooltip;
+pub mod ui;

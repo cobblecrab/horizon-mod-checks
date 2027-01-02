@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:stick",
+  "components": {
+    "!minecraft:cooking_fuel": {},
+    "minecraft:item_model": "guideme:guide",
+    "minecraft:item_name": {
+      "translate": "item.guideme.guide"
+    }
+  }
+}

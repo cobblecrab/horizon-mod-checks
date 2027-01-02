@@ -1,0 +1,7 @@
+# GuideME for NeoForge 26.1.2, the version All the Mods 11 uses.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/Ck4E7v7R/versions/OTeLaTlN/guideme-26.1.17-beta.jar"
+sha512 = "9f341f066fad0b49e8d6818f54e0711fa55630abf5c284d9814bf8f5855989e04c51441fea916cae9ea87d699560c43b920cdf06e946251f100e911cd31a7b51"
+repository = "https://github.com/AppliedEnergistics/GuideME"
+commit = "55b2c36d3d68617d8853063b3d32725bdb770048"
+source_roots = ["src/main/java"]
