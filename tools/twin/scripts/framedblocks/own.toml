@@ -1,0 +1,213 @@
+# Programs that only this mod has, see docs/checks.md, and why settings aren't named by a test.
+
+[[test]]
+name = "where exactly a player clicks, part 1 of 4"
+program = "tools/framedblocks/clicks.py"
+options = ["--part", "1/4"]
+
+[[test]]
+name = "where exactly a player clicks, part 2 of 4"
+program = "tools/framedblocks/clicks.py"
+options = ["--part", "2/4"]
+
+[[test]]
+name = "where exactly a player clicks, part 3 of 4"
+program = "tools/framedblocks/clicks.py"
+options = ["--part", "3/4"]
+
+[[test]]
+name = "where exactly a player clicks, part 4 of 4"
+program = "tools/framedblocks/clicks.py"
+options = ["--part", "4/4"]
+
+[[setting]]
+name = "ExtShapedRecipeBuilder.java: pSymbol"
+why = "no setting: it's a letter in the program that writes the recipes, which only its maker runs"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SHOW_GHOST_BLOCKS"
+why = "only the player's own game looks at it: tried beside Java in the real game, with each of its values (B46)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_ALT_GHOST_RENDERER"
+why = "only the player's own game looks at it: tried beside Java in the real game, with each of its values (B46)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_GHOST_RENDER_OPACITY"
+why = "only the player's own game looks at it: tried beside Java in the real game, with each of its values (B46)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SOLID_FRAME_MODE"
+why = "only the player's own game looks at it: tried beside Java in the real game, with each of its values"
+
+[[setting]]
+name = "ClientConfig.java: KEY_CAMO_MESSAGE_VERBOSITY"
+why = "only the player's own game looks at it: tried beside Java in the real game, with the messages it changes"
+
+[[setting]]
+name = "ClientConfig.java: KEY_USE_ALTERNATIVES_IN_SAW_JEI_TRANSFER"
+why = "only the player's own game looks at it: tried beside Java in the real game, with the + button of Just Enough Items (B50)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_USE_ALTERNATIVES_IN_POWERED_SAW_JEI_TRANSFER"
+why = "only the player's own game looks at it: tried beside Java in the real game, with the + button of Just Enough Items (B50)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_TRANSFER_ITEMS_IN_POWERED_SAW_JEI_TRANSFER"
+why = "only the player's own game looks at it: tried beside Java in the real game, with the + button of Just Enough Items (B50)"
+
+[[setting]]
+name = "ClientConfig.java: KEY_FANCY_HITBOXES"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_DETAILED_CULLING"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_FORCE_AO_ON_GLOWING_BLOCKS"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_RENDER_ITEM_MODELS_WITH_CAMO"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SHOW_BUTTON_PLATE_OVERLAY"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SHOW_SPECIAL_CUBE_OVERLAY"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SHOW_CAMO_CRAFTING_IN_JEI"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_DOUBLE_BLOCK_PART_INDICATOR_ENABLED"
+why = "only the player's own game looks at it: both games read the same file, a test of ours has that (B49). What it changes on the screen was NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_CON_TEX_MODE"
+why = "does nothing without a mod with connected textures, and the pack has none for Horizon yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_RENDER_CAMO_IN_JADE"
+why = "does nothing without the mod Jade, which isn't there for Horizon yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_MAX_OVERLAY_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_STATE_LOCK_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_TOGGLE_WATERLOG_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_TOGGLE_ALT_SLOPE_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_REINFORCEMENT_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_PRISM_OFFSET_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_SPLIT_LINES_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_ONE_WAY_WINDOW_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_FRAME_BACKGROUND_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_CAMO_ROTATION_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_TRAPDOOR_TEXTURE_ROTATION_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "ClientConfig.java: KEY_COPYCAT_STYLE_MODE"
+why = "only the player's own game looks at it: which words or pictures the screen shows for a block. The usual value was looked at beside Java. The other values were NOT tried in the real game yet"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_CONNECTION_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_QUAD_WINDING_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_QUAD_OUTLINE_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_STATE_MERGER_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_STATE_MERGER_DEBUG_FILTER"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_OCCLUSION_SHAPE_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "DevToolsConfig.java: KEY_COLLAPSIBLE_BLOCK_DEBUG"
+why = "for who makes the mod, to find mistakes in it. Ours has none of these (PORT.md, what isn't needed)"
+
+[[setting]]
+name = "ServerConfig.java: KEY_ALLOW_BLOCK_ENTITIES"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_ENABLE_INTANGIBILITY"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_ONE_WAY_WINDOW_OWNABLE"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_CONSUME_CAMO_ITEM"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_GLOWSTONE_LIGHT_LEVEL"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_FIREPROOF_BLOCKS"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_POWERED_SAW_ENERGY_CAPACITY"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_POWERED_SAW_MAX_RECEIVE"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_POWERED_SAW_CONSUMPTION"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"
+
+[[setting]]
+name = "ServerConfig.java: KEY_POWERED_SAW_RECIPE_DURATION"
+why = "played: every situation in the world `changed` of twin.toml has another value for all ten of the server's settings"

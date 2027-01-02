@@ -1,0 +1,6 @@
+# Lines of the log that are expected, see tools/twin/README.md.
+
+[[line]]
+says = "a pack's atlas file skipped: sources\\[0\\]: unknown sprite source type framedblocks:anim_splitter"
+why = "Horizon's server reads the lists of pictures too, though it has no use for them, and only a player's own game asks mods for their kinds of pictures. There the list is read whole. See docs/horizon-notes.md"
+most = 3

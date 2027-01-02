@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 8,
+      "ingredient": "#c:dusts/redstone"
+    }
+  ],
+  "material": 6144,
+  "result": {
+    "id": "framedblocks:framed_redstone_block"
+  }
+}

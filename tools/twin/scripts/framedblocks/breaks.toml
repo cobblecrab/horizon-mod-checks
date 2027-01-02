@@ -1,0 +1,116 @@
+# Made by tools/framedblocks/breaks.py. Mistakes made on purpose, one at a time, to see whether the situations notice them.
+
+[[break]]
+name = "a torch gives no light"
+by = ["how light a torch with glowstone is"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/block/torch/FramedTorchBlock.java"
+find = '''return Math.max(state.getLightEmission(), super.getLightEmission(state, level, pos));'''
+put = '''return 0;'''
+
+[[break]]
+name = "a screwdriver turns no camo"
+by = ["the tools on every block, part 1"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/api/util/Utils.java"
+find = '''return stack.is(FramedConstants.Objects.FRAMED_SCREWDRIVER) || stack.canPerformAction(FramedConstants.ItemAbilities.ACTION_WRENCH_CONFIGURE);'''
+put = '''return false;'''
+
+[[break]]
+name = "a tank holds one bucket less"
+by = ["a comparator behind a tank with 15999"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/capability/fluid/TankFluidResourceHandler.java"
+find = '''CAPACITY = 16 *'''
+put = '''CAPACITY = 15 *'''
+
+[[break]]
+name = "a tank's fluid is lost with its block"
+by = ["a tank broken by a command keeps its fluid"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/blockentity/special/FramedTankBlockEntity.java"
+find = '''if (!contents.isEmpty()) {'''
+put = '''if (false) {'''
+
+[[break]]
+name = "a comparator reads nothing from a tank"
+by = ["a comparator behind a tank with 15999"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/blockentity/special/FramedTankBlockEntity.java"
+find = '''return ResourceHandlerUtil.getRedstoneSignalFromResourceHandler(fluidHandler);'''
+put = '''return 0;'''
+
+[[break]]
+name = "an applicator uses a modifier twice"
+by = ["an applicator that also gives glowstone"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/item/applicator/CamoApplicatorImpl.java"
+find = '''updateModifierInContent(stack, modifier, -toExtract)'''
+put = '''updateModifierInContent(stack, modifier, -toExtract * 2)'''
+
+[[break]]
+name = "an applicator uses up no camo"
+by = ["an applicator that also gives glowstone"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/item/applicator/CamoApplicatorImpl.java"
+find = '''stack.shrink(toExtract);'''
+put = ''''''
+
+[[break]]
+name = "a paint roller never gets empty"
+by = ["a paint roller filled in the hand's own menu and used"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/item/PaintRollerItem.java"
+find = '''} else if (!player.hasInfiniteMaterials()) {'''
+put = '''} else if (false) {'''
+
+[[break]]
+name = "the powered saw needs one unit more"
+by = ["the powered saw with a lot to do"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/blockentity/special/PoweredFramingSawBlockEntity.java"
+find = '''energyStorage.getAmountAsInt() < energyConsumption'''
+put = '''energyStorage.getAmountAsInt() <= energyConsumption'''
+
+[[break]]
+name = "the powered saw uses up nothing"
+by = ["hoppers fill and empty the powered saw"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/blockentity/special/PoweredFramingSawBlockEntity.java"
+find = '''be.itemHandler.extract(FramingSawMenu.SLOT_INPUT, be.itemHandler.getResource(FramingSawMenu.SLOT_INPUT), inputCount, tx);'''
+put = ''''''
+
+[[break]]
+name = "a blueprint needs nothing"
+by = ["a blueprint without the things it needs"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/item/FramedBlueprintItem.java"
+find = '''if (checkMissingMaterials(player, data)) {'''
+put = '''if (false) {'''
+
+[[break]]
+name = "a flower pot takes no plant away"
+by = ["a flower pot in use"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/block/interactive/FramedFlowerPotBlock.java"
+find = '''stack.shrink(1);'''
+put = ''''''
+
+[[break]]
+name = "a chest closes without a lid that moves"
+by = ["a chest opened, used and broken"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/blockentity/special/FramedChestBlockEntity.java"
+find = '''ChestState.CLOSING));'''
+put = '''ChestState.CLOSED));'''
+
+[[break]]
+name = "a slab never becomes a double one"
+by = ["a slab on another one, top=false"]
+side = "java"
+file = "src/main/java/io/github/xfacthd/framedblocks/common/block/slab/FramedSlabBlock.java"
+find = '''if ((!top && side == Direction.UP) || (top && side == Direction.DOWN)) {
+                return true;'''
+put = '''if (false) {
+                return true;'''
+

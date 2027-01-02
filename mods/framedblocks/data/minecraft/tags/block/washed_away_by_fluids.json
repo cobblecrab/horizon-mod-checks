@@ -1,0 +1,22 @@
+{
+  "values": [
+    "framedblocks:framed_pressure_plate",
+    "framedblocks:framed_stone_pressure_plate",
+    "framedblocks:framed_obsidian_pressure_plate",
+    "framedblocks:framed_gold_pressure_plate",
+    "framedblocks:framed_iron_pressure_plate",
+    "framedblocks:framed_button",
+    "framedblocks:framed_stone_button",
+    "framedblocks:framed_large_button",
+    "framedblocks:framed_large_stone_button",
+    "framedblocks:framed_lever",
+    "framedblocks:framed_torch",
+    "framedblocks:framed_wall_torch",
+    "framedblocks:framed_soul_torch",
+    "framedblocks:framed_soul_wall_torch",
+    "framedblocks:framed_copper_torch",
+    "framedblocks:framed_copper_wall_torch",
+    "framedblocks:framed_redstone_torch",
+    "framedblocks:framed_redstone_wall_torch"
+  ]
+}

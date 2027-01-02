@@ -1,0 +1,133 @@
+{
+  "textures": {
+    "crimson_nylium_edge": "framedblocks:block/overlay/crimson_nylium_edge",
+    "moss": "framedblocks:block/overlay/moss",
+    "mycelium_edge": "framedblocks:block/overlay/mycelium_edge",
+    "path_edge": "framedblocks:block/overlay/path_edge",
+    "podzol_edge": "framedblocks:block/overlay/podzol_edge",
+    "snow_edge": "framedblocks:block/overlay/snow_edge",
+    "warped_nylium_edge": "framedblocks:block/overlay/warped_nylium_edge",
+    "particle": "framedblocks:block/overlay/crimson_nylium_edge"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crimson_nylium_edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#moss"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mycelium_edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#path_edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#podzol_edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#snow_edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#warped_nylium_edge"
+        }
+      }
+    }
+  ]
+}

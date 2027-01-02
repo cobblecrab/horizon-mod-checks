@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:flint",
+  "components": {
+    "minecraft:item_model": "framedblocks:framed_reinforcement",
+    "minecraft:item_name": {
+      "translate": "item.framedblocks.framed_reinforcement"
+    }
+  }
+}

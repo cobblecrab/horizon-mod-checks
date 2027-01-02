@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "framedblocks:framed_flat_slope_slab_corner",
+    "S": "framedblocks:framed_slab"
+  },
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "result": {
+    "id": "framedblocks:framed_flat_elev_slope_slab_corner"
+  }
+}

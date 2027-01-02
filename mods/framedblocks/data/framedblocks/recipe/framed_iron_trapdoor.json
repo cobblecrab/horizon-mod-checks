@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "framedblocks:framed_trapdoor",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "framedblocks:framed_iron_trapdoor"
+  }
+}

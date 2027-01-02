@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "framedblocks:framed_cube",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "RRR",
+    "RCR",
+    "RRR"
+  ],
+  "result": {
+    "id": "framedblocks:framed_redstone_block"
+  }
+}

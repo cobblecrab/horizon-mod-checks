@@ -1,0 +1,368 @@
+{
+ "a blueprint without the things it needs": [
+  "B96",
+  "every player reads the names in their own language",
+  [
+   [
+    "heard Anna",
+    [
+     [
+      [
+       "desc.framedblocks.blueprint_missing_materials",
+       {},
+       []
+      ],
+      [
+       "\n  - ",
+       {}
+      ],
+      [
+       "block.framedblocks.framed_slope",
+       {},
+       []
+      ],
+      [
+       "\n  - ",
+       {}
+      ],
+      [
+       "block.minecraft.stone",
+       {},
+       []
+      ]
+     ]
+    ]
+   ],
+   [
+    "heard Anna",
+    [
+     [
+      [
+       "desc.framedblocks.blueprint_missing_materials",
+       {},
+       []
+      ],
+      [
+       "\n  - ",
+       {}
+      ],
+      [
+       "block.framedblocks.framed_slope",
+       {},
+       []
+      ],
+      [
+       "\n  - ",
+       {}
+      ],
+      [
+       "block.minecraft.stone",
+       {},
+       []
+      ]
+     ],
+     [
+      [
+       "desc.framedblocks.blueprint_missing_materials",
+       {},
+       []
+      ],
+      [
+       "\n  - ",
+       {}
+      ],
+      [
+       "block.minecraft.stone",
+       {},
+       []
+      ]
+     ]
+    ]
+   ]
+  ],
+  []
+ ],
+ "a ext corner slope panel on a wall": [
+  "B93",
+  "it points the way the others do",
+  [
+   [
+    "command execute if block ~ ~1 ~2 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=south,glowing=false,propagates_skylight=false,rotation=left,solid=false,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~-2 ~ ~2 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=south,glowing=false,propagates_skylight=false,rotation=left,solid=false,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~2 ~2 ~2 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=south,glowing=false,propagates_skylight=false,rotation=left,solid=false,waterlogged=false]",
+    "Test failed"
+   ]
+  ],
+  []
+ ],
+ "a fancy rail that loses its ground": [
+  "B84",
+  "the block in the rail comes back",
+  [
+   [
+    "command execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:oak_log\"}}]",
+    "Test passed. Count: 1"
+   ]
+  ],
+  [
+   "execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:oak_log\"}}]"
+  ]
+ ],
+ "a fluid as a camo, in and out by bucket": [
+  "B86",
+  "an empty bucket takes the fluid out again",
+  [
+   [
+    "command execute if block ~ ~ ~2 framedblocks:framed_slope[alt_slope=false,facing=north,glowing=false,propagates_skylight=true,solid=false,type=bottom,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~ ~ ~2 framedblocks:framed_slope[alt_slope=false,facing=north,glowing=false,propagates_skylight=false,solid=false,type=bottom,waterlogged=false]",
+    "Test passed"
+   ],
+   [
+    "command execute if items entity @@Anna@@ container.* bucket",
+    "Test passed. Count: 2"
+   ],
+   [
+    "command execute if items entity @@Anna@@ container.* water_bucket",
+    "Test passed. Count: 1"
+   ],
+   [
+    "command execute if items entity @@Anna@@ container.* bucket",
+    "Test passed. Count: 1"
+   ],
+   [
+    "command execute if items entity @@Anna@@ container.* lava_bucket",
+    "Test failed"
+   ],
+   [
+    "command execute if items entity @@Anna@@ container.* lava_bucket",
+    "Test passed. Count: 1"
+   ]
+  ],
+  []
+ ],
+ "an applicator in the left hand is filled by its window": [
+  "B82",
+  "the window fills the applicator in the hand that opened it",
+  [
+   [
+    "command execute if data entity @@Anna@@ equipment.offhand.components.\"framedblocks:applicator_content\".camo_stacks[{index:3}]",
+    "Test passed. Count: 1"
+   ]
+  ],
+  [
+   "\".camo_stacks[{index:3}]",
+   "\".camo_stacks[{index:4}]"
+  ]
+ ],
+ "blocks put down as they were chosen, part 7": [
+  "B93",
+  "the extended corner slope panel on a wall points the way the others do",
+  [
+   [
+    "command execute if block ~ ~ ~-3 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=south,glowing=false,propagates_skylight=false,rotation=right,solid=false,waterlogged=false]",
+    "Test failed"
+   ]
+  ],
+  []
+ ],
+ "crafting: a wrench turns stairs with a camo": [
+  "B80",
+  "the block in the frame stays in it",
+  [
+   [
+    "command execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"framedblocks:framed_vertical_stairs\",components:{\"framedblocks:camo_list\":[{}]}}}]",
+    "Test passed. Count: 1"
+   ]
+  ],
+  [
+   "\":[{}]}}}]"
+  ]
+ ],
+ "every block put down, part 22": [
+  "B93",
+  "the extended corner slope panel on a wall points the way the others do",
+  [
+   [
+    "command execute if block ~4 ~ ~-3 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=west,glowing=false,propagates_skylight=false,rotation=left,solid=false,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~3 ~ ~-4 framedblocks:framed_ext_corner_slope_panel_w[alt_slope=true,facing=south,glowing=false,propagates_skylight=false,rotation=left,solid=false,waterlogged=false]",
+    "Test failed"
+   ]
+  ],
+  []
+ ],
+ "fire around a slope with oak planks in water": [
+  "B89",
+  "a frame in water doesn't burn",
+  [
+   [
+    "command execute if block ~ ~3 ~2 minecraft:water[level=0]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~ ~3 ~2 minecraft:air",
+    "Test failed"
+   ]
+  ],
+  []
+ ],
+ "frames in a structure, part 10": [
+  "B97",
+  "a piece of a checkered panel keeps its half in a copy",
+  [
+   [
+    "command execute if block ~-1 ~4 ~5 framedblocks:framed_checkered_panel_segment[copycat_style=false,facing=east,glowing=false,propagates_skylight=false,second=false,solid=true,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~-5 ~8 ~-1 framedblocks:framed_checkered_panel_segment[copycat_style=false,facing=south,glowing=false,propagates_skylight=false,second=false,solid=true,waterlogged=false]",
+    "Test failed"
+   ],
+   [
+    "command execute if block ~1 ~12 ~-5 framedblocks:framed_checkered_panel_segment[copycat_style=false,facing=west,glowing=false,propagates_skylight=false,second=false,solid=true,waterlogged=false]",
+    "Test failed"
+   ]
+  ],
+  []
+ ],
+ "frames in a structure, part 5": [
+  "B88",
+  "a block that was hammered from the top turns its camo the way it turns itself",
+  [
+   [
+    "command execute positioned ~-1 ~4 ~7 unless data block ~ ~ ~ {camo:{state:{Name:'minecraft:observer',Properties:{facing:\"north\",powered:\"false\"}}}} unless data block ~ ~ ~ {camo:{state:{id:'minecraft:observer',properties:{facing:\"north\",powered:\"false\"}}}}",
+    "Test passed"
+   ],
+   [
+    "command execute positioned ~1 ~12 ~-7 unless data block ~ ~ ~ {camo:{state:{Name:'minecraft:observer',Properties:{facing:\"south\",powered:\"false\"}}}} unless data block ~ ~ ~ {camo:{state:{id:'minecraft:observer',properties:{facing:\"south\",powered:\"false\"}}}}",
+    "Test passed"
+   ]
+  ],
+  []
+ ],
+ "one tap on a framed hopper": [
+  "B91",
+  "as strong as every other frame",
+  [
+   [
+    "command execute if block ~ ~ ~2 minecraft:air",
+    "Test failed"
+   ],
+   [
+    "heard Anna",
+    [
+     "dug, but the block is still there"
+    ]
+   ]
+  ],
+  []
+ ],
+ "one tap on a framed lightning rod": [
+  "B91",
+  "as strong as every other frame",
+  [
+   [
+    "command execute if block ~ ~ ~2 minecraft:air",
+    "Test failed"
+   ],
+   [
+    "heard Anna",
+    [
+     "dug, but the block is still there"
+    ]
+   ]
+  ],
+  []
+ ],
+ "one tap on a framed shelf": [
+  "B91",
+  "as strong as every other frame",
+  [
+   [
+    "command execute if block ~ ~ ~2 minecraft:air",
+    "Test failed"
+   ],
+   [
+    "heard Anna",
+    [
+     "dug, but the block is still there"
+    ]
+   ]
+  ],
+  []
+ ],
+ "the lower half of a door broken by a framed axe": [
+  "B95",
+  "one door with both its camos comes out, and nothing falls out loose",
+  [
+   [
+    "command execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:white_wool\"}}]",
+    "Test failed"
+   ],
+   [
+    "command execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"framedblocks:framed_door\"}}]",
+    "Test passed. Count: 1"
+   ]
+  ],
+  [
+   "execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:oak_log\"}}]"
+  ]
+ ],
+ "the upper half of a door broken by a framed axe": [
+  "B95",
+  "one door with both its camos comes out, and nothing falls out loose",
+  [
+   [
+    "command execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:oak_log\"}}]",
+    "Test failed"
+   ]
+  ],
+  [
+   "execute if entity @e[type=item,distance=..8,nbt={Item:{id:\"minecraft:white_wool\"}}]"
+  ]
+ ],
+ "two chests with a comparator behind one half": [
+  "B81",
+  "the comparator reads both halves",
+  [
+   [
+    "command execute if data block ~ ~ ~3 {OutputSignal:0}",
+    "Test failed"
+   ],
+   [
+    "command execute if data block ~ ~ ~3 {OutputSignal:14}",
+    "Test passed. Count: 1"
+   ]
+  ],
+  [
+   "execute if data block # # # {OutputSignal:6}",
+   "execute if data block # # # {OutputSignal:14}"
+  ]
+ ],
+ "the powered saw still knows its recipe after the world was opened again": [
+  "B85",
+  "the powered saw still knows its recipe after the world was opened again",
+  [
+   [
+    "command execute if entity @e[type=item,distance=..12,nbt={Item:{id:\"framedblocks:framed_cube\"}}]",
+    "Test failed"
+   ],
+   [
+    "command execute if entity @e[type=item,distance=..12,nbt={Item:{id:\"framedblocks:framed_prism_corner\"}}]",
+    "Test passed. Count: 1"
+   ]
+  ],
+  []
+ ]
+}

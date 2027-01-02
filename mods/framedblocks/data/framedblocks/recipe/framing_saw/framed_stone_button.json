@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "#c:stones"
+    }
+  ],
+  "material": 768,
+  "result": {
+    "id": "framedblocks:framed_stone_button"
+  }
+}

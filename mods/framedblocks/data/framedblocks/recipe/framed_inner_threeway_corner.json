@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks:framed_slope"
+  },
+  "pattern": [
+    "FF",
+    "F "
+  ],
+  "result": {
+    "id": "framedblocks:framed_inner_threeway_corner"
+  }
+}

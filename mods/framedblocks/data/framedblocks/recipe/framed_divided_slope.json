@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "framedblocks:framed_half_slope"
+  },
+  "pattern": [
+    "SS"
+  ],
+  "result": {
+    "id": "framedblocks:framed_divided_slope"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "minecraft:copy_components",
+              "include": [
+                "framedblocks:camo_list"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "camo_index": 0,
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "framedblocks:split_camo"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "framedblocks:framed_slab"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "minecraft:copy_components",
+              "include": [
+                "framedblocks:camo_list"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "camo_index": 1,
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "framedblocks:split_camo"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "framedblocks:framed_slab"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "framedblocks:blocks/framed_double_slab"
+}

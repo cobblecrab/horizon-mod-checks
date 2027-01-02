@@ -1,0 +1,27 @@
+{
+  "template": "minecraft:flint",
+  "max_stack_size": 1,
+  "components": {
+    "minecraft:item_model": "framedblocks:camo_applicator",
+    "minecraft:item_name": {
+      "translate": "item.framedblocks.camo_applicator"
+    },
+    "framedblocks:applicator_content": {
+      "camo_stacks": [],
+      "modifier_stacks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "framedblocks:applicator_config": {
+      "mode": "auto_increment",
+      "selected_slot": 0,
+      "apply_glowstone": false,
+      "apply_phantom_paste": false,
+      "apply_reinforcement": false,
+      "apply_glowPaste": false
+    }
+  }
+}

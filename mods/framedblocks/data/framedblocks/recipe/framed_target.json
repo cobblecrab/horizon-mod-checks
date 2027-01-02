@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks:framed_cube",
+    "H": "minecraft:hay_block",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "FRF",
+    "RHR",
+    "FRF"
+  ],
+  "result": {
+    "id": "framedblocks:framed_target"
+  }
+}

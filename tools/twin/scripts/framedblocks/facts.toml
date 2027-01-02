@@ -1,0 +1,238 @@
+# What facts.py finds different, each with its reason. `row` is the row of PORT.md it belongs to.
+
+# ---- Not different in the game: the tables of the two games are made in another way
+[[different]]
+fact = "block_entity"
+ids = "framedblocks:*"
+java = true
+port = false
+row = "B6"
+shown_by = "a camo in every block and out again, part 1"
+why = "Not a difference in the game: Horizon's table only knows the game's own block entities. What is in a frame is asked of both games in nearly every situation"
+
+[[different]]
+fact = "outline"
+ids = "framedblocks:*"
+row = "B2"
+shown_by = "where exactly a player clicks, part 1 of 4"
+why = "Not a difference in the game: the port gives Horizon the outline by its code, and the table has none for a mod's block. Four own tests click on every block from many sides in both games"
+
+[[different]]
+fact = "full_collision"
+ids = "framedblocks:framed_collapsible_block[*]"
+java = true
+port = false
+row = "B2"
+shown_by = "where exactly a player clicks, part 1 of 4"
+why = "Not a difference in the game: the table asks without saying which block it is about. Horizon then gets the block with its sides pushed in, Java a whole one. Where it stands both give what is pushed in"
+
+[[different]]
+fact = "full_collision"
+ids = "framedblocks:framed_collapsible_copycat_block[*]"
+java = true
+port = false
+row = "B2"
+shown_by = "where exactly a player clicks, part 1 of 4"
+why = "Not a difference in the game: the table asks without saying which block it is about. Horizon then gets the block with its sides pushed in, Java a whole one. Where it stands both give what is pushed in"
+
+[[different]]
+fact = "is there"
+ids = "framedblocks:*rail_slope[*shape=?*th_?*st*]"
+java = false
+port = true
+row = "B29"
+shown_by = "a rail laid on a slope that is facing south, type bottom"
+why = "Not a difference in the game: Horizon gives every rail the shapes of a curve too. A rail on a slope never gets one, neither by hand nor by a neighbour"
+
+[[different]]
+fact = "is there"
+ids = "framedblocks:*rail_slope[*shape=east_west*]"
+java = false
+port = true
+row = "B29"
+shown_by = "a rail laid on a slope that is facing south, type bottom"
+why = "Not a difference in the game: Horizon gives every rail the two flat shapes. A rail on a slope never gets one, neither by hand nor by a neighbour"
+
+[[different]]
+fact = "is there"
+ids = "framedblocks:*rail_slope[*shape=north_south*]"
+java = false
+port = true
+row = "B29"
+shown_by = "a rail laid on a slope that is facing south, type bottom"
+why = "Not a difference in the game: Horizon gives every rail the two flat shapes. A rail on a slope never gets one, neither by hand nor by a neighbour"
+
+[[different]]
+fact = "is there"
+ids = "framedblocks:framed_double_stairs[*]"
+row = "B1"
+shown_by = "double stairs hold no water"
+why = "Horizon's stairs all have a value for water, and in Java these don't. They never get any: a bucket and water that was there do the same in both games"
+
+[[different]]
+fact = "components.minecraft:tool.rules"
+ids = "framedblocks:framed_axe"
+row = "B21"
+shown_by = "the upper half of a door broken by a framed axe"
+why = "Not a difference: the same 253 blocks and the same speed, written in another order"
+
+# ---- The two item frames
+
+[[different]]
+fact = "sound_*"
+ids = "framedblocks:framed_glowing_item_frame[*]"
+row = "B33"
+shown_by = "a glowing item frame in use"
+why = "Not a difference in the game: the port plays their sounds by its code, and the table names those of the block it is made like"
+
+[[different]]
+fact = "sound_*"
+ids = "framedblocks:framed_item_frame[*]"
+row = "B33"
+shown_by = "a item frame in use"
+why = "Not a difference in the game: the port plays their sounds by its code, and the table names those of the block it is made like"
+
+# ---- Recipes
+
+[[different]]
+fact = "book"
+ids = "framedblocks:framing_saw/*"
+row = "B41"
+shown_by = "the framing saw's window"
+why = "Not a difference in the game: Java gives them a group of their own that no recipe book shows. The saw's window shows them"
+
+[[different]]
+fact = "book"
+ids = "framedblocks:camo_application"
+row = "B43"
+shown_by = "crafting: a brush puts a camo in"
+why = "Not a difference in the game: a recipe worked out by code is in no recipe book, in Java neither"
+
+[[different]]
+fact = "additives"
+ids = "framedblocks:framing_saw/*"
+row = "B41"
+shown_by = "the framing saw's window"
+why = "Not a difference in the game: the same values in another order"
+
+[[different]]
+fact = "book"
+ids = "framedblocks:*_rotate_to_*"
+row = "B105"
+why = "The recipes that turn a shape with a wrench aren't in the recipe book: Horizon keeps every recipe with code of a mod out of it. They work, and JEI shows them"
+
+# ---- Different on purpose
+
+[[different]]
+fact = "hardness"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "explosion_resistance"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "ignited_by_lava"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "instrument"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "map_color"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "sound_*"
+ids = "framedblocks:framed_hopper[*]"
+row = "B91"
+why = "The hopper is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "hardness"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "explosion_resistance"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "ignited_by_lava"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "instrument"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "map_color"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "sound_*"
+ids = "framedblocks:framed_shelf[*]"
+row = "B91"
+why = "The shelf is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "hardness"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "explosion_resistance"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "ignited_by_lava"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "instrument"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "map_color"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "sound_*"
+ids = "framedblocks:framed_lightning_rod[*]"
+row = "B91"
+why = "The lightning rod is as strong as every other frame and sounds like one"
+
+[[different]]
+fact = "tag diagonalwindows:non_diagonal_panes"
+ids = "framedblocks:framed_bars[*]"
+row = "B54"
+why = "Only the mod Diagonal Windows asks this, and it isn't here yet"

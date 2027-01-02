@@ -1,0 +1,9 @@
+{
+  "type": "framedblocks:rotate_shape",
+  "block": "framedblocks:framed_divided_slab",
+  "category": "building",
+  "result": {
+    "id": "framedblocks:framed_divided_panel_horizontal"
+  },
+  "tool": "#c:tools/wrench"
+}

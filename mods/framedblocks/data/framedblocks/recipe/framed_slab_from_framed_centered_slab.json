@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "framedblocks:framed_centered_slab",
+    "framedblocks:framed_hammer"
+  ],
+  "result": {
+    "id": "framedblocks:framed_slab"
+  }
+}

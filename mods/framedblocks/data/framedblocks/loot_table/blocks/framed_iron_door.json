@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "framedblocks:framed_iron_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "modifier": [
+            {
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "minecraft:copy_components",
+              "include": [
+                "framedblocks:camo_list"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "framedblocks:framed_iron_door"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "framedblocks:blocks/framed_iron_door"
+}

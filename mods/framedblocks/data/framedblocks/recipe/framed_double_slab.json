@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks:framed_slab"
+  },
+  "pattern": [
+    "F",
+    "F"
+  ],
+  "result": {
+    "id": "framedblocks:framed_double_slab"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks:framed_cube",
+    "S": "framedblocks:framed_slab"
+  },
+  "pattern": [
+    "FFF",
+    "SSS",
+    "FFF"
+  ],
+  "result": {
+    "id": "framedblocks:framed_chiseled_bookshelf"
+  }
+}

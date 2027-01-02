@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "framedblocks:framed_half_stairs"
+  },
+  "pattern": [
+    "SS"
+  ],
+  "result": {
+    "id": "framedblocks:framed_divided_stairs"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "framedblocks:framed_fancy_powered_rail"
+    }
+  ],
+  "material": 3072,
+  "result": {
+    "id": "framedblocks:framed_fancy_powered_rail_slope"
+  }
+}

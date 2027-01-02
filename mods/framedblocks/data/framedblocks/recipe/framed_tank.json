@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:bucket",
+    "F": "framedblocks:framed_cube",
+    "G": "#c:glass_blocks/cheap"
+  },
+  "pattern": [
+    "FGF",
+    "GBG",
+    "FGF"
+  ],
+  "result": {
+    "id": "framedblocks:framed_tank"
+  }
+}

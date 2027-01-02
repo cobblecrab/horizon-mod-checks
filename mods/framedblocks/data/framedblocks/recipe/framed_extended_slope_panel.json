@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "framedblocks:framed_panel",
+    "S": "framedblocks:framed_slope_panel"
+  },
+  "pattern": [
+    "PS"
+  ],
+  "result": {
+    "id": "framedblocks:framed_extended_slope_panel"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "framedblocks:framed_flat_inner_slope_panel_corner",
+    "P": "framedblocks:framed_panel"
+  },
+  "pattern": [
+    "PC"
+  ],
+  "result": {
+    "id": "framedblocks:framed_flat_ext_inner_slope_panel_corner"
+  }
+}

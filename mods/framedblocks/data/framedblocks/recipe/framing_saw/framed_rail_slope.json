@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "minecraft:rail"
+    }
+  ],
+  "material": 3072,
+  "result": {
+    "id": "framedblocks:framed_rail_slope"
+  }
+}

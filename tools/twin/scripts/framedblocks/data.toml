@@ -1,0 +1,755 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "c:obsidians", "c:obsidians/normal", "data/c/tags/item/obsidians/normal.json", "data/framedblocks/advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner.json", "data/framedblocks/framedblocks/block_overlay/moss.json", "data/framedblocks/loot_table/blocks/framed_inv_double_corner_slope_panel.json", "data/framedblocks/recipe/framed_vertical_divided_stairs.json", "data/minecraft/tags/block/fences.json", "framedblocks:block_overlay/moss", "framedblocks:blocks/framed_inv_double_corner_slope_panel", "framedblocks:framed_vertical_divided_stairs", "framedblocks:moss", "framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner", "minecraft:blocks_dolphin_jump", "minecraft:blocks_fluid_flow", "minecraft:blocks_lava_fire_spread", "minecraft:blocks_motion", "minecraft:blocks_motion_in_heightmap", "minecraft:blocks_motion_in_heightmap_no_leaves", "minecraft:blocks_motion_no_leaves", "minecraft:causes_suffocation", "minecraft:entities_can_teleport_to", "minecraft:fences", "minecraft:ice_melts_when_destroyed_above", "minecraft:twin_not_there"]
+channels = [[1, "framedblocks:open_sign_screen", "3", 1], [1, "framedblocks:culling_update", "3", 1], [1, "framedblocks:select_framing_saw_recipe", "3", 0], [1, "framedblocks:encode_saw_pattern", "3", 0], [1, "framedblocks:camo_applicator_set_mode", "3", 0], [1, "framedblocks:camo_applicator_set_slot", "3", 0], [1, "framedblocks:camo_applicator_configure_modifier", "3", 0], [1, "framedblocks:toggle_state_cycle", "3", 0]]
+[[ignore]]
+path = "block *.components"
+why = "Minecraft 26.1.2 shows an empty list of parts for every block with data, also a barrel's. 26.4.1 leaves an empty one out"
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/fences.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/minecraft/tags/block/fences.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/fences.json" = "{\"values\": [\"framedblocks:framed_fence\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/minecraft/tags/block/fences.json" = "{\"values\": [\"framedblocks:framed_fence\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/fences\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^minecraft$\", \"path\": \"^tags/block/fences\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/c/tags/item/obsidians/normal.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/c/tags/item/obsidians/normal.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/c/tags/item/obsidians/normal.json" = "{\"values\": [\"minecraft:obsidian\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/c/tags/item/obsidians/normal.json" = "{\"values\": [\"minecraft:obsidian\", \"minecraft:twin_not_there\"]}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^c$\", \"path\": \"^tags/item/obsidians/normal\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^c$\", \"path\": \"^tags/item/obsidians/normal\\\\.json$\"}]}}"
+[files.spoiled_6.java]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/framedblocks/advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner.json" = "{ \"broken\": "
+[files.spoiled_6.horizon]
+"world/datapacks/spoiled_6/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_6/data/framedblocks/advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner.json" = "{ \"broken\": "
+[files.spoiled_7.java]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/framedblocks/advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"hasFramedFlatSlopeSlabCorner\": {\"conditions\": {\"items\": [{\"items\": \"framedblocks:framed_flat_slope_slab_corner\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"framedblocks:framed_flat_stacked_slope_slab_corner\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"hasFramedFlatSlopeSlabCorner\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_7.horizon]
+"world/datapacks/spoiled_7/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_7/data/framedblocks/advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"hasFramedFlatSlopeSlabCorner\": {\"conditions\": {\"items\": [{\"items\": \"framedblocks:framed_flat_slope_slab_corner\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"framedblocks:framed_flat_stacked_slope_slab_corner\"}, \"trigger\": \"minecraft:recipe_unlocked\"}}, \"requirements\": [[\"has_the_recipe\", \"hasFramedFlatSlopeSlabCorner\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_8.java]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner\\\\.json$\"}]}}"
+[files.spoiled_8.horizon]
+"world/datapacks/spoiled_8/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^advancement/recipes/building_blocks/framed_flat_stacked_slope_slab_corner\\\\.json$\"}]}}"
+[files.spoiled_9.java]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/framedblocks/framedblocks/block_overlay/moss.json" = "{ \"broken\": "
+[files.spoiled_9.horizon]
+"world/datapacks/spoiled_9/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_9/data/framedblocks/framedblocks/block_overlay/moss.json" = "{ \"broken\": "
+[files.spoiled_10.java]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/framedblocks/framedblocks/block_overlay/moss.json" = "{\"solid_face\": \"all\", \"solid_texture\": \"framedblocks:block/overlay/moss\", \"source_item\": \"minecraft:moss_carpet\"}"
+[files.spoiled_10.horizon]
+"world/datapacks/spoiled_10/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_10/data/framedblocks/framedblocks/block_overlay/moss.json" = "{\"solid_face\": \"all\", \"solid_texture\": \"framedblocks:block/overlay/moss\", \"source_item\": \"minecraft:moss_carpet\"}"
+[files.spoiled_11.java]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^framedblocks/block_overlay/moss\\\\.json$\"}]}}"
+[files.spoiled_11.horizon]
+"world/datapacks/spoiled_11/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^framedblocks/block_overlay/moss\\\\.json$\"}]}}"
+[files.spoiled_12.java]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/framedblocks/loot_table/blocks/framed_inv_double_corner_slope_panel.json" = "{ \"broken\": "
+[files.spoiled_12.horizon]
+"world/datapacks/spoiled_12/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_12/data/framedblocks/loot_table/blocks/framed_inv_double_corner_slope_panel.json" = "{ \"broken\": "
+[files.spoiled_13.java]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/framedblocks/loot_table/blocks/framed_inv_double_corner_slope_panel.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"condition\": {\"type\": \"minecraft:survives_explosion\"}, \"entries\": [{\"type\": \"minecraft:item\", \"modifier\": [{\"condition\": {\"type\": \"framedblocks:retain_camo\"}, \"type\": \"minecraft:copy_components\", \"include\": [\"framedblocks:camo_list\"], \"source\": \"block_entity\"}, {\"type\": \"minecraft:explosion_decay\"}], \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1.0}], \"random_sequence\": \"framedblocks:blocks/framed_inv_double_corner_slope_panel\"}"
+[files.spoiled_13.horizon]
+"world/datapacks/spoiled_13/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_13/data/framedblocks/loot_table/blocks/framed_inv_double_corner_slope_panel.json" = "{\"type\": \"minecraft:block\", \"pools\": [{\"condition\": {\"type\": \"minecraft:survives_explosion\"}, \"entries\": [{\"type\": \"minecraft:item\", \"modifier\": [{\"condition\": {\"type\": \"framedblocks:retain_camo\"}, \"type\": \"minecraft:copy_components\", \"include\": [\"framedblocks:camo_list\"], \"source\": \"block_entity\"}, {\"type\": \"minecraft:explosion_decay\"}], \"name\": \"minecraft:twin_not_there\"}], \"rolls\": 1.0}], \"random_sequence\": \"framedblocks:blocks/framed_inv_double_corner_slope_panel\"}"
+[files.spoiled_14.java]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^loot_table/blocks/framed_inv_double_corner_slope_panel\\\\.json$\"}]}}"
+[files.spoiled_14.horizon]
+"world/datapacks/spoiled_14/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^loot_table/blocks/framed_inv_double_corner_slope_panel\\\\.json$\"}]}}"
+[files.spoiled_15.java]
+"world/datapacks/spoiled_15/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_15/data/framedblocks/recipe/framed_vertical_divided_stairs.json" = "{ \"broken\": "
+[files.spoiled_15.horizon]
+"world/datapacks/spoiled_15/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_15/data/framedblocks/recipe/framed_vertical_divided_stairs.json" = "{ \"broken\": "
+[files.spoiled_16.java]
+"world/datapacks/spoiled_16/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_16/data/framedblocks/recipe/framed_vertical_divided_stairs.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"building\", \"key\": {\"S\": \"framedblocks:framed_vertical_half_stairs\"}, \"pattern\": [\"S\", \"S\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_16.horizon]
+"world/datapacks/spoiled_16/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_16/data/framedblocks/recipe/framed_vertical_divided_stairs.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"building\", \"key\": {\"S\": \"framedblocks:framed_vertical_half_stairs\"}, \"pattern\": [\"S\", \"S\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_17.java]
+"world/datapacks/spoiled_17/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^recipe/framed_vertical_divided_stairs\\\\.json$\"}]}}"
+[files.spoiled_17.horizon]
+"world/datapacks/spoiled_17/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^framedblocks$\", \"path\": \"^recipe/framed_vertical_divided_stairs\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "tags/block: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ framedblocks:framed_fence",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:fences",
+  "command execute if block ~2 ~ ~ framedblocks:framed_fence",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ framedblocks:framed_fence",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:fences",
+  "command execute if block ~2 ~ ~ framedblocks:framed_fence",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/block: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ framedblocks:framed_fence",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ #minecraft:fences",
+  "command execute if block ~2 ~ ~ framedblocks:framed_fence",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:obsidian 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:obsidian 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #c:obsidians/normal",
+  "command execute if items block ~3 ~ ~3 container.* #c:obsidians/normal",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:obsidian 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:obsidian 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #c:obsidians/normal",
+  "command execute if items block ~3 ~ ~3 container.* #c:obsidians/normal",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "tags/item: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with minecraft:obsidian 5",
+  "item replace entity @@Anna@@ weapon.mainhand with minecraft:obsidian 3",
+]
+watch = [
+  "command execute if items entity @@Anna@@ weapon.mainhand #c:obsidians/normal",
+  "command execute if items block ~3 ~ ~3 container.* #c:obsidians/normal",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if entity @a[name=@@Anna@@,advancements={framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner=true}]",
+  "command advancement revoke @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_6", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_6", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if entity @a[name=@@Anna@@,advancements={framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner=true}]",
+  "command advancement revoke @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_7", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_7", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if entity @a[name=@@Anna@@,advancements={framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner=true}]",
+  "command advancement revoke @@Anna@@ only framedblocks:recipes/building_blocks/framed_flat_stacked_slope_slab_corner",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_8", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_8", "!reload"]
+
+[[case]]
+world = "broken"
+name = "framedblocks: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "what can lie on a frame is read when the world opens: both games refuse to start with such a file. Without the file only the original refuses, tried by hand" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_9", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_9", "!reload"]
+
+[[case]]
+world = "broken"
+name = "framedblocks: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "what can lie on a frame is read when the world opens: both games refuse to start with such a file. Without the file only the original refuses, tried by hand" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_10", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_10", "!reload"]
+
+[[case]]
+world = "broken"
+name = "framedblocks: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "what can lie on a frame is read when the world opens: both games refuse to start with such a file. Without the file only the original refuses, tried by hand" }
+[[case.step]]
+at = 3
+do = ["!files spoiled_11", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_11", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_12", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_12", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_13", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_13", "!reload"]
+
+[[case]]
+world = "broken"
+name = "loot_table: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command loot replace block ~-3 ~ ~3 container.0 9 mine ~2 ~ ~ minecraft:stone",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+ignore = [{ path = "command loot replace*", why = "without its file, Horizon says that the block has none, and Java that it gave nothing" }]
+[[case.step]]
+at = 3
+do = ["!files spoiled_14", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_14", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command recipe take @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command recipe give @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_15", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_15", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command recipe take @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command recipe give @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_16", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_16", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with framedblocks:camo_applicator 5",
+  "item replace entity @@Anna@@ weapon.mainhand with framedblocks:camo_applicator 3",
+]
+watch = [
+  "command recipe take @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command recipe give @@Anna@@ framedblocks:framed_vertical_divided_stairs",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_17", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_17", "!reload"]

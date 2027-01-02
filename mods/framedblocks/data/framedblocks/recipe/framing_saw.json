@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "framedblocks:framed_cube",
+    "I": "#c:ingots/iron"
+  },
+  "pattern": [
+    " I ",
+    "FFF"
+  ],
+  "result": {
+    "id": "framedblocks:framing_saw"
+  }
+}

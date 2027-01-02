@@ -1,0 +1,9 @@
+{
+  "values": [
+    "framedblocks:framed_chest",
+    "minecraft:copper_chest",
+    "#c:chests/ender",
+    "#c:chests/trapped",
+    "#c:chests/wooden"
+  ]
+}

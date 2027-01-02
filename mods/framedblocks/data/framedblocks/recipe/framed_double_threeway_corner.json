@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "framedblocks:framed_threeway_corner",
+    "I": "framedblocks:framed_inner_threeway_corner"
+  },
+  "pattern": [
+    "IC"
+  ],
+  "result": {
+    "id": "framedblocks:framed_double_threeway_corner"
+  }
+}

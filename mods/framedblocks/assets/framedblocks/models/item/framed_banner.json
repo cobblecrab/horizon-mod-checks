@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:item/template_banner",
+  "textures": {
+    "particle": "framedblocks:block/camo_applicator_dummy"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#particle"
+        }
+      }
+    }
+  ]
+}

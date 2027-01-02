@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "framedblocks:framed_cube",
+    "#c:stones"
+  ],
+  "result": {
+    "id": "framedblocks:framed_stone_button"
+  }
+}

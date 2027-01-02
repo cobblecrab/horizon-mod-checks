@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "condition": {
+                "type": "framedblocks:retain_camo"
+              },
+              "type": "minecraft:copy_components",
+              "include": [
+                "framedblocks:camo_list"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "framedblocks:framed_double_slope"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "framedblocks:blocks/framed_double_slope"
+}

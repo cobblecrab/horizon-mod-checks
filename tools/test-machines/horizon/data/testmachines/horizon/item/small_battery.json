@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:stick",
+  "components": {
+    "!minecraft:cooking_fuel": {},
+    "minecraft:item_name": {
+      "translate": "item.testmachines.small_battery"
+    }
+  },
+  "max_stack_size": 16
+}

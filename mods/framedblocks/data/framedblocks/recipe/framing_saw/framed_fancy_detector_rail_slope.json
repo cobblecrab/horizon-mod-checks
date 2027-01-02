@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "framedblocks:framed_fancy_detector_rail"
+    }
+  ],
+  "material": 3072,
+  "result": {
+    "id": "framedblocks:framed_fancy_detector_rail_slope"
+  }
+}

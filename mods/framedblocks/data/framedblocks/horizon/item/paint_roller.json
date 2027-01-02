@@ -1,0 +1,13 @@
+{
+  "template": "minecraft:flint",
+  "max_stack_size": 1,
+  "components": {
+    "minecraft:item_model": "framedblocks:paint_roller",
+    "minecraft:item_name": {
+      "translate": "item.framedblocks.paint_roller"
+    },
+    "framedblocks:paint_roller_contents": {
+      "count": 0
+    }
+  }
+}

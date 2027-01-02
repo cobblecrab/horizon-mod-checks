@@ -1,0 +1,9 @@
+[[mask]]
+pattern = '(framed_checkered_panel_segment\[.*second=)(true|false)'
+to = '\1either'
+why = "in Java such a piece jumps to its other half in every structure: B97 in PORT.md, decided (D106)"
+
+[[fine]]
+name = "framedblocks:framed_flower_pot[] from above"
+dots = 120
+why = "not a dot differs on our own computer, in two runs. On GitHub's computers 47 and 78 do, which draw with another processor"

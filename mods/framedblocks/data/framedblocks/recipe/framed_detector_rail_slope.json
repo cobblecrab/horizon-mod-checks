@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "framedblocks:framed_slope",
+    "minecraft:detector_rail"
+  ],
+  "result": {
+    "id": "framedblocks:framed_detector_rail_slope"
+  }
+}

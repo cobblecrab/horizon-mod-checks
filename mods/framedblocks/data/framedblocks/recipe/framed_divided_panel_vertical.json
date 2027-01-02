@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "framedblocks:framed_corner_pillar"
+  },
+  "pattern": [
+    "PP"
+  ],
+  "result": {
+    "id": "framedblocks:framed_divided_panel_vertical"
+  }
+}

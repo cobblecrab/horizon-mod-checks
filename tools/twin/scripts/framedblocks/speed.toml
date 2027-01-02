@@ -1,0 +1,50 @@
+# How much the mod costs, see tools/twin/speed.py. A frame does nothing by itself, so the first scene is only about many of them being
+# there. The others have what works in every tick: hoppers, saws, and animals that walk over frames, where the game asks each of
+# them how the ground feels and sounds.
+
+[[scene]]
+name = "frames with wood in them"
+copies = [1000, 5000]
+apart = 2
+do = ['setblock ~ ~ ~ framedblocks:framed_slope{camo:{type:"framedblocks:block",state:{Name:"minecraft:oak_planks",id:"minecraft:oak_planks"}}}', 'setblock ~ ~1 ~ framedblocks:framed_double_slope{camo:{type:"framedblocks:block",state:{Name:"minecraft:oak_planks",id:"minecraft:oak_planks"}},camo_two:{type:"framedblocks:block",state:{Name:"minecraft:oak_planks",id:"minecraft:oak_planks"}}}']
+# Without the mod: the game's own blocks that save something, as every frame does. Beside stairs and planks, which save nothing, the start
+# also counted what Horizon needs for any 10,000 blocks that a command puts something in: 0.2 to 0.3 seconds at home, without a mod too.
+plain_do = ['setblock ~ ~ ~ decorated_pot{sherds:["brick","angler_pottery_sherd","brick","brick"]}', 'setblock ~ ~1 ~ decorated_pot{sherds:["brick","angler_pottery_sherd","brick","arms_up_pottery_sherd"]}']
+
+[[scene]]
+name = "hoppers with nothing to do"
+copies = [1000]
+apart = 2
+do = ['setblock ~ ~ ~ framedblocks:framed_hopper']
+plain_do = ['setblock ~ ~ ~ hopper']
+
+[[scene]]
+name = "hoppers that fill a chest"
+copies = [500]
+apart = 3
+do = ['setblock ~ ~ ~ framedblocks:framed_secret_storage', 'setblock ~ ~1 ~ framedblocks:framed_hopper{Items:[{Slot:0b,id:"stone",count:64},{Slot:1b,id:"dirt",count:64},{Slot:2b,id:"sand",count:64},{Slot:3b,id:"clay",count:64},{Slot:4b,id:"gravel",count:64}]}']
+plain_do = ['setblock ~ ~ ~ barrel', 'setblock ~ ~1 ~ hopper{Items:[{Slot:0b,id:"stone",count:64},{Slot:1b,id:"dirt",count:64},{Slot:2b,id:"sand",count:64},{Slot:3b,id:"clay",count:64},{Slot:4b,id:"gravel",count:64}]}']
+
+# In Java these saws stand still: it forgets a recipe that a command gives. Ours keeps it and works, so ours is measured with more to do.
+[[scene]]
+name = "saws that work all the time"
+copies = [500]
+apart = 2
+do = ['function fb:saw']
+plain_do = ['setblock ~ ~ ~ furnace']
+[scene.files.java]
+"config/framedblocks-server.toml" = "[powered_framing_saw]\nenergyCapacity = 32767\nconsumption = 1\ncraftingDuration = 200\n"
+"world/datapacks/fb/pack.mcmeta" = "{\"pack\":{\"description\":\"speed\",\"min_format\":1,\"max_format\":9999}}"
+"world/datapacks/fb/data/fb/function/saw.mcfunction" = "setblock ~ ~ ~ framedblocks:powered_framing_saw{recipe:\"framedblocks:framing_saw/framed_slope\",inventory:{stacks:[{id:\"framedblocks:framed_cube\",count:64},{},{},{},{}]},energy:{energy:32767}}\n"
+[scene.files.horizon]
+"config/framedblocks-server.toml" = "[powered_framing_saw]\nenergyCapacity = 32767\nconsumption = 1\ncraftingDuration = 200\n"
+"world/datapacks/fb/pack.mcmeta" = "{\"pack\":{\"description\":\"speed\",\"min_format\":1,\"max_format\":9999}}"
+"world/datapacks/fb/data/fb/function/saw.mcfunction" = "setblock ~ ~ ~ framedblocks:powered_framing_saw{recipe:\"framedblocks:framing_saw/framed_slope\",Items:[{Slot:0b,id:\"framedblocks:framed_cube\",count:64}],energy:32767}\n"
+
+[[scene]]
+name = "animals on frames"
+copies = [300]
+apart = 4
+count = "sheep"
+do = ['fill ~-1 ~ ~-1 ~2 ~ ~2 framedblocks:framed_cube{camo:{type:"framedblocks:block",state:{Name:"minecraft:oak_planks",id:"minecraft:oak_planks"}}}', 'summon sheep ~ ~1 ~ {PersistenceRequired:1b}']
+plain_do = ['fill ~-1 ~ ~-1 ~2 ~ ~2 oak_planks', 'summon sheep ~ ~1 ~ {PersistenceRequired:1b}']

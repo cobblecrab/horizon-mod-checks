@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks:frame",
+  "additives": [
+    {
+      "count": 3,
+      "ingredient": "#c:ingots/copper"
+    }
+  ],
+  "material": 384,
+  "result": {
+    "id": "framedblocks:framed_lightning_rod"
+  }
+}
