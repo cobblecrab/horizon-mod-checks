@@ -1,0 +1,26 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/lib.rs"
+name = "gates"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/metal.rs"
+name = "gates"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/metal.rs"
+name = "known"
+why = "What the tags say of a block, the same for all regions, behind a lock that is held only for the look itself. It is emptied when the tags change. A region that is still in its tick then has the old tags, so an answer from the ten seconds after a change counts only for the second it was asked in"
+
+[[shared]]
+file = "src/metal.rs"
+name = "now"
+why = "One number, the seconds since the start. Each world and region writes the same time in it, and it only says how old an answer is"
+
+[[shared]]
+file = "src/metal.rs"
+name = "states"
+why = "Each metal fence's own states, worked out once from the block alone. They never change while a game runs, so two regions that ask first at the same time work out the same, and the first answer stays"

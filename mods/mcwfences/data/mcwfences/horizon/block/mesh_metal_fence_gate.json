@@ -1,0 +1,103 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 3.0,
+    "requires_tool": true,
+    "map_color": 0,
+    "push_reaction": "POPPED",
+    "instrument": "HARP",
+    "ignited_by_lava": false,
+    "occludes": false,
+    "redstone_conductor": false,
+    "friction": 0.6,
+    "random_ticks": false,
+    "replaceable": false,
+    "skip_same_block_faces": false,
+    "sounds": "minecraft:gold_block"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [0.0, 0.0, 0.4375, 1.0, 1.0, 0.5625]
+      ],
+      "south": [
+        [0.0, 0.0, 0.4375, 1.0, 1.0, 0.5625]
+      ],
+      "west": [
+        [0.4375, 0.0, 0.0, 0.5625, 1.0, 1.0]
+      ],
+      "east": [
+        [0.4375, 0.0, 0.0, 0.5625, 1.0, 1.0]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "properties": [
+      "facing",
+      "open"
+    ],
+    "values": {
+      "north,false": [
+        [0.0, 0.0, 0.4375, 1.0, 1.5, 0.5625]
+      ],
+      "north,true": [],
+      "south,false": [
+        [0.0, 0.0, 0.4375, 1.0, 1.5, 0.5625]
+      ],
+      "south,true": [],
+      "west,false": [
+        [0.4375, 0.0, 0.0, 0.5625, 1.5, 1.0]
+      ],
+      "west,true": [],
+      "east,false": [
+        [0.4375, 0.0, 0.0, 0.5625, 1.5, 1.0]
+      ],
+      "east,true": []
+    }
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    },
+    "fencepart": {
+      "type": "enum",
+      "values": [
+        "bottom",
+        "top"
+      ]
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "hinge": {
+      "type": "enum",
+      "values": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "fencepart": "top",
+    "open": "false",
+    "hinge": "left"
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_blocks",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:oak_fence_gate",
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 6.0,
+    "requires_tool": true,
+    "friction": 0.6,
+    "map_color": 10,
+    "sounds": "minecraft:oak_planks",
+    "random_ticks": false,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "BASEDRUM",
+    "ignited_by_lava": false,
+    "replaceable": false,
+    "skip_same_block_faces": false,
+    "occludes": false
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": "minecraft:cooking/time_wood_blocks",
+      "speed_multiplier": "minecraft:cooking/speed_default"
+    }
+  }
+}

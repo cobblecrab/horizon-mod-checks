@@ -1,0 +1,203 @@
+# Written by tools/macaw/breaks.py. Don't edit.
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them.
+
+[[break]]
+name = "fire burns the fences"
+side = "horizon"
+by = ["fire beside each of them"]
+file = "src/lib.rs"
+find = "Some((0, 0))"
+put = "Some((5, 20))"
+
+[[break]]
+name = "one recipe gives another number"
+side = "horizon"
+by = ["crafted, part 2"]
+file = "data/mcwfences/recipe/oak_picket_fence.json"
+find = "\"count\": 3"
+put = "\"count\": 4"
+
+[[break]]
+name = "one fence drops another"
+side = "horizon"
+by = ["what each drops, part 1"]
+file = "data/mcwfences/loot_table/blocks/oak_picket_fence.json"
+find = "\"mcwfences:oak_picket_fence\""
+put = "\"mcwfences:oak_hedge\""
+
+[[break]]
+name = "only gates in a straight line go along"
+side = "horizon"
+by = ["majestic metal fence gate, a whole wall", "curved metal fence gate, a whole wall"]
+file = "src/gate.rs"
+find = "pos[1] + *next / 3 % 3 - 1"
+put = "pos[1]"
+
+[[break]]
+name = "gates that look another way go along"
+side = "horizon"
+by = ["majestic metal fence gate, two ways", "curved metal fence gate, two ways"]
+file = "src/gate.rs"
+find = " || says(\"facing\") != Some(facing)"
+put = ""
+
+[[break]]
+name = "every hinge is on the other side"
+side = "horizon"
+by = ["gates put down by a player, part 1, turned 1", "gates put down by a player, part 1, turned 2", "gates put down by a player, part 1, turned 3"]
+file = "src/gate.rs"
+find = "if right { \"right\" } else { \"left\" }"
+put = "if right { \"left\" } else { \"right\" }"
+
+[[break]]
+name = "a gate forgets the hinge of the one below"
+side = "horizon"
+by = ["stacked by a player, and taken away again"]
+file = "src/gate.rs"
+find = "if let Ok(state) = event.state.with(&states, \"hinge\", side) {"
+put = "if let Ok(state) = event.state.with(&states, \"hinge\", if side == \"left\" { \"right\" } else { \"left\" }) {"
+
+[[break]]
+name = "a stone in the hand is put down"
+side = "horizon"
+by = ["majestic metal fence gate, a stone in the hand", "curved metal fence gate, a stone in the hand"]
+file = "src/gate.rs"
+find = "stack.item() == self.item)"
+put = "stack.item() == self.item || stack.count() == 2)"
+
+[[break]]
+name = "a mirror leaves a gate as it is"
+side = "horizon"
+by = ["turned and mirrored with a structure: majestic metal fence gate", "turned and mirrored with a structure: curved metal fence gate"]
+file = "src/gate.rs"
+find = "(StructureMirror::LeftRight, Some(\"north\")) => Some(\"south\"),"
+put = ""
+
+[[break]]
+name = "a gate doesn't know that something is on top"
+side = "horizon"
+by = ["stacked by a player, and taken away again"]
+file = "src/gate.rs"
+find = "{ \"bottom\" } else { \"top\" }"
+put = "{ \"top\" } else { \"top\" }"
+
+[[break]]
+name = "a metal fence joins a shulker box"
+side = "horizon"
+by = ["what a acorn metal fence joins", "what a gothic metal fence joins", "what a oak picket fence joins"]
+file = "src/metal.rs"
+find = "            && !is_in.shulker"
+put = ""
+
+[[break]]
+name = "a metal fence joins a pumpkin"
+side = "horizon"
+by = ["what a acorn metal fence joins", "what a gothic metal fence joins", "what a oak picket fence joins"]
+file = "src/metal.rs"
+find = "NEVER.contains(&name)"
+put = "name == \"minecraft:barrier\""
+
+[[break]]
+name = "a metal fence joins no gate of the game"
+side = "horizon"
+by = ["what a acorn metal fence joins", "what a gothic metal fence joins", "what a oak picket fence joins"]
+file = "src/metal.rs"
+find = "return says(\"open\").is_some() && says(\"facing\").is_some();"
+put = "return false;"
+
+[[break]]
+name = "a metal fence joins iron bars"
+side = "horizon"
+by = ["what a acorn metal fence joins", "what a gothic metal fence joins", "what a oak picket fence joins"]
+file = "src/metal.rs"
+find = "boxes.iter().any(|one| one[4] > 1.0)"
+put = "!boxes.is_empty()"
+
+[[break]]
+name = "a tall fence has no middle"
+side = "horizon"
+by = ["stacked by a player, and taken away again"]
+file = "src/metal.rs"
+find = "true if self.middle && same([0, -1, 0])"
+put = "true if false && self.middle && same([0, -1, 0])"
+
+[[break]]
+name = "a structure turns a metal fence along"
+side = "horizon"
+by = ["turned and mirrored with a structure: gothic metal fence"]
+file = "src/metal.rs"
+find = "        *event.rotated = event.state;\n"
+put = "        let _ = &event.rotated;\n"
+
+[[break]]
+name = "the wire hurts nobody in another world"
+side = "horizon"
+by = ["a cow dies in the wire in the End"]
+file = "src/mixins/wired_mobs.rs"
+find = "if !touched.is_empty() {"
+put = "if !touched.is_empty() && game.dim == horizon_gameplay::dim::Dim::Overworld {"
+
+[[break]]
+name = "far from the others nobody knows a tag"
+side = "horizon"
+by = ["what a acorn metal fence joins"]
+threads = true
+file = "src/metal.rs"
+find = "    fn of(&self, level: &dyn LevelHost, block: BlockKey) -> Groups {\n"
+put = "    fn of(&self, level: &dyn LevelHost, block: BlockKey) -> Groups {\n        if level.block_in_tag(block, \"minecraft:fences\") != Some(true) { return Groups::default(); }\n"
+
+[[break]]
+name = "the wire hurts half as much"
+side = "horizon"
+by = ["every wired fence hurts"]
+file = "src/wired.rs"
+find = "HURTS: f32 = 2.0"
+put = "HURTS: f32 = 1.0"
+
+[[break]]
+name = "the wire hurts through armour"
+side = "horizon"
+by = ["who a oak wired fence hurts"]
+file = "src/mixins/wires.rs"
+find = "Damage::of(DamageKind::Cactus)"
+put = "Damage::of(DamageKind::Generic)"
+
+[[break]]
+name = "things hang on a hedge that joins nothing"
+side = "horizon"
+by = ["what hangs on it and joins it, part 1"]
+file = "src/lib.rs"
+find = "192 + [(\"north\", 256)"
+put = "4095 + [(\"north\", 0)"
+
+[[break]]
+name = "redstone lies on a gate that is open"
+side = "horizon"
+by = ["redstone through it and past it, part 1"]
+file = "src/lib.rs"
+find = "_ if open => 0,"
+put = "_ if open => 4095,"
+
+[[break]]
+name = "boats are safe in the wire"
+side = "horizon"
+by = ["what a oak wired fence destroys"]
+file = "src/mixins/wired_cells.rs"
+find = "if name == \"minecraft:cactus\" {"
+put = "if name == \"minecraft:magma\" {"
+
+[[break]]
+name = "minecarts are hurt half as much"
+side = "horizon"
+by = ["what a oak wired fence destroys"]
+file = "src/mixins/wired_carts.rs"
+find = "cart.cactus_hits += 2;"
+put = "cart.cactus_hits += 0;"
+
+[[break]]
+name = "end crystals are safe in the wire"
+side = "horizon"
+by = ["what a oak wired fence destroys"]
+file = "src/mixins/wired_crystals.rs"
+find = "for id in caught {"
+put = "for id in caught.into_iter().skip(9) {"

@@ -1,0 +1,8 @@
+# Macaw's Fences and Walls for NeoForge 26.1.2, the very file All the Mods 11 has. Its own source isn't public: the repository stops at an older
+# version, so what the original does was read in the file itself.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/GmwLse2I/versions/GRlsvpLQ/mcw-fences-1.2.1-mc26.1neoforge.jar"
+sha512 = "5755057a4a25a4ff6478333af7122af29d814a6e99194bfa704a2d44c69605ff459dd2ce68631b602893696323040f0bbb6bbe7a57b88c6f4407b389d5f3ca2c"
+repository = "https://github.com/sketchmacaw/Fences"
+commit = "8c4e6d498d344115b7356ca68cdb724cbfc89cb3"
+source_roots = ["1.20.4 Forge"]

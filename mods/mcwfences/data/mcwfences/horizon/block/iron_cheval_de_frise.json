@@ -1,0 +1,22 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:oak_fence",
+  "properties": {
+    "hardness": 5.0,
+    "explosion_resistance": 6.0,
+    "requires_tool": true,
+    "friction": 0.6,
+    "map_color": 0,
+    "sounds": "minecraft:iron_bars",
+    "random_ticks": false,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "HARP",
+    "ignited_by_lava": false,
+    "replaceable": false,
+    "skip_same_block_faces": false,
+    "occludes": false
+  },
+  "components": {
+    "!minecraft:cooking_fuel": {}
+  }
+}
