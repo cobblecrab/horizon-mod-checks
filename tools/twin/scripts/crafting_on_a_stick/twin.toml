@@ -691,20 +691,209 @@ step = [
 [[case]]
 world = "flat too"
 name = "renaming in creative never wears it"
+# It would be one chance in eight, so 60 times are enough (the chance that nothing shows is 3 in 10,000)
 not_survival = "That is the question"
 players = ["Anna"]
-ticks = 5
+ticks = 64
+read = [64]
 do = [
   'gamemode creative @@Anna@@',
   'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
   'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword',
 ]
-watch = ['menu Anna', 'player Anna', 'items all']
-expect_text = ["Sting"]
+watch = ['menu Anna', 'player Anna', 'items all', 'command /data get entity @@Anna@@ Inventory']
+expect_text = ["Glamdring"]
 step = [
-  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift', '!Anna rename Sting'] },
-  { at = 2, do = ['!Anna click 2 0 shift'] },
-  { at = 3, do = ['!Anna close'] },
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 2, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 3, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 4, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 5, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 6, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 7, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 8, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 9, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 10, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 11, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 12, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 13, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 14, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 15, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 16, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 17, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 18, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 19, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 20, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 21, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 22, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 23, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 24, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 25, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 26, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 27, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 28, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 29, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 30, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 31, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 32, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 33, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 34, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 35, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 36, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 37, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 38, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 39, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 40, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 41, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 42, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 43, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 44, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 45, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 46, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 47, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 48, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 49, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 50, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 51, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 52, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 53, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 54, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 55, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 56, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 57, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 58, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 59, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 60, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 62, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "wear"
+name = "an anvil in the off hand wears until it is gone"
+# As the one below, but it has to be found in the off hand
+players = ["Anna"]
+ticks = 114
+read = [114]
+do = [
+  'experience set @@Anna@@ 1000 levels',
+  'item replace entity @@Anna@@ weapon.offhand with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword',
+]
+# `player Anna` holds both hands. With regions on the console doesn't find her to ask what is gone from them
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["(nothing)"]
+step = [
+  { at = 1, do = ['!Anna use offhand', '!Anna click 33 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 2, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 3, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 4, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 5, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 6, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 7, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 8, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 9, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 10, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 11, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 12, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 13, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 14, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 15, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 16, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 17, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 18, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 19, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 20, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 21, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 22, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 23, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 24, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 25, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 26, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 27, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 28, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 29, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 30, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 31, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 32, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 33, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 34, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 35, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 36, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 37, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 38, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 39, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 40, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 41, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 42, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 43, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 44, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 45, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 46, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 47, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 48, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 49, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 50, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 51, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 52, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 53, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 54, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 55, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 56, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 57, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 58, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 59, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 60, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 61, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 62, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 63, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 64, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 65, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 66, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 67, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 68, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 69, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 70, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 71, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 72, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 73, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 74, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 75, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 76, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 77, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 78, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 79, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 80, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 81, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 82, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 83, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 84, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 85, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 86, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 87, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 88, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 89, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 90, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 91, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 92, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 93, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 94, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 95, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 96, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 97, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 98, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 99, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 100, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 101, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 102, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 103, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 104, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 105, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 106, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 107, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 108, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 109, do = ['!Anna click 38 0 shift', '!Anna rename Sting', '!Anna click 2 0 shift'] },
+  { at = 110, do = ['!Anna click 38 0 shift', '!Anna rename Glamdring', '!Anna click 2 0 shift'] },
+  { at = 112, do = ['!Anna close', 'experience set @@Anna@@ 7 levels', 'clear @@Anna@@ minecraft:diamond_sword'] },
 ]
 
 [[case]]
@@ -937,9 +1126,9 @@ plain = true
 name = "a normal table: in survival with a full bag, sent to the Nether with a grid open"
 cannot_tell = "Horizon itself drops it where the player arrives, also from its own table, and Java where they left"
 players = ["Anna"]
-ticks = 12
+ticks = 20
 # A menu that is open hears of what a command gives a tick later in Horizon, also its own
-read = [1, 3, 4, 8, 12]
+read = [1, 3, 4, 8, 20]
 do = [
   'execute in minecraft:the_nether run forceload add @@x+0@@ @@z+0@@',
   'scoreboard objectives add diamonds dummy',
@@ -960,7 +1149,8 @@ step = [
   { at = 7, do = ['execute in minecraft:overworld run tp @@Anna@@ ~ ~ ~'] },
   # Anna counts the diamonds where she left herself: with regions on, the console sees nothing in another region,
   # and what `execute store` writes is lost there
-  { at = 10, do = ['!Anna say execute as @e[type=item,distance=..8,nbt={Item:{id:"minecraft:diamond"}}] run scoreboard players add @p diamonds 1'] },
+  # Later than with a stick: in 1 of 4 plays with regions on she was asked before the ground around her was one region again
+  { at = 16, do = ['!Anna say execute as @e[type=item,distance=..8,nbt={Item:{id:"minecraft:diamond"}}] run scoreboard players add @p diamonds 1'] },
 ]
 
 [[case]]
@@ -1116,7 +1306,8 @@ step = [
 ]
 
 [[case]]
-world = "flat too"
+# Not beside the two before it: what their players drop as they leave was once counted as this one's
+world = "keep"
 name = "the server stops with an anvil open and something on the pointer"
 stop_loses = { items = { "crafting_on_a_stick:anvil" = 1, "minecraft:diamond" = 5, "minecraft:dirt" = 7 }, why = "The original only closes the menu if it gets to it before it stops, and loses what is in it otherwise, as the game's own crafting table does" }
 players = ["Anna"]

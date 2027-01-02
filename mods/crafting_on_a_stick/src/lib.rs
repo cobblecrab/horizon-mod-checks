@@ -351,7 +351,7 @@ impl State {
 
     /// `player` uses the stick `item` in `place`. It opens at the end of the same tick
     /// (`open_asked`): in a player's own turn Horizon 0342a42 opens a menu with the items of
-    /// somebody else in its lower half. Its newer code doesn't (0d5d3d8d).
+    /// somebody else in its lower half. fbf1ec3 has the repair (0d5d3d8d), but opening it at once wasn't tried there.
     fn ask(&self, player: u128, place: Place, item: ItemKey) {
         // The first one counts, as using a second stick does nothing while a menu is open.
         self.asked

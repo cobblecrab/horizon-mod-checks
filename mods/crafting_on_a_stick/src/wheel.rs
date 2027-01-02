@@ -171,14 +171,10 @@ impl Wheel {
     }
 
     /// The wheel's `keyReleased`: letting go of the key picks.
+    /// Any key let go of picks, as in the original. It asks whether its own key "is down", and the game forgets every held
+    /// key when a screen opens.
     pub(crate) fn key(&self, host: &mut dyn ClientHost, event: &InputKeyEvent<'_>) {
-        if event.action != KeyAction::Release || host.mod_screen() != Some(ID) {
-            return;
-        }
-        if host
-            .mod_key(ID, KEY)
-            .is_some_and(|(key, _)| key == event.key)
-        {
+        if event.action == KeyAction::Release && host.mod_screen() == Some(ID) {
             self.pick(host);
         }
     }
@@ -329,11 +325,19 @@ impl Wheel {
                 .unwrap_or_default()
                 .into_iter()
                 .filter_map(|line| match line {
-                    TooltipElement::Text(text, _) => Some(text),
-                    _ => None,
+                    TooltipElement::Text(mut text, color) => {
+                        // The game keeps a line's colour beside it, red in the lowest byte.
+                        if color != u32::MAX && text.style.color.is_none() {
+                            let [red, green, blue, _] = color.to_le_bytes();
+                            text.style.color = Some(format!("#{red:02X}{green:02X}{blue:02X}"));
+                        }
+                        Some(text)
+                    }
+                    TooltipElement::Image(_) => None,
                 })
                 .collect();
-            let _ = event.draw.gui_tooltip(&lines, pointer);
+            // Java hands a screen's drawing whole numbers for the mouse.
+            let _ = event.draw.gui_tooltip(&lines, pointer.map(f32::floor));
         }
     }
 }
