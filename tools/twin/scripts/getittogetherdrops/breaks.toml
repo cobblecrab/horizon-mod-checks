@@ -416,3 +416,19 @@ find = '''    drops[to].pickup_delay = new_delay;
 '''
 put = '''    drops[to].pickup_delay = 32767;
 '''
+
+[[break]]
+name = "at the normal settings a teleport doesn't search, as in 0.11"
+try = ["vanilla"]
+by = ["normal settings, never despawning, moved next to a match"]
+side = "horizon"
+file = "src/mixins/merging.rs"
+find = '''    if game.remote.is_some() || game.dropped.len() < 2 {
+        return;
+    }
+    let tags'''
+put = '''    let normal = settings.radius == 0.5 && !settings.check_y;
+    if normal && matches!(cause, Cause::Teleport) || game.remote.is_some() || game.dropped.len() < 2 {
+        return;
+    }
+    let tags'''

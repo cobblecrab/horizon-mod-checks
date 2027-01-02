@@ -2,7 +2,7 @@
 
 - Original: Get It Together, Drops! 1.5.2 (the code of 1.5), NeoForge, https://modrinth.com/mod/get-it-together-drops
 - Licence: MIT / MIT -> publishable (this pack stays private)
-- Horizon pin: 0342a42bd8279d6d5ba4b06ef6f3271b797f5667
+- Horizon pin: fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6
 - Shape: native route (ten mixins, one shared module)
 - Scope of this version: everything the original does.
 
@@ -18,7 +18,7 @@ Every file of the original, at the commit in `MOD.md`.
 | Item tags `ignored`, `do_not_combine` | `GetItTogetherDrops` | B5, B6 |
 | The search and merge | `ItemEntityMixin`, `ItemEntityInvoker` | B1, B3, B4, B7, B8, B9, B10, B13 |
 | English and German text | `lang/` | carried over |
-| Icon | `icon.png` | not carried over: only shown in the mod list |
+| Icon | `icon.png` | carried over |
 | Loader start-up and its settings event | `NeoEntrypoint`, `ModConfigEvent` | B2, B11 |
 | Drops that look around | `mergeWithNeighbours` | B1 |
 
@@ -41,7 +41,7 @@ rows without `played:` are delivered as never seen in the game.
 | B7 | The mod's search takes the place of vanilla's, and the merge itself stays vanilla: same item, components and owner, both fit in one stack, small into large, longer pickup delay, younger age, excess over 64 handed back | observed: original source (calls `isMergable`, `tryToMerge`); vanilla: `ItemEntity` | `merge.rs` | rule:vanilla_merging_stops_for_every_item_the_mod_handles rule:the_smaller_stack_joins_the_larger_and_only_when_both_fit rule:the_merged_stack_keeps_the_longer_delay_and_the_younger_age rule:full_expired_endless_and_unpickable_items_stay_apart rule:stacks_over_64_give_the_excess_back played:0342a42 twin run of 0.1.4, the same as Java: names, stack sizes, delay and age | done |
 | B8 | Neighbours are tried in the level's order: by 16-block section, then by when each entered it. One whose turn is still to come counts where it was before the tick | observed: original source (`getEntitiesOfClass`) | module `merging`, `Items::order` | rule:neighbours_are_tried_in_the_levels_order rule:random_ticks_match_java played:0342a42 twin run of 0.1.4, the same as Java: crowded piles of 30 to 60 random drops | done |
 | B9 | Drops join just after all of them have moved, in Java while each one moves. Only a drop picked up or destroyed in that very tick shows it. An item searches every 2 ticks while it changes block and every 40 at rest, with the others placed and aged as they were at its turn. Allowed by the pack owner (map, D106) | vanilla: `ItemEntity.tick` | mixin `after_tick` | rule:resting_items_search_every_40_ticks_and_moving_ones_every_2 rule:a_later_item_is_found_where_it_was_before_its_turn rule:random_ticks_match_java played:0342a42 twin run of 0.1.4, the same as Java: falling past each other, sliding on ice, crowded piles | adapted |
-| B10 | A teleported item (portal, End gateway, `/tp`) searches at once, even one that is endless or that nobody can pick up, and passes that on. What rides or carries it too | vanilla: `ItemEntity.teleport`; observed: original source replaces the inner check | mixins `arriving`, `tree_arriving`, `arrived`, `arrived_by_command`, `after_teleport` | rule:a_teleported_item_merges_even_when_endless rule:random_teleports_match_java played:0342a42 twin run of 0.1.4, the same as Java: commands and all three portals; of 0.7: riding an armour stand that is sent along | done |
+| B10 | A teleported item (portal, End gateway, `/tp`) searches at once, even one that is endless or that nobody can pick up, and passes that on. What rides or carries it too. Also with `radius = 0.5` and `checkY = false`, where the mod otherwise does what the game does | vanilla: `ItemEntity.teleport`; observed: original source replaces the inner check | mixins `arriving`, `tree_arriving`, `arrived`, `arrived_by_command`, `after_teleport` | rule:a_teleported_item_merges_even_when_endless rule:random_teleports_match_java rule:vanilla_merging_stops_for_every_item_the_mod_handles played:fbf1ec3 twin run of 0.12, the same as Java: the three situations "normal settings, …, moved next to a match", with regions on and off played:0342a42 twin run of 0.1.4, the same as Java: commands and all three portals; of 0.7: riding an armour stand that is sent along | done |
 | B11 | Settings are in `config/getittogetherdrops-server.toml`, with a copy per world in `serverconfig/` winning. Saving applies at once. A wrong file is put right as NeoForge does, in the file that is in use, with a back-up | docs: Modrinth page; observed: original source; played: 0.1.1 for the file's place | `config_loading`, `config_reloading`, `config_file.rs`, mixin `which_world` | rule:the_settings_file_is_read_while_the_game_starts rule:writing_changes_only_what_changed rule:unusable_values_become_the_defaults played:0342a42 twin run of 0.7, the same as Java: settings changed while playing; 51 wrongly written files end the same as in Java, and a world's own copy | done |
 | B12 | The settings page has a slider in steps of 0.1 for the radius. Java has a box to type a number in. Horizon has no such box. The page writes only what was changed, to the file in use. Horizon tells only mods that every player needs about a change, so the server looks once a second. Allowed by the pack owner (map, D106) | observed: original source | `register`, `server_tick`, `page.rs` | rule:the_page_changes_only_what_the_player_changed played:0342a42 the real game with 0.8: slider and switch moved, the shared file changed, and with a world's own copy only that one | adapted |
 | B13 | A drop in its very last moment can still be saved by a newer one beside it. In about 1 of 5,000 random crowded piles ours loses it where Java saves it. Its search runs just before the tick, not in the middle. Allowed by the pack owner (map, D106) | vanilla: `ItemEntity.tick` searches before it removes | mixin `before_tick` | rule:an_item_on_its_last_tick_is_saved_by_a_younger_one rule:random_last_ticks_lose_next_to_nothing_more_than_java played:0342a42 twin run of 0.1.4, the same as Java: saved on its very last tick | adapted |
@@ -58,7 +58,7 @@ rows without `played:` are delivered as never seen in the game.
 
 | Rows | What is missing | Counterpart in NeoForge or Fabric | Request |
 |---|---|---|---|
-| B1, B3, B5 | A hook to change or refuse a dropped item's merge | none; the original uses a mixin too | not asked: the pack is private |
+| B1, B3, B5 | A hook to look for merges farther away. The hook `item_entity_merge` of `fbf1ec3` only asks before two drops merge that Horizon itself chose | none; the original uses a mixin too | not asked: the pack is private |
 | B9 | Horizon's own merge function can't take a mixin (generic, and outside the game crate), nor can the item tick (it declares a macro), so the mod's search runs after the item tick | | not asked |
 | B11 | A way to write a world's own copy of the settings file | NeoForge writes it | not asked: the mod writes the file itself |
 | B12 | A number box on the settings page | NeoForge's `ConfigurationScreen` | not asked |

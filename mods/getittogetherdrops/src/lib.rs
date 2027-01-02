@@ -12,6 +12,8 @@ use mod_api::{
     ServerTickEvent, ServerTickPhase, SettingSpec,
 };
 
+#[macro_use]
+mod say;
 pub mod config_file;
 pub mod merge;
 pub mod page;
@@ -46,13 +48,10 @@ pub fn rule(in_tag: impl Fn(&str) -> bool) -> Rule {
 }
 
 /// Whether the game's own merge must leave an item alone, because it never merges or because
-/// the mod's search takes its place. At the vanilla settings the game's own search is the same.
-pub fn replaces_vanilla(rule: Rule, settings: settings::Settings) -> bool {
-    match rule {
-        Rule::Never => true,
-        Rule::Wide => !settings.is_vanilla(),
-        Rule::Vanilla => false,
-    }
+/// the mod's search takes its place. It does so at every radius, as in the original: also at 0.5 a
+/// teleported item searches at once, and an endless one merges then.
+pub fn replaces_vanilla(rule: Rule) -> bool {
+    rule != Rule::Vanilla
 }
 
 #[derive(Default)]
@@ -89,12 +88,12 @@ impl Folder for OwnFolder<'_> {
     fn write(&self, name: &str, bytes: &[u8]) {
         let (file, part) = (self.0.join(name), self.0.join(format!("{name}.part")));
         if let Err(error) = std::fs::write(&part, bytes).and_then(|()| std::fs::rename(&part, &file)) {
-            eprintln!("[{MOD_ID}] couldn't save {}: {error}", file.display());
+            say!("[{MOD_ID}] couldn't save {}: {error}", file.display());
         }
     }
     fn delete(&self, name: &str) {
         if let Err(error) = std::fs::remove_file(self.0.join(name)) {
-            eprintln!("[{MOD_ID}] couldn't delete {name}: {error}");
+            say!("[{MOD_ID}] couldn't delete {name}: {error}");
         }
     }
 }
@@ -163,7 +162,7 @@ impl Hooks for Mod {
             .tooltip(text("checkY.tooltip"));
         for spec in [distance, up_and_down] {
             if let Err(error) = registrar.register_setting(spec) {
-                eprintln!("[{MOD_ID}] {error}");
+                say!("[{MOD_ID}] {error}");
             }
         }
     }
@@ -211,15 +210,9 @@ mod tests {
 
     #[test]
     fn vanilla_merging_stops_for_every_item_the_mod_handles() {
-        use settings::Settings;
-        for (rule, by_default, at_vanilla) in [
-            (Rule::Wide, true, false),
-            (Rule::Never, true, true),
-            (Rule::Vanilla, false, false),
-        ] {
-            assert_eq!(replaces_vanilla(rule, Settings::DEFAULT), by_default);
-            assert_eq!(replaces_vanilla(rule, Settings::VANILLA), at_vanilla);
-        }
+        assert!(replaces_vanilla(Rule::Wide));
+        assert!(replaces_vanilla(Rule::Never));
+        assert!(!replaces_vanilla(Rule::Vanilla));
     }
 
     /// Horizon refuses a mod for the server alone that needs something on the client.

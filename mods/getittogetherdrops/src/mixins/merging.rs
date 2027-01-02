@@ -75,8 +75,8 @@ fn search(
     ticked: impl Fn(&ItemEntity) -> bool,
 ) {
     let settings = settings::get();
-    // At the vanilla settings the game's own search does it. A guest only shows the host's items.
-    if settings.is_vanilla() || game.remote.is_some() || game.dropped.len() < 2 {
+    // A guest only shows the host's items.
+    if game.remote.is_some() || game.dropped.len() < 2 {
         return;
     }
     let tags = &game.items().item_tags;
@@ -160,7 +160,7 @@ pub(in crate::game) fn before_the_tick(game: &mut Game<'_>) {
     READY.with_borrow_mut(Vec::clear);
     FILED.with_borrow_mut(Vec::clear);
     before_the_last_tick(game);
-    if settings::get().is_vanilla() || game.remote.is_some() || game.dropped.len() < 2 {
+    if game.remote.is_some() || game.dropped.len() < 2 {
         return;
     }
     FILED.with_borrow_mut(|filed| {
@@ -332,7 +332,7 @@ pub(in crate::game) fn arrived_in(game: &mut Game<'_>, destination: super::super
     if game.enter_level(destination).is_ok() {
         arrived(game);
         if let Err(error) = game.enter_level(source) {
-            eprintln!("[getittogetherdrops] couldn't go back to the command's level: {error}");
+            { use std::io::Write as _; let _ = writeln!(std::io::stderr(), "[getittogetherdrops] couldn't go back to the command's level: {error}"); }
         }
     }
 }

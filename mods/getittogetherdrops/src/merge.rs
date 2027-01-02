@@ -466,7 +466,7 @@ mod tests {
         assert_eq!(
             counts(
                 vec![drop(0.0, 64.0, 1), drop(5.2, 64.0, 1)],
-                Settings::VANILLA
+                wide(0.5, false)
             ),
             [1, 1]
         );

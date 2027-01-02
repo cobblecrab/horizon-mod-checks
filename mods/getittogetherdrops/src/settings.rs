@@ -30,15 +30,6 @@ impl Settings {
         radius: 2.0,
         check_y: true,
     };
-    pub const VANILLA: Self = Self {
-        radius: MIN_RADIUS,
-        check_y: false,
-    };
-
-    /// Nothing for the mod to do: the game already merges like this.
-    pub fn is_vanilla(self) -> bool {
-        self == Self::VANILLA
-    }
 }
 
 /// Region threads read this while the config loader may be writing it.
