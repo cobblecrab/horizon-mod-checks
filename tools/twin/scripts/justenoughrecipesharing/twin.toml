@@ -1,0 +1,213 @@
+# Twin run of Just Enough Recipe Sharing 1.1.3 and our port. Anna and the others are players who really are on the server, and send the
+# mod's own message. What a window shows of it is not here: tools/tries/recipe-sharing-beside-java plays both real windows.
+tolerance = 0.0
+plain = false  # without the mod nobody knows its message, and a player who sends it is thrown out
+channels = [[1, "justenoughrecipesharing:share_recipe_data", "justenoughrecipesharing"]]
+messages = { "justenoughrecipesharing:share_recipe_data" = "string tag tags string" }
+
+[[world]]
+name = "crowd"
+
+# The wait is by the computer's clock, and another situation's wait would count for this one: such a one shares, waits and shares again in
+# a single step.
+
+# In these two a message has a name that isn't its sender's, so everybody who hears it has to be of the same situation.
+[[world]]
+name = "all that can be in it"
+
+[[world]]
+name = "broken"
+
+# B6. Also the one who shares. Cleo comes last, so that somebody shares after the restart too.
+[[case]]
+world = "crowd"
+name = "everybody gets it"
+players = ["Anna", "Bert", "Cleo"]
+ticks = 6
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+watch = ['heard Anna', 'heard Bert', 'heard Cleo']
+expect_text = ['minecraft:oak_planks']
+[[case.step]]
+at = 2
+do = [
+  '!Bert message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:torch"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Bert@@"]',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Cleo message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Cleo@@"]',
+]
+
+# B6. In another dimension too.
+[[case]]
+world = "crowd"
+name = "somebody in the Nether gets it"
+players = ["Anna", "Bert"]
+ticks = 8
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games. The mod never looks at the mode"
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  'execute in minecraft:the_nether run tp @@Bert@@ ~ 128 ~',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['minecraft:oak_planks']
+[[case.step]]
+at = 4
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+
+# B7. The wait is by the computer's clock, so it is really waited.
+[[case]]
+world = "crowd"
+name = "again too soon"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:smelting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['share_cooldown', 'minecraft:oak_planks']
+
+# B7
+[[case]]
+world = "crowd"
+name = "again after the wait"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  'say hello',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['minecraft:smelting']
+[[case.step]]
+at = 2
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!wait 3.3',
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:smelting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+
+# B7. The wait is counted from the last recipe that went out, not from the last try.
+[[case]]
+world = "crowd"
+name = "a try too soon does not make the wait longer"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  'say hello',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['share_cooldown', 'minecraft:smelting']
+[[case.step]]
+at = 3
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!wait 1.7',
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:blasting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!wait 1.7',
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:smelting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+
+# B7. Everybody waits alone.
+[[case]]
+world = "crowd"
+name = "two players at the same moment"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!Bert message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Bert@@"]',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['minecraft:oak_planks']
+
+# B7. The server remembers somebody who left.
+[[case]]
+world = "crowd"
+name = "leaving does not end the wait"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  'say hello',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['share_cooldown']
+[[case.step]]
+at = 4
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!Anna leave',
+  '!Anna join',
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:smelting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+
+# B8. The server believes the name that is in it.
+[[case]]
+world = "crowd"
+name = "under the name of somebody else"
+players = ["Anna", "Bert"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  '!Bert message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]
+watch = ['heard Anna', 'heard Bert']
+expect_text = ['minecraft:oak_planks']
+
+# B5, B8. Nine players, so that nobody has to wait.
+[[case]]
+world = "all that can be in it"
+name = "what the original takes"
+players = ["Anna", "Bert", "Cleo", "Dora", "Emil", "Finn", "Gina", "Hugo", "Ines"]
+ticks = 6
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the players heard before is gone. `everybody gets it` shares again after it"
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"a": true, "b": 5, "c": 5000000000, "d": 0.5, "e": "ü 😀", "f": [1, 2], "g": [], "h": {}, "k": [{"x": 1}, {"y": [["z"]]}]}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+  '!Bert message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", "minecraft:stick", [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Bert@@"]',
+  '!Cleo message justenoughrecipesharing:share_recipe_data ["other_mod:some/page.x-y", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Cleo@@"]',
+  '!Dora message justenoughrecipesharing:share_recipe_data ["crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Dora@@"]',
+  '!Emil message justenoughrecipesharing:share_recipe_data [":crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Emil@@"]',
+  '!Finn message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], ""]',
+  '!Gina message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "ABCDEFGHIJKLMNOP"]',
+  '!Hugo message justenoughrecipesharing:share_recipe_data ["minecraft:blasting", {"kind": "fuel", "data": {"inputs": [], "burn_time": 200}}, [], "@@Hugo@@"]',
+  '!Ines message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}, {"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Ines@@"]',
+]
+watch = ['heard Anna', 'heard Ines']
+expect_text = ['other_mod:some/page.x-y', 'ABCDEFGHIJKLMNOP', 'burn_time']
+
+# B5. The sender is thrown out and nobody hears of it: Bert sends a page that is no name, Cleo sends a name of 17 letters, Dora sends a role that doesn't exist, Emil sends a slot without its role, Finn sends a slot without what is in it, Gina sends one byte too many, Hugo sends one byte too few, Ines sends nothing at all, Jana sends fewer slots than none.
+# Anna stays, and her own recipe comes through.
+[[case]]
+world = "broken"
+name = "what the original refuses"
+players = ["Anna", "Bert", "Cleo", "Dora", "Emil", "Finn", "Gina", "Hugo", "Ines", "Jana"]
+ticks = 6
+not_with = { parallel = "The same as with regions", regions = "With the clock running a run stops when a player is thrown out. Whether a message can be read is found out before any region hears of it", reopen = "Nobody who was thrown out comes back after the restart, in Java neither" }
+do = [
+  '!Bert message justenoughrecipesharing:share_recipe_data raw 0a4e6f74204120506167650a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005494e5055540a000a696e6772656469656e7408000474797065000a6974656d5f737461636b0a000a696e6772656469656e74080002696400146d696e6563726166743a6f616b5f706c616e6b73030005636f756e740000000100000004416e6e61',
+  '!Cleo message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005494e5055540a000a696e6772656469656e7408000474797065000a6974656d5f737461636b0a000a696e6772656469656e74080002696400146d696e6563726166743a6f616b5f706c616e6b73030005636f756e7400000001000000114142434445464748494a4b4c4d4e4f5051',
+  '!Dora message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005696e7075740a000a696e6772656469656e7408000474797065000a6974656d5f737461636b0a000a696e6772656469656e74080002696400146d696e6563726166743a6f616b5f706c616e6b73030005636f756e740000000100000004416e6e61',
+  '!Emil message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a08000a696e6772656469656e740001780004416e6e61',
+  '!Finn message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005494e5055540004416e6e61',
+  '!Gina message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005494e5055540a000a696e6772656469656e7408000474797065000a6974656d5f737461636b0a000a696e6772656469656e74080002696400146d696e6563726166743a6f616b5f706c616e6b73030005636f756e740000000100000004416e6e6100',
+  '!Hugo message justenoughrecipesharing:share_recipe_data raw 126d696e6563726166743a6372616674696e670a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00010a080004726f6c650005494e5055540a000a696e6772656469656e7408000474797065000a6974656d5f737461636b0a000a696e6772656469656e74080002696400146d696e6563726166743a6f616b5f706c616e6b73030005636f756e740000000100000004416e6e',
+  '!Ines message justenoughrecipesharing:share_recipe_data raw ',
+  '!Jana message justenoughrecipesharing:share_recipe_data raw 03613a620a0800046b696e6400066e6f726d616c08000464617461000f6d696e6563726166743a737469636b00ffffffff0f04416e6e61',
+]
+watch = ['heard Anna']
+expect_text = ['minecraft:oak_planks', 'Bert_0', 'Cleo_0', 'Dora_0', 'Emil_0', 'Finn_0', 'Gina_0', 'Hugo_0', 'Ines_0', 'Jana_0']
+[[case.step]]
+at = 3
+do = [
+  '!Anna message justenoughrecipesharing:share_recipe_data ["minecraft:crafting", {"kind": "normal", "data": "minecraft:stick"}, [{"role": "INPUT", "ingredient": {"type": "item_stack", "ingredient": {"id": "minecraft:oak_planks", "count": 1}}}], "@@Anna@@"]',
+]

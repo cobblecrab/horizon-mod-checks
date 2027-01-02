@@ -1,0 +1,10 @@
+Just Enough Recipe Sharing for Horizon is a port of Just Enough Recipe Sharing (JERS) 26.1.2-1.1.3 to Horizon.
+
+Original author: Starforcraft
+Original project: https://github.com/starforcraft/Just-Enough-Recipe-Sharing
+Original licence: MIT, reproduced in LICENSE
+The translations, the button's picture and icon.png are the original's, by Starforcraft and its translators.
+
+Changed: the code was written anew in Rust for Horizon after the original's Java code.
+
+The author didn't make or support this version. Report its problems to whoever gave you this pack.

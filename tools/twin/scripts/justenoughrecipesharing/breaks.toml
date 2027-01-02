@@ -1,0 +1,84 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. The code a window runs isn't played there.
+
+[[break]]
+name = "the wait is 1 second"
+try = ["crowd"]
+side = "horizon"
+file = "src/cooldown.rs"
+find = '''const WAIT: i64 = 3_000;'''
+put = '''const WAIT: i64 = 1_000;'''
+
+[[break]]
+name = "the wait is 4 seconds"
+try = ["crowd"]
+side = "horizon"
+file = "src/cooldown.rs"
+find = '''const WAIT: i64 = 3_000;'''
+put = '''const WAIT: i64 = 4_000;'''
+
+[[break]]
+name = "a try too soon starts the wait again"
+try = ["crowd"]
+side = "horizon"
+file = "src/cooldown.rs"
+find = '''            return Some((WAIT - (now - shared) + 999) / 1_000);'''
+put = '''            let left = (WAIT - (now - shared) + 999) / 1_000;
+            last.insert(player, now);
+            return Some(left);'''
+
+[[break]]
+name = "everybody waits for everybody"
+try = ["crowd"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''wait.ask(player.uuid(), cooldown::now())'''
+put = '''wait.ask(0, cooldown::now())'''
+
+[[break]]
+name = "a page without the name of its mod goes on as it came"
+try = ["all that can be in it"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''.then(|| format!("{space}:{path}"))'''
+put = '''.then(|| text.to_owned())'''
+
+[[break]]
+name = "a name of 15 letters is the longest"
+try = ["all that can be in it"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''if sharer.encode_utf16().count() > LONGEST_NAME {'''
+put = '''if sharer.encode_utf16().count() >= LONGEST_NAME {'''
+
+[[break]]
+name = "a name can be longer than 16 letters"
+try = ["broken"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''if sharer.encode_utf16().count() > LONGEST_NAME {'''
+put = '''if sharer.encode_utf16().count() > LONGEST_NAME + 1 {'''
+
+[[break]]
+name = "a role that doesn't exist is taken"
+try = ["broken"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''        ROLES.contains(&role.as_str()).then_some(())?;
+'''
+put = ''''''
+
+[[break]]
+name = "what comes after a message is left alone"
+try = ["broken"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''        if !rest.is_empty() {'''
+put = '''        if false {'''
+
+[[break]]
+name = "fewer slots than none are none"
+try = ["broken"]
+side = "horizon"
+file = "src/packet.rs"
+find = '''        if count < 0 {'''
+put = '''        if false {'''

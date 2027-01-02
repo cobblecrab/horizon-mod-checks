@@ -1,0 +1,11 @@
+{
+ "parallel/twin:all that can be in it": 18,
+ "parallel/twin:crowd": 22,
+ "regions/twin:all that can be in it": 27,
+ "regions/twin:crowd": 61,
+ "twin/twin:all that can be in it": 6,
+ "twin/twin:broken": 6,
+ "twin/twin:crowd": 3,
+ "world/twin:all that can be in it": 10,
+ "world/twin:crowd": 9
+}
