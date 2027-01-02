@@ -1,0 +1,36 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = '\[placebo\] Registered \d+ (placebo:brewing_mixes|placebo:gear_sets|placebotest:things)\.'
+why = "How much was read, as the original says it too. Java writes it as information, and so do we, but Horizon's console leaves that word out"
+most = 3
+
+[[line]]
+says = '\[placebo\] Loaded \d+ tags for '
+why = "The same, for the tags"
+most = 2
+situation = "what was read"
+
+[[line]]
+says = "\\[placebo\\] Couldn't (parse data file|read tag list) 'pl:|\\[placebo\\] Couldn't (parse data file|read tag list) pl:"
+why = "The broken file and the broken tag of the pack `sets`. The original says it too, with Java's words for what is wrong (B24, map D106)"
+most = 2
+situation = "what was read"
+
+[[line]]
+says = '\[placebo\] Underlying Exception: '
+why = "The wrong files of the packs `sets` and `mixes`, each with its reason. The original says it too, with Java's words for what is wrong (B24, map D106)"
+most = 29
+situation = "what was read"
+
+[[line]]
+says = '\[placebo\] on purpose$'
+why = "The task that breaks down in `tasks`. The original writes Java's error there"
+most = 1
+situation = "tasks"
+
+[[line]]
+says = '\[placebo\] An exception occurred while loading config file placebo(test)?\.cfg\. This file will be renamed to '
+why = "The two settings files of `files that are put aside`. The original says it too, with Java's error under it. The time is in the new name, so each of the up to six starts of that world counts"
+most = 12
+situation = "files that are put aside"

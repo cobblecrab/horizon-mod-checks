@@ -1,0 +1,1105 @@
+# Twin run of Placebo 10.0.2 and our port. Placebo is only called by other mods, so tools/test-placebo calls it, in both games the same: its
+# README says what each `pt` does. Things on the screen aren't here, because no server knows about them.
+tolerance = 0.0
+plain = false  # every situation needs Placebo or the test mod
+channels = [[1, "placebo:reload_sync_start", "2", 1], [1, "placebo:reload_sync_content", "2", 1], [1, "placebo:reload_sync_end", "2", 1], [1, "placebo:reload_sync_tags", "2", 1], [1, "placebo:button_click", "1", 0], [1, "placebo:patreon_disable", "1"]]
+messages = { "placebo:reload_sync_start" = "string", "placebo:button_click" = { java = "number", ours = "int" } }
+
+[[ignore]]
+path = "block *.speed_multiplier"
+why = "New in Minecraft 26.4: a brewing stand remembers how fast its fuel brews"
+
+[[ignore]]
+path = "block *.total_brew_time"
+why = "New in Minecraft 26.4: a brewing stand remembers how long a whole brew takes"
+
+[[ignore]]
+path = "block *.total_fuel"
+why = "New in Minecraft 26.4: a brewing stand remembers how much its fuel gave"
+
+# Good files and wrong ones. The second pack has some of the first one's files too, and lies above it.
+[[world]]
+name = "sets"
+[world.packs.one]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"data/pl/placebo/gear_sets/a.json" = '{"weight": 5, "mainhands": [{"stack": {"id": "minecraft:iron_sword"}, "weight": 1, "drop_chance": 0.5}], "helmets": [{"stack": {"id": "minecraft:iron_helmet", "count": 1, "components": {"minecraft:damage": 4}}, "weight": 2}]}'
+"data/pl/placebo/gear_sets/b.json" = '{"weight": 10, "quality": 2.5, "boots": [{"stack": {"id": "none:x", "optional": true}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/zero.json" = '{"weight": 0}'
+"data/pl/placebo/gear_sets/full.json" = '{"weight": 0, "mainhands": [{"stack": {"id": "minecraft:stone_sword"}, "weight": 0}, {"stack": {"id": "minecraft:iron_sword", "components": {"minecraft:enchantments": {"minecraft:sharpness": 3}}}, "weight": 1, "drop_chance": 0.5}], "offhands": [{"stack": {"id": "minecraft:shield"}, "weight": 1, "drop_chance": 0}], "boots": [{"stack": {"id": "minecraft:leather_boots", "components": {"minecraft:dyed_color": 255}}, "weight": 1}], "leggings": [{"stack": {"id": "minecraft:iron_leggings"}, "weight": 1, "drop_chance": 2}], "chestplates": [{"stack": {"id": "minecraft:air", "optional": true}, "weight": 1}], "helmets": [{"stack": {"id": "minecraft:pumpkin", "count": 300}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/deep/er.json" = '{"weight": 2}'
+"data/pl/placebo/gear_sets/neg.json" = '{"weight": -1}'
+"data/pl/placebo/gear_sets/nonopt.json" = '{"weight": 1, "boots": [{"stack": {"id": "none:x"}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/qneg.json" = '{"weight": 1, "quality": -1}'
+"data/pl/placebo/gear_sets/broken.json" = '{"weight": '
+"data/pl/placebo/gear_sets/empty.json" = '{}'
+"data/pl/placebo/gear_sets/list.json" = '[]'
+"data/pl/placebo/gear_sets/cond_off.json" = '{"neoforge:conditions": [{"type": "neoforge:never"}], "weight": 4}'
+"data/pl/placebo/gear_sets/cond_new.json" = '{"neoforge:conditions": [{"type": "neoforge:and", "values": [{"type": "neoforge:always"}, {"type": "neoforge:registered", "value": "stick"}, {"type": "neoforge:not", "value": {"type": "neoforge:never"}}]}, {"type": "neoforge:registered", "registry": "potion", "value": "minecraft:luck"}], "weight": 0}'
+"data/pl/placebo/gear_sets/cond_gone.json" = '{"neoforge:conditions": [{"type": "neoforge:or", "values": [{"type": "neoforge:never"}, {"type": "neoforge:registered", "value": "none:x"}]}], "weight": 0}'
+"data/pl/placebo/gear_sets/cond_tag.json" = '{"neoforge:conditions": [{"type": "neoforge:tag_empty", "tag": "pl:nowhere"}, {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "logs"}}, {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "registry": "block", "tag": "minecraft:logs"}}, {"type": "neoforge:mod_loaded", "modid": "neoforge"}, {"type": "neoforge:registered", "registry": "block", "value": "stone"}], "weight": 0}'
+"data/pl/placebo/gear_sets/cond_tag_off.json" = '{"neoforge:conditions": [{"type": "neoforge:tag_empty", "tag": "minecraft:logs"}], "weight": 0}'
+"data/pl/placebo/gear_sets/nulls.json" = '{"neoforge:conditions": null, "weight": 0, "quality": null, "helmets": null, "boots": [{"stack": {"id": ":iron_boots", "optional": null, "components": null}, "weight": 1, "drop_chance": null}]}'
+"data/pl/placebo/gear_sets/too_big.json" = '{"weight": 3000000000}'
+"data/pl/placebo/gear_sets/too_lucky.json" = '{"weight": 0, "quality": 1e40}'
+"data/pl/placebo/gear_sets/part_sharp.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:enchantments": {"minecraft:sharpness": 300}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_unknown.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"none:x": 1}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_nope.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:enchantments": {"none:x": 1}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_damage.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:damage": -1}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_trim.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:trim": {"material": "minecraft:gold", "pattern": "minecraft:dune"}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_pattern.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:trim": {"material": "minecraft:gold", "pattern": "none:x"}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_sound.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:equippable": {"slot": "feet", "equip_sound": "none:x"}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_inside.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:container": [{"slot": 0, "item": {"id": "none:x"}}]}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/part_attribute.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:attribute_modifiers": [{"type": "none:x", "amount": 1, "operation": "add_value", "id": "a:b"}]}}, "weight": 1}]}'
+# A material of a data pack. Minecraft 26.1.2 asks for `asset_name` and 26.4.1 for `palette_id`.
+"data/pl/trim_material/own.json" = '{"asset_name": "gold", "palette_id": "minecraft:trim/gold", "description": "Own"}'
+"data/pl/placebo/gear_sets/part_added.json" = '{"weight": 0, "boots": [{"stack": {"id": "minecraft:iron_boots", "components": {"minecraft:trim": {"material": "pl:own", "pattern": "minecraft:dune"}}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/gone_parts.json" = '{"weight": 0, "boots": [{"stack": {"id": "none:x", "optional": true, "components": {"none:y": 1}}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/cond_on.json" = '{"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "minecraft"}], "weight": 4}'
+"data/pl/placebo/gear_sets/lenient.json" = '{/*x*/ weight: 3, quality: 1}'
+"data/pl/placebo/gear_sets/w0.json" = '{"weight": 3, "quality": 0}'
+"data/pl/placebo/gear_sets/w1.json" = '{"weight": 1, "quality": 1}'
+"data/pl/placebo/gear_sets/w2.json" = '{"weight": 1, "quality": 5}'
+"data/pl/placebo/gear_sets/w3.json" = '{"weight": 7, "quality": 0.4}'
+"data/pl/placebo/gear_sets/w4.json" = '{"weight": 1, "quality": 0}'
+"data/pl/tags/placebo/gear_sets/some.json" = '{"values": ["pl:b", {"id": "pl:none", "required": false}, "pl:a"]}'
+"data/pl/tags/placebo/gear_sets/miss.json" = '{"values": ["pl:a", "pl:none"]}'
+"data/pl/tags/placebo/gear_sets/lacks.json" = '{"values": ["pl:a", "pl:none"]}'
+"data/pl/tags/placebo/gear_sets/nested.json" = '{"values": ["#pl:some", "pl:w0", "pl:a", {"id": "#pl:no_tag", "required": false}], "remove": ["pl:b"]}'
+"data/pl/tags/placebo/gear_sets/only_full.json" = '{"values": ["pl:full", "pl:w0"], "remove": ["pl:w0"]}'
+"data/pl/tags/placebo/gear_sets/nothing.json" = '{"values": []}'
+"data/pl/tags/placebo/gear_sets/bad.json" = '{"values": [3]}'
+"data/pl/placebotest/things/one.json" = '{"type": "placebotest:plain", "weight": 4, "quality": 1, "dimensions": ["minecraft:overworld"], "sets": "#pl:some"}'
+"data/pl/placebotest/things/two.json" = '{"type": "placebotest:plain", "weight": 3, "dimensions": ["minecraft:the_nether", "minecraft:the_end"], "sets": ["pl:w1", "pl:gone"]}'
+"data/pl/placebotest/things/three.json" = '{"type": "placebotest:plain", "weight": 2}'
+"data/pl/placebotest/things/usual.json" = '{"number": 5}'
+"data/pl/placebotest/things/named.json" = '{"type": "placebotest:numbered", "number": 2}'
+"data/pl/placebotest/things/strange.json" = '{"type": "placebotest:other", "number": 1}'
+"data/pl/placebotest/things/not_enough.json" = '{"type": "placebotest:plain"}'
+"data/pl/placebotest/things/negative.json" = '{"number": -3}'
+[world.packs.two]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"data/pl/placebo/gear_sets/w4.json" = '{"weight": 9, "quality": 3}'
+"data/pl/tags/placebo/gear_sets/some.json" = '{"values": ["pl:w4"]}'
+"data/pl/tags/placebo/gear_sets/miss.json" = '{"replace": true, "values": ["pl:w3"]}'
+
+[[world]]
+name = "brewing"
+[world.packs.mixes]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"data/pl/placebo/brewing_mixes/speed.json" = '{"mix_type": "potion", "from": "swiftness", "ingredient": "minecraft:diamond", "to": "minecraft:strength"}'
+"data/pl/placebo/brewing_mixes/awk.json" = '{"mix_type": "POTION", "from": "minecraft:awkward", "ingredient": "#minecraft:logs", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/over.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "minecraft:sugar", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/cont.json" = '{"mix_type": "container", "from": "minecraft:potion", "ingredient": ["minecraft:emerald", "minecraft:apple"], "to": "minecraft:lingering_potion"}'
+"data/pl/placebo/brewing_mixes/glass.json" = '{"mix_type": "container", "from": "minecraft:glass_bottle", "ingredient": "minecraft:stick", "to": "minecraft:potion"}'
+"data/pl/placebo/brewing_mixes/both1.json" = '{"mix_type": "potion", "from": "minecraft:water", "ingredient": "minecraft:feather", "to": "minecraft:swiftness"}'
+"data/pl/placebo/brewing_mixes/both2.json" = '{"mix_type": "container", "from": "minecraft:potion", "ingredient": "minecraft:feather", "to": "minecraft:splash_potion"}'
+"data/pl/placebo/brewing_mixes/bad_type.json" = '{"mix_type": "brew", "from": "minecraft:awkward", "ingredient": "minecraft:brick", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/bad_potion.json" = '{"mix_type": "potion", "from": "minecraft:awkwardx", "ingredient": "minecraft:brick", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/bad_item.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "minecraft:brickx", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/old_item.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": {"item": "minecraft:brick"}, "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/old_tag.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": {"tag": "minecraft:logs"}, "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/nobody.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": {}, "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/bad_tag.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "#Bad Tag", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/no_tag.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "#pl:nowhere", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/tag_in_list.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": ["minecraft:brick", "#minecraft:logs"], "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/no_key.json" = '{"mix_type": "potion", "ingredient": "minecraft:brick", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/cond_off.json" = '{"neoforge:conditions": [{"type": "neoforge:never"}], "mix_type": "potion", "from": "minecraft:awkward", "ingredient": "minecraft:bone", "to": "minecraft:luck"}'
+"data/pl/placebo/brewing_mixes/lenient.json" = '''{/*x*/ mix_type: 'potion', from: 'minecraft:awkward', ingredient: 'minecraft:clay_ball', to: 'minecraft:luck'}'''
+
+[[world]]
+name = "reload"
+[world.packs.one]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"data/pl/placebo/gear_sets/a.json" = '{"weight": 5, "mainhands": [{"stack": {"id": "minecraft:iron_sword"}, "weight": 1, "drop_chance": 0.5}], "helmets": [{"stack": {"id": "minecraft:iron_helmet", "count": 1, "components": {"minecraft:damage": 4}}, "weight": 2}]}'
+"data/pl/placebo/gear_sets/b.json" = '{"weight": 10, "quality": 2.5, "boots": [{"stack": {"id": "none:x", "optional": true}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/zero.json" = '{"weight": 0}'
+"data/pl/placebo/gear_sets/full.json" = '{"weight": 0, "mainhands": [{"stack": {"id": "minecraft:stone_sword"}, "weight": 0}, {"stack": {"id": "minecraft:iron_sword", "components": {"minecraft:enchantments": {"minecraft:sharpness": 3}}}, "weight": 1, "drop_chance": 0.5}], "offhands": [{"stack": {"id": "minecraft:shield"}, "weight": 1, "drop_chance": 0}], "boots": [{"stack": {"id": "minecraft:leather_boots", "components": {"minecraft:dyed_color": 255}}, "weight": 1}], "leggings": [{"stack": {"id": "minecraft:iron_leggings"}, "weight": 1, "drop_chance": 2}], "chestplates": [{"stack": {"id": "minecraft:air", "optional": true}, "weight": 1}], "helmets": [{"stack": {"id": "minecraft:pumpkin", "count": 300}, "weight": 1}]}'
+"data/pl/placebo/gear_sets/deep/er.json" = '{"weight": 2}'
+"data/pl/placebo/gear_sets/cond_off.json" = '{"neoforge:conditions": [{"type": "neoforge:never"}], "weight": 4}'
+"data/pl/placebo/gear_sets/cond_on.json" = '{"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "minecraft"}], "weight": 4}'
+"data/pl/placebo/gear_sets/lenient.json" = '{/*x*/ weight: 3, quality: 1}'
+"data/pl/placebo/gear_sets/w0.json" = '{"weight": 3, "quality": 0}'
+"data/pl/placebo/gear_sets/w1.json" = '{"weight": 1, "quality": 1}'
+"data/pl/placebo/gear_sets/w2.json" = '{"weight": 1, "quality": 5}'
+"data/pl/placebo/gear_sets/w3.json" = '{"weight": 7, "quality": 0.4}'
+"data/pl/placebo/gear_sets/w4.json" = '{"weight": 1, "quality": 0}'
+"data/pl/tags/placebo/gear_sets/some.json" = '{"values": ["pl:b", {"id": "pl:none", "required": false}, "pl:a"]}'
+"data/pl/tags/placebo/gear_sets/nested.json" = '{"values": ["#pl:some", "pl:w0", "pl:a", {"id": "#pl:no_tag", "required": false}], "remove": ["pl:b"]}'
+"data/pl/tags/placebo/gear_sets/only_full.json" = '{"values": ["pl:full", "pl:w0"], "remove": ["pl:w0"]}'
+"data/pl/tags/placebo/gear_sets/nothing.json" = '{"values": []}'
+"data/pl/placebotest/things/one.json" = '{"type": "placebotest:plain", "weight": 4, "quality": 1, "dimensions": ["minecraft:overworld"], "sets": "#pl:some"}'
+"data/pl/placebotest/things/two.json" = '{"type": "placebotest:plain", "weight": 3, "dimensions": ["minecraft:the_nether", "minecraft:the_end"], "sets": ["pl:w1", "pl:gone"]}'
+"data/pl/placebotest/things/three.json" = '{"type": "placebotest:plain", "weight": 2}'
+"data/pl/placebotest/things/usual.json" = '{"number": 5}'
+"data/pl/placebotest/things/named.json" = '{"type": "placebotest:numbered", "number": 2}'
+
+[[world]]
+name = "nothing changed"
+
+[[world]]
+name = "settings changed"
+[world.files]
+java = { "config/placebo.cfg" = '''# File Edited
+
+wandering_trader {
+    # mine
+    B:"Clear Generic Trades"=true
+    B:"Clear Rare Trades"=maybe
+    I:Left=4
+}
+''', "config/placebotest.cfg" = '''general {
+    B:On=no
+    names {
+        S:Name=x = y # z
+        S:Names <
+            one
+              two  
+         >
+    }
+}
+
+numbers {
+    I:Whole=99
+    S:Part=-3.5
+}
+''' }
+horizon = { "config/placebo.cfg" = '''# File Edited
+
+wandering_trader {
+    # mine
+    B:"Clear Generic Trades"=true
+    B:"Clear Rare Trades"=maybe
+    I:Left=4
+}
+''', "config/placebotest.cfg" = '''general {
+    B:On=no
+    names {
+        S:Name=x = y # z
+        S:Names <
+            one
+              two  
+         >
+    }
+}
+
+numbers {
+    I:Whole=99
+    S:Part=-3.5
+}
+''' }
+
+# Both are put aside, and new ones are written.
+[[world]]
+name = "settings put aside"
+[world.files]
+java = { "config/placebo.cfg" = '''wandering_trader {
+    B:"Clear Generic Trades=true
+''', "config/placebotest.cfg" = '''numbers {
+    what is this
+}
+''' }
+horizon = { "config/placebo.cfg" = '''wandering_trader {
+    B:"Clear Generic Trades=true
+''', "config/placebotest.cfg" = '''numbers {
+    what is this
+}
+''' }
+
+# B7, B8, B9: the same order too, because it decides what comes out of a pick.
+[[case]]
+world = "sets"
+name = "what was read"
+ticks = 2
+watch = [
+  'command /pt ask sets',
+  'command /pt ask things',
+  'command /pt ask tag pl:some',
+  'command /pt ask tag pl:miss',
+  'command /pt ask tag pl:lacks',
+  'command /pt ask tag pl:nested',
+  'command /pt ask tag pl:only_full',
+  'command /pt ask tag pl:nothing',
+  'command /pt ask tag pl:bad',
+  'command /pt ask tag pl:no_tag',
+  'command /pt ask holder pl:a',
+  'command /pt ask holder pl:neg',
+  'command /pt ask holder pl:no',
+  'command /pt ask holder pl:deep/er',
+]
+expect_text = ["pl:a=5/0.0", "pl:cond_new=0/0.0", "pl:cond_tag=0/0.0", "pl:nulls=0/0.0", "pl:part_added=0/0.0", "numbered 5", "no such tag", "true"]
+
+# B11
+[[case]]
+world = "sets"
+name = "picks by chance"
+ticks = 2
+watch = [
+  'command /pt ask pick 99 0',
+  'command /pt ask pick 99 2',
+  'command /pt ask pick 99 -9',
+  'command /pt ask pick 5 0.7',
+  'command /pt ask pick 3 0 #pl:nested',
+  'command /pt ask pick 3 4 #pl:some',
+  'command /pt ask pick 3 0 #pl:nothing',
+  'command /pt ask pick 3 0 #pl:no_tag',
+  'command /pt ask pick 3 1.5 pl:w1,pl:w3,pl:no',
+  'command /pt ask pick 3 0 pl:zero',
+  'command /pt ask pick_things 1 0 minecraft:overworld',
+  'command /pt ask pick_things 1 3 minecraft:overworld',
+  'command /pt ask pick_things 1 0 minecraft:the_nether',
+  'command /pt ask pick_things 2 1 minecraft:the_end',
+]
+expect_text = ["pl:w3", "pl:one", "pl:two"]
+
+# B13
+[[case]]
+world = "sets"
+name = "a gear set on a zombie"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'summon zombie ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b,equipment:{chest:{id:"minecraft:diamond_chestplate",count:1}}}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] equipment.mainhand',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] equipment.offhand',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] equipment.head',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] equipment.legs',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] equipment.feet',
+  'command execute if entity @e[tag=mob,type=zombie,distance=..20,nbt=!{equipment:{chest:{}}}]',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] drop_chances',
+]
+expect_text = ["iron_sword"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] gear pl:full',
+]
+
+[[case]]
+world = "sets"
+name = "a gear set on a armor stand"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'summon armor_stand ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b,equipment:{chest:{id:"minecraft:diamond_chestplate",count:1}}}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=armor_stand,distance=..20,limit=1] equipment.mainhand',
+  'command data get entity @e[tag=mob,type=armor_stand,distance=..20,limit=1] equipment.offhand',
+  'command data get entity @e[tag=mob,type=armor_stand,distance=..20,limit=1] equipment.head',
+  'command data get entity @e[tag=mob,type=armor_stand,distance=..20,limit=1] equipment.legs',
+  'command data get entity @e[tag=mob,type=armor_stand,distance=..20,limit=1] equipment.feet',
+  'command execute if entity @e[tag=mob,type=armor_stand,distance=..20,nbt=!{equipment:{chest:{}}}]',
+]
+expect_text = ["iron_sword"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=armor_stand,distance=..20,limit=1] gear pl:full',
+]
+
+[[case]]
+world = "sets"
+name = "a gear set on a cow"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'summon cow ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b,equipment:{chest:{id:"minecraft:diamond_chestplate",count:1}}}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] equipment.mainhand',
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] equipment.offhand',
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] equipment.head',
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] equipment.legs',
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] equipment.feet',
+  'command execute if entity @e[tag=mob,type=cow,distance=..20,nbt=!{equipment:{chest:{}}}]',
+  'command data get entity @e[tag=mob,type=cow,distance=..20,limit=1] drop_chances',
+]
+expect_text = ["iron_sword"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=cow,distance=..20,limit=1] gear pl:full',
+]
+
+[[case]]
+world = "sets"
+name = "one set of a tag"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'summon husk ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=husk,distance=..20,limit=1] equipment.mainhand',
+  'command data get entity @e[tag=mob,type=husk,distance=..20,limit=1] equipment.head',
+  'command execute if entity @e[tag=mob,type=husk,distance=..20,nbt=!{equipment:{offhand:{}}}]',
+  'command execute if entity @e[tag=mob,type=husk,distance=..20,nbt=!{equipment:{chest:{}}}]',
+  'command execute if entity @e[tag=mob,type=husk,distance=..20,nbt=!{equipment:{legs:{}}}]',
+  'command execute if entity @e[tag=mob,type=husk,distance=..20,nbt=!{equipment:{feet:{}}}]',
+  'command data get entity @e[tag=mob,type=husk,distance=..20,limit=1] drop_chances',
+]
+expect_text = ["iron_sword"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=husk,distance=..20,limit=1] gear_of 5 pl:some',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna say pt to @e[tag=mob,type=husk,distance=..20,limit=1] gear pl:a',
+]
+
+[[case]]
+world = "sets"
+name = "a gear set on a player"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'item replace entity @@Anna@@ armor.chest with minecraft:diamond_chestplate',
+]
+watch = [
+  'player Anna',
+  'heard Anna',
+]
+expect_text = ["iron_sword"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @s gear pl:full',
+]
+
+# B14
+[[case]]
+world = "sets"
+name = "changes of attributes"
+ticks = 6
+players = ["Anna"]
+not_with = { regions = "Horizon's console can't ask for an attribute in another region. `the same on a player` plays it there" }
+do = [
+  'op @@Anna@@',
+  'summon zombie ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] attributes[{id:"minecraft:max_health"}]',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] attributes[{id:"minecraft:movement_speed"}]',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] attributes[{id:"minecraft:armor"}]',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] attributes[{id:"minecraft:mining_efficiency"}]',
+  'command attribute @e[tag=mob,type=zombie,distance=..20,limit=1] minecraft:max_health get',
+  'command attribute @e[tag=mob,type=zombie,distance=..20,limit=1] minecraft:movement_speed get',
+]
+expect_text = ["twin:a", "twin:b"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] modify {"attribute":"minecraft:max_health","operation":"add_value","value":{"min":2,"steps":8,"step":0.25},"modifier_id":"twin:a"}',
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] modify {"attribute":"minecraft:movement_speed","operation":"add_multiplied_base","value":0.3,"modifier_id":"twin:b"}',
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] modify {"attribute":"minecraft:armor","operation":"add_multiplied_total","value":{"min":1,"max":3,"step":0.5},"modifier_id":"twin:c"}',
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] modify {"attribute":"minecraft:mining_efficiency","operation":"add_value","value":1,"modifier_id":"twin:d"}',
+]
+
+[[case]]
+world = "sets"
+name = "the same on a player"
+ticks = 6
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+]
+watch = [
+  'command data get entity @@Anna@@ attributes[{id:"minecraft:max_health"}]',
+  'command data get entity @@Anna@@ attributes[{id:"minecraft:movement_speed"}]',
+  'command data get entity @@Anna@@ attributes[{id:"minecraft:armor"}]',
+  'command data get entity @@Anna@@ attributes[{id:"minecraft:mining_efficiency"}]',
+  'heard Anna',
+]
+expect_text = ["twin:a"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @s modify {"attribute":"minecraft:max_health","operation":"add_value","value":{"min":2,"steps":8,"step":0.25},"modifier_id":"twin:a"}',
+  '!Anna say pt to @s modify {"attribute":"minecraft:movement_speed","operation":"add_multiplied_base","value":0.3,"modifier_id":"twin:b"}',
+  '!Anna say pt to @s modify {"attribute":"minecraft:armor","operation":"add_multiplied_total","value":{"min":1,"max":3,"step":0.5},"modifier_id":"twin:c"}',
+  '!Anna say pt to @s modify {"attribute":"minecraft:mining_efficiency","operation":"add_value","value":1,"modifier_id":"twin:d"}',
+]
+
+[[case]]
+world = "sets"
+name = "effects"
+ticks = 6
+players = ["Anna"]
+not_with = { regions = "How much time is left on an effect never comes to rest", parallel = "The same", reopen = "The same" }
+do = [
+  'op @@Anna@@',
+  'summon zombie ~3 ~ ~3 {Tags:["mob"],NoAI:1b,Silent:1b,PersistenceRequired:1b}',
+]
+watch = [
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:speed"}].amplifier',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:speed"}].ambient',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:speed"}].show_particles',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:speed"}].show_icon',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:strength"}].amplifier',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:strength"}].ambient',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:strength"}].show_particles',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:strength"}].show_icon',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:luck"}].amplifier',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:luck"}].ambient',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:luck"}].show_particles',
+  'command data get entity @e[tag=mob,type=zombie,distance=..20,limit=1] active_effects[{id:"minecraft:luck"}].show_icon',
+]
+expect_text = ["minecraft:speed"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] effect {"effect":"minecraft:speed","amplifier":{"min":0,"steps":4,"step":1}}',
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] effect {"effect":"minecraft:strength","amplifier":2,"ambient":false,"visible":true,"chance":0.5}',
+  '!Anna say pt to @e[tag=mob,type=zombie,distance=..20,limit=1] effect {"effect":"minecraft:luck","visible":true}',
+]
+
+[[case]]
+world = "sets"
+name = "numbers that go up in steps"
+ticks = 2
+watch = [
+  'command /pt ask step 0.3',
+  'command /pt ask step 2',
+  'command /pt ask step {"min":1,"steps":4,"step":0.25}',
+  'command /pt ask step {"min":0,"steps":3,"step":2}',
+  'command /pt ask step {"min":1,"max":3,"step":0.4}',
+  'command /pt ask step {"min":-1,"max":1}',
+  'command /pt ask step {"min":5,"max":5}',
+]
+expect_text = ["/2"]
+
+# B15. A task counts the ticks of the server, which go on while the clock stands still.
+[[case]]
+world = "sets"
+name = "tasks"
+ticks = 4
+read = [4]
+nothing_left = "Only with a restart halfway: a task is forgotten when the server stops, in both games"
+do = [
+  'pt ask task once 0 1',
+  'pt ask task later 7 1',
+  'pt ask task thrice 3 3',
+  'pt ask broken broken 2',
+]
+watch = [
+  'command /pt ask told once',
+  'command /pt ask told later',
+  'command /pt ask told thrice',
+  'command /pt ask told broken',
+  'command /pt ask told never_handed_in',
+]
+expect_text = ["once: [", "thrice: ["]
+[[case.step]]
+at = 1
+do = [
+  '!wait 2',
+]
+
+# B16: on the ground, on a torch, on an anvil, sand, one that breaks, and a chipped one on water.
+[[case]]
+world = "sets"
+name = "anvils that land"
+ticks = 40
+read = [1, 40]
+do = [
+  'setblock ~4 ~ ~ minecraft:torch',
+  'setblock ~6 ~ ~ minecraft:anvil',
+  'setblock ~12 ~ ~ minecraft:water',
+  'summon falling_block ~2 ~5 ~ {BlockState:{Name:"minecraft:anvil",id:"minecraft:anvil"},HurtEntities:0b,Time:1}',
+  'summon falling_block ~4 ~5 ~ {BlockState:{Name:"minecraft:anvil",id:"minecraft:anvil"},HurtEntities:0b,Time:1}',
+  'summon falling_block ~6 ~5 ~ {BlockState:{Name:"minecraft:anvil",id:"minecraft:anvil"},HurtEntities:0b,Time:1}',
+  'summon falling_block ~8 ~5 ~ {BlockState:{Name:"minecraft:sand",id:"minecraft:sand"},HurtEntities:0b,Time:1}',
+  'summon falling_block ~10 ~4 ~ {BlockState:{Name:"minecraft:damaged_anvil",id:"minecraft:damaged_anvil"},HurtEntities:0b,Time:1,CancelDrop:1b}',
+  'summon falling_block ~12 ~5 ~ {BlockState:{Name:"minecraft:damaged_anvil",id:"minecraft:damaged_anvil"},HurtEntities:0b,Time:1}',
+]
+watch = [
+  'command /pt ask landed @@x+2@@ @@y+0@@ @@z+0@@',
+  'command /pt ask landed @@x+4@@ @@y+0@@ @@z+0@@',
+  'command /pt ask landed @@x+6@@ @@y+1@@ @@z+0@@',
+  'command /pt ask landed @@x+8@@ @@y+0@@ @@z+0@@',
+  'command /pt ask landed @@x+10@@ @@y+0@@ @@z+0@@',
+  'command /pt ask landed @@x+12@@ @@y+0@@ @@z+0@@',
+  'block ~2 ~0 ~',
+  'block ~4 ~0 ~',
+  'block ~6 ~1 ~',
+  'block ~8 ~0 ~',
+  'block ~12 ~0 ~',
+]
+expect_text = ["landed: [minecraft:anvil]", "minecraft:damaged_anvil"]
+
+# B17
+[[case]]
+world = "sets"
+name = "paying with experience"
+ticks = 30
+players = ["Anna"]
+do = [
+  'op @@Anna@@',
+  'experience set @@Anna@@ 30 levels',
+]
+watch = [
+  'heard Anna',
+  'player Anna',
+]
+expect_text = ["1395 true 1295", "false"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @s pay 100',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say pt to @s pay 5000',
+]
+[[case.step]]
+at = 8
+do = [
+  'experience set @@Anna@@ 16 levels',
+  'experience set @@Anna@@ 3 points',
+]
+[[case.step]]
+at = 10
+do = [
+  '!Anna say pt to @s pay 40',
+]
+[[case.step]]
+at = 14
+do = [
+  'experience set @@Anna@@ 3 levels',
+  'experience set @@Anna@@ 0 points',
+]
+[[case.step]]
+at = 16
+do = [
+  '!Anna say pt to @s pay 27',
+]
+[[case.step]]
+at = 20
+do = [
+  '!Anna say pt to @s pay 0',
+]
+
+# B25
+[[case]]
+world = "sets"
+name = "what is worked out from an item"
+ticks = 14
+players = ["Anna"]
+nothing_left = "Only with a restart halfway: what the players heard before is gone"
+do = [
+  'op @@Anna@@',
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:iron_sword[custom_name="Sting"]',
+]
+watch = [
+  'heard Anna',
+]
+expect_text = ["Sting, worked out 1", "no name"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say pt to @s held',
+]
+[[case.step]]
+at = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:stick',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say pt to @s held',
+]
+[[case.step]]
+at = 8
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:iron_sword[custom_name="Bite"]',
+]
+[[case.step]]
+at = 11
+do = [
+  '!Anna say pt to @s held',
+]
+
+# B10: the second half of it. Before the window is open nobody listens.
+[[case]]
+world = "sets"
+name = "buttons of a window"
+ticks = 12
+players = ["Anna"]
+not_with = { reopen = "A restart closes the window" }
+do = [
+  'op @@Anna@@',
+]
+watch = [
+  'heard Anna',
+]
+expect_text = ["clicked [3, 300, -1]"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna message placebo:button_click [7]',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say pt to @s window',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna message placebo:button_click [3]',
+  '!Anna message placebo:button_click [300]',
+  '!Anna message placebo:button_click [-1]',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna say pt to @s clicked',
+]
+
+# B10: that both registries are sent, and in which order. What is in them the two games write in their own way, and only a player's game reads it.
+[[case]]
+world = "sets"
+name = "what a player gets when joining"
+ticks = 8
+nothing_left = "Only with a restart halfway: the mod saves nothing, and what the player heard before is gone"
+players = ["Anna"]
+watch = [
+  'heard Anna',
+]
+expect_text = ["placebo:brewing_mixes", "placebotest:things"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna leave',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna join',
+]
+
+# B3: also for who is no operator, and with an empty hand.
+[[case]]
+world = "sets"
+name = "the held item in the chat"
+ticks = 20
+players = ["Anna"]
+nothing_left = "Only with a restart halfway: what the players heard before is gone"
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:iron_sword[custom_name="Sting",damage=4,enchantments={sharpness:3}]',
+]
+watch = [
+  'heard Anna',
+]
+expect_text = ["Currently Held Item", "Sting"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say placebo hand',
+]
+[[case.step]]
+at = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:potion[potion_contents={potion:"minecraft:swiftness"}] 1',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say placebo hand',
+]
+[[case.step]]
+at = 8
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:bundle[bundle_contents=[{id:"minecraft:stone",count:3}]]',
+]
+[[case.step]]
+at = 10
+do = [
+  '!Anna say placebo hand',
+]
+[[case.step]]
+at = 12
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:air',
+]
+[[case.step]]
+at = 14
+do = [
+  '!Anna say placebo hand',
+]
+[[case.step]]
+at = 16
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with minecraft:stone 64',
+]
+[[case.step]]
+at = 18
+do = [
+  '!Anna say placebo hand',
+]
+
+# In Java it's no wrong command but a crash in one, so nothing is stored and it's told, also when it goes by `execute as`.
+# Typed by a player and not in a function: Java then leaves out the rest of that function, and Horizon goes on (Horizon's own, see MOD.md).
+[[case]]
+world = "sets"
+name = "a command that breaks down"
+ticks = 12
+players = ["Anna"]
+nothing_left = "Only with a restart halfway: what the players heard before is gone"
+do = [
+  'summon armor_stand ~2 ~ ~2 {NoGravity:1b,Tags:["empty"]}',
+  'scoreboard objectives add twin_broke dummy',
+  'scoreboard players set twin_c twin_broke 7',
+  'scoreboard players set twin_d twin_broke 3',
+  'op @@Anna@@',
+]
+watch = [
+  'heard Anna',
+  'command scoreboard players get twin_c twin_broke',
+  'command scoreboard players get twin_d twin_broke',
+]
+expect_text = ["twin_c has 7", "twin_d has 7", "command.failed"]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say execute store result score twin_c twin_broke as @e[tag=empty] run placebo hand',
+  '!Anna say execute store result score twin_d twin_broke run scoreboard players get twin_c twin_broke',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna say execute as @e[tag=empty] run placebo hand',
+]
+[[case.step]]
+at = 9
+do = [
+  'deop @@Anna@@',
+]
+
+# B4
+[[case]]
+world = "sets"
+name = "which kind of dimension"
+ticks = 14
+players = ["Anna"]
+mode = "creative"
+not_survival = "Hanging in the air in the Nether, a player in survival is thrown out by both games"
+watch = [
+  'heard Anna',
+  'command execute in minecraft:the_end run placebo get_dimension_type',
+]
+expect_text = ["minecraft:overworld", "minecraft:the_nether"]
+[[case.step]]
+at = 2
+do = [
+  '!Anna say placebo get_dimension_type',
+]
+[[case.step]]
+at = 4
+do = [
+  'execute in minecraft:the_nether run tp @@Anna@@ ~ 128 ~',
+]
+[[case.step]]
+at = 10
+do = [
+  '!Anna say placebo get_dimension_type',
+]
+
+# B5. What is in the file differs since Minecraft 26.4.1 writes it in another way: our test `a_table_with_every_habit_is_written_as_java_wrote_it` and tools/tries/placebo-beside-java compare that (B6).
+[[case]]
+world = "sets"
+name = "a loot table as a file"
+ticks = 10
+players = ["Anna"]
+may_fail = "The command gives 0, so for the game it did nothing"
+do = [
+  'scoreboard objectives add twin_loot dummy',
+  'scoreboard players set twin_a twin_loot 7',
+  'scoreboard players set twin_b twin_loot 7',
+]
+watch = [
+  'heard Anna',
+  'command scoreboard players get twin_a twin_loot',
+  'command scoreboard players get twin_b twin_loot',
+  'command /pt ask files datagen/minecraft/loot_table/chests',
+]
+expect_text = ["placebo.cmd", "has 0"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna say placebo serialize_loot_table minecraft:chests/igloo_chest',
+  'op @@Anna@@',
+  '!wait 1',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna say placebo serialize_loot_table minecraft:chests/igloo_chest',
+  '!Anna say placebo serialize_loot_table minecraft:chests/no_such',
+  '!Anna say placebo serialize_loot_table {pools:[]}',
+  '!Anna say placebo serialize_loot_table empty',
+]
+[[case.step]]
+at = 5
+do = [
+  'execute store result score twin_a twin_loot run placebo serialize_loot_table minecraft:chests/simple_dungeon',
+  'execute store success score twin_b twin_loot run placebo serialize_loot_table minecraft:chests/simple_dungeon',
+]
+
+# B12
+[[case]]
+world = "brewing"
+name = "a potion into another, in each bottle"
+ticks = 410
+read = [1, 399, 410]
+saves_late = "A brewing stand counts down without the game taking it for a change"
+do = [
+  'setblock ~0 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness"}},Slot:0b},{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness"}},Slot:1b},{id:"minecraft:lingering_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness"}},Slot:2b},{id:"minecraft:diamond",count:3,Slot:3b}]}',
+  'setblock ~2 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:1b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:2b},{id:"minecraft:oak_log",count:3,Slot:3b}]}',
+  'setblock ~4 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:clay_ball",count:3,Slot:3b}]}',
+  'setblock ~6 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:bone",count:3,Slot:3b}]}',
+  'setblock ~8 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:brick",count:3,Slot:3b}]}',
+]
+watch = [
+  'block ~0 ~ ~2',
+  'block ~2 ~ ~2',
+  'block ~4 ~ ~2',
+  'block ~6 ~ ~2',
+  'block ~8 ~ ~2',
+]
+expect_text = ["minecraft:luck"]
+
+# A potion of no kind isn't here: 26.1.2 brews it into itself for ever, and 26.4's own recipes name every potion, so it doesn't start.
+[[case]]
+world = "brewing"
+name = "one bottle into another"
+ticks = 410
+read = [1, 399, 410]
+saves_late = "A brewing stand counts down without the game taking it for a change"
+do = [
+  'setblock ~0 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:1b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:luck"}},Slot:2b},{id:"minecraft:emerald",count:3,Slot:3b}]}',
+  'setblock ~2 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:0b},{id:"minecraft:lingering_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:1b},{id:"minecraft:apple",count:3,Slot:3b}]}',
+  'setblock ~4 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:glass_bottle",count:1,Slot:0b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:1b},{id:"minecraft:stick",count:3,Slot:3b}]}',
+  'setblock ~6 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness",custom_color:255},"minecraft:custom_name":"x"},Slot:0b},{id:"minecraft:diamond",count:3,Slot:3b}]}',
+  'setblock ~8 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness",custom_color:255},"minecraft:custom_name":"x"},Slot:0b},{id:"minecraft:emerald",count:3,Slot:3b}]}',
+]
+watch = [
+  'block ~0 ~ ~2',
+  'block ~2 ~ ~2',
+  'block ~4 ~ ~2',
+  'block ~6 ~ ~2',
+  'block ~8 ~ ~2',
+]
+expect_text = ["minecraft:lingering_potion"]
+
+[[case]]
+world = "brewing"
+name = "more than one recipe fits"
+ticks = 410
+read = [1, 399, 410]
+saves_late = "A brewing stand counts down without the game taking it for a change"
+do = [
+  'setblock ~0 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:1b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:luck"}},Slot:2b},{id:"minecraft:sugar",count:3,Slot:3b}]}',
+  'setblock ~2 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:0b},{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:1b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:2b},{id:"minecraft:feather",count:1,Slot:3b}]}',
+]
+watch = [
+  'block ~0 ~ ~2',
+  'block ~2 ~ ~2',
+]
+expect_text = ["minecraft:luck"]
+
+[[case]]
+world = "brewing"
+name = "Minecraft's own recipes go on"
+ticks = 410
+read = [1, 399, 410]
+saves_late = "A brewing stand counts down without the game taking it for a change"
+do = [
+  'setblock ~0 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:swiftness"}},Slot:0b},{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:1b},{id:"minecraft:redstone",count:3,Slot:3b}]}',
+  'setblock ~2 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:0b},{id:"minecraft:gunpowder",count:3,Slot:3b}]}',
+  'setblock ~4 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}},Slot:0b},{id:"minecraft:nether_wart",count:3,Slot:3b}]}',
+]
+watch = [
+  'block ~0 ~ ~2',
+  'block ~2 ~ ~2',
+  'block ~4 ~ ~2',
+]
+expect_text = ["minecraft:long_swiftness"]
+
+# B12: an ingredient of a recipe from a data pack goes in by itself, and one that only a wrong file names does not.
+[[case]]
+world = "brewing"
+name = "what fits in the slots"
+ticks = 12
+players = ["Anna"]
+do = [
+  'setblock ~2 ~ ~ minecraft:brewing_stand',
+  'item replace entity @@Anna@@ container.0 with minecraft:diamond 4',
+  'item replace entity @@Anna@@ container.1 with minecraft:brick 4',
+  'item replace entity @@Anna@@ container.2 with minecraft:oak_log 4',
+  'item replace entity @@Anna@@ container.3 with minecraft:stick 4',
+  'item replace entity @@Anna@@ container.4 with minecraft:bone 4',
+]
+watch = [
+  'menu Anna',
+  'player Anna',
+]
+expect_text = ["minecraft:diamond"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna use_on 2 0 0 1',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna click 32 0 shift',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna click 33 0 shift',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna click 34 0 shift',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna click 35 0 shift',
+]
+
+[files.more.java]
+"world/datapacks/more/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"world/datapacks/more/data/pl/placebo/gear_sets/new.json" = '{"weight": 8}'
+"world/datapacks/more/data/pl/placebo/gear_sets/a.json" = '{"weight": 1, "helmets": [{"stack": {"id": "minecraft:golden_helmet"}, "weight": 1}]}'
+"world/datapacks/more/data/pl/tags/placebo/gear_sets/some.json" = '{"values": ["pl:new"]}'
+"world/datapacks/more/data/pl/placebotest/things/late.json" = '{"number": 7}'
+"world/datapacks/more/data/pl/placebo/brewing_mixes/late.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "minecraft:brick", "to": "minecraft:luck"}'
+
+[files.more.horizon]
+"world/datapacks/more/pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 80, "max_format": 9999}}'
+"world/datapacks/more/data/pl/placebo/gear_sets/new.json" = '{"weight": 8}'
+"world/datapacks/more/data/pl/placebo/gear_sets/a.json" = '{"weight": 1, "helmets": [{"stack": {"id": "minecraft:golden_helmet"}, "weight": 1}]}'
+"world/datapacks/more/data/pl/tags/placebo/gear_sets/some.json" = '{"values": ["pl:new"]}'
+"world/datapacks/more/data/pl/placebotest/things/late.json" = '{"number": 7}'
+"world/datapacks/more/data/pl/placebo/brewing_mixes/late.json" = '{"mix_type": "potion", "from": "minecraft:awkward", "ingredient": "minecraft:brick", "to": "minecraft:luck"}'
+
+# B9, B10: a new pack, `/reload`, and the pack gone again.
+[[case]]
+world = "reload"
+name = "read again"
+ticks = 12
+players = ["Anna"]
+alone = true
+read = [1, 5, 12]
+not_with = { reopen = "The files change twice, and a restart reads them too", regions = "Only the end is read there, and then the files are gone again. `read once more` plays it there", parallel = "The same" }
+watch = [
+  'command /pt ask sets',
+  'command /pt ask things',
+  'command /pt ask tag pl:some',
+  'command /pt ask holder pl:new',
+  'command /pt ask pick 4 0',
+  'command /pt ask pick 4 0 #pl:some',
+  'heard Anna',
+]
+expect_text = ["pl:new=8/0.0", "pl:a=5/0.0"]
+[[case.step]]
+at = 2
+do = [
+  '!files more',
+  '!reload',
+]
+[[case.step]]
+at = 8
+do = [
+  '!gone more',
+  '!reload',
+]
+
+[[case]]
+world = "reload"
+name = "read once more"
+ticks = 6
+players = ["Anna"]
+alone = true
+do = [
+  '!files more',
+  '!reload',
+]
+watch = [
+  'command /pt ask sets',
+  'command /pt ask things',
+  'command /pt ask tag pl:some',
+  'command /pt ask holder pl:new',
+]
+expect_text = ["pl:new=8/0.0"]
+
+[[case]]
+world = "reload"
+name = "a brewing recipe that comes later"
+ticks = 420
+not_with = { regions = "Horizon itself: a region that runs already keeps the old recipes of every kind after /reload, also without any mod" }
+alone = true
+read = [1, 420]
+saves_late = "A brewing stand counts down without the game taking it for a change"
+do = [
+  '!files more',
+  '!reload',
+  'setblock ~2 ~ ~2 minecraft:brewing_stand{Fuel:20b,Items:[{id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:awkward"}},Slot:0b},{id:"minecraft:brick",count:3,Slot:3b}]}',
+]
+watch = [
+  'block ~2 ~ ~2',
+]
+expect_text = ["minecraft:luck"]
+
+# B1, B2
+[[case]]
+world = "nothing changed"
+name = "the files that are written"
+ticks = 2
+watch = [
+  'command /pt ask settings',
+  'command /pt ask file config/placebotest.cfg',
+  'command /pt ask file config/placebo.cfg',
+  'command /pt ask files config',
+]
+expect_text = ["Test Settings", "Clear Rare Trades", "true 5 0.5"]
+
+[[case]]
+world = "settings changed"
+name = "files that somebody changed"
+ticks = 2
+watch = [
+  'command /pt ask settings',
+  'command /pt ask file config/placebotest.cfg',
+  'command /pt ask file config/placebo.cfg',
+  'command /pt ask files config',
+]
+expect_text = ["true 10 0.0"]
+
+[[case]]
+world = "settings put aside"
+name = "files that are put aside"
+ticks = 2
+watch = [
+  'command /pt ask settings',
+  'command /pt ask file config/placebotest.cfg',
+  'command /pt ask file config/placebo.cfg',
+  'command /pt ask files config',
+]
+expect_text = ["errored"]

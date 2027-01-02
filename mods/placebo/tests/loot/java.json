@@ -1,0 +1,499 @@
+{
+    "random_sequence": "minecraft:x",
+    "pools": [
+        {
+            "entries": [
+                {
+                    "name": "minecraft:stone",
+                    "modifier": [
+                        {
+                            "count": 3,
+                            "type": "minecraft:set_count"
+                        },
+                        {
+                            "count": {
+                                "min": 1,
+                                "max": {
+                                    "min": 2,
+                                    "max": 3,
+                                    "type": "minecraft:uniform"
+                                },
+                                "type": "minecraft:uniform"
+                            },
+                            "type": "minecraft:set_count"
+                        },
+                        {
+                            "condition": {
+                                "chance": 1.0,
+                                "type": "minecraft:random_chance"
+                            },
+                            "count": {
+                                "n": 3,
+                                "p": 1.0,
+                                "type": "minecraft:binomial"
+                            },
+                            "add": true,
+                            "type": "minecraft:set_count"
+                        },
+                        {
+                            "name": "Bob\u0027s \u003cx\u003e \u003d \"y\" \u0026 é",
+                            "type": "minecraft:set_name"
+                        },
+                        {
+                            "name": "b",
+                            "target": "item_name",
+                            "type": "minecraft:set_name"
+                        },
+                        {
+                            "levels": 30,
+                            "options": "#minecraft:on_random_loot",
+                            "type": "minecraft:enchant_with_levels"
+                        },
+                        {
+                            "damage": {
+                                "min": 0.15,
+                                "max": 1.0E-4,
+                                "type": "minecraft:uniform"
+                            },
+                            "type": "minecraft:set_damage"
+                        },
+                        {
+                            "components": {
+                                "minecraft:custom_name": "a",
+                                "minecraft:lore": [],
+                                "minecraft:unbreakable": {}
+                            },
+                            "type": "minecraft:set_components"
+                        },
+                        {
+                            "options": "minecraft:mending",
+                            "type": "minecraft:enchant_randomly"
+                        },
+                        {
+                            "options": [
+                                "minecraft:mending",
+                                "minecraft:sharpness"
+                            ],
+                            "only_compatible": false,
+                            "type": "minecraft:enchant_randomly"
+                        }
+                    ],
+                    "type": "minecraft:item"
+                },
+                {
+                    "children": [
+                        {
+                            "items": "#minecraft:logs",
+                            "expand": true,
+                            "type": "minecraft:tag"
+                        },
+                        {
+                            "items": "minecraft:stone",
+                            "modifier": [],
+                            "type": "minecraft:tag"
+                        },
+                        {
+                            "weight": 2,
+                            "quality": 1,
+                            "modifier": {
+                                "type": "minecraft:explosion_decay"
+                            },
+                            "type": "minecraft:empty"
+                        },
+                        {
+                            "name": "minecraft:dirt",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:explosion_decay"
+                                },
+                                {
+                                    "type": "minecraft:furnace_smelt"
+                                }
+                            ],
+                            "type": "minecraft:item"
+                        },
+                        {
+                            "name": "minecraft:dirt",
+                            "modifier": {
+                                "condition": {
+                                    "type": "minecraft:killed_by_player"
+                                },
+                                "functions": {
+                                    "use_input_count": false,
+                                    "type": "minecraft:furnace_smelt"
+                                },
+                                "type": "minecraft:sequence"
+                            },
+                            "type": "minecraft:item"
+                        }
+                    ],
+                    "type": "minecraft:alternatives"
+                },
+                {
+                    "value": {},
+                    "type": "minecraft:loot_table"
+                },
+                {
+                    "value": "minecraft:chests/igloo_chest",
+                    "type": "minecraft:loot_table"
+                },
+                {
+                    "value": "minecraft:chests/igloo_chest",
+                    "type": "minecraft:loot_table"
+                },
+                {
+                    "name": "minecraft:sherds",
+                    "type": "minecraft:dynamic"
+                }
+            ],
+            "rolls": 1
+        },
+        {
+            "entries": [
+                {
+                    "name": "minecraft:dirt",
+                    "condition": {
+                        "terms": [
+                            {
+                                "term": {
+                                    "type": "minecraft:killed_by_player"
+                                },
+                                "type": "minecraft:inverted"
+                            },
+                            {
+                                "terms": [
+                                    {
+                                        "type": "minecraft:survives_explosion"
+                                    },
+                                    {
+                                        "predicate": {
+                                            "items": "minecraft:stone",
+                                            "count": {
+                                                "min": 2,
+                                                "max": 4
+                                            },
+                                            "components": {
+                                                "minecraft:damage": 3
+                                            },
+                                            "predicates": {
+                                                "minecraft:custom_data": "{a:1}",
+                                                "minecraft:enchantments": [
+                                                    {
+                                                        "enchantments": "minecraft:mending",
+                                                        "levels": {
+                                                            "min": 1,
+                                                            "max": 2
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "type": "minecraft:match_tool"
+                                    }
+                                ],
+                                "type": "minecraft:any_of"
+                            },
+                            {
+                                "terms": {
+                                    "type": "minecraft:survives_explosion"
+                                },
+                                "type": "minecraft:any_of"
+                            },
+                            {
+                                "blocks": "minecraft:wheat",
+                                "state": {
+                                    "age": "7"
+                                },
+                                "type": "minecraft:match_block"
+                            },
+                            {
+                                "blocks": [
+                                    "minecraft:oak_stairs",
+                                    "minecraft:birch_stairs"
+                                ],
+                                "state": {
+                                    "half": "top",
+                                    "waterlogged": "false",
+                                    "shape": "straight",
+                                    "facing": "north"
+                                },
+                                "type": "minecraft:match_block"
+                            },
+                            {
+                                "predicate": {
+                                    "minecraft:effects": {
+                                        "minecraft:speed": {
+                                            "amplifier": 1,
+                                            "duration": {
+                                                "min": 3
+                                            }
+                                        }
+                                    },
+                                    "minecraft:entity_type": "minecraft:cow",
+                                    "minecraft:equipment": {
+                                        "head": {
+                                            "items": "#minecraft:logs"
+                                        },
+                                        "mainhand": {
+                                            "items": "minecraft:stone",
+                                            "count": 1
+                                        }
+                                    },
+                                    "minecraft:flags": {
+                                        "is_on_fire": true,
+                                        "is_sneaking": true,
+                                        "is_baby": false
+                                    }
+                                },
+                                "entity": "this",
+                                "type": "minecraft:entity_properties"
+                            },
+                            {
+                                "predicate": {},
+                                "offsetX": 2,
+                                "type": "minecraft:location_check"
+                            },
+                            {
+                                "predicate": {
+                                    "position": {
+                                        "x": {
+                                            "min": 1.5
+                                        },
+                                        "y": {
+                                            "min": 1.0,
+                                            "max": 3.0
+                                        }
+                                    },
+                                    "biomes": "minecraft:plains",
+                                    "dimension": "minecraft:overworld",
+                                    "light": {
+                                        "light": 3
+                                    },
+                                    "block": {
+                                        "blocks": "minecraft:dirt",
+                                        "state": {
+                                            "snowy": "true"
+                                        }
+                                    }
+                                },
+                                "type": "minecraft:location_check"
+                            },
+                            {
+                                "predicate": {
+                                    "tags": [
+                                        {
+                                            "id": "#minecraft:is_fire",
+                                            "expected": true
+                                        }
+                                    ],
+                                    "source_entity": {
+                                        "minecraft:entity_type": "#minecraft:skeletons"
+                                    },
+                                    "is_direct": true
+                                },
+                                "type": "minecraft:damage_source_properties"
+                            },
+                            {
+                                "unenchanted_chance": 0.033333335,
+                                "enchanted_chance": {
+                                    "base": 0.05,
+                                    "per_level_above_first": 0.01,
+                                    "type": "minecraft:linear"
+                                },
+                                "enchantment": "minecraft:looting",
+                                "type": "minecraft:random_chance_with_enchanted_bonus"
+                            },
+                            {
+                                "enchantment": "minecraft:fortune",
+                                "chances": [
+                                    0.1,
+                                    0.33333334,
+                                    1.0
+                                ],
+                                "type": "minecraft:table_bonus"
+                            },
+                            {
+                                "clock": "minecraft:overworld",
+                                "period": 24000,
+                                "value": {
+                                    "min": 1,
+                                    "max": 3
+                                },
+                                "type": "minecraft:time_check"
+                            },
+                            {
+                                "raining": true,
+                                "thundering": false,
+                                "type": "minecraft:weather_check"
+                            },
+                            "minecraft:tool/can_shear"
+                        ],
+                        "type": "minecraft:all_of"
+                    },
+                    "type": "minecraft:item"
+                }
+            ],
+            "rolls": {
+                "min": 1,
+                "max": 2,
+                "type": "minecraft:uniform"
+            }
+        },
+        {
+            "entries": [
+                {
+                    "name": "minecraft:dirt",
+                    "type": "minecraft:item"
+                }
+            ],
+            "condition": {
+                "terms": [],
+                "type": "minecraft:all_of"
+            },
+            "modifier": [
+                {
+                    "limit": {
+                        "min": 1,
+                        "max": 3
+                    },
+                    "type": "minecraft:limit_count"
+                },
+                {
+                    "enchantment": "minecraft:looting",
+                    "count": 1.0,
+                    "type": "minecraft:enchanted_count_increase"
+                },
+                {
+                    "enchantment": "minecraft:fortune",
+                    "formula": "minecraft:binomial_with_bonus_count",
+                    "parameters": {
+                        "extra": 3,
+                        "probability": 0.5714286
+                    },
+                    "type": "minecraft:apply_bonus"
+                },
+                {
+                    "enchantment": "minecraft:fortune",
+                    "formula": "minecraft:ore_drops",
+                    "type": "minecraft:apply_bonus"
+                },
+                {
+                    "block": "minecraft:bee_nest",
+                    "properties": [
+                        "honey_level"
+                    ],
+                    "type": "minecraft:copy_state"
+                },
+                {
+                    "source": "block_entity",
+                    "include": [
+                        "minecraft:custom_name"
+                    ],
+                    "type": "minecraft:copy_components"
+                },
+                {
+                    "effects": [
+                        {
+                            "type": "minecraft:night_vision",
+                            "duration": {
+                                "min": 7,
+                                "max": 10,
+                                "type": "minecraft:uniform"
+                            }
+                        }
+                    ],
+                    "type": "minecraft:set_stew_effect"
+                },
+                {
+                    "id": "minecraft:swiftness",
+                    "type": "minecraft:set_potion"
+                },
+                {
+                    "modifiers": [
+                        {
+                            "id": "minecraft:x",
+                            "attribute": "minecraft:armor",
+                            "operation": "add_value",
+                            "amount": 1.0,
+                            "slot": "head"
+                        }
+                    ],
+                    "type": "minecraft:set_attributes"
+                },
+                {
+                    "destination": "#minecraft:on_ocean_monument_maps",
+                    "decoration": "minecraft:red_x",
+                    "zoom": 1,
+                    "skip_existing_chunks": false,
+                    "type": "minecraft:exploration_map"
+                },
+                {
+                    "lore": [
+                        "a",
+                        {
+                            "text": "b",
+                            "bold": true
+                        },
+                        "c",
+                        {
+                            "translate": "gui.done",
+                            "fallback": "f",
+                            "with": [
+                                "x",
+                                "y"
+                            ],
+                            "extra": [
+                                "d",
+                                {
+                                    "text": "e",
+                                    "italic": false
+                                }
+                            ],
+                            "color": "red",
+                            "shadow_color": -1,
+                            "underlined": true,
+                            "strikethrough": true,
+                            "obfuscated": true,
+                            "insertion": "i",
+                            "font": "minecraft:uniform"
+                        }
+                    ],
+                    "mode": "append",
+                    "type": "minecraft:set_lore"
+                },
+                {
+                    "enchantments": {
+                        "minecraft:mending": 1
+                    },
+                    "type": "minecraft:set_enchantments"
+                },
+                {
+                    "amplifier": {
+                        "min": 0,
+                        "max": 4,
+                        "type": "minecraft:uniform"
+                    },
+                    "type": "minecraft:set_ominous_bottle_amplifier"
+                },
+                {
+                    "item_filter": {
+                        "items": "minecraft:stone"
+                    },
+                    "on_pass": {
+                        "type": "minecraft:explosion_decay"
+                    },
+                    "on_fail": {
+                        "type": "minecraft:discard"
+                    },
+                    "type": "minecraft:filtered"
+                }
+            ],
+            "rolls": 2,
+            "bonus_rolls": 2.0
+        }
+    ],
+    "modifier": {
+        "item": "minecraft:stone",
+        "type": "minecraft:set_item"
+    }
+}

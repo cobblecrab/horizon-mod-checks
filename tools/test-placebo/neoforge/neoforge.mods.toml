@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "placebotest"
+version = "1"
+displayName = "Test mod for Placebo"
+
+[[dependencies.placebotest]]
+modId = "placebo"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"

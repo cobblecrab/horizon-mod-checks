@@ -1,0 +1,107 @@
+id = "placebo"
+name = "Placebo-H"
+version = "0.1.1"
+description = "Shared code for the mods of Shadows_of_Fire, and three commands for people who make data packs."
+authors = ["Shadows_of_Fire (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "placebo", version = "10.0.2", license = "MIT", url = "https://modrinth.com/mod/placebo" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# A mod can read the winning file of a folder in the data packs, but not whether its conditions are met, nor the files a tag is made
+# of, nor what lies in other mods. So the game hands them over just before it builds its tables.
+[[native.module]]
+id = "data_module"
+file = "crates/horizon-client/src/game/world/world_entry.rs"
+name = "fnr_placebo"
+source = "src/game/data.rs"
+
+[[native.mixin]]
+id = "data"
+target = "horizon_client::game::world_entry::Game::stage_world_tables"
+kind = "HEAD"
+helper = "src/mixins/data.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "stack", ty = "&functions::PackStack", value = "stack" },
+  { name = "root", ty = "&std::path::Path", value = "root" },
+]
+
+# In Java Minecraft's own potion recipes come before added ones, and those that change the bottle before those that change the potion.
+# Horizon goes by the names of the files.
+[[native.mixin]]
+id = "brewing_order"
+target = "horizon_client::game::villager_professions::Game::prepare_professions"
+kind = "HEAD"
+helper = "src/mixins/brewing_order.rs"
+bindings = [{ name = "stations", ty = "&mut horizon_client::stations::StationData", value = "&mut *stations" }]
+
+# A mod can't ask for a whole loot table. The game hands it over just before our command runs.
+[[native.mixin]]
+id = "loot_table"
+target = "horizon_client::game::native_hooks::base::Game::native_run_mod_command"
+kind = "HEAD"
+helper = "src/mixins/loot_table.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "command", ty = "&CommandInvocation", value = "command" },
+]
+
+# The name of a loot table is asked as Minecraft's own commands ask it. A mod can only ask for a name out of a list, and then the message
+# about a wrong name is another one.
+[[native.mixin]]
+id = "table_argument"
+target = "horizon_client::game::native_server::registered_commands::Game::restore_native_commands"
+kind = "HEAD"
+helper = "src/mixins/table_argument.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# So the game has to know what that is when it makes the commands of mods.
+[[native.mixin]]
+id = "table_kind"
+target = "horizon_client::game::native_server::argument_kinds::argument_type"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/table_kind.rs"
+bindings = [{ name = "node", ty = "&Value", value = "node" }]
+
+# A table that's typed out instead of named never gets to a mod, because it's no name.
+[[native.mixin]]
+id = "typed_table"
+target = "horizon_client::game::native_server::Game::run_native_command"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/typed_table.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "context", ty = "&Context", value = "&context" },
+]
+
+# The original's commands give 0, and Horizon gives 1 for every command of a mod.
+[[native.mixin]]
+id = "answer_zero"
+target = "horizon_client::game::commands::execute::Game::run_leaf"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.execute_command(id, ctx)"
+ordinal = 0
+require = 1
+helper = "src/mixins/answer_zero.rs"
+bindings = [{ name = "answer", ty = "R<i32>", value = "$value" }]
+
+# A mod isn't told that an anvil landed.
+[[native.mixin]]
+id = "anvil"
+target = "horizon_client::game::falling_damage::Game::finish_falling_block"
+kind = "HEAD"
+helper = "src/mixins/anvil.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "block", ty = "&FallingBlock", value = "&block" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
