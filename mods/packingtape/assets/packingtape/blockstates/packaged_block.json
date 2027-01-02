@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "packingtape:block/packaged_block"
+    }
+  }
+}

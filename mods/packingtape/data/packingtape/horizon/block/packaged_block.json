@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:honeycomb_block",
+  "properties": {
+    "hardness": 0.5,
+    "explosion_resistance": 0.5,
+    "sounds": "minecraft:oak_planks",
+    "map_color": 3
+  },
+  "state_properties": {
+    "unpacking": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "unpacking": "false"
+  },
+  "item": true,
+  "components": {
+    "minecraft:max_stack_size": 16
+  }
+}

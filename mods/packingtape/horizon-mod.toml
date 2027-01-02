@@ -1,0 +1,189 @@
+id = "packingtape"
+name = "Packing Tape-H"
+version = "0.5"
+description = "Pack up a chest or machine with everything in it, and move it."
+authors = ["gigaherz (original mod)", "scaileflorida"]
+license = "BSD-3-Clause"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "packingtape", version = "0.22.2", license = "BSD-3-Clause", url = "https://www.curseforge.com/minecraft/mc-mods/packing-tape" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# With regions on, each group of players far from the others has a thread of its own. Horizon 0342a42 doesn't tell those
+# threads which blocks have code from a mod, so it ran the code of the block they are made like.
+[[native.mixin]]
+id = "region_blocks"
+target = "horizon_client::game::regions::Game::tick_region_phases"
+kind = "HEAD"
+helper = "src/mixins/region_blocks.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+# A world can have its own copy of the settings file. Horizon reads it for a mod, and gives no way to write it: this tells
+# where the world is.
+[[native.mixin]]
+id = "which_world"
+target = "horizon_client::game::native_configs::Game::native_configs_load"
+kind = "HEAD"
+helper = "src/mixins/which_world.rs"
+bindings = [{ name = "world", ty = "Option<&Path>", value = "world" }]
+
+# Horizon keeps all of a decorated pot and a comparator, and how long a hopper still waits, where a mod can't reach it.
+# These read it before the tape is used on one, and write it after a package with one is opened.
+[[native.mixin]]
+id = "apart_packed"
+target = "horizon_client::game::native_hooks::base::Game::native_use_on"
+kind = "HEAD"
+helper = "src/mixins/apart_packed.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "call", ty = "&mod_api::__private::UseOnCall<'_>", value = "&call" },
+]
+
+[[native.mixin]]
+id = "apart_unpacked"
+target = "horizon_client::game::native_hooks::block_use_item_on::Game::native_use_item_on"
+kind = "AFTER_CALL"
+result = "()"
+selector = "self.fire_use_item_on"
+ordinal = 0
+require = 1
+helper = "src/mixins/apart_unpacked.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# `/loot ... mine` on a package gives it with what it holds. Horizon asks a mod for that only when something breaks a block.
+[[native.mixin]]
+id = "looted"
+target = "horizon_client::game::spill::Game::roll_block_loot"
+kind = "RETURN"
+helper = "src/mixins/looted.rs"
+bindings = [
+  { name = "drops", ty = "Vec<ItemStack>", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+# A package made or changed by a command is read as Java does: all of the block's properties, and nothing of a block that
+# the game doesn't know. Horizon asks a mod for that only when it loads a chunk.
+[[native.mixin]]
+id = "typed"
+target = "horizon_client::game::commands::data::Game::normalize_command_block_data"
+kind = "HEAD"
+helper = "src/mixins/typed.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "data", ty = "&mut ::horizon_core::nbt::Tag", value = "&mut *tag" },
+]
+
+# A used roll lasts as long as the setting of now says. Horizon reads the number that was written on the roll, and asks no mod.
+# So these give it a roll with the number of now, wherever it joins two of them or tells how worn one is.
+[[native.module]]
+id = "rolls"
+file = "crates/horizon-client/src/game/blocks/stations.rs"
+name = "packingtape_rolls"
+source = "src/engine/rolls.rs"
+
+# In an anvil and a grindstone.
+[[native.mixin]]
+id = "rolls_made"
+target = "horizon_client::game::lan_stations::Game::lan_station_created"
+kind = "HEAD"
+helper = "src/mixins/rolls_made.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "kind", ty = "StationKind", value = "kind" },
+  { name = "menu", ty = "&mut Menu", value = "&mut *menu" },
+  { name = "changed", ty = "bool", value = "recomputed" },
+  { name = "cancelled", ty = "bool", value = "cancelled" },
+]
+
+# What a player's own game shows there until the server answers.
+[[native.mixin]]
+id = "rolls_shown"
+target = "horizon_client::game::stations::Game::station_changed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rolls_shown.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The text with F3+H.
+[[native.mixin]]
+id = "rolls_told"
+target = "horizon_client::game::stations::Game::build_stack_tooltip_lines"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rolls_told.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "stack", ty = "&ItemStack", value = "stack" },
+  { name = "nested", ty = "bool", value = "nested" },
+  { name = "creative", ty = "bool", value = "creative" },
+  { name = "advanced", ty = "bool", value = "advanced" },
+  { name = "mod_callbacks", ty = "bool", value = "mod_callbacks" },
+]
+
+# On a crafting table and in the inventory. Not in `native_prepare_item_craft_result`: with a listener or a mixin there, Horizon
+# makes only one of everything for a click with Shift, for every recipe of the game.
+[[native.mixin]]
+id = "rolls_by_hand"
+target = "horizon_client::game::lan_crafting::Game::prepare_menu_craft"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "menu.crafting_recipe_result().cloned()"
+ordinal = 0
+require = 1
+helper = "src/mixins/rolls_by_hand.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "player", ty = "u128", value = "uuid" },
+  { name = "menu", ty = "&horizon_client::menu::Menu", value = "&*menu" },
+  { name = "result", ty = "Option<ItemStack>", value = "$value" },
+]
+
+# The same for what comes into the inventory's own squares without a click, by a command.
+[[native.mixin]]
+id = "rolls_by_command"
+target = "horizon_client::game::lan_crafting::Game::guest_craft_result"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "recipe_result.clone()"
+ordinal = 0
+require = 1
+helper = "src/mixins/rolls_by_command.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "conn", ty = "u32", value = "conn" },
+  { name = "result", ty = "Option<ItemStack>", value = "$value" },
+]
+
+# In a crafter: when it starts, what comes out, and what its window shows.
+[[native.mixin]]
+id = "rolls_crafted"
+target = "horizon_client::game::machines::crafter::Game::crafter_dispense"
+kind = "HEAD"
+helper = "src/mixins/rolls_crafted.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "pos", ty = "BlockPos", value = "pos" },
+]
+
+[[native.mixin]]
+id = "rolls_by_crafter"
+target = "horizon_client::game::native_hooks::prepare_block_craft::Game::native_prepare_block_craft"
+kind = "HEAD"
+helper = "src/mixins/rolls_by_crafter.rs"
+bindings = [
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "result", ty = "&mut Option<ItemStack>", value = "&mut *result" },
+]
+
+[[native.mixin]]
+id = "rolls_in_crafter"
+target = "horizon_client::game::machines::crafter::Game::crafter_result"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/rolls_in_crafter.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]

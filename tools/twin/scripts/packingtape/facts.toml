@@ -1,0 +1,9 @@
+# What facts.py finds different, each with its reason.
+
+[[different]]
+fact = "block_entity"
+ids = "packingtape:*"
+java = true
+port = false
+shown_by = "a piston and water do nothing to it"
+why = "Not a difference in the game: Horizon's table only knows this of Minecraft's own blocks. A mod's block says it in its code, and a package keeps what is in it, isn't moved by a piston and drops with everything in it, as in Java"

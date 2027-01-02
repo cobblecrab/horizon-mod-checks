@@ -1,0 +1,6 @@
+[[mask]]
+pattern = '\[unpacking=true\]'
+why = "a state that nothing ever switches on, and ours doesn't have: B33 in PORT.md, decided (D106)"
+
+[minecrafts_tabs]
+"minecraft:tools_and_utilities" = 1
