@@ -1,0 +1,36 @@
+# How much the mod costs, see tools/twin/speed.py. The first scene is a base full of stations with nothing to do: they sleep,
+# as nothing in them can change by itself. Then stations that burn fuel all the time, and stations that also charge a battery
+# that never gets full: a hopper on top brings it, and then has nothing to do any more.
+
+[[scene]]
+name = "stations with nothing to do"
+copies = [1000]
+apart = 2
+do = ['setblock ~ ~ ~ charginggadgets:charging_station']
+plain_do = ['setblock ~ ~ ~ minecraft:stone']
+
+[[scene]]
+name = "stations that burn all the time"
+copies = [1000]
+apart = 2
+do = ['setblock ~ ~ ~ charginggadgets:charging_station{counter:2000000,maxburn:2000000}']
+plain_do = ['setblock ~ ~ ~ minecraft:stone']
+[scene.files.java]
+"world/serverconfig/charginggadgets-server.toml" = "[general]\nchargerMaxEnergy = 2147483647\n"
+[scene.files.horizon]
+"world/serverconfig/charginggadgets-server.toml" = "[general]\nchargerMaxEnergy = 2147483647\n"
+
+[[scene]]
+name = "stations that burn and charge all the time"
+row = "B35"  # the pack owner allows that it costs more than in Java
+up_to = 12.0  # measured: 5.2 ms a tick, and 8.9 on a slower test computer
+copies = [500]
+apart = 3
+do = [
+  'setblock ~ ~ ~ charginggadgets:charging_station{counter:2000000,maxburn:2000000}',
+  'setblock ~ ~1 ~ minecraft:hopper{Items:[{Slot:0b,id:"testmachines:deep_battery",count:1}]}',
+]
+plain_do = ['setblock ~ ~ ~ minecraft:stone', 'setblock ~ ~1 ~ minecraft:hopper']
+
+# Power that comes in from another machine in every tick has no scene: only our test machine gives any, and it would be measured
+# along. The mod's PORT.md says what Horizon's own profiler saw of it.

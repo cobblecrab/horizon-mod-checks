@@ -1,0 +1,27 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 2.0,
+    "requires_tool": false,
+    "instrument": "HARP",
+    "map_color": 0,
+    "sounds": "minecraft:stone"
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "west",
+        "east"
+      ]
+    }
+  },
+  "components": {
+    "minecraft:item_name": {
+      "translate": "item.charginggadgets.charging_station"
+    }
+  }
+}

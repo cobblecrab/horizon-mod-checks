@@ -1,0 +1,8 @@
+{
+  "values": {
+    "testmachines:coal_battery": { "burn_time": 1600 },
+    "testmachines:ash": { "burn_time": 49 },
+    "testmachines:twig": { "burn_time": 99 },
+    "testmachines:jar": { "burn_time": 200 }
+  }
+}
