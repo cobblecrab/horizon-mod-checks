@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:stick",
+  "components": {
+    "!minecraft:cooking_fuel": {},
+    "minecraft:item_model": "measurements:tape_measure",
+    "minecraft:item_name": {
+      "translate": "item.measurements.tape_measure"
+    }
+  }
+}

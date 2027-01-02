@@ -1,0 +1,58 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. What the player's window does isn't played there: our own
+# tests guard its rules, and the play test looks at it.
+
+[[break]]
+name = "the server counts a click with the tape as a use"
+by = ["a click with the tape does nothing on the server"]
+try = ["flat"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''let HostSide::Client(host) = host else { return None };'''
+put = '''let HostSide::Client(host) = host else { return Some(InteractionResult::Success) };'''
+
+[[break]]
+name = "16 to a stack"
+by = ["what else can be done with it"]
+try = ["flat"]
+side = "horizon"
+file = "data/measurements/horizon/item/tape_measure.json"
+find = '''  "template": "minecraft:stick",'''
+put = '''  "template": "minecraft:stick",
+  "max_stack_size": 16,'''
+
+[[break]]
+name = "the tape burns like the stick it is made from"
+by = ["what else can be done with it"]
+try = ["flat"]
+side = "horizon"
+file = "data/measurements/horizon/item/tape_measure.json"
+find = '''    "!minecraft:cooking_fuel": {},
+'''
+put = ''''''
+
+[[break]]
+name = "gold makes one too"
+by = ["the recipe in a crafter"]
+try = ["flat"]
+side = "horizon"
+file = "data/measurements/recipe/tape_measure.json"
+find = '''"I": "#c:ingots/iron"'''
+put = '''"I": ["minecraft:iron_ingot", "minecraft:gold_ingot"]'''
+
+[[break]]
+name = "the last yellow wool isn't needed"
+by = ["the recipe in a crafter"]
+try = ["flat"]
+side = "horizon"
+file = "data/measurements/recipe/tape_measure.json"
+find = '''    " GY"'''
+put = '''    " G "'''
+
+[[break]]
+name = "iron doesn't unlock the recipe"
+by = ["what unlocks the recipe"]
+try = ["flat"]
+side = "horizon"
+file = "data/measurements/advancement/recipes/tools/tape_measure.json"
+find = '''"items": "#c:ingots/iron"'''
+put = '''"items": "minecraft:iron_block"'''

@@ -1,0 +1,7 @@
+# Measurements for NeoForge 26.1, the version All the Mods 11 uses.
+neoforge = "26.1.2.130"
+url = "https://edge.forgecdn.net/files/7819/739/Measurements-neoforge-26.1-4.0.0.jar"
+sha512 = "58113eeef6de35564d9bcb67bdb461f9be20daa08b2ff3f47ca2315da41563194e17460c3ec4d9c5e345c75c9bf574bc0bc7cc0b0951a6066cbacecd03dbdaa4"
+repository = "https://github.com/Mrbysco/measurements"
+commit = "72406856f7e26e83e38f220def86a7d3a69246b0"
+source_roots = ["common/src/main/java", "neoforge/src/main/java"]

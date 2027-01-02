@@ -1,0 +1,22 @@
+# See tools/twin/README.md and docs/checks.md. All five are read by the player's own window only, and no check has one. Both real windows
+# were compared with other values for each, and with 12 wrong files: tools/tries/measurements-tries (scene3.py, wrong.py).
+
+[[setting]]
+name = "lineColor"
+why = "only the player's own window reads it: looked at beside Java (B20, B21)"
+
+[[setting]]
+name = "textColor"
+why = "only the player's own window reads it: looked at beside Java (B20, B21)"
+
+[[setting]]
+name = "textSize"
+why = "only the player's own window reads it: looked at beside Java (B14)"
+
+[[setting]]
+name = "lineWidth"
+why = "only the player's own window reads it: looked at beside Java (B13)"
+
+[[setting]]
+name = "lineWidthMax"
+why = "only the player's own window reads it: looked at beside Java (B13)"

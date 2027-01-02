@@ -1,0 +1,11 @@
+# How much the mod costs, see tools/twin/speed.py. On a server it is one item. For each player a tick ours only asks whether this is the
+# player's own window, so this shows what the mod costs all the time. How long it takes to draw the boxes in that window is not measured by any check.
+
+[[scene]]
+name = "tapes lying about"
+copies = [1000]
+hour = 200
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"measurements:tape_measure",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"

@@ -1,0 +1,253 @@
+# Twin run of Measurements 4.0.0 and our port. Everything the tape measures and draws is in the player's own window, and no player here has
+# one: the server only knows the item. So this plays the item: that a server leaves clicks with it alone, how it's made, and what else can be
+# done with it. The window was played beside Java by hand: tools/tries/measurements-tries, and TESTING.md does it again.
+tolerance = 0.0
+plain = false  # without the mod there is no tape measure
+
+[[world]]
+name = "flat"
+
+# B1, B2, B4, B5: the server does nothing with a click, from either hand, and counts it as no use. A block with its own use goes first.
+[[case]]
+world = "flat"
+name = "a click with the tape does nothing on the server"
+players = ["Anna"]
+ticks = 20
+do = [
+  'scoreboard objectives add tape_used minecraft.used:measurements.tape_measure',
+  'scoreboard players set @@Anna@@ tape_used 0',
+  'setblock ~2 ~ ~ minecraft:stone',
+  'setblock ~2 ~ ~1 minecraft:chest',
+  'item replace entity @@Anna@@ container.0 with measurements:tape_measure 3',
+  'item replace entity @@Anna@@ weapon.offhand with measurements:tape_measure 2',
+  'item replace entity @@Anna@@ container.1 with minecraft:oak_planks 4',
+]
+watch = [
+  'player Anna',
+  'menu Anna',
+  'block ~2 ~ ~',
+  'block ~1 ~ ~',
+  'block ~2 ~1 ~',
+  'command scoreboard players get @@Anna@@ tape_used',
+]
+expect_text = ['container.chest()', 'has 0 [tape_used]', 'minecraft:oak_planks']
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use_on 2 0 0 4'] },
+  { at = 3, do = ['!Anna use_on 2 0 0 1'] },
+  { at = 4, do = ['!Anna use'] },
+  { at = 5, do = ['!Anna use offhand'] },
+  { at = 7, do = ['!Anna use_on 2 0 1 4'] },
+  { at = 9, do = ['!Anna close'] },
+  { at = 11, do = ['!Anna hold 1', '!Anna use_on 2 0 0 1'] },
+  # B3, B4: crouching, the chest stays closed and the tape gets the click
+  { at = 13, do = ['!Anna hold 0', '!Anna sneak on'] },
+  { at = 14, do = ['!Anna use_on 2 0 1 4'] },
+  { at = 16, do = ['!Anna use_on 2 0 0 4 1'] },
+  { at = 18, do = ['!Anna sneak off'] },
+]
+
+# B6: in adventure mode a block is not to be used, also not with the tape. A chest still opens.
+[[case]]
+world = "flat"
+name = "a click in adventure mode"
+players = ["Anna"]
+mode = "adventure"
+not_survival = "adventure mode is what this is about"
+ticks = 12
+do = [
+  'scoreboard objectives add tape_adv minecraft.used:measurements.tape_measure',
+  'scoreboard players set @@Anna@@ tape_adv 0',
+  'setblock ~2 ~ ~ minecraft:stone',
+  'setblock ~2 ~ ~1 minecraft:chest',
+  'item replace entity @@Anna@@ container.0 with measurements:tape_measure 3',
+]
+watch = ['player Anna', 'menu Anna', 'block ~2 ~1 ~', 'command scoreboard players get @@Anna@@ tape_adv']
+expect_text = ['container.chest()', 'has 0 [tape_adv]']
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use_on 2 0 0 1'] },
+  { at = 4, do = ['!Anna use_on 2 0 1 4'] },
+  { at = 8, do = ['!Anna close'] },
+]
+
+# B18: right, mirrored (which Minecraft allows), and wrong in four ways.
+[[case]]
+world = "flat"
+name = "the recipe in a crafter"
+ticks = 14
+do = [
+  'setblock ~ ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~2 ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~4 ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~6 ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~8 ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~10 ~ ~ minecraft:crafter[orientation=up_north]',
+  'setblock ~ ~1 ~ minecraft:barrel',
+  'setblock ~2 ~1 ~ minecraft:barrel',
+  'setblock ~4 ~1 ~ minecraft:barrel',
+  'setblock ~6 ~1 ~ minecraft:barrel',
+  'setblock ~8 ~1 ~ minecraft:barrel',
+  'setblock ~10 ~1 ~ minecraft:barrel',
+  # as it is
+  'item replace block ~ ~ ~ container.1 with minecraft:gray_wool 2',
+  'item replace block ~ ~ ~ container.3 with minecraft:gray_wool 2',
+  'item replace block ~ ~ ~ container.4 with minecraft:iron_ingot 2',
+  'item replace block ~ ~ ~ container.5 with minecraft:yellow_wool 2',
+  'item replace block ~ ~ ~ container.7 with minecraft:gray_wool 2',
+  'item replace block ~ ~ ~ container.8 with minecraft:yellow_wool 2',
+  # mirrored
+  'item replace block ~2 ~ ~ container.1 with minecraft:gray_wool',
+  'item replace block ~2 ~ ~ container.5 with minecraft:gray_wool',
+  'item replace block ~2 ~ ~ container.4 with minecraft:iron_ingot',
+  'item replace block ~2 ~ ~ container.3 with minecraft:yellow_wool',
+  'item replace block ~2 ~ ~ container.7 with minecraft:gray_wool',
+  'item replace block ~2 ~ ~ container.6 with minecraft:yellow_wool',
+  # gold in place of iron
+  'item replace block ~4 ~ ~ container.1 with minecraft:gray_wool',
+  'item replace block ~4 ~ ~ container.3 with minecraft:gray_wool',
+  'item replace block ~4 ~ ~ container.4 with minecraft:gold_ingot',
+  'item replace block ~4 ~ ~ container.5 with minecraft:yellow_wool',
+  'item replace block ~4 ~ ~ container.7 with minecraft:gray_wool',
+  'item replace block ~4 ~ ~ container.8 with minecraft:yellow_wool',
+  # light grey in place of grey
+  'item replace block ~6 ~ ~ container.1 with minecraft:light_gray_wool',
+  'item replace block ~6 ~ ~ container.3 with minecraft:gray_wool',
+  'item replace block ~6 ~ ~ container.4 with minecraft:iron_ingot',
+  'item replace block ~6 ~ ~ container.5 with minecraft:yellow_wool',
+  'item replace block ~6 ~ ~ container.7 with minecraft:gray_wool',
+  'item replace block ~6 ~ ~ container.8 with minecraft:yellow_wool',
+  # upside down
+  'item replace block ~8 ~ ~ container.7 with minecraft:gray_wool',
+  'item replace block ~8 ~ ~ container.3 with minecraft:gray_wool',
+  'item replace block ~8 ~ ~ container.4 with minecraft:iron_ingot',
+  'item replace block ~8 ~ ~ container.5 with minecraft:yellow_wool',
+  'item replace block ~8 ~ ~ container.1 with minecraft:gray_wool',
+  'item replace block ~8 ~ ~ container.2 with minecraft:yellow_wool',
+  # orange in place of yellow
+  'item replace block ~10 ~ ~ container.1 with minecraft:gray_wool',
+  'item replace block ~10 ~ ~ container.3 with minecraft:gray_wool',
+  'item replace block ~10 ~ ~ container.4 with minecraft:iron_ingot',
+  'item replace block ~10 ~ ~ container.5 with minecraft:yellow_wool',
+  'item replace block ~10 ~ ~ container.7 with minecraft:gray_wool',
+  'item replace block ~10 ~ ~ container.8 with minecraft:orange_wool',
+]
+watch = ['block ~ ~1 ~', 'block ~2 ~1 ~', 'block ~4 ~1 ~', 'block ~6 ~1 ~', 'block ~8 ~1 ~', 'block ~10 ~1 ~', 'block ~ ~ ~', 'block ~4 ~ ~', 'items all']
+expect_text = ['measurements:tape_measure']
+ignore = [
+  { path = "block ~ ~ ~.triggered", why = "Horizon's own crafter notices its power a tick later than Java's, also without the mod and with planks in it" },
+  { path = "block ~4 ~ ~.triggered", why = "Horizon's own crafter notices its power a tick later than Java's, also without the mod and with planks in it" },
+]
+[[case.step]]
+at = 2
+do = [
+  'setblock ~ ~ ~1 minecraft:redstone_block', 'setblock ~2 ~ ~1 minecraft:redstone_block', 'setblock ~4 ~ ~1 minecraft:redstone_block',
+  'setblock ~6 ~ ~1 minecraft:redstone_block', 'setblock ~8 ~ ~1 minecraft:redstone_block', 'setblock ~10 ~ ~1 minecraft:redstone_block',
+]
+
+# B18: by hand, two at once.
+[[case]]
+world = "flat"
+name = "the recipe at a crafting table"
+stop_loses = { items = { "minecraft:gray_wool" = 6, "minecraft:iron_ingot" = 2, "minecraft:yellow_wool" = 4 }, why = "The game itself only closes the menu if it gets to it before it stops, and loses what is in it otherwise" }
+players = ["Anna"]
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ minecraft:crafting_table',
+  'item replace entity @@Anna@@ container.0 with minecraft:gray_wool 6',
+  'item replace entity @@Anna@@ container.1 with minecraft:iron_ingot 2',
+  'item replace entity @@Anna@@ container.2 with minecraft:yellow_wool 4',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ['container.crafting()', 'measurements:tape_measure']
+step = [
+  { at = 1, do = ['!Anna hold 5', '!Anna use_on 2 0 0 4'] },
+  # The hotbar is 37 to 45 there, the grid 1 to 9. A right click lays down one.
+  { at = 3, do = ['!Anna click 37 0 click', '!Anna click 2 1 click', '!Anna click 4 1 click', '!Anna click 8 1 click', '!Anna click 2 1 click', '!Anna click 4 1 click', '!Anna click 8 1 click'] },
+  { at = 5, do = ['!Anna click 38 0 click', '!Anna click 5 0 click'] },
+  { at = 7, do = ['!Anna click 39 0 click', '!Anna click 6 1 click', '!Anna click 9 1 click', '!Anna click 6 1 click', '!Anna click 9 1 click'] },
+  { at = 9, do = ['!Anna click 0 0 shift'] },
+  { at = 11, do = ['!Anna close'] },
+]
+
+# B18: each of the three things unlocks the recipe, and so does knowing it already. Gold doesn't.
+[[case]]
+world = "flat"
+name = "what unlocks the recipe"
+players = ["Anna", "Bert", "Cleo", "Dora", "Emil"]
+ticks = 10
+do = [
+  'say nobody has anything yet',
+]
+watch = [
+  'command execute if entity @a[name=@@Anna@@,advancements={measurements:recipes/tools/tape_measure=true}]',
+  'command execute if entity @a[name=@@Bert@@,advancements={measurements:recipes/tools/tape_measure=true}]',
+  'command execute if entity @a[name=@@Cleo@@,advancements={measurements:recipes/tools/tape_measure=true}]',
+  'command execute if entity @a[name=@@Dora@@,advancements={measurements:recipes/tools/tape_measure=true}]',
+  'command execute if entity @a[name=@@Emil@@,advancements={measurements:recipes/tools/tape_measure=true}]',
+  'command execute if entity @a[name=@@Anna@@,advancements={measurements:recipes/tools/tape_measure={has_gray_wool=true}}]',
+  'command execute if entity @a[name=@@Bert@@,advancements={measurements:recipes/tools/tape_measure={has_yellow_wool=true}}]',
+  'command execute if entity @a[name=@@Cleo@@,advancements={measurements:recipes/tools/tape_measure={has_iron_ingot=true}}]',
+  'command execute if entity @a[name=@@Dora@@,advancements={measurements:recipes/tools/tape_measure={has_the_recipe=true}}]',
+  'player Emil',
+]
+expect_text = ['Test passed']
+never = [{ says = "name=Emil", why = "Emil only gets gold, which has to unlock nothing" }]
+[[case.step]]
+at = 3
+do = [
+  'give @@Anna@@ minecraft:gray_wool',
+  'give @@Bert@@ minecraft:yellow_wool',
+  'give @@Cleo@@ minecraft:iron_ingot',
+  'recipe give @@Dora@@ measurements:tape_measure',
+  'give @@Emil@@ minecraft:gold_ingot',
+]
+
+# B17: 64 to a stack, no fuel, not for the composter, a dispenser only throws it, a hopper moves it.
+[[case]]
+world = "flat"
+name = "what else can be done with it"
+players = ["Anna"]
+ticks = 40
+read = [1, 10, 20, 40]
+do = [
+  'give @@Anna@@ measurements:tape_measure 65',
+  'setblock ~3 ~ ~ minecraft:furnace',
+  'item replace block ~3 ~ ~ container.0 with minecraft:raw_iron',
+  'item replace block ~3 ~ ~ container.1 with measurements:tape_measure',
+  'setblock ~5 ~1 ~ minecraft:hopper[facing=down]',
+  'setblock ~5 ~ ~ minecraft:composter',
+  'item replace block ~5 ~1 ~ container.0 with measurements:tape_measure',
+  'setblock ~7 ~1 ~ minecraft:hopper[facing=down]',
+  'setblock ~7 ~ ~ minecraft:barrel',
+  'item replace block ~7 ~ ~ container.0 with measurements:tape_measure 62',
+  'item replace block ~7 ~1 ~ container.0 with measurements:tape_measure 3',
+  'setblock ~3 ~ ~4 minecraft:dispenser[facing=up]',
+  'item replace block ~3 ~ ~4 container.0 with measurements:tape_measure 2',
+]
+watch = ['player Anna', 'block ~3 ~ ~', 'block ~5 ~ ~', 'block ~5 ~1 ~', 'block ~7 ~ ~', 'block ~3 ~ ~4', 'items all']
+expect_text = ['measurements:tape_measure']
+ignore = [{ path = "block ~3 ~ ~.speed_multiplier", why = "Minecraft 26.4.1 writes this number in every furnace and 26.1.2 doesn't have it. No mod of ours sets it" }]
+[[case.step]]
+at = 4
+do = ['setblock ~3 ~ ~5 minecraft:redstone_block']
+
+# B17: a name from an anvil, and one with a name doesn't stack with one without.
+[[case]]
+world = "flat"
+name = "with a name from the anvil"
+players = ["Anna"]
+ticks = 14
+do = [
+  'setblock ~2 ~ ~ minecraft:anvil',
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ container.0 with measurements:tape_measure 2',
+  'item replace entity @@Anna@@ container.1 with measurements:tape_measure',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ['container.repair()', 'Long']
+step = [
+  { at = 1, do = ['!Anna hold 5', '!Anna use_on 2 0 0 4'] },
+  { at = 3, do = ['!Anna click 30 0 shift'] },
+  { at = 5, do = ['!Anna rename Long one'] },
+  { at = 7, do = ['!Anna click 2 0 shift'] },
+  { at = 9, do = ['!Anna close'] },
+]

@@ -1,0 +1,263 @@
+# Written by tools/broken_data.py. Don't edit.
+# A data file of the mod breaks while its things are in use, and is mended again.
+spoils = ["Failed to execute reload", "data/measurements/advancement/recipes/tools/tape_measure.json", "data/measurements/recipe/tape_measure.json", "measurements:recipes/tools/tape_measure", "measurements:tape_measure", "minecraft:twin_not_there"]
+[files.spoiled_0.java]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/measurements/advancement/recipes/tools/tape_measure.json" = "{ \"broken\": "
+[files.spoiled_0.horizon]
+"world/datapacks/spoiled_0/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_0/data/measurements/advancement/recipes/tools/tape_measure.json" = "{ \"broken\": "
+[files.spoiled_1.java]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/measurements/advancement/recipes/tools/tape_measure.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_gray_wool\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:gray_wool\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_iron_ingot\": {\"conditions\": {\"items\": [{\"items\": \"#c:ingots/iron\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"measurements:tape_measure\"}, \"trigger\": \"minecraft:recipe_unlocked\"}, \"has_yellow_wool\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:yellow_wool\"}]}, \"trigger\": \"minecraft:inventory_changed\"}}, \"requirements\": [[\"has_the_recipe\", \"has_iron_ingot\", \"has_yellow_wool\", \"has_gray_wool\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_1.horizon]
+"world/datapacks/spoiled_1/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_1/data/measurements/advancement/recipes/tools/tape_measure.json" = "{\"parent\": \"minecraft:recipes/root\", \"criteria\": {\"has_gray_wool\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:gray_wool\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_iron_ingot\": {\"conditions\": {\"items\": [{\"items\": \"#c:ingots/iron\"}]}, \"trigger\": \"minecraft:inventory_changed\"}, \"has_the_recipe\": {\"conditions\": {\"recipes\": \"measurements:tape_measure\"}, \"trigger\": \"minecraft:recipe_unlocked\"}, \"has_yellow_wool\": {\"conditions\": {\"items\": [{\"items\": \"minecraft:yellow_wool\"}]}, \"trigger\": \"minecraft:inventory_changed\"}}, \"requirements\": [[\"has_the_recipe\", \"has_iron_ingot\", \"has_yellow_wool\", \"has_gray_wool\"]], \"rewards\": {\"recipes\": [\"minecraft:twin_not_there\"]}}"
+[files.spoiled_2.java]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^measurements$\", \"path\": \"^advancement/recipes/tools/tape_measure\\\\.json$\"}]}}"
+[files.spoiled_2.horizon]
+"world/datapacks/spoiled_2/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^measurements$\", \"path\": \"^advancement/recipes/tools/tape_measure\\\\.json$\"}]}}"
+[files.spoiled_3.java]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/measurements/recipe/tape_measure.json" = "{ \"broken\": "
+[files.spoiled_3.horizon]
+"world/datapacks/spoiled_3/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_3/data/measurements/recipe/tape_measure.json" = "{ \"broken\": "
+[files.spoiled_4.java]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/measurements/recipe/tape_measure.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"equipment\", \"key\": {\"G\": \"minecraft:gray_wool\", \"I\": \"#c:ingots/iron\", \"Y\": \"minecraft:yellow_wool\"}, \"pattern\": [\" G \", \"GIY\", \" GY\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_4.horizon]
+"world/datapacks/spoiled_4/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}}"
+"world/datapacks/spoiled_4/data/measurements/recipe/tape_measure.json" = "{\"type\": \"minecraft:crafting_shaped\", \"category\": \"equipment\", \"key\": {\"G\": \"minecraft:gray_wool\", \"I\": \"#c:ingots/iron\", \"Y\": \"minecraft:yellow_wool\"}, \"pattern\": [\" G \", \"GIY\", \" GY\"], \"result\": {\"id\": \"minecraft:twin_not_there\"}}"
+[files.spoiled_5.java]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^measurements$\", \"path\": \"^recipe/tape_measure\\\\.json$\"}]}}"
+[files.spoiled_5.horizon]
+"world/datapacks/spoiled_5/pack.mcmeta" = "{\"pack\": {\"description\": \"twin\", \"min_format\": 1, \"max_format\": 9999}, \"filter\": {\"block\": [{\"namespace\": \"^measurements$\", \"path\": \"^recipe/tape_measure\\\\.json$\"}]}}"
+
+[[world]]
+name = "broken"
+
+[[case]]
+world = "broken"
+name = "advancement: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if entity @a[name=@@Anna@@,advancements={measurements:recipes/tools/tape_measure=true}]",
+  "command advancement revoke @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_0", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_0", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if entity @a[name=@@Anna@@,advancements={measurements:recipes/tools/tape_measure=true}]",
+  "command advancement revoke @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_1", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_1", "!reload"]
+
+[[case]]
+world = "broken"
+name = "advancement: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command advancement grant @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if entity @a[name=@@Anna@@,advancements={measurements:recipes/tools/tape_measure=true}]",
+  "command advancement revoke @@Anna@@ only measurements:recipes/tools/tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_2", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_2", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file can not be read"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command recipe take @@Anna@@ measurements:tape_measure",
+  "command recipe give @@Anna@@ measurements:tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_3", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_3", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file names something unknown"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command recipe take @@Anna@@ measurements:tape_measure",
+  "command recipe give @@Anna@@ measurements:tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_4", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_4", "!reload"]
+
+[[case]]
+world = "broken"
+name = "recipe: a file is gone"
+ticks = 9
+alone = true
+read = [1, 5, 9]
+do = [
+  "setblock ~2 ~ ~ minecraft:stone",
+  "setblock ~3 ~ ~3 minecraft:chest",
+  "setblock ~-3 ~ ~3 minecraft:barrel",
+  "item replace block ~3 ~ ~3 container.0 with measurements:tape_measure 5",
+  "item replace entity @@Anna@@ weapon.mainhand with measurements:tape_measure 3",
+]
+watch = [
+  "command recipe take @@Anna@@ measurements:tape_measure",
+  "command recipe give @@Anna@@ measurements:tape_measure",
+  "command execute if block ~2 ~ ~ minecraft:stone",
+  "block ~2 ~ ~",
+  "block ~3 ~ ~3",
+  "items all",
+]
+expect_text = [
+  "Test passed",
+]
+players = ["Anna"]
+mode = "survival"
+plain = false
+may_fail = "a file that is spoiled or gone can't be asked for"
+not_with = { parallel = "the files are read again in one moment, for the whole server", regions = "the files are read again in one moment, for the whole server", reopen = "Minecraft 26.4.1 itself refuses to start with such a file, and the mod has no say in that" }
+keeps_old = "Minecraft 26.4.1 itself refuses to read its files again when one of these is spoiled, and 26.1.2 leaves out just that one"
+[[case.step]]
+at = 3
+do = ["!files spoiled_5", "!reload"]
+[[case.step]]
+at = 7
+do = ["!gone spoiled_5", "!reload"]

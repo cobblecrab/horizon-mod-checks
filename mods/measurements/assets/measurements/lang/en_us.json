@@ -1,0 +1,26 @@
+{
+  "_comment": "Items",
+  "item.measurements.tape_measure": "Tape Measure",
+
+  "_comment": "ClothConfig",
+  "text.autoconfig.measurements.title": "Measurements",
+  "text.autoconfig.measurements.option.client": "Client",
+  "text.autoconfig.measurements.option.client.lineColor": "Line Color",
+  "text.autoconfig.measurements.option.client.textColor": "Text Color",
+  "text.autoconfig.measurements.option.client.textSize": "Text Size",
+  "text.autoconfig.measurements.option.client.lineWidth": "Line Width",
+  "text.autoconfig.measurements.option.client.lineWidthMax": "Line Width Max",
+
+  "_comment": "NeoForge Config",
+  "measurements.configuration.client": "Client",
+  "measurements.configuration.lineColor": "Line Color",
+  "measurements.configuration.textColor": "Text Color",
+  "measurements.configuration.textSize": "Text Size",
+  "measurements.configuration.lineWidth": "Line Width",
+  "measurements.configuration.lineWidthMax": "Line Width Max",
+  "measurements.configuration.lineColor.tooltip": "Set line color. [Default: YELLOW]\nAllowed Values: RANDOM, WHITE, ORANGE, MAGENTA, LIGHT_BLUE, YELLOW, LIME, PINK, GRAY, LIGHT_GRAY, CYAN, PURPLE, BLUE, BROWN, GREEN, RED, BLACK",
+  "measurements.configuration.textColor.tooltip": "Set text color. [Default: YELLOW]\nAllowed Values: RANDOM, XYZRGB, WHITE, ORANGE, MAGENTA, LIGHT_BLUE, YELLOW, LIME, PINK, GRAY, LIGHT_GRAY, CYAN, PURPLE, BLUE, BROWN, GREEN, RED, BLACK",
+  "measurements.configuration.textSize.tooltip": "Set text size [Default: 0.02]\n Default: 0.02\n Range: 0.01 ~ 0.1",
+  "measurements.configuration.lineWidth.tooltip": "Set line width (thickness). [Default: 2]\n Default: 2.0\n Range: 1.0 ~ 16.0",
+  "measurements.configuration.lineWidthMax.tooltip": "Set line width when further away (thickness). [Default: 2]\n Default: 2\n Range: 1 ~ 16"
+}

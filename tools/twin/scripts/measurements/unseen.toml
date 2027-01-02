@@ -1,0 +1,56 @@
+# Lines of the original that no test runs, and why. See tools/twin/unseen.py. A server only has the item, so nearly all of the original waits
+# for a player's own window. That was played beside Java by hand: tools/tries/measurements-tries. The rows are those of PORT.md.
+
+[[never]]
+file = "measurements/client/"
+why = "Only in the player's own window: the boxes, their lines and numbers (B1 to B16). Played beside Java in both real windows"
+
+[[never]]
+file = "TapeItem.java"
+why = "The branch for the player whose window it is (B1 to B3). On a server the other branch runs, and the clicks in twin.toml play that one"
+
+[[never]]
+file = "measurements/config/"
+why = "The settings are only read and used in the player's own window (B13, B14, B19 to B22). Compared with Java, also 12 wrong files"
+
+[[never]]
+file = "measurements/datagen/"
+why = "Only the maker's own computer runs this, to write the recipe and the model. Those files are in the mod, and the facts check compares them"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "registerConfig("
+why = "Only in the player's own game: the settings file (B19). Compared with Java by hand"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "registerExtensionPoint("
+why = "Only in the player's own game: the settings page (B22)"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "NeoForge.EVENT_BUS.register("
+why = "Only in the player's own game: it switches on what measurements/client/ does (B7 to B16)"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "registerRenderPipeline"
+why = "Only in the player's own game, and what it calls is empty in the original"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "TOOLS_AND_UTILITIES"
+why = "The creative tab is only filled in the player's own game (B17). Looked at beside Java"
+
+[[never]]
+file = "MeasurementsNeoForge.java"
+code = "event.accept("
+why = "The creative tab is only filled in the player's own game (B17). Looked at beside Java"
+
+[[never]]
+file = "NeoForgeRegistrationFactory.java"
+why = "Two errors for a mod that isn't there or isn't NeoForge's, and small helpers that nothing in the mod calls"
+
+[[never]]
+file = "RegistrationProvider.java"
+why = "A second way to make the list of items, by a key. The mod only uses the other one"

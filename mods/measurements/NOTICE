@@ -1,0 +1,11 @@
+Measurements for Horizon is a port of Measurements 4.0.0 to Horizon.
+
+Original author: Mrbysco
+Original project: https://github.com/Mrbysco/measurements
+Original licence: MIT, reproduced in LICENSE
+The original says that its box comes from BlockMeter by MadeBaruna: https://github.com/MadeBaruna/BlockMeter
+The textures, model, recipe, names and icon.png are the original's. The code was rewritten in Rust in December 2026.
+
+Another Horizon version exists, "measurements" by AdLf0208. It was read, and nothing of it was used.
+
+The author didn't make and doesn't support this version. Report its problems to whoever gave you this pack.
