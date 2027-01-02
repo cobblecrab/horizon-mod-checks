@@ -1,0 +1,8 @@
+# Macaw's Paths and Pavings for NeoForge 26.1.2, the very file All the Mods 11 has. Its own source isn't public: the repository stops at an older
+# version, so what the original does was read in the file itself.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/VRLhWB91/versions/5uiuhaEh/mcw-paths-1.1.1-mc26.1neoforge.jar"
+sha512 = "dcae6ac82646eaba9f449f2b81890602c354a1e20a56ecd2e6563abc1fbadbf20796df525ad0480cd78872b4da33f6dbba83839dea6b19e237703cb81a7586c3"
+repository = "https://github.com/sketchmacaw/Paths-Pavings"
+commit = "b92926c313b74d0b94e8920c3a63282b1fcb5f78"
+source_roots = ["neoforge/main/java"]

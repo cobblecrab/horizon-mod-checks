@@ -1,0 +1,54 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 6.0,
+    "requires_tool": true,
+    "friction": 0.6,
+    "map_color": 11,
+    "sounds": "minecraft:stone",
+    "random_ticks": false,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "BASEDRUM",
+    "ignited_by_lava": false,
+    "replaceable": false,
+    "skip_same_block_faces": false,
+    "redstone_conductor": true
+  },
+  "shapes": {
+    "properties": [
+      "engraved"
+    ],
+    "values": {
+      "false": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "true": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.9375,
+          1.0
+        ]
+      ]
+    }
+  },
+  "state_properties": {
+    "engraved": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "engraved": "false"
+  }
+}

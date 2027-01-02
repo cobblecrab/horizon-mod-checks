@@ -1,0 +1,18 @@
+{
+  "use_block_description_prefix": false,
+  "template": "minecraft:stone_slab",
+  "properties": {
+    "hardness": 0.8,
+    "explosion_resistance": 0.8,
+    "requires_tool": true,
+    "friction": 0.6,
+    "map_color": 15,
+    "sounds": "minecraft:red_sandstone",
+    "random_ticks": false,
+    "push_reaction": "PUSH_PULL",
+    "instrument": "BASEDRUM",
+    "ignited_by_lava": false,
+    "replaceable": false,
+    "skip_same_block_faces": false
+  }
+}

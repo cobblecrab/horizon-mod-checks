@@ -1,0 +1,51 @@
+id = "mcwpaths"
+name = "Macaw's Paths and Pavings-H"
+version = "0.1"
+description = "316 paths, pavings, slabs, stairs and bricks you can engrave."
+authors = ["sketch_macaw (original mod)", "scaileflorida"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "mcwpaths", version = "1.1.1", license = "MIT", url = "https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings" }
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The original's items are found in the recipe book by everything they show, such as the grey line of a print. Horizon looks only
+# at what the item's own file says.
+[[native.mixin]]
+id = "searching"
+target = "horizon_client::game::recipe_book::Game::build_view"
+kind = "RETURN"
+helper = "src/mixins/searching.rs"
+bindings = [
+  { name = "value", ty = "View", value = "$value" },
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "ui", ty = "&RecipeUi", value = "ui" },
+  { name = "book_type", ty = "BookType", value = "book_type" },
+]
+
+# With regions on, each group of players far from the others has a thread of its own. Horizon 0342a42 doesn't tell those
+# threads which blocks have code from a mod, so it ran the code of the block they are made like.
+[[native.mixin]]
+id = "region_blocks"
+target = "horizon_client::game::regions::Game::tick_region_phases"
+kind = "HEAD"
+helper = "src/mixins/region_blocks.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "self" }]
+
+# Horizon takes a block's shape from its file, but what follows from that shape (what stands on it, redstone, light, mobs) from
+# the block it is made like. This puts the right answers in the tables Horizon has just written, before it reads them.
+[[native.mixin]]
+id = "true_shapes"
+target = "horizon_client::game::mods::content_root"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/true_shapes.rs"
+bindings = [
+  { name = "root", ty = "&::std::path::Path", value = "root" },
+  { name = "sources", ty = "&ModsState", value = "sources" },
+]
