@@ -1,0 +1,362 @@
+# Mistakes made on purpose, one at a time, to see whether the twin run notices them. The window, the needle and the text beside it
+# aren't played there, so no mistake is made in them.
+
+# Nine that really were in ours, found by these situations on December 29, 2026.
+
+[[break]]
+name = "the Nether of a flat world has only the Overworld's sets"
+try = ["flat"]
+by = ["in the Nether and the End"]
+side = "horizon"
+file = "src/server.rs"
+find = '''known.1.only.as_ref().filter(|_| level.dimension_id() == "minecraft:overworld");'''
+put = '''known.1.only.as_ref();'''
+
+[[break]]
+name = "a compass isn't followed when its player dies"
+try = ["moved"]
+by = ["dropped by a death"]
+side = "horizon"
+file = "src/server.rs"
+find = '''            carried::falls(&self.carried, host, player);'''
+put = '''            let _ = (host, player);'''
+
+[[break]]
+name = "a compass isn't followed when a key moves it in a chest"
+try = ["moved"]
+by = ["a key takes the search along"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''        lock().clicked(&click.does());'''
+put = '''        let _ = click;'''
+
+[[break]]
+name = "a name without its first half stays that way"
+try = ["flat"]
+by = ["what a message may hold"]
+side = "horizon"
+file = "src/structures.rs"
+find = '''.then(|| format!("{space}:{path}"))'''
+put = '''.then(|| text.to_owned())'''
+
+[[break]]
+name = "a barrel in another world counts as empty"
+try = ["moved"]
+by = ["into a barrel in the End"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''level.capability(host, &ITEMS, pos, None).is_some()'''
+put = '''level.capability(host, &ITEMS, pos, None).is_some() || host.chunk(level, [pos[0] >> 4, pos[2] >> 4]).is_some()'''
+
+[[break]]
+name = "a new compass in the same place gets the answer"
+try = ["moved"]
+by = ["another one in its place by a command"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''stack.item() == item && compass::state(stack) == Some(compass::SEARCHING)'''
+put = '''stack.item() == item'''
+
+[[break]]
+name = "a region reads the structures itself"
+threads = true
+try = ["flat"]
+by = ["every way to place a structure"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        if let Some(level) = host.level("minecraft:overworld") {
+            self.known(host, level);
+        }'''
+put = '''        let _ = host;'''
+
+[[break]]
+name = "a region reads the hidden structures itself"
+threads = true
+never_seen = "It breaks nothing: Horizon gives every region the same tags as the whole server. Measured December 30, 2026: in 3 plays the regions read this tag over 1,000 times and it was right every time. Ours still reads it once for the whole server."
+try = ["strict"]
+by = ["the list"]
+side = "horizon"
+file = "src/server.rs"
+find = '''    pub fn look(&self, host: &mut dyn ServerHost) {'''
+put = '''    pub fn look(&self, host: &mut dyn ServerHost) {
+        // It stays wrong once a region has looked, so it doesn't hang on chance whether the players' part is split off just then.
+        if let Some(level) = host.level("minecraft:overworld") {
+            let hidden = question::hidden(host, level);
+            lock(&self.hidden).retain(|id| hidden.contains(id));
+        }'''
+
+[[break]]
+name = "a compass is forgotten when it asks while the search works"
+threads = true
+try = ["moved"]
+by = ["one search for everybody"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''Track { spot, before: None, known: false }'''
+put = '''Track { spot, before: None, known: true }'''
+
+# Who may ask, and for what.
+
+[[break]]
+name = "a name with a capital letter is let through"
+try = ["flat"]
+by = ["what a message may not hold"]
+side = "horizon"
+file = "src/structures.rs"
+find = '''b'a'..=b'z' | b'0'..=b'9' '''
+put = '''b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' '''
+
+[[break]]
+name = "anybody may go there"
+try = ["flat"]
+by = ["going there"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        rights.cheats || rights.operator
+'''
+put = '''        rights.cheats || rights.operator || true
+'''
+
+[[break]]
+name = "the setting that nobody may go there does nothing"
+try = ["short"]
+by = ["nobody may go there"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        if !settings.allow_teleport || !Self::can_teleport('''
+put = '''        if !Self::can_teleport('''
+
+[[break]]
+name = "somebody who goes there lands a block too high"
+try = ["flat"]
+by = ["going there"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        let y = landing(level.sea_level(host).unwrap_or(63), height, free);'''
+put = '''        let y = landing(level.sea_level(host).unwrap_or(63), height, free) + 1;'''
+
+[[break]]
+name = "the other hand comes first"
+try = ["flat"]
+by = ["which hand"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''[selected as i32, OFF_HAND].into_iter().find_map'''
+put = '''[OFF_HAND, selected as i32].into_iter().find_map'''
+
+# The search.
+
+[[break]]
+name = "the next one can be one that was found before"
+try = ["flat"]
+by = ["the next one, and a group"]
+side = "horizon"
+file = "src/search.rs"
+find = '''found.filter(|_| !self.before().contains(&place))'''
+put = '''found'''
+
+[[break]]
+name = "a triangular spread is an even one"
+try = ["flat"]
+by = ["every way to place a structure"]
+side = "horizon"
+file = "src/search.rs"
+find = '''if triangular { (random'''
+put = '''if triangular && limit < 0 { (random'''
+
+[[break]]
+name = "the first place in the rings is taken, not the nearest"
+try = ["flat"]
+by = ["every way to place a structure"]
+side = "horizon"
+file = "src/search.rs"
+find = '''(closest.is_none() || away < *nearest).then'''
+put = '''(closest.is_none() || away < *nearest && *next < 1).then'''
+
+[[break]]
+name = "one sample too many"
+try = ["short"]
+by = ["the largest radius and the most samples"]
+side = "horizon"
+file = "src/search.rs"
+find = '''self.samples < settings.max_samples;'''
+put = '''self.samples <= settings.max_samples;'''
+
+[[break]]
+name = "the largest radius is half as far again"
+try = ["short"]
+by = ["the largest radius and the most samples"]
+side = "horizon"
+file = "src/search.rs"
+find = '''self.radius() < settings.max_radius,'''
+put = '''self.radius() < settings.max_radius + settings.max_radius / 2,'''
+
+[[break]]
+name = "one next search too few"
+try = ["strict"]
+by = ["wear and the most next ones"]
+side = "horizon"
+file = "src/search.rs"
+find = '''found <= settings.max_next_searches)'''
+put = '''found < settings.max_next_searches)'''
+
+[[break]]
+name = "everybody has a search of their own"
+try = ["moved"]
+by = ["one search for everybody"]
+side = "horizon"
+file = "src/search.rs"
+find = '''    pub fn begin(&mut self, plan: Plan, settings: &Common, compasses: &mut dyn Compasses) {
+        self.stop();'''
+put = '''    pub fn begin(&mut self, plan: Plan, settings: &Common, compasses: &mut dyn Compasses) {'''
+
+[[break]]
+name = "a compass forgets that it searched a group"
+try = ["flat"]
+by = ["the next one, and a group"]
+side = "horizon"
+file = "src/search.rs"
+find = '''                is_group: worker.is_group,'''
+put = '''                is_group: false,'''
+
+# The compass.
+
+[[break]]
+name = "a compass that is picked up with the mouse still gets its answer"
+try = ["moved"]
+by = ["the mouse leaves it behind"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''            (0, false, true) => Click::Copied(slot),
+            (0, true, false) => Click::Copied(pointer),'''
+put = '''            (0, false, true) | (0, true, false) => Click::Swap(slot, pointer),'''
+
+[[break]]
+name = "crouching doesn't empty the compass"
+try = ["flat"]
+by = ["crouching empties it"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        spot.edit(host, compass::clear);'''
+put = '''        spot.edit(host, |_| ());'''
+
+[[break]]
+name = "a compass wears out one search later"
+try = ["strict"]
+by = ["wear and the most next ones"]
+side = "horizon"
+file = "src/compass.rs"
+find = '''number(stack, &DAMAGE) >= durability'''
+put = '''number(stack, &DAMAGE) > durability'''
+
+[[break]]
+name = "a search doesn't wear the compass"
+try = ["strict"]
+by = ["wear and the most next ones"]
+side = "horizon"
+file = "src/compass.rs"
+find = '''            if *durability > 0 {'''
+put = '''            if *durability > 1_000 {'''
+
+[[break]]
+name = "the setting for coordinates does nothing"
+try = ["strict"]
+by = ["what it costs"]
+side = "horizon"
+file = "src/search.rs"
+find = '''let display = settings.display_coordinates;'''
+put = '''let display = settings.display_coordinates || true;'''
+
+# What it costs, and the list.
+
+[[break]]
+name = "a player in creative pays"
+try = ["strict"]
+by = ["what it costs"]
+side = "horizon"
+file = "src/server.rs"
+find = '''        if levels > 0 && player.has_infinite_materials(host) != Some(true) {'''
+put = '''        if levels > 0 {'''
+
+[[break]]
+name = "a search can cost more than 3 levels"
+try = ["strict"]
+by = ["what it costs"]
+side = "horizon"
+file = "src/structures.rs"
+find = '''return Ok((*levels).min(3));'''
+put = '''return Ok(*levels);'''
+
+[[break]]
+name = "the blacklist does nothing"
+try = ["strict"]
+by = ["the list"]
+side = "horizon"
+file = "src/structures.rs"
+find = '''!blacklist.iter().any(|glob| glob.is_match(id)) && !hidden'''
+put = '''(blacklist.is_empty() || true) && !hidden'''
+
+[[break]]
+name = "hidden structures are in the list"
+try = ["strict"]
+by = ["the list"]
+side = "horizon"
+file = "src/structures.rs"
+find = ''' && !hidden.contains(*id)).cloned()'''
+put = ''' && (hidden.is_empty() || true)).cloned()'''
+
+# With several regions.
+
+[[break]]
+name = "every region decides about every compass"
+threads = true
+try = ["moved"]
+by = ["one search for everybody"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''            Seen::Elsewhere => continue,'''
+put = '''            Seen::Elsewhere => (false, false),'''
+
+# None in the original: its code of the search names its window, which only the player's own game can build.
+
+# Two that fresh eyes found in 0.1. The other one, about explored land, shows in tools/explorerscompass/explored.py.
+
+[[break]]
+name = "a world made without structures has no places for strongholds"
+try = ["bare"]
+by = ["a world without structures"]
+side = "horizon"
+file = "src/mixins/ground.rs"
+find = '''let terrain = self.ringed.as_ref().unwrap_or(&self.terrain);'''
+put = '''let terrain = &self.terrain;'''
+
+# One that was in ours for an hour: Horizon saves its own structures without an `id`.
+
+[[break]]
+name = "a structure in a saved chunk counts only with an id"
+try = ["flat"]
+by = ["a copy of a compass"]
+side = "horizon"
+file = "src/mixins/ground.rs"
+find = '''text(start.get("id")).as_deref() != Some("INVALID"))'''
+put = '''text(start.get("id")).is_some_and(|id| id != "INVALID"))'''
+
+# Two more that were in ours until the play test.
+
+[[break]]
+name = "who comes back to the game gets the answer"
+try = ["moved"]
+by = ["back before the answer"]
+side = "horizon"
+file = "src/lib.rs"
+find = '''self.server.leaves(event.player);'''
+put = '''let _ = event;'''
+
+[[break]]
+name = "a compass on the pointer is lost when its player leaves"
+try = ["moved"]
+by = ["away with it on the pointer"]
+side = "horizon"
+file = "src/carried.rs"
+find = '''self.falling.push((id, None, 0));'''
+put = '''self.lost(id, true);'''

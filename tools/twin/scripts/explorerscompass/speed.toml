@@ -1,0 +1,12 @@
+# How much the mod costs, see tools/twin/speed.py. Without a search the mod only looks at one yes or no in every tick, and that is
+# what this shows: a thousand compasses, and nobody searches. A search isn't measured here. It takes what a tick has left of its
+# 50 ms and at least 10 ms, on purpose and as in the original (B24), and it needs a player who asks for one.
+
+[[scene]]
+name = "compasses lying about"
+copies = [1000]
+hour = 200
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"explorerscompass:explorerscompass",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"

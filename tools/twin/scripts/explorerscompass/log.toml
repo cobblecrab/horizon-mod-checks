@@ -1,0 +1,25 @@
+# Lines in Horizon's log that are expected.
+
+[[line]]
+says = '''SearchWorkerManager [0-9a-f]{8}: \w+SearchWorker (starting|succeeded|stopped|failed) with|SearchWorkerManager [0-9a-f]{8}: \w+SearchWorker found invalid compass'''
+why = "The original says the same of every search. The eight letters are another name each time a server starts, and how far a stopped one got depends on the computer, so the lines are never the same as Java's"
+most = 400
+situation = "every way to place a structure"
+
+[[line]]
+says = '''Couldn't load tag c:hidden_from_locator_selection as it is missing following references: twin:hidden'''
+why = "The Nether and the End of our own small world don't have the structure `twin:hidden`. Only the tag of the world counts"
+most = 8
+situation = "the list"
+
+[[line]]
+says = '''data pack worldgen: file/small: tags/worldgen/structure: 1 files the generator does not read'''
+why = "Horizon's terrain generator doesn't use that tag. The mod reads it another way, which `the list` shows"
+most = 8
+situation = "the list"
+
+[[line]]
+says = '''payload explorerscompass:(search|teleport) failed: typed payload explorerscompass:(search|teleport) refused its body'''
+why = "Four players send a broken message in `what a message may not hold`, and are thrown out as in Java. Horizon says so in its log"
+most = 8
+situation = "what a message may not hold"

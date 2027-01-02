@@ -1,0 +1,1472 @@
+# Twin run of Explorer's Compass 3.3.0 and our port. Anna and the others are players who really are on the server and send the mod's own
+# messages. What the window and the lines on the screen show is not here: that is the play test.
+#
+# There is one search for the whole server, so every situation with a search plays `alone`. How far a search is at a tick is chance, because it
+# goes on in real time: `!wait` lets it end. The pack `small` has structures that both games make at the same places, quickly: a chest under
+# the grass of a flat world. In real land Minecraft 26.4.1 put some villages elsewhere, so `land` looks for what stayed.
+tolerance = 0.0
+plain = false  # without the mod nobody knows its item and messages
+channels = [
+  [1, "explorerscompass:search", "explorerscompass", 0], [1, "explorerscompass:continue_search", "explorerscompass", 0],
+  [1, "explorerscompass:teleport", "explorerscompass", 0], [1, "explorerscompass:sync", "explorerscompass", 1],
+]
+
+[messages]
+"explorerscompass:search" = "string bool"
+"explorerscompass:continue_search" = ""
+"explorerscompass:teleport" = ""
+"explorerscompass:sync" = { java = "bool int bool int string int string string int string int string int string int string string int string int string string int string int string int string int string int string int string string int string int string string int string int string string int string int string string int string int string int string int string int string int string int string int string string int string int string int string int string int string int string string int string int string string int string int string string int string int string int string int string int string int string string int string int string string int string int string string int string int string string int string int string string int string int string string int string int string string int string int string int string int string int string int string int string int string string int string int string int string int string int string int string string int string int string int string int string int string int string string int string int string int string int string string int string int string int string int string string int string int string string int string int string string string int string int string int string int string string int string int string int string int string int string int string int string int string string int", ours = "bool int bool number string number string string int string number string int string number string string int string number string string int string number string int string number string int string number string string int string number string string int string number string string int string number string string int string number string int string number string int string number string int string number string string int string number string int string number string int string number string string int string number string string int string number string string int string number string int string number string int string number string string int string number string string int string number string string int string number string string int string number string string int string number string string int string number string string int string number string int string number string int string number string int string number string string int string number string int string number string int string number string string int string number string int string number string int string number string string int string number string int string number string string int string number string int string number string string int string number string string int string number string string string int string number string int string number string string int string number string int string number string int string number string int string number string string int" }
+
+[[world]]
+name = "flat"
+[world.properties]
+generate-structures = "true"
+generator-settings = '{"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:dirt", "height": 2}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "structure_overrides": ["twin:near", "twin:triangle", "twin:first", "twin:second", "twin:third", "twin:plain", "twin:offset", "twin:apart", "twin:ring", "twin:void", "twin:never", "twin:group", "twin:two", "twin:hidden", "twin:wide", "twin:far", "minecraft:villages", "minecraft:strongholds"]}'
+[world.packs.small]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'
+"data/twin/worldgen/structure/near.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/triangle.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/first.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/second.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/third.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/plain.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/offset.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/apart.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/ring.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/never.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/one.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/other.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/alone.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/hidden.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/blocked.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/void.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:the_end"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/two.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:plains", "minecraft:nether_wastes"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/far.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/wide.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure_set/near.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 12, "separation": 4, "salt": 101}, "structures": [{"structure": "twin:near", "weight": 1}]}'
+"data/twin/worldgen/structure_set/triangle.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 20, "separation": 5, "salt": 102, "spread_type": "triangular"}, "structures": [{"structure": "twin:triangle", "weight": 1}]}'
+"data/twin/worldgen/structure_set/first.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 103, "frequency": 0.15, "frequency_reduction_method": "legacy_type_1"}, "structures": [{"structure": "twin:first", "weight": 1}]}'
+"data/twin/worldgen/structure_set/second.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 104, "frequency": 0.15, "frequency_reduction_method": "legacy_type_2"}, "structures": [{"structure": "twin:second", "weight": 1}]}'
+"data/twin/worldgen/structure_set/third.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 105, "frequency": 0.15, "frequency_reduction_method": "legacy_type_3"}, "structures": [{"structure": "twin:third", "weight": 1}]}'
+"data/twin/worldgen/structure_set/plain.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 106, "frequency": 0.15, "frequency_reduction_method": "default"}, "structures": [{"structure": "twin:plain", "weight": 1}]}'
+"data/twin/worldgen/structure_set/offset.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 8, "salt": 107, "locate_offset": [9, 0, 5]}, "structures": [{"structure": "twin:offset", "weight": 1}]}'
+"data/twin/worldgen/structure_set/apart.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 5, "separation": 2, "salt": 108, "exclusion_zone": {"other_set": "twin:near", "chunk_count": 5}}, "structures": [{"structure": "twin:apart", "weight": 1}]}'
+"data/twin/worldgen/structure_set/ring.json" = '{"placement": {"type": "minecraft:concentric_rings", "distance": 3, "spread": 3, "count": 12, "preferred_biomes": "minecraft:plains", "salt": 0}, "structures": [{"structure": "twin:ring", "weight": 1}]}'
+"data/twin/worldgen/structure_set/void.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 110, "frequency": 0.0}, "structures": [{"structure": "twin:void", "weight": 1}]}'
+"data/twin/worldgen/structure_set/never.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 109, "frequency": 0.0}, "structures": [{"structure": "twin:never", "weight": 1}]}'
+"data/twin/worldgen/structure_set/group.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 9, "separation": 3, "salt": 110}, "structures": [{"structure": "twin:one", "weight": 1}, {"structure": "twin:other", "weight": 3}]}'
+"data/twin/worldgen/structure_set/two.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 14, "separation": 3, "salt": 111}, "structures": [{"structure": "twin:two", "weight": 1}]}'
+"data/twin/worldgen/structure_set/hidden.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 30, "separation": 3, "salt": 112}, "structures": [{"structure": "twin:hidden", "weight": 1}, {"structure": "twin:blocked", "weight": 1}]}'
+"data/twin/worldgen/structure_set/wide.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 160, "separation": 8, "salt": 114, "frequency": 0.0}, "structures": [{"structure": "twin:wide", "weight": 1}]}'
+"data/twin/worldgen/structure_set/far.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 40, "separation": 8, "salt": 113, "frequency": 0.0}, "structures": [{"structure": "twin:far", "weight": 1}]}'
+"data/c/tags/worldgen/structure/hidden_from_locator_selection.json" = '{"values": ["twin:hidden"]}'
+
+[[world]]
+name = "strict"
+[world.properties]
+generate-structures = "true"
+generator-settings = '{"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:dirt", "height": 2}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "structure_overrides": ["twin:near", "twin:triangle", "twin:first", "twin:second", "twin:third", "twin:plain", "twin:offset", "twin:apart", "twin:ring", "twin:void", "twin:never", "twin:group", "twin:two", "twin:hidden", "twin:wide", "twin:far", "minecraft:villages", "minecraft:strongholds"]}'
+[world.packs.small]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'
+"data/twin/worldgen/structure/near.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/triangle.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/first.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/second.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/third.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/plain.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/offset.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/apart.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/ring.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/never.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/one.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/other.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/alone.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/hidden.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/blocked.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/void.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:the_end"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/two.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:plains", "minecraft:nether_wastes"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/far.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/wide.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure_set/near.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 12, "separation": 4, "salt": 101}, "structures": [{"structure": "twin:near", "weight": 1}]}'
+"data/twin/worldgen/structure_set/triangle.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 20, "separation": 5, "salt": 102, "spread_type": "triangular"}, "structures": [{"structure": "twin:triangle", "weight": 1}]}'
+"data/twin/worldgen/structure_set/first.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 103, "frequency": 0.15, "frequency_reduction_method": "legacy_type_1"}, "structures": [{"structure": "twin:first", "weight": 1}]}'
+"data/twin/worldgen/structure_set/second.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 104, "frequency": 0.15, "frequency_reduction_method": "legacy_type_2"}, "structures": [{"structure": "twin:second", "weight": 1}]}'
+"data/twin/worldgen/structure_set/third.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 105, "frequency": 0.15, "frequency_reduction_method": "legacy_type_3"}, "structures": [{"structure": "twin:third", "weight": 1}]}'
+"data/twin/worldgen/structure_set/plain.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 106, "frequency": 0.15, "frequency_reduction_method": "default"}, "structures": [{"structure": "twin:plain", "weight": 1}]}'
+"data/twin/worldgen/structure_set/offset.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 8, "salt": 107, "locate_offset": [9, 0, 5]}, "structures": [{"structure": "twin:offset", "weight": 1}]}'
+"data/twin/worldgen/structure_set/apart.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 5, "separation": 2, "salt": 108, "exclusion_zone": {"other_set": "twin:near", "chunk_count": 5}}, "structures": [{"structure": "twin:apart", "weight": 1}]}'
+"data/twin/worldgen/structure_set/ring.json" = '{"placement": {"type": "minecraft:concentric_rings", "distance": 3, "spread": 3, "count": 12, "preferred_biomes": "minecraft:plains", "salt": 0}, "structures": [{"structure": "twin:ring", "weight": 1}]}'
+"data/twin/worldgen/structure_set/void.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 110, "frequency": 0.0}, "structures": [{"structure": "twin:void", "weight": 1}]}'
+"data/twin/worldgen/structure_set/never.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 109, "frequency": 0.0}, "structures": [{"structure": "twin:never", "weight": 1}]}'
+"data/twin/worldgen/structure_set/group.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 9, "separation": 3, "salt": 110}, "structures": [{"structure": "twin:one", "weight": 1}, {"structure": "twin:other", "weight": 3}]}'
+"data/twin/worldgen/structure_set/two.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 14, "separation": 3, "salt": 111}, "structures": [{"structure": "twin:two", "weight": 1}]}'
+"data/twin/worldgen/structure_set/hidden.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 30, "separation": 3, "salt": 112}, "structures": [{"structure": "twin:hidden", "weight": 1}, {"structure": "twin:blocked", "weight": 1}]}'
+"data/twin/worldgen/structure_set/wide.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 160, "separation": 8, "salt": 114, "frequency": 0.0}, "structures": [{"structure": "twin:wide", "weight": 1}]}'
+"data/twin/worldgen/structure_set/far.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 40, "separation": 8, "salt": 113, "frequency": 0.0}, "structures": [{"structure": "twin:far", "weight": 1}]}'
+"data/c/tags/worldgen/structure/hidden_from_locator_selection.json" = '{"values": ["twin:hidden"]}'
+[world.files.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxNextSearches = 2
+displayCoordinates = false
+structureBlacklist = ["minecraft:abandoned_camp*", "twin:bl?cked", "twin:void"]
+defaultXpLevels = 1
+perStructureXpLevels = ["twin:near,3", "twin:tri*,9", "twin:f?rst,2", "twin:group,2", "twin:ring,0", "twin:second", "twin:third,x", "twin:plain,3,4"]
+compassDurability = 4
+'''
+[world.files.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxNextSearches = 2
+displayCoordinates = false
+structureBlacklist = ["minecraft:abandoned_camp*", "twin:bl?cked", "twin:void"]
+defaultXpLevels = 1
+perStructureXpLevels = ["twin:near,3", "twin:tri*,9", "twin:f?rst,2", "twin:group,2", "twin:ring,0", "twin:second", "twin:third,x", "twin:plain,3,4"]
+compassDurability = 4
+'''
+
+[[world]]
+name = "short"
+[world.properties]
+generate-structures = "true"
+generator-settings = '{"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:dirt", "height": 2}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "structure_overrides": ["twin:near", "twin:triangle", "twin:first", "twin:second", "twin:third", "twin:plain", "twin:offset", "twin:apart", "twin:ring", "twin:void", "twin:never", "twin:group", "twin:two", "twin:hidden", "twin:wide", "twin:far", "minecraft:villages", "minecraft:strongholds"]}'
+[world.packs.small]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'
+"data/twin/worldgen/structure/near.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/triangle.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/first.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/second.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/third.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/plain.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/offset.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/apart.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/ring.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/never.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/one.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/other.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/alone.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/hidden.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/blocked.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/void.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:the_end"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/two.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:plains", "minecraft:nether_wastes"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/far.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/wide.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure_set/near.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 12, "separation": 4, "salt": 101}, "structures": [{"structure": "twin:near", "weight": 1}]}'
+"data/twin/worldgen/structure_set/triangle.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 20, "separation": 5, "salt": 102, "spread_type": "triangular"}, "structures": [{"structure": "twin:triangle", "weight": 1}]}'
+"data/twin/worldgen/structure_set/first.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 103, "frequency": 0.15, "frequency_reduction_method": "legacy_type_1"}, "structures": [{"structure": "twin:first", "weight": 1}]}'
+"data/twin/worldgen/structure_set/second.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 104, "frequency": 0.15, "frequency_reduction_method": "legacy_type_2"}, "structures": [{"structure": "twin:second", "weight": 1}]}'
+"data/twin/worldgen/structure_set/third.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 105, "frequency": 0.15, "frequency_reduction_method": "legacy_type_3"}, "structures": [{"structure": "twin:third", "weight": 1}]}'
+"data/twin/worldgen/structure_set/plain.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 106, "frequency": 0.15, "frequency_reduction_method": "default"}, "structures": [{"structure": "twin:plain", "weight": 1}]}'
+"data/twin/worldgen/structure_set/offset.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 8, "salt": 107, "locate_offset": [9, 0, 5]}, "structures": [{"structure": "twin:offset", "weight": 1}]}'
+"data/twin/worldgen/structure_set/apart.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 5, "separation": 2, "salt": 108, "exclusion_zone": {"other_set": "twin:near", "chunk_count": 5}}, "structures": [{"structure": "twin:apart", "weight": 1}]}'
+"data/twin/worldgen/structure_set/ring.json" = '{"placement": {"type": "minecraft:concentric_rings", "distance": 3, "spread": 3, "count": 12, "preferred_biomes": "minecraft:plains", "salt": 0}, "structures": [{"structure": "twin:ring", "weight": 1}]}'
+"data/twin/worldgen/structure_set/void.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 110, "frequency": 0.0}, "structures": [{"structure": "twin:void", "weight": 1}]}'
+"data/twin/worldgen/structure_set/never.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 109, "frequency": 0.0}, "structures": [{"structure": "twin:never", "weight": 1}]}'
+"data/twin/worldgen/structure_set/group.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 9, "separation": 3, "salt": 110}, "structures": [{"structure": "twin:one", "weight": 1}, {"structure": "twin:other", "weight": 3}]}'
+"data/twin/worldgen/structure_set/two.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 14, "separation": 3, "salt": 111}, "structures": [{"structure": "twin:two", "weight": 1}]}'
+"data/twin/worldgen/structure_set/hidden.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 30, "separation": 3, "salt": 112}, "structures": [{"structure": "twin:hidden", "weight": 1}, {"structure": "twin:blocked", "weight": 1}]}'
+"data/twin/worldgen/structure_set/wide.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 160, "separation": 8, "salt": 114, "frequency": 0.0}, "structures": [{"structure": "twin:wide", "weight": 1}]}'
+"data/twin/worldgen/structure_set/far.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 40, "separation": 8, "salt": 113, "frequency": 0.0}, "structures": [{"structure": "twin:far", "weight": 1}]}'
+"data/c/tags/worldgen/structure/hidden_from_locator_selection.json" = '{"values": ["twin:hidden"]}'
+[world.files.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+allowTeleport = false
+maxRadius = 1000
+maxSamples = 10
+'''
+[world.files.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+allowTeleport = false
+maxRadius = 1000
+maxSamples = 10
+'''
+
+[[world]]
+name = "moved"
+[world.properties]
+generate-structures = "true"
+generator-settings = '{"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:dirt", "height": 2}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "structure_overrides": ["twin:near", "twin:triangle", "twin:first", "twin:second", "twin:third", "twin:plain", "twin:offset", "twin:apart", "twin:ring", "twin:void", "twin:never", "twin:group", "twin:two", "twin:hidden", "twin:wide", "twin:far", "minecraft:villages", "minecraft:strongholds"]}'
+[world.packs.small]
+"pack.mcmeta" = '{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'
+"data/twin/worldgen/structure/near.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/triangle.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/first.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/second.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/third.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/plain.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/offset.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/apart.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/ring.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/never.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/one.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/other.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/alone.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/hidden.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/blocked.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/void.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:the_end"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/two.json" = '{"type": "minecraft:buried_treasure", "biomes": ["minecraft:plains", "minecraft:nether_wastes"], "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/far.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure/wide.json" = '{"type": "minecraft:buried_treasure", "biomes": "minecraft:plains", "spawn_overrides": {}, "step": "underground_structures"}'
+"data/twin/worldgen/structure_set/near.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 12, "separation": 4, "salt": 101}, "structures": [{"structure": "twin:near", "weight": 1}]}'
+"data/twin/worldgen/structure_set/triangle.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 20, "separation": 5, "salt": 102, "spread_type": "triangular"}, "structures": [{"structure": "twin:triangle", "weight": 1}]}'
+"data/twin/worldgen/structure_set/first.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 103, "frequency": 0.15, "frequency_reduction_method": "legacy_type_1"}, "structures": [{"structure": "twin:first", "weight": 1}]}'
+"data/twin/worldgen/structure_set/second.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 104, "frequency": 0.15, "frequency_reduction_method": "legacy_type_2"}, "structures": [{"structure": "twin:second", "weight": 1}]}'
+"data/twin/worldgen/structure_set/third.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 105, "frequency": 0.15, "frequency_reduction_method": "legacy_type_3"}, "structures": [{"structure": "twin:third", "weight": 1}]}'
+"data/twin/worldgen/structure_set/plain.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 4, "separation": 2, "salt": 106, "frequency": 0.15, "frequency_reduction_method": "default"}, "structures": [{"structure": "twin:plain", "weight": 1}]}'
+"data/twin/worldgen/structure_set/offset.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 8, "salt": 107, "locate_offset": [9, 0, 5]}, "structures": [{"structure": "twin:offset", "weight": 1}]}'
+"data/twin/worldgen/structure_set/apart.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 5, "separation": 2, "salt": 108, "exclusion_zone": {"other_set": "twin:near", "chunk_count": 5}}, "structures": [{"structure": "twin:apart", "weight": 1}]}'
+"data/twin/worldgen/structure_set/ring.json" = '{"placement": {"type": "minecraft:concentric_rings", "distance": 3, "spread": 3, "count": 12, "preferred_biomes": "minecraft:plains", "salt": 0}, "structures": [{"structure": "twin:ring", "weight": 1}]}'
+"data/twin/worldgen/structure_set/void.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 110, "frequency": 0.0}, "structures": [{"structure": "twin:void", "weight": 1}]}'
+"data/twin/worldgen/structure_set/never.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 1, "separation": 0, "salt": 109, "frequency": 0.0}, "structures": [{"structure": "twin:never", "weight": 1}]}'
+"data/twin/worldgen/structure_set/group.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 9, "separation": 3, "salt": 110}, "structures": [{"structure": "twin:one", "weight": 1}, {"structure": "twin:other", "weight": 3}]}'
+"data/twin/worldgen/structure_set/two.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 14, "separation": 3, "salt": 111}, "structures": [{"structure": "twin:two", "weight": 1}]}'
+"data/twin/worldgen/structure_set/hidden.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 30, "separation": 3, "salt": 112}, "structures": [{"structure": "twin:hidden", "weight": 1}, {"structure": "twin:blocked", "weight": 1}]}'
+"data/twin/worldgen/structure_set/wide.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 160, "separation": 8, "salt": 114, "frequency": 0.0}, "structures": [{"structure": "twin:wide", "weight": 1}]}'
+"data/twin/worldgen/structure_set/far.json" = '{"placement": {"type": "minecraft:random_spread", "spacing": 40, "separation": 8, "salt": 113, "frequency": 0.0}, "structures": [{"structure": "twin:far", "weight": 1}]}'
+"data/c/tags/worldgen/structure/hidden_from_locator_selection.json" = '{"values": ["twin:hidden"]}'
+[world.files.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 100000000
+'''
+[world.files.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 100000000
+'''
+
+[[world]]
+name = "bare"
+properties = { generate-structures = "false" }
+
+[[world]]
+name = "land"
+properties = { level-type = "minecraft:normal", generate-structures = "true" }
+
+[files.none.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+allowTeleport = false
+maxRadius = 0
+maxSamples = 10
+'''
+
+[files.none.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+allowTeleport = false
+maxRadius = 0
+maxSamples = 10
+'''
+
+[files.long.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 100000000
+'''
+
+[files.long.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 100000000
+'''
+
+[files.end.java]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 1
+'''
+
+[files.end.horizon]
+"config/explorerscompass-common.toml" = '''
+[General]
+maxRadius = 1000000
+maxSamples = 1
+'''
+
+# B9, B22, B23, B29. Nine compasses, one for each way: a square, a triangle, the four ways to be rare, beside its chunk, not near another one, in rings.
+[[case]]
+world = "flat"
+name = "every way to place a structure"
+players = ["Anna"]
+ticks = 1
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.7 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.8 with explorerscompass:explorerscompass',
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:triangle", false]',
+  '!wait 3',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:first", false]',
+  '!wait 14',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["twin:second", false]',
+  '!wait 14',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["twin:third", false]',
+  '!wait 14',
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["twin:plain", false]',
+  '!wait 14',
+  '!Anna hold 6',
+  '!Anna message explorerscompass:search ["twin:offset", false]',
+  '!wait 3',
+  '!Anna hold 7',
+  '!Anna message explorerscompass:search ["twin:apart", false]',
+  '!wait 3',
+  '!Anna hold 8',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 8',
+]
+watch = ["player Anna"]
+expect_text = ["twin:ring"]
+
+# B10, B15, B20. The compass of a group keeps the structure it found, and the next one is any of that group. An empty compass has no next one.
+[[case]]
+world = "flat"
+name = "the next one, and a group"
+players = ["Anna"]
+ticks = 3
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:group", true]',
+  '!wait 3',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 8',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["twin:one", false]',
+  '!wait 3',
+]
+watch = ["player Anna"]
+expect_text = ["prev_pos"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna hold 0',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+]
+
+# B19, B25, B26, B30. Unknown ones, one in no group, a group that is asked for as a structure, one that has none of its land here, and one that is searched until the largest radius. No next one after it.
+[[case]]
+world = "flat"
+name = "what cannot be found"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.7 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.8 with explorerscompass:explorerscompass',
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["twin:nothing", false]',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:nothing", true]',
+  '!wait 3',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:alone", false]',
+  '!wait 3',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["twin:near", true]',
+  '!wait 3',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["twin:group", false]',
+  '!wait 3',
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["minecraft:village_desert", false]',
+  '!wait 3',
+  '!Anna hold 6',
+  '!Anna message explorerscompass:search ["minecraft:fortress", false]',
+  '!wait 8',
+  '!Anna hold 7',
+  '!Anna message explorerscompass:search ["minecraft:villages", true]',
+  '!wait 3',
+  '!Anna hold 8',
+  '!Anna message explorerscompass:search ["twin:wide", false]',
+  '!wait 18',
+]
+watch = ["player Anna"]
+expect_text = ["twin:wide"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+  '!Anna hold 8',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+]
+
+# B50. Java finds a compass that found something, ours can't until Horizon can.
+[[case]]
+world = "flat"
+name = "checked by a command"
+players = ["Anna"]
+ticks = 1
+alone = true
+on_purpose = [{ watch = "command execute if items entity @p[distance=..8] weapon.mainhand explorerscompass:explorerscompass[explorerscompass:compass_state=2]", port = "Unknown item component 'explorerscompass:compass_state'...pass_state=2]<--[HERE]", row = "B50", why = "Horizon does not know a mod's item data in a command" }, { watch = "command clear @p[distance=..8] explorerscompass:explorerscompass[explorerscompass:compass_state=2] 0", port = "Unknown item component 'explorerscompass:compass_state'...pass_state=2] 0<--[HERE]", row = "B50", why = "Horizon does not know a mod's item data in a command" }]
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna", "command execute if items entity @p[distance=..8] weapon.mainhand explorerscompass:explorerscompass[explorerscompass:compass_state=2]", "command clear @p[distance=..8] explorerscompass:explorerscompass[explorerscompass:compass_state=2] 0"]
+expect_text = ["Test passed"]
+
+# B51. The first finds the next place, then its copy looks for the next one too. In Java the copy knows what the first found, and ours finds the same, 0 blocks further.
+[[case]]
+world = "flat"
+name = "a copy of a compass"
+players = ["Anna"]
+ticks = 7
+alone = true
+on_purpose = [{ watch = "command scoreboard players get copy_x twin_copy", port = "copy_x has 0 [twin_copy]", row = "B51", why = "Every copy keeps its own list of places" }, { watch = "command scoreboard players get copy_z twin_copy", port = "copy_z has 0 [twin_copy]", row = "B51", why = "Every copy keeps its own list of places" }]
+do = [
+  'scoreboard objectives add twin_copy dummy',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+watch = ["command scoreboard players get first_x twin_copy", "command scoreboard players get first_z twin_copy", "command scoreboard players get copy_x twin_copy", "command scoreboard players get copy_z twin_copy"]
+expect_text = ["first_z has -"]
+[[case.step]]
+at = 1
+do = [
+  'item replace entity @@Anna@@ container.1 from entity @@Anna@@ container.0',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 2
+do = [
+  'execute store result score first_x twin_copy run data get entity @@Anna@@ SelectedItem.components."explorerscompass:found_x"',
+  'execute store result score first_z twin_copy run data get entity @@Anna@@ SelectedItem.components."explorerscompass:found_z"',
+  '!Anna hold 1',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 4
+do = [
+  'execute store result score later_x twin_copy run data get entity @@Anna@@ SelectedItem.components."explorerscompass:found_x"',
+  'execute store result score later_z twin_copy run data get entity @@Anna@@ SelectedItem.components."explorerscompass:found_z"',
+]
+[[case.step]]
+at = 5
+do = [
+  'scoreboard players operation copy_x twin_copy = later_x twin_copy',
+  'scoreboard players operation copy_x twin_copy -= first_x twin_copy',
+  'scoreboard players operation copy_z twin_copy = later_z twin_copy',
+  'scoreboard players operation copy_z twin_copy -= first_z twin_copy',
+]
+
+# B13, B45. Without a compass in a hand nothing happens. With one in both, it is the one in the main hand.
+[[case]]
+world = "flat"
+name = "which hand"
+players = ["Anna"]
+ticks = 3
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with minecraft:compass',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!Anna message explorerscompass:continue_search []',
+  '!Anna message explorerscompass:teleport []',
+  '!wait 0.5',
+]
+watch = ["player Anna"]
+expect_text = ["twin:triangle"]
+[[case.step]]
+at = 1
+do = [
+  'item replace entity @@Anna@@ weapon.offhand with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["twin:triangle", false]',
+  '!wait 0.5',
+]
+
+# B8. The one in the hand that is used, and its wear stays.
+[[case]]
+world = "flat"
+name = "crouching empties it"
+players = ["Anna"]
+ticks = 4
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass[explorerscompass:damage=3]',
+  'item replace entity @@Anna@@ weapon.offhand with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna"]
+expect_text = ["explorerscompass:damage"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna sneak on',
+  '!Anna use',
+  '!wait 0.2',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna hold 1',
+  '!Anna use offhand',
+  '!wait 0.2',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna sneak off',
+]
+
+# B11, B32, B33. Anna may and gets off her pig. Bob may not. Cleo may, but her compass found nothing.
+[[case]]
+world = "flat"
+name = "going there"
+players = ["Anna", "Bob", "Cleo"]
+ticks = 3
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Cleo@@ container.0 with explorerscompass:explorerscompass',
+  'op @@Anna@@',
+  'op @@Cleo@@',
+  '!wait 1',
+  'summon minecraft:pig ~ ~ ~ {Tags:["ridden"],NoAI:1b}',
+  'ride @@Anna@@ mount @e[type=minecraft:pig,tag=ridden,limit=1,sort=nearest]',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Bob message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Cleo message explorerscompass:search ["twin:nothing", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna", "player Bob", "player Cleo"]
+expect_text = ["twin:near"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna message explorerscompass:teleport []',
+  '!Bob message explorerscompass:teleport []',
+  '!Cleo message explorerscompass:teleport []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 2
+do = [
+  'deop @@Anna@@',
+  'deop @@Cleo@@',
+]
+
+# B16, B21. On the roof of the Nether, then on glass in the End, away from its dragon.
+[[case]]
+world = "flat"
+name = "in the Nether and the End"
+players = ["Anna"]
+ticks = 2
+alone = true
+before = [
+  'execute in minecraft:the_end run forceload add -702 -2 -698 2',
+  'execute in minecraft:the_nether run forceload add 0 0',
+  '!wait 3',
+]
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  'execute in minecraft:the_nether run tp @@Anna@@ 0.5 128 0.5',
+  '!wait 1',
+  '!Anna message explorerscompass:search ["minecraft:nether_complexes", true]',
+  '!wait 8',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["minecraft:fortress", false]',
+  '!wait 8',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["minecraft:ruined_portal_nether", false]',
+  '!wait 3',
+]
+watch = ["player Anna"]
+expect_text = ["minecraft:end_city", "minecraft:fortress"]
+[[case.step]]
+at = 1
+do = [
+  'execute in minecraft:the_end run fill -702 99 -2 -698 99 2 minecraft:glass',
+  'execute in minecraft:the_end run tp @@Anna@@ -699.5 100 0.5',
+  '!wait 1',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["minecraft:end_city", false]',
+  '!wait 12',
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["minecraft:fortress", false]',
+  '!wait 8',
+]
+
+# B4. The second one was worn and had found something. The new one knows nothing of it.
+[[case]]
+world = "flat"
+name = "made in a crafter"
+players = []
+ticks = 12
+do = [
+  'setblock ~ ~ ~4 minecraft:crafter[orientation=up_north]{Items:[{Slot:0b,id:"minecraft:cobweb",count:1},{Slot:1b,id:"minecraft:cracked_stone_bricks",count:1},{Slot:2b,id:"minecraft:cobweb",count:1},{Slot:3b,id:"minecraft:cracked_stone_bricks",count:1},{Slot:4b,id:"minecraft:compass",count:1},{Slot:5b,id:"minecraft:cracked_stone_bricks",count:1},{Slot:6b,id:"minecraft:cobweb",count:1},{Slot:7b,id:"minecraft:cracked_stone_bricks",count:1},{Slot:8b,id:"minecraft:cobweb",count:1}]}',
+  'setblock ~4 ~ ~4 minecraft:crafter[orientation=up_north]{Items:[{Slot:0b,id:"minecraft:compass",count:1},{Slot:1b,id:"explorerscompass:explorerscompass",count:1,components:{"explorerscompass:damage":3,"explorerscompass:compass_state":2,"explorerscompass:structure_id":"twin:near","explorerscompass:found_x":5,"explorerscompass:found_z":6}}]}',
+]
+watch = ["items all"]
+expect_text = ["explorerscompass:explorerscompass"]
+[[case.step]]
+at = 1
+do = [
+  'setblock ~1 ~ ~4 minecraft:redstone_block',
+  'setblock ~5 ~ ~4 minecraft:redstone_block',
+]
+
+# B9. Names without their first half, and a yes that is a 2, as a changed game could send them.
+[[case]]
+world = "flat"
+name = "what a message may hold"
+players = ["Anna", "Bob", "Cleo", "Dora", "Emil"]
+ticks = 1
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Cleo@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Dora@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["near", false]',
+  '!wait 0.5',
+  '!Bob message explorerscompass:search [":near", false]',
+  '!wait 0.5',
+  '!Cleo message explorerscompass:search ["twin:", false]',
+  '!wait 0.5',
+  '!Dora message explorerscompass:search ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", false]',
+  '!wait 0.5',
+  'item replace entity @@Emil@@ container.0 with explorerscompass:explorerscompass',
+  '!Emil message explorerscompass:search raw 097477696e3a6e65617202',
+  '!wait 0.5',
+]
+watch = ["player Anna", "player Bob", "player Cleo", "player Dora", "player Emil"]
+expect_text = ["minecraft:near"]
+
+# B9, B11. Bob sends a capital letter, Cleo a byte too few, Dora and Emil one too many: they are thrown out, and Anna stays.
+[[case]]
+world = "flat"
+name = "what a message may not hold"
+players = ["Anna", "Bob", "Cleo", "Dora", "Emil"]
+ticks = 1
+alone = true
+never = [{ says = "name=Bob", why = "Thrown out, which is what this shows. The words they are thrown out with are each game's own" }, { says = "name=Cleo", why = "Thrown out, which is what this shows. The words they are thrown out with are each game's own" }, { says = "name=Dora", why = "Thrown out, which is what this shows. The words they are thrown out with are each game's own" }, { says = "name=Emil", why = "Thrown out, which is what this shows. The words they are thrown out with are each game's own" }]
+not_with = { parallel = "The same as with regions", regions = "With the clock running a run stops when a player is thrown out", reopen = "Nobody who was thrown out comes back after the restart, in Java neither" }
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Cleo@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Dora@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Emil@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Bob message explorerscompass:search ["twin:Near", false]',
+  '!Cleo message explorerscompass:search raw 097477696e3a6e656172',
+  '!Dora message explorerscompass:search raw 097477696e3a6e6561720000',
+  '!Emil message explorerscompass:teleport raw 00',
+  '!wait 0.5',
+]
+watch = ["player Anna", "command execute if entity @a[name=@@Bob@@]", "command execute if entity @a[name=@@Cleo@@]", "command execute if entity @a[name=@@Dora@@]", "command execute if entity @a[name=@@Emil@@]"]
+expect_text = ["twin:near"]
+
+# B7, B12, B14 to B17. Bob is in creative and pays nothing. Cleo is an operator and may go there.
+[[case]]
+world = "strict"
+name = "the list"
+players = ["Anna", "Bob", "Cleo"]
+ticks = 2
+alone = true
+not_survival = "Anna plays the same in survival beside him: only Bob is in creative, where the list may offer more"
+not_with = { reopen = "The list goes to a player who opens it, and is gone after a restart" }
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Cleo@@ container.0 with explorerscompass:explorerscompass',
+  'op @@Cleo@@',
+  'gamemode creative @@Bob@@',
+  '!wait 1',
+  '!Anna use',
+  '!Bob use',
+  '!Cleo use',
+  '!wait 0.5',
+]
+watch = ["heard Anna", "heard Bob", "heard Cleo"]
+expect_text = ["twin:near"]
+[[case.step]]
+at = 1
+do = [
+  'deop @@Cleo@@',
+]
+
+# B17, B19. Read after each: 3, 3 for a 9, 2 for a group, 1 for one of that group, 0, 1 where the setting can't be read, also when nothing is found, and more than she has left. Bob pays nothing.
+[[case]]
+world = "strict"
+name = "what it costs"
+players = ["Anna", "Bob"]
+ticks = 12
+alone = true
+not_survival = "Anna pays in survival. Bob is there to show that somebody in creative pays nothing"
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.7 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.8 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'gamemode creative @@Bob@@',
+  'experience set @@Anna@@ 20 levels',
+  'experience set @@Bob@@ 5 levels',
+  '!Bob message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+]
+watch = ["player Anna", "player Bob"]
+expect_text = ["twin:plain"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:triangle", false]',
+  '!wait 3',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:group", true]',
+  '!wait 3',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["twin:one", false]',
+  '!wait 3',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 8',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["twin:third", false]',
+  '!wait 14',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna hold 6',
+  '!Anna message explorerscompass:search ["twin:plain", false]',
+  '!wait 14',
+]
+[[case.step]]
+at = 8
+do = [
+  '!Anna hold 7',
+  '!Anna message explorerscompass:search ["twin:nothing", false]',
+  '!wait 3',
+]
+[[case.step]]
+at = 9
+do = [
+  '!Anna hold 8',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+]
+[[case.step]]
+at = 10
+do = [
+  'experience set @@Anna@@ 1 levels',
+  '!Anna hold 0',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+]
+[[case.step]]
+at = 11
+do = [
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 3',
+]
+
+# B7, B8, B10, B19, B29. Three are found, the third next one is one too many and wears nothing. The fourth found one breaks it: then it searches nothing, opens nothing and can still be emptied.
+[[case]]
+world = "strict"
+name = "wear and the most next ones"
+players = ["Anna"]
+ticks = 8
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna", "heard Anna"]
+expect_text = ["damage"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 2
+do = [
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 3
+do = [
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 4
+do = [
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 5
+do = [
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!Anna message explorerscompass:continue_search []',
+  '!Anna use',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 6
+do = [
+  '!Anna sneak on',
+  '!Anna use',
+  '!wait 0.2',
+]
+[[case.step]]
+at = 7
+do = [
+  '!Anna sneak off',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+
+# B23, B26. It was made without them. The strongholds are still looked for at all their places, and then they aren't found.
+[[case]]
+world = "bare"
+name = "a world without structures"
+players = ["Anna"]
+ticks = 1
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["minecraft:stronghold", false]',
+  '!wait 66',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["minecraft:strongholds", true]',
+  '!wait 66',
+]
+watch = ["player Anna"]
+expect_text = ["explorerscompass:samples"]
+
+# B25, B26, B30. Too many samples for a rare one, too far for another, and the best of the first ten for one in rings.
+[[case]]
+world = "short"
+name = "the largest radius and the most samples"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 3',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:first", false]',
+  '!wait 14',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["twin:second", false]',
+  '!wait 14',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["twin:apart", false]',
+  '!wait 3',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 8',
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["twin:far", false]',
+  '!wait 3',
+  '!Anna hold 6',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 3',
+]
+watch = ["player Anna"]
+expect_text = ["twin:far"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna hold 4',
+  '!Anna message explorerscompass:continue_search []',
+  '!wait 0.5',
+]
+
+# B32. Also not an operator, when the setting says so.
+[[case]]
+world = "short"
+name = "nobody may go there"
+players = ["Anna"]
+ticks = 3
+alone = true
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'op @@Anna@@',
+  '!wait 1',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna"]
+expect_text = ["twin:near"]
+[[case.step]]
+at = 1
+do = [
+  '!Anna message explorerscompass:teleport []',
+  '!wait 0.5',
+]
+[[case.step]]
+at = 2
+do = [
+  'deop @@Anna@@',
+]
+
+# B19. Then not even the first place is looked at.
+[[case]]
+world = "short"
+name = "no radius at all"
+players = ["Anna"]
+ticks = 1
+alone = true
+do = [
+  '!files none',
+  '!wait 4',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:ring", false]',
+  '!wait 0.5',
+]
+watch = ["player Anna"]
+expect_text = ["twin:near"]
+
+# B31. From the hotbar into the bag, from there in the other hand and then in a barrel, by keys. When the search ends, the compass hears of it.
+[[case]]
+world = "moved"
+name = "a key takes the search along"
+players = ["Anna"]
+ticks = 2
+alone = true
+saves_late = "In Java a compass in a barrel hears of the end without the game taking it for a change, so after a stop it still says Searching unless its land was saved later, which is chance"
+do = [
+  'setblock ~ ~ ~2 minecraft:barrel',
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Anna click 9 0 swap',
+  '!Anna click 9 40 swap',
+  '!Anna use_on 0 0 2 2',
+  '!Anna click 5 40 swap',
+  '!Anna close',
+  '!wait 0.5',
+]
+watch = ["command data get block ~ ~ ~2 Items[{Slot:5b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 3"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. Picked up and put down: it stays on Searching, also after the search ended.
+[[case]]
+world = "moved"
+name = "the mouse leaves it behind"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Anna click 36 0',
+  '!Anna click 9 0',
+  '!wait 0.5',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:9b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 1"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31
+[[case]]
+world = "moved"
+name = "a shift click leaves it behind"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Anna click 36 0 shift',
+  '!wait 0.5',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:9b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 1"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31
+[[case]]
+world = "moved"
+name = "thrown away"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Anna drop',
+  '!wait 0.5',
+]
+watch = ["command data get entity @e[type=item,distance=..20,limit=1] Item.components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 1"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. What a search has to say reaches a compass in another world too. She logs in there, or she couldn't open the barrel yet. 161 is right: a player's height is counted from below zero.
+[[case]]
+world = "moved"
+name = "into a barrel in the End"
+players = ["Anna"]
+ticks = 3
+alone = true
+do = [
+  'execute in minecraft:the_end run forceload add ~290 ~-2 ~294 ~2',
+  '!wait 2',
+  'execute in minecraft:the_end run fill ~291 ~159 ~-1 ~293 ~159 ~2 minecraft:glass',
+  'execute in minecraft:the_end run setblock ~292 ~160 ~2 minecraft:barrel',
+  '!files long',
+  '!wait 8',
+  'execute in minecraft:the_end run tp @@Anna@@ ~292 ~160 ~',
+  '!wait 2',
+  '!Anna leave',
+  '!wait 2',
+  '!Anna join',
+  '!wait 5',
+  'item replace entity @@Anna@@ weapon.offhand with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:void", false]',
+  '!wait 1',
+  '!Anna use_on 292 161 2 2',
+  '!wait 2',
+  '!Anna click 5 40 swap',
+  '!wait 0.5',
+  '!Anna close',
+  '!wait 1',
+]
+watch = ["command execute in minecraft:the_end run data get block ~292 ~160 ~2 Items[{Slot:5b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 3"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+  'execute in minecraft:the_end run setblock ~292 ~210 ~2 minecraft:structure_void',
+]
+[[case.step]]
+at = 2
+do = [
+  'execute in minecraft:the_end run forceload remove ~290 ~-2 ~294 ~2',
+]
+
+# B31. The new one hears nothing of the search.
+[[case]]
+world = "moved"
+name = "another one in its place by a command"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!wait 0.5',
+]
+watch = ["player Anna"]
+expect_text = ["explorerscompass:explorerscompass"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. This one hears of it, on the ground.
+[[case]]
+world = "moved"
+name = "dropped by a death"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  'kill @@Anna@@',
+  '!wait 1',
+]
+watch = ["command data get entity @e[type=item,distance=..20,limit=1] Item.components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 3"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. Whoever leaves the game and comes back has a new compass that only looks the same.
+[[case]]
+world = "moved"
+name = "back before the answer"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Anna leave',
+  '!wait 2',
+  '!Anna join',
+  '!wait 3',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:0b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 1"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. What is on the pointer falls and stays the same item. Bob stays: with regions on Horizon leaves ground alone where nobody is.
+[[case]]
+world = "moved"
+name = "away with it on the pointer"
+players = ["Anna", "Bob"]
+ticks = 2
+alone = true
+where = { Bob = ["~8", "~", "~"] }
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  'item replace entity @@Anna@@ container.1 with minecraft:stick',
+  '!Anna click 37 0',
+  '!Anna click 36 0',
+  '!Anna leave',
+  '!wait 1',
+]
+watch = ["command data get entity @e[type=item,distance=..20,limit=1] Item.components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 3"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B31. When something lies in both places the items swap, and stay the same items.
+[[case]]
+world = "moved"
+name = "over the pointer into another slot"
+players = ["Anna"]
+ticks = 2
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  'item replace entity @@Anna@@ container.1 with minecraft:stick',
+  '!Anna click 37 0',
+  '!Anna click 36 0',
+  '!wait 1',
+  'item replace entity @@Anna@@ container.2 with minecraft:dirt',
+  '!Anna click 38 0',
+  '!Anna close',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:2b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: 3"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B8, B27. Bob is far away. His search ends Anna's first one, and his crouching her second. Both stay on Searching for good.
+[[case]]
+world = "moved"
+name = "one search for everybody"
+players = ["Anna", "Bob"]
+ticks = 2
+alone = true
+where = { Bob = ["~1000", "~", "~"] }
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Bob@@ container.1 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Bob message explorerscompass:search ["twin:near", false]',
+  '!wait 0.5',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+  '!Bob hold 1',
+  '!Bob sneak on',
+  '!Bob use',
+  '!wait 0.2',
+  '!Bob sneak off',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:0b}].components.\"explorerscompass:compass_state\"", "command data get entity @@Anna@@ Inventory[{Slot:1b}].components.\"explorerscompass:compass_state\"", "player Bob"]
+expect_text = ["data: 1", "twin:near"]
+[[case.step]]
+at = 1
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B27. With a restart halfway the search is forgotten and the compass stays on Searching. Without one it ends.
+[[case]]
+world = "moved"
+name = "a restart in the middle of a search"
+players = ["Anna"]
+ticks = 5
+alone = true
+do = [
+  '!files long',
+  '!wait 8',
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  '!Anna message explorerscompass:search ["twin:never", false]',
+  '!wait 0.2',
+]
+watch = ["command data get entity @@Anna@@ Inventory[{Slot:0b}].components.\"explorerscompass:compass_state\""]
+expect_text = ["data: "]
+[[case.step]]
+at = 4
+do = [
+  '!files end',
+  '!wait 8',
+]
+
+# B9, B21 to B23. Real land, where most places lack the right biome.
+[[case]]
+world = "land"
+name = "what the world really has"
+players = ["Anna"]
+ticks = 1
+alone = true
+before = [
+  'fill ~-2 199 ~-2 ~2 199 ~2 minecraft:glass',
+]
+where = { Anna = ["~", "~260", "~"] }
+do = [
+  'item replace entity @@Anna@@ container.0 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.1 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.2 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.3 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.4 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.5 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.6 with explorerscompass:explorerscompass',
+  'item replace entity @@Anna@@ container.7 with explorerscompass:explorerscompass',
+  '!Anna hold 0',
+  '!Anna message explorerscompass:search ["minecraft:mineshaft", false]',
+  '!wait 13',
+  '!Anna hold 1',
+  '!Anna message explorerscompass:search ["minecraft:stronghold", false]',
+  '!wait 66',
+  '!Anna hold 2',
+  '!Anna message explorerscompass:search ["minecraft:ancient_city", false]',
+  '!wait 5',
+  '!Anna hold 3',
+  '!Anna message explorerscompass:search ["minecraft:trial_chambers", false]',
+  '!wait 3',
+  '!Anna hold 4',
+  '!Anna message explorerscompass:search ["minecraft:pillager_outpost", false]',
+  '!wait 14',
+  '!Anna hold 5',
+  '!Anna message explorerscompass:search ["minecraft:villages", true]',
+  '!wait 3',
+  '!Anna hold 6',
+  '!Anna message explorerscompass:search ["minecraft:ruined_portals", true]',
+  '!wait 3',
+  '!Anna hold 7',
+  '!Anna message explorerscompass:search ["minecraft:shipwrecks", true]',
+  '!wait 3',
+]
+watch = ["player Anna"]
+expect_text = ["minecraft:trial_chambers"]

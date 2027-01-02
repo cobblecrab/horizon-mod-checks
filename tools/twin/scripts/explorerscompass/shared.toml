@@ -1,0 +1,111 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/lib.rs"
+name = "needle"
+why = "Only the player's own game uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/screen.rs"
+name = "search"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "next"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "teleport"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/screen.rs"
+name = "open"
+why = "Only the player's own game uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/screen.rs"
+name = "news"
+why = "Only the player's own game uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/screen.rs"
+name = "emptied"
+why = "Only the player's own game uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/search.rs"
+name = "before"
+why = "The places one search found. The search only works at the end of the server's tick, on the server's own thread"
+
+[[shared]]
+file = "src/server.rs"
+name = "compass"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/server.rs"
+name = "sync"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/server.rs"
+name = "known"
+why = "What structures the world has. Read when the server starts, and nothing changes until the world closes"
+
+[[shared]]
+file = "src/server.rs"
+name = "orders"
+why = "What players asked of the search, in the order they asked. Each region only adds at the end, and the end of the server's tick takes them all at once"
+
+[[shared]]
+file = "src/server.rs"
+name = "search"
+why = "Only the end of the server's tick works with it, and the start and stop of a server. All of those are on the server's own thread"
+
+[[shared]]
+file = "src/server.rs"
+name = "carried"
+why = "Where each searching compass is. Held for a moment only, and never while the game is asked something. A region only changes the entries of compasses it has itself, and looks whether an entry is still the same before it writes. A new entry stays until the search has heard of it, because the server's tick can end while a region still works"
+
+[[shared]]
+file = "src/server.rs"
+name = "busy"
+why = "One yes or no. A region that asks for a search puts it on after its order is there, and the end of the server's tick puts it off first and looks after that whether something came in between"
+
+[[shared]]
+file = "src/server.rs"
+name = "last"
+why = "A counter that gives each search its own number in one step, so two regions never get the same"
+
+[[shared]]
+file = "src/server.rs"
+name = "began"
+why = "When the tick began. Only the server's own thread writes and reads it"
+
+[[shared]]
+file = "src/server.rs"
+name = "Seen"
+why = "Only points at `carried`, which has its own entry here"
+
+[[shared]]
+file = "src/settings.rs"
+name = "COMMON"
+why = "The settings are replaced as a whole when their file is read, and who reads them keeps the ones they got"
+
+[[shared]]
+file = "src/settings.rs"
+name = "CLIENT"
+why = "The settings are replaced as a whole when their file is read. Only the player's own game uses them"
+
+[[shared]]
+file = "src/server.rs"
+name = "hidden"
+why = "The structures the list leaves out. The server's own thread replaces them as a whole when the tags change, and regions only read them"
+
+[[shared]]
+file = "src/server.rs"
+name = "hidden_is_old"
+why = "One yes or no. New tags put it on, and the server's own thread takes it off in the same step in which it looks"

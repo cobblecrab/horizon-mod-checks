@@ -1,0 +1,26 @@
+# Settings that no situation changes, and why. See tools/twin/settings.py.
+
+[[setting]]
+name = "displayWithChatOpen"
+why = "Only the text beside the compass on the player's own screen reads it. Not played: nobody has seen that text in our game yet"
+
+[[setting]]
+name = "translateStructureNames"
+why = "Only the player's own window and text read it. A test in src/names.rs has both ways"
+
+[[setting]]
+name = "overlayLineOffset"
+why = "Only the text on the player's own screen reads it. Not played: nobody has seen that text in our game yet"
+
+[[setting]]
+name = "overlaySide"
+why = "Only the text on the player's own screen reads it. Not played: nobody has seen that text in our game yet"
+
+[[test]]
+name = "a new structure in land that was explored before"
+program = "tools/explorerscompass/explored.py"
+
+[[test]]
+name = "a new structure in land that was explored before, with regions"
+program = "tools/explorerscompass/explored.py"
+options = ["--threads", "regions"]
