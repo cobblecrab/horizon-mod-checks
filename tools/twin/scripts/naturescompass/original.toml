@@ -1,0 +1,8 @@
+# Nature's Compass for NeoForge 26.1.2, the very file All the Mods 11 has.
+neoforge = "26.1.2.130"
+url = "https://cdn.modrinth.com/data/fPetb5Kh/versions/FKGBa8Rq/NaturesCompass-26.1-3.3.0-neoforge.jar"
+sha512 = "ff962ad1e53133f6f1aaa43832eee053b13695172e71fea14d4b699a61da6d59dc3c3a238b5c2df556b2099b099b04c59c369bbea7dd084a98997b326f9f1fb9"
+# Its source (CC BY-NC-SA 4.0), only used to find its settings and to compare.
+repository = "https://github.com/MattCzyr/NaturesCompass"
+commit = "9643a326191d2fe7709c746274286a74a01babb0"
+source_roots = ["src/main/java"]

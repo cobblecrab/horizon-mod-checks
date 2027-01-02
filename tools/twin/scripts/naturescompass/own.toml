@@ -1,0 +1,33 @@
+# Programs that only this mod has, see docs/checks.md, and the settings that no test can play.
+
+[[test]]
+name = "searches on real land, and how long they take"
+program = "tools/naturescompass/land.py"
+options = ["--part", "search"]
+
+[[test]]
+name = "searches on real land, with regions"
+program = "tools/naturescompass/land.py"
+options = ["--part", "search", "--threads", "regions"]
+
+[[test]]
+name = "the list of biomes that a player gets"
+program = "tools/naturescompass/land.py"
+options = ["--part", "list"]
+settings = ["maxNextSearches", "biomeBlacklist", "perBiomeXpLevels", "defaultXpLevels", "allowTeleport"]
+
+[[setting]]
+name = "displayWithChatOpen"
+why = "only the player's own window reads it, for the lines on screen: for the real windows (B31), not looked at there yet"
+
+[[setting]]
+name = "fixBiomeNames"
+why = "only the player's own window reads it, for the names in the list: a test of its own says what it does (B23), not looked at in the real window yet"
+
+[[setting]]
+name = "overlayLineOffset"
+why = "only the player's own window reads it, for where the lines on screen are: for the real windows (B31), not looked at there yet"
+
+[[setting]]
+name = "overlaySide"
+why = "only the player's own window reads it, for the side the lines are on: for the real windows (B31), not looked at there yet"

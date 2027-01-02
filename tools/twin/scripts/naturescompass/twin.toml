@@ -1,0 +1,1343 @@
+# Twin run of Nature's Compass 26.1-3.3.0 and our port. Anna and Bert really are on the server and send the mod's own messages. What the
+# list, the needle and the lines on screen look like isn't here: no screen is drawn.
+# There is one search for the whole server, and it goes on while the clock stands still. So after each search the script waits until it
+# ended, and only then comes the next situation. The number behind a biome is the place where the search starts (x 8, y 64, z 8 in one
+# number): the server believes what the player's game says.
+tolerance = 0.0
+plain = false  # without the mod there is no compass
+channels = [[1, "naturescompass:search", "naturescompass", 0], [1, "naturescompass:search_for_next", "naturescompass", 0], [1, "naturescompass:teleport", "naturescompass", 0], [1, "naturescompass:sync", "naturescompass", 1]]
+messages = { "naturescompass:search" = "string long", "naturescompass:search_for_next" = "", "naturescompass:teleport" = "" }
+
+[[world]]
+name = "flat"
+
+[[world]]
+name = "settings"
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+displayCoordinates = false
+compassDurability = 2
+defaultXpLevels = 1
+perBiomeXpLevels = ["minecraft:*jungle*,3", "minecraft:de?ert,0"]
+sampleSpaceModifier = 8
+radiusModifier = 500
+biomeBlacklist = ["minecraft:desert"]
+'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+displayCoordinates = false
+compassDurability = 2
+defaultXpLevels = 1
+perBiomeXpLevels = ["minecraft:*jungle*,3", "minecraft:de?ert,0"]
+sampleSpaceModifier = 8
+radiusModifier = 500
+biomeBlacklist = ["minecraft:desert"]
+'''
+
+[[world]]
+name = "few points"
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+maxSamples = 100
+'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+maxSamples = 100
+'''
+
+[[world]]
+name = "no room"
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+sampleSpaceModifier = 0
+allowTeleport = false
+defaultXpLevels = 2
+'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+sampleSpaceModifier = 0
+allowTeleport = false
+defaultXpLevels = 2
+'''
+
+[[world]]
+name = "long"
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 5000
+'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 5000
+'''
+
+[[world]]
+name = "land"
+dimensions = ["minecraft:overworld", "twin:squares", "twin:layers"]
+properties = { allow-flight = "true" }
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+sampleSpaceModifier = 4
+radiusModifier = 300
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+sampleSpaceModifier = 4
+radiusModifier = 300
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+
+[[world]]
+name = "moved"
+dimensions = ["minecraft:overworld", "twin:squares", "twin:layers"]
+properties = { allow-flight = "true" }
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 2000
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 2000
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+
+[[world]]
+name = "moved away"
+dimensions = ["minecraft:overworld", "twin:squares", "twin:layers"]
+properties = { allow-flight = "true" }
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 3500
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 3500
+'''
+"world/datapacks/squares/pack.mcmeta" = '''{"pack": {"description": "twin", "min_format": 1, "max_format": 9999}}'''
+"world/datapacks/squares/data/twin/dimension/squares.json" = '''{"type": "minecraft:the_end", "generator": {"type": "minecraft:noise", "settings": "minecraft:end", "biome_source": {"type": "minecraft:checkerboard", "biomes": ["minecraft:plains", "minecraft:desert", "minecraft:forest", "minecraft:jungle"], "scale": 3}}}'''
+"world/datapacks/squares/data/twin/dimension/layers.json" = '''{"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld", "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": "minecraft:desert", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}}, {"biome": "minecraft:lush_caves", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0.5, "offset": 0}}, {"biome": "minecraft:deep_dark", "parameters": {"temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 1.1, "offset": 0}}]}}}'''
+
+[[world]]
+name = "small"
+[world.files.java]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 200
+'''
+[world.files.horizon]
+"config/naturescompass-common.toml" = '''
+[General]
+radiusModifier = 200
+'''
+
+# B1, B6, B8. A world of plains only
+[[case]]
+world = "flat"
+name = "found where it starts"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 5 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2', '"naturescompass:found_x": 8', '"naturescompass:samples": 0']
+
+# B8, B11. As far as it goes: 24,532 points
+[[case]]
+world = "flat"
+name = "found nowhere"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+  '!wait 4',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3', '"naturescompass:search_radius": 10000', '"naturescompass:samples": 24532']
+
+# B4
+[[case]]
+world = "flat"
+name = "emptied while crouching"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 0']
+[[case.step]]
+at = 1
+do = [
+  '!Anna sneak on',
+  '!Anna use',
+  '!Anna sneak off',
+]
+
+# B4
+[[case]]
+world = "flat"
+name = "a new one emptied while crouching"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.offhand with naturescompass:naturescompass',
+  '!Anna sneak on',
+  '!Anna use offhand',
+  '!Anna sneak off',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 0']
+
+# B4
+[[case]]
+world = "moved away"
+name = "crouching stops the search"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna sneak on',
+  '!Anna use',
+  '!Anna sneak off',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 0']
+
+# B3. Only the list opens
+[[case]]
+world = "flat"
+name = "used standing"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+  '!Anna use',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B3
+[[case]]
+world = "flat"
+name = "the main hand first"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  'item replace entity @@Anna@@ weapon.offhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B3
+[[case]]
+world = "flat"
+name = "in the other hand"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with stick',
+  'item replace entity @@Anna@@ weapon.offhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B3
+[[case]]
+world = "flat"
+name = "not in a hand"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with stick',
+  'item replace entity @@Anna@@ container.3 with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!Anna message naturescompass:search_for_next []',
+  '!Anna message naturescompass:teleport []',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['naturescompass:naturescompass']
+
+# B12. A new compass, and one that found nothing
+[[case]]
+world = "small"
+name = "next without a place"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search_for_next []',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B12, B43. All the land is joined to the place found. The last step leaves the radius onto the same biome, and there the original forgets to say that it found nothing: its compass goes on saying Searching
+[[case]]
+world = "small"
+name = "next where all is one"
+players = ["Anna"]
+ticks = 4
+on_purpose = [{ watch = 'command scoreboard players get #searching compass', port = "#searching has 0 [compass]", row = "B43", why = "ours no longer says Searching" }, { watch = 'command scoreboard players get #not_found compass', port = "#not_found has 1 [compass]", row = "B43", why = "ours says Not Found, and how far it looked" }]
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 2',
+  'scoreboard objectives add compass dummy',
+  'scoreboard players set #searching compass 0',
+  'scoreboard players set #not_found compass 0',
+  'op @@Anna@@',
+  '!Anna say execute if data entity @s {SelectedItem:{components:{"naturescompass:compass_state":1}}} run scoreboard players add #searching compass 1',
+  '!Anna say execute if data entity @s {SelectedItem:{components:{"naturescompass:compass_state":3,"naturescompass:samples":170,"naturescompass:search_radius":500}}} run scoreboard players add #not_found compass 1',
+]
+watch = ['command scoreboard players get #searching compass', 'command scoreboard players get #not_found compass']
+expect_text = ['#searching has 1', '#not_found has 0']
+
+# B12, B43. The last point is joined to the place found, and the original forgets to say it too
+[[case]]
+world = "few points"
+name = "next until the points are used up"
+players = ["Anna"]
+ticks = 4
+on_purpose = [{ watch = 'command scoreboard players get #searching compass', port = "#searching has 0 [compass]", row = "B43", why = "ours no longer says Searching" }, { watch = 'command scoreboard players get #not_found compass', port = "#not_found has 1 [compass]", row = "B43", why = "ours says Not Found, and how far it looked" }]
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 2',
+  'scoreboard objectives add compass dummy',
+  'scoreboard players set #searching compass 0',
+  'scoreboard players set #not_found compass 0',
+  'op @@Anna@@',
+  '!Anna say execute if data entity @s {SelectedItem:{components:{"naturescompass:compass_state":1}}} run scoreboard players add #searching compass 1',
+  '!Anna say execute if data entity @s {SelectedItem:{components:{"naturescompass:compass_state":3,"naturescompass:samples":101,"naturescompass:search_radius":0}}} run scoreboard players add #not_found compass 1',
+]
+watch = ['command scoreboard players get #searching compass', 'command scoreboard players get #not_found compass']
+expect_text = ['#searching has 1', '#not_found has 0']
+
+# The server searches for what it is told
+[[case]]
+world = "small"
+name = "a biome that does not exist"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:nowhere", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# The game throws her out, and she comes back with a compass that says nothing
+[[case]]
+world = "flat"
+name = "a name that is none"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*.gone", why = "Each game has its own words for a message it cannot read. Only a changed game sends one" }]
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["Not A Name", 0]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['naturescompass:naturescompass']
+[[case.step]]
+at = 1
+do = [
+  '!Anna join',
+]
+
+# B13
+[[case]]
+world = "moved away"
+name = "a second search takes over"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna message naturescompass:search ["minecraft:lush_caves", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B13. Hers goes on saying Searching
+[[case]]
+world = "moved away"
+name = "the search of somebody else stops hers"
+players = ["Anna", "Bert"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'execute in twin:layers run tp @@Bert@@ @@x+2@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  'item replace entity @@Bert@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Bert message naturescompass:search ["minecraft:lush_caves", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna', 'player Bert']
+expect_text = ['"naturescompass:compass_state": 1', '"naturescompass:compass_state": 2']
+
+# B13
+[[case]]
+world = "moved away"
+name = "somebody else crouches"
+players = ["Anna", "Bert"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'execute in twin:layers run tp @@Bert@@ @@x+2@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  'item replace entity @@Bert@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Bert sneak on',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Bert use',
+  '!Bert sneak off',
+  '!wait 2',
+]
+watch = ['player Anna', 'player Bert']
+expect_text = ['"naturescompass:compass_state": 1', '"naturescompass:compass_state": 0']
+
+# B14. The answer goes with it
+[[case]]
+world = "moved"
+name = "moved with a number key"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 4 swap',
+  '!wait 110',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B14
+[[case]]
+world = "moved"
+name = "moved to the other hand"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 40 swap',
+  '!wait 110',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B14. The answer is lost
+[[case]]
+world = "moved away"
+name = "moved with the mouse"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 0 click',
+  '!Anna click 20 0 click',
+  '!wait 18',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 1']
+
+# B14
+[[case]]
+world = "moved away"
+name = "shifted away"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 0 shift',
+  '!wait 18',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 1']
+
+# B14
+[[case]]
+world = "moved away"
+name = "thrown"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }, { path = "item*.Motion*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Pos*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Rotation*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Lifespan*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Age*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.OnGround*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.fall_distance*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.PickupDelay*", why = "Where a thrown item flies is chance, and the rest is the game's own" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna drop',
+  '!wait 18',
+]
+watch = ['player Anna', 'command execute in twin:layers run data get entity @e[type=item,distance=..8,limit=1] Item.components."naturescompass:compass_state"']
+expect_text = ['entity data: 1']
+
+# B14
+[[case]]
+world = "moved away"
+name = "away before the answer"
+players = ["Anna"]
+ticks = 6
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna leave',
+  '!wait 18',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 1']
+[[case.step]]
+at = 1
+do = [
+  '!Anna join',
+]
+
+# B14. She has a new one then, that only looks the same
+[[case]]
+world = "moved away"
+name = "back before the answer"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna leave',
+  '!wait 1',
+  '!Anna join',
+  '!wait 25',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 1']
+
+# B14. The answer is not for this one
+[[case]]
+world = "moved away"
+name = "another item in its place"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!wait 18',
+]
+watch = ['player Anna']
+expect_text = ['naturescompass:naturescompass']
+
+# B14. The answer finds it in the chest
+[[case]]
+world = "moved"
+name = "into a chest with a number key"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  'execute in twin:layers run setblock @@x+0@@ @@y+0@@ @@z+2@@ chest',
+  '!Anna use_on 0 0 2 2',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 5 0 swap',
+  '!wait 110',
+  '!Anna click 5 3 swap',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B14
+[[case]]
+world = "moved"
+name = "put into a chest and out again"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  'execute in twin:layers run setblock @@x+0@@ @@y+0@@ @@z+2@@ chest',
+  '!Anna use_on 0 0 2 2',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 5 0 swap',
+  '!Anna click 5 3 swap',
+  '!wait 110',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B14
+[[case]]
+world = "moved"
+name = "dead before the answer"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }, { path = "item*.Motion*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Pos*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Rotation*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Lifespan*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Age*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.OnGround*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.fall_distance*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.PickupDelay*", why = "Where a thrown item flies is chance, and the rest is the game's own" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  '!Anna hold 0',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  'kill @@Anna@@',
+  '!wait 110',
+]
+watch = ['command execute in twin:layers run data get entity @e[type=item,distance=..8,limit=1] Item.components."naturescompass:compass_state"']
+expect_text = ['entity data: 3']
+
+# B14. What is on the pointer falls, and stays the same item
+[[case]]
+world = "moved"
+name = "away with it on the pointer"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }, { path = "item*.Motion*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Pos*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Rotation*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Lifespan*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Age*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.OnGround*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.fall_distance*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.PickupDelay*", why = "Where a thrown item flies is chance, and the rest is the game's own" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  'item replace entity @@Anna@@ container.1 with stick',
+  '!Anna hold 0',
+  '!Anna click 37 0 click',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 0 click',
+  '!Anna leave',
+  '!wait 110',
+]
+watch = ['command execute in twin:layers run data get entity @e[type=item,distance=..8,limit=1] Item.components."naturescompass:compass_state"']
+expect_text = ['entity data: 3']
+
+# B14. The same, and the search surely goes on when the player leaves: ours needs under half a second for the shorter one
+[[case]]
+world = "moved away"
+name = "away with it on the pointer, long search"
+players = ["Anna"]
+ticks = 4
+not_with = { regions = "With its pauses this search takes four minutes. The shorter one in the world moved is played there" }
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }, { path = "item*.Motion*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Pos*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Rotation*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Lifespan*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.Age*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.OnGround*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.fall_distance*", why = "Where a thrown item flies is chance, and the rest is the game's own" }, { path = "item*.PickupDelay*", why = "Where a thrown item flies is chance, and the rest is the game's own" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  'item replace entity @@Anna@@ container.1 with stick',
+  '!Anna hold 0',
+  '!Anna click 37 0 click',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 0 click',
+  '!Anna leave',
+  '!wait 18',
+]
+watch = ['command execute in twin:layers run data get entity @e[type=item,distance=..8,limit=1] Item.components."naturescompass:compass_state"']
+expect_text = ['entity data: 3']
+
+# B14. On the pointer it is still the same, put down it is a new one
+[[case]]
+world = "moved away"
+name = "swapped with what is on the pointer"
+players = ["Anna"]
+ticks = 4
+ignore = [{ path = "*search_radius", why = "How far the search was at a stop or at a loss is chance" }]
+before = ["gamerule block_drops false", "execute in twin:layers run forceload add @@x-2@@ @@z-2@@ @@x+4@@ @@z+2@@"]
+may_fail = "The room is made in land that can be empty already"
+do = [
+  'execute in twin:layers run fill @@x-2@@ @@y+0@@ @@z-2@@ @@x+4@@ @@y+3@@ @@z+2@@ air strict',
+  'execute in twin:layers run fill @@x-2@@ @@y-1@@ @@z-2@@ @@x+4@@ @@y-1@@ @@z+2@@ stone strict',
+  'execute in twin:layers positioned @@x+0@@ @@y+0@@ @@z+0@@ run kill @e[type=item,distance=..20]',
+  'execute in twin:layers run tp @@Anna@@ @@x+0@@.5 @@y+0@@ @@z+0@@.5',
+  'item replace entity @@Anna@@ container.0 with naturescompass:naturescompass',
+  'item replace entity @@Anna@@ container.1 with stick',
+  '!Anna hold 0',
+  '!Anna click 37 0 click',
+  '!Anna message naturescompass:search ["minecraft:swamp", 2199023288384]',
+  '!Anna click 36 0 click',
+  '!Anna click 37 0 click',
+  '!wait 18',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+
+# B16, B17
+[[case]]
+world = "flat"
+name = "teleport onto a floor"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17. No room for a player: on top of it
+[[case]]
+world = "flat"
+name = "teleport under a low ceiling"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'setblock ~4 ~1 ~ stone',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17. What a player can stand in
+[[case]]
+world = "flat"
+name = "teleport into water, fire and grass"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'setblock ~4 ~ ~ water',
+  'setblock ~4 ~1 ~ fire',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17. A torch is in the way
+[[case]]
+world = "flat"
+name = "teleport onto a slab and a torch"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'setblock ~4 ~ ~ torch',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17. Nothing above, so on the ground far below
+[[case]]
+world = "flat"
+name = "teleport down on the ground"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17
+[[case]]
+world = "flat"
+name = "teleport off a mount"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'summon armor_stand ~ ~ ~ {UUID:@@stand@@,NoGravity:1b}',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  'ride @@Anna@@ mount @e[type=armor_stand,distance=..3,limit=1]',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B16. And the log says so
+[[case]]
+world = "flat"
+name = "no teleport without the right"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B16
+[[case]]
+world = "flat"
+name = "no teleport before it found something"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=3,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna', 'heard Anna']
+expect_text = ['Pos']
+
+# B17. In the End between the islands: at 256
+[[case]]
+world = "flat"
+name = "teleport over nothing"
+players = ["Anna"]
+ticks = 4
+mode = "creative"
+not_survival = "Hanging in the air a player in survival is thrown out by both games. The mod does not look at the mode here"
+do = [
+  'execute in minecraft:the_end run tp @@Anna@@ 300 90 300',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=300,naturescompass:found_z=300]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna']
+expect_text = ['Pos']
+
+# B15, B34. One level, and no coordinates on screen
+[[case]]
+world = "settings"
+name = "levels"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"XpLevel": 9', '"naturescompass:compass_state": 2', '"naturescompass:display_coords": ']
+
+# B15. By its own line, also when nothing is found
+[[case]]
+world = "settings"
+name = "three levels"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:bamboo_jungle", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"XpLevel": 7', '"naturescompass:compass_state": 3']
+
+# B15, B18. Not in the list, but the server searches for it
+[[case]]
+world = "settings"
+name = "no levels"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"XpLevel": 10', '"naturescompass:compass_state": 3']
+
+# B15. The server does not look
+[[case]]
+world = "settings"
+name = "too few levels"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 2 levels',
+  'experience add @@Anna@@ 5 points',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:jungle", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"XpLevel": 0']
+
+# B15
+[[case]]
+world = "settings"
+name = "no levels in creative"
+players = ["Anna"]
+ticks = 4
+mode = "creative"
+not_survival = "What creative costs is what this is about"
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:jungle", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"XpLevel": 10']
+
+# B5, B7. Two finds and it is broken: the third search does nothing and costs nothing
+[[case]]
+world = "settings"
+name = "worn out"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!Anna message naturescompass:search_for_next []',
+  '!Anna use',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:damage": 2', '"XpLevel": 8']
+
+# B4, B7
+[[case]]
+world = "settings"
+name = "a broken one is emptied"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:damage=2,naturescompass:compass_state=2]',
+  '!Anna sneak on',
+  '!Anna use',
+  '!Anna sneak off',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:damage": 2', '"naturescompass:compass_state": 0']
+
+# B7
+[[case]]
+world = "settings"
+name = "not found does not wear"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3']
+
+# B8
+[[case]]
+world = "few points"
+name = "not more points than allowed"
+players = ["Anna"]
+ticks = 4
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3', '"naturescompass:samples": 101']
+
+# B8, B34. It fails at once, and still costs levels
+[[case]]
+world = "no room"
+name = "nothing to search"
+players = ["Anna"]
+ticks = 4
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:plains", 2199023288384]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 3', '"XpLevel": 8']
+
+# B16. Also for an operator
+[[case]]
+world = "no room"
+name = "teleport is off"
+players = ["Anna"]
+ticks = 4
+do = [
+  'fill ~3 ~-1 ~-1 ~5 ~-1 ~1 stone',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass[naturescompass:compass_state=2,naturescompass:biome_id="minecraft:plains",naturescompass:found_x=@@x+4@@,naturescompass:found_z=@@z+0@@]',
+  'op @@Anna@@',
+  '!Anna message naturescompass:teleport []',
+]
+watch = ['player Anna']
+expect_text = ['Pos']
+
+# B8. With a restart in between the search is forgotten, and the compass goes on saying Searching
+[[case]]
+world = "long"
+name = "stopped halfway"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 2199023288384]',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+[[case.step]]
+at = 5
+do = [
+  '!wait 15',
+]
+
+# B8. Squares of 128 blocks. Far from the middle, where this world has an Ender Dragon that can kill her
+[[case]]
+world = "land"
+name = "squares, found"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:squares run forceload add 1031 7 1033 9"]
+do = [
+  'execute in twin:squares run fill 1031 119 7 1033 119 9 stone',
+  'execute in twin:squares run tp @@Anna@@ 1032.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 283673999999096]',
+  '!wait 6',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B12
+[[case]]
+world = "land"
+name = "squares, one after another"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:squares run forceload add 2007 7 2009 9"]
+do = [
+  'execute in twin:squares run fill 2007 119 7 2009 119 9 stone',
+  'execute in twin:squares run tp @@Anna@@ 2008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:jungle", 551954837176440]',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B12. It starts where she is now
+[[case]]
+world = "land"
+name = "squares, next from elsewhere"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:squares run forceload add 4007 7 4009 9", "execute in twin:squares run forceload add 4299 199 4301 201"]
+do = [
+  'execute in twin:squares run fill 4007 119 7 4009 119 9 stone',
+  'execute in twin:squares run tp @@Anna@@ 4008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:forest", 1101710651064440]',
+  '!wait 1',
+  'execute in twin:squares run fill 4299 119 199 4301 119 201 stone',
+  'execute in twin:squares run tp @@Anna@@ 4300.5 120 200.5',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 3',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B8
+[[case]]
+world = "land"
+name = "squares, below zero"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:squares run forceload add -3001 -3001 -2999 -2999"]
+do = [
+  'execute in twin:squares run fill -3001 119 -3001 -2999 119 -2999 stone',
+  'execute in twin:squares run tp @@Anna@@ -3000.5 120 -3000.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", -824358855212936]',
+  '!wait 1',
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+
+# B12. The places found before come back from the save
+[[case]]
+world = "land"
+name = "squares, next after a restart"
+players = ["Anna"]
+ticks = 8
+before = ["execute in twin:squares run forceload add 6007 7 6009 9"]
+do = [
+  'execute in twin:squares run fill 6007 119 7 6009 119 9 stone',
+  'execute in twin:squares run tp @@Anna@@ 6008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:jungle", 1651466464952440]',
+  '!wait 1',
+]
+watch = ['player Anna']
+expect_text = ['"naturescompass:compass_state": 2']
+[[case.step]]
+at = 6
+do = [
+  '!Anna message naturescompass:search_for_next []',
+  '!wait 1',
+]
+
+# B9. Its own height first, then up and down from there
+[[case]]
+world = "land"
+name = "layers, deep_dark from 300"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:layers run forceload add 7 7 9 9"]
+do = [
+  'execute in twin:layers run fill 7 119 7 9 119 9 stone',
+  'execute in twin:layers run tp @@Anna@@ 8.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:deep_dark", 2199023288620]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+
+# B9. Its own height first, then up and down from there
+[[case]]
+world = "land"
+name = "layers, lush_caves from 300"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:layers run forceload add 1007 7 1009 9"]
+do = [
+  'execute in twin:layers run fill 1007 119 7 1009 119 9 stone',
+  'execute in twin:layers run tp @@Anna@@ 1008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:lush_caves", 277076930232620]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+
+# B9. Its own height first, then up and down from there
+[[case]]
+world = "land"
+name = "layers, desert from 300"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:layers run forceload add 2007 7 2009 9"]
+do = [
+  'execute in twin:layers run fill 2007 119 7 2009 119 9 stone',
+  'execute in twin:layers run tp @@Anna@@ 2008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 551954837176620]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+
+# B9. Its own height first, then up and down from there
+[[case]]
+world = "land"
+name = "layers, desert from -60"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:layers run forceload add 3007 7 3009 9"]
+do = [
+  'execute in twin:layers run fill 3007 119 7 3009 119 9 stone',
+  'execute in twin:layers run tp @@Anna@@ 3008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:desert", 826832744124356]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']
+
+# B9. Its own height first, then up and down from there
+[[case]]
+world = "land"
+name = "layers, deep_dark from -60"
+players = ["Anna"]
+ticks = 4
+before = ["execute in twin:layers run forceload add 4007 7 4009 9"]
+do = [
+  'execute in twin:layers run fill 4007 119 7 4009 119 9 stone',
+  'execute in twin:layers run tp @@Anna@@ 4008.5 120 8.5',
+  'item replace entity @@Anna@@ weapon.mainhand with naturescompass:naturescompass',
+  '!Anna message naturescompass:search ["minecraft:deep_dark", 1101710651068356]',
+  '!wait 2',
+]
+watch = ['player Anna']
+expect_text = ['compass_state']

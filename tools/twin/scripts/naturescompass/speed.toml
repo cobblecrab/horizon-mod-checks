@@ -1,0 +1,11 @@
+# How much the mod costs, see tools/twin/speed.py. Nobody searches here, so this is what it costs all the time. How long searches take
+# is in tools/naturescompass/land.py.
+
+[[scene]]
+name = "compasses lying about"
+copies = [1000]
+hour = 200
+apart = 2
+do = ['summon item ~ ~ ~ {Item:{id:"naturescompass:naturescompass",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+plain_do = ['summon item ~ ~ ~ {Item:{id:"minecraft:dirt",count:1},Motion:[0.0d,0.0d,0.0d],PickupDelay:32767s,Age:-32768s}']
+count = "item"

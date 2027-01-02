@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:stick",
+  "max_stack_size": 1,
+  "components": {
+    "!minecraft:cooking_fuel": {},
+    "minecraft:item_model": "naturescompass:naturescompass",
+    "minecraft:item_name": {
+      "translate": "item.naturescompass.naturescompass"
+    }
+  }
+}

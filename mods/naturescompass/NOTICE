@@ -1,0 +1,15 @@
+Nature's Compass for Horizon is a port of Nature's Compass 26.1-3.3.0 to Horizon.
+
+Original author: ChaosTheDude (MattCzyr)
+Original project: https://github.com/MattCzyr/NaturesCompass
+Original licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, reproduced in LICENSE
+The translations, models, pictures, recipes and icon.png are the original's, by ChaosTheDude and its translators.
+
+Changed: the code was written anew in Rust for Horizon after the original's Java code. One name in the two files that
+unlock the recipes was changed for Minecraft 26.4, and the item's own model file was put inside a kind of model of this mod.
+
+The biome tags in data/c are from NeoForge 26.4.1.7-beta, https://github.com/neoforged/NeoForge, by the NeoForged team and
+contributors, under the GNU Lesser General Public License, version 2.1. They are unchanged.
+
+This version has the same licence as the original. It may not be used for money.
+The author didn't make or support this version. Report its problems to whoever gave you this pack.
